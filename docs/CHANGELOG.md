@@ -130,7 +130,6 @@
 - Fixed Lara arriving in The Sphinx Complex without the Amulet of Horus (TRX2080)
 - Fixed the horizon fog, lightning, screen flashes and some sparks looking too dark with the flat lighting model (TRX2097)
 - Fixed smoke looking patchy rather than soft, such as from guns and sprinklers (TRX2106)
-- Fixed smoke looking patchy rather than soft, such as from guns and sprinklers (TRX2106)
 - Fixed sparks and smoke staying bright in the distance instead of fading out with the fog (TRX2107)
 - Fixed distance fog taking the color of the fog bulbs, such as in Angkor Wat and Temple of Karnak, instead of staying black as in the original game (TRX2108)
 - Fixed the smoke from shattered objects fading out too soon (TRX2111)
