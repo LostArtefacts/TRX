@@ -85,6 +85,12 @@ static void M_ControlWithLara(ITEM *const item)
 {
     ITEM *const lara_item = Lara_GetItem();
     M_PRIV *const p = item->priv;
+
+    // The rope moves only once Lara is holding it.
+    if (lara_item->current_anim_state != LS(LS_PULLEY)) {
+        return;
+    }
+
     if (g_Input.action && M_RemainingPulls(p) != 0) {
         lara_item->goal_anim_state = LS(LS_PULLEY);
     } else {
