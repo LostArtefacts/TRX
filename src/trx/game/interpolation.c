@@ -66,11 +66,6 @@ static XYZ_32 M_GetItemMaxDelta(const ITEM *const item)
     int32_t max_xz = 128;
     int32_t max_y = MAX(128, ABS(item->fall_speed) * 2);
     switch (item->object_id) {
-    case O_BAT:
-        max_xz = 0;
-        max_y = 0;
-        break;
-
     case O_DART:
     case O_DISC:
     case O_BOAT:
