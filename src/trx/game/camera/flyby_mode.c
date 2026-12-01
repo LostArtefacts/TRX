@@ -33,6 +33,8 @@ static struct {
         bool spline_to_game;
         bool test_triggers;
         bool pending_trigger_check;
+        bool cut;
+        bool pending_cut;
     } flags;
     SPLINE_DATA data;
     int16_t timer;
@@ -62,6 +64,8 @@ static void M_PrepareSequence(const int32_t sequence_idx)
     m_State.flags.spline_to_game = false;
     m_State.flags.test_triggers = false;
     m_State.flags.pending_trigger_check = false;
+    m_State.flags.cut = false;
+    m_State.flags.pending_cut = false;
     m_State.timer = 0;
 
     const FLYBY_SEQUENCE *const sequence =
@@ -248,6 +252,11 @@ bool Camera_FlybyMode_IsActive(void)
     return m_CurrentSequence != M_NO_SEQUENCE;
 }
 
+bool Camera_FlybyMode_IsCut(void)
+{
+    return m_State.flags.cut;
+}
+
 bool Camera_Flybymode_Cancel(const bool force)
 {
     if (m_CurrentSequence == M_NO_SEQUENCE) {
@@ -311,6 +320,9 @@ void Camera_FlybyMode_Deactivate(void)
 
 void Camera_FlybyMode_Update(void)
 {
+    m_State.flags.cut = m_State.flags.pending_cut;
+    m_State.flags.pending_cut = false;
+
     if (m_State.flags.pending_trigger_check) {
         // Lara's no longer on a trigger for a track_path
         g_Camera.speed = Camera_GetChaseSpeed();
@@ -452,6 +464,7 @@ void Camera_FlybyMode_Update(void)
                 m_State.current.camera_idx = next_camera;
                 Spline_SetupData(&m_State.data, slot, next_camera);
                 slot = 1;
+                m_State.flags.pending_cut = true;
             }
 
             Spline_SetupData(&m_State.data, slot, next_camera);

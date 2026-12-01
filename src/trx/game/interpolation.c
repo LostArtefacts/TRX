@@ -4,6 +4,7 @@
 #include <trx/core/utils.h>
 #include <trx/debug.h>
 #include <trx/game/camera.h>
+#include <trx/game/camera/flyby_mode.h>
 #include <trx/game/effects.h>
 #include <trx/game/game/state.h>
 #include <trx/game/lara.h>
@@ -540,10 +541,16 @@ void Interpolation_Interpolate(void)
         // though the motion is a smooth rotation — keep interpolating.
         const bool sustained_binoculars = g_Camera.type == CAM_BINOCULARS
             && m_PrevCameraType == CAM_BINOCULARS;
+        // A flyby spline routinely moves the camera more than CAM_MAX_DELTA
+        // in one tick even while running smoothly, so only an actual cut
+        // within the sequence, signalled by Camera_FlybyMode_IsCut(), should
+        // snap instead of interpolate.
+        const bool sustained_flyby = g_Camera.type == CAM_FLYBY_MODE
+            && m_PrevCameraType == CAM_FLYBY_MODE && !Camera_FlybyMode_IsCut();
         g_Camera.fov = Viewport_GetEffectiveFOV();
         INTERPOLATE(&g_Camera, fov, m_CameraRate, FOV_MAX_DELTA);
 
-        const bool snap = !sustained_binoculars
+        const bool snap = !sustained_binoculars && !sustained_flyby
             && (DIFF(&g_Camera, shift) >= 128
                 || DIFF(&g_Camera, pos.x) >= CAM_MAX_DELTA
                 || DIFF(&g_Camera, pos.y) >= CAM_MAX_DELTA
