@@ -7,6 +7,7 @@
 - Added an option to change how the end-of-level statistics are presented when fade effects are enabled (Graphics → UI → Stats transition style) (#4260)
 - Fixed a Lua error in the TR4 save and load lists (#7083 / TRX1973)
 - Fixed the game closing at start on some computers that are slow to open the game window (TRX2120, regression from 1.12)
+- Fixed the total kills counting allies before Lara turns them hostile (TRX2128, regression from 1.10)
 
 **Camera**
 - Fixed Lara's position not resetting in photo mode if her weapons are drawn (TRX2000, regression from 1.11)
