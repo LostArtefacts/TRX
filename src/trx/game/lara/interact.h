@@ -20,6 +20,12 @@ void Lara_Interact_Release(int16_t item_num);
 // whether she is there. Until then, the item stays her target.
 bool Lara_Interact_MoveTo(const ITEM *item, const XYZ_32 *position);
 
+// As Lara_Interact_MoveTo, but adds extra_y_rot to the item's rotation when
+// picking the approach animation, for an item she ends up facing rotated
+// from how she approaches it.
+bool Lara_Interact_MoveToEx(
+    const ITEM *item, const XYZ_32 *position, int16_t extra_y_rot);
+
 // Walks Lara to the position while she stays within the item's bounds, and
 // releases her when she leaves them.
 LARA_REACH Lara_Interact_Reach(

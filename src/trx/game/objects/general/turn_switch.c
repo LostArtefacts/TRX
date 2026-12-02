@@ -190,8 +190,9 @@ static void M_Control(const int16_t item_num)
 static bool M_Grab(
     ITEM *const item, ITEM *const lara_item, const bool is_behind)
 {
-    if (!Lara_Interact_MoveTo(
-            item, is_behind ? &m_BackPosition : &m_FrontPosition)) {
+    if (!Lara_Interact_MoveToEx(
+            item, is_behind ? &m_BackPosition : &m_FrontPosition,
+            is_behind ? DEG_180 : 0)) {
         return false;
     }
 
