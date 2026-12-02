@@ -89,7 +89,16 @@ static PHASE_CONTROL M_AdvanceFrame(M_PRIV *const p)
     if (p->rate >= 1.0) {
         InputState_Clear(&g_Input);
         InputState_Clear(&g_InputDB);
+        // Camera_Update() dispatches on the camera type, which photo mode
+        // keeps as CAM_PHOTO_MODE during a running flyby.
+        const bool flyby_active = Camera_FlybyMode_IsActive();
+        if (flyby_active) {
+            g_Camera.type = CAM_FLYBY_MODE;
+        }
         result = phase->control(phase);
+        if (flyby_active && Camera_FlybyMode_IsActive()) {
+            g_Camera.type = CAM_PHOTO_MODE;
+        }
         InputState_Clear(&g_Input);
         InputState_Clear(&g_InputDB);
         p->rate = 0.0;
