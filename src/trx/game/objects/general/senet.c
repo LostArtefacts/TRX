@@ -1,5 +1,7 @@
 #include <trx/core/json/util/read_io.h>
 #include <trx/core/json/util/write_io.h>
+#include <trx/core/math/func.h>
+#include <trx/core/utils.h>
 #include <trx/debug.h>
 #include <trx/game/fx/shockwave.h>
 #include <trx/game/interpolation.h>
@@ -50,6 +52,8 @@ typedef struct {
 typedef struct {
     int16_t fade;
     int16_t stick_rots[M_STICKS];
+    int16_t prev_stick_rots[M_STICKS];
+    int16_t draw_stick_rots[M_STICKS];
     int16_t spin_timer;
     int16_t stick_bits;
 } M_SPINNER_PRIV;
@@ -337,6 +341,7 @@ static void M_Spin(ITEM *const item)
         Sound_Effect(SFX_SPINNING_PUZZLE, &item->pos, SPM_NORMAL);
     }
 
+    memcpy(p->prev_stick_rots, p->stick_rots, sizeof(p->stick_rots));
     for (int32_t i = 0; i < M_STICKS; i++) {
         if (p->spin_timer >= M_SPIN_SOUND_TIME - 2 * i) {
             continue;
@@ -451,8 +456,23 @@ static void M_ControlPiece(const int16_t item_num)
     Item_RemoveSimulated(item_num);
 }
 
+static void M_LerpSpinnerSticks(const ITEM *const item)
+{
+    M_SPINNER_PRIV *const p = item->priv;
+    double ratio = Interpolation_GetWorldRate();
+    CLAMP(ratio, 0.0, 1.0);
+    for (int32_t i = 0; i < M_STICKS; i++) {
+        p->draw_stick_rots[i] = (int16_t)Math_AngleMean(
+            p->prev_stick_rots[i], p->stick_rots[i], ratio);
+    }
+}
+
 static bool M_Draw(const ITEM *const item)
 {
+    if (item->object_id == O_SENET_SPINNER) {
+        M_LerpSpinnerSticks(item);
+    }
+
     const int16_t fade = *M_GetFade(item);
     if (fade == 0) {
         return Item_DrawAnimating(item);
@@ -484,7 +504,7 @@ static void M_InitialiseSpinner(const int16_t item_num)
     ITEM *const item = Item_Get(item_num);
     M_SPINNER_PRIV *const p = item->priv;
     p->stick_bits = -1;
-    item->extra_rotations = p->stick_rots;
+    item->extra_rotations = p->draw_stick_rots;
 }
 
 static void M_CollideSpinner(
@@ -582,6 +602,7 @@ static RESULT M_LoadSpinnerPriv(ITEM *const item, JSON_READ_IO *const io)
     MUST(JSON_READ_OPT(io, "spin_timer", &p->spin_timer));
     MUST(JSON_READ_OPT(io, "stick_bits", &p->stick_bits));
     MUST(M_ReadS16Array(io, "stick_rots", p->stick_rots, M_STICKS));
+    memcpy(p->prev_stick_rots, p->stick_rots, sizeof(p->stick_rots));
 
     MUST(JSON_PUSH(io, "game"));
     MUST(M_ReadS8Array(io, "piece_squares", m_Game.piece_squares, M_PIECES));
