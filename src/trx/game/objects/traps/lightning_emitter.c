@@ -1,11 +1,14 @@
+#include <trx/core/utils.h>
 #include <trx/game/collision.h>
-#include <trx/game/game.h>
+#include <trx/game/interpolation.h>
 #include <trx/game/lara.h>
 #include <trx/game/matrix.h>
 #include <trx/game/objects/property.h>
 #include <trx/game/output.h>
 #include <trx/game/random.h>
 #include <trx/game/sound.h>
+
+#include <string.h>
 
 #define M_DEFAULT_DAMAGE 400
 #define M_STEPS 8
@@ -29,7 +32,9 @@ typedef struct {
     XYZ_32 end[M_SHOOTS];
     XYZ_32 main[M_STEPS];
     XYZ_32 wibble[M_STEPS];
+    XYZ_32 wibble_prev[M_STEPS];
     XYZ_32 shoot[M_SHOOTS][M_STEPS];
+    XYZ_32 shoot_prev[M_SHOOTS][M_STEPS];
 } M_PRIV;
 
 static void M_Initialise(const int16_t item_num)
@@ -49,6 +54,37 @@ static void M_Initialise(const int16_t item_num)
     p->zapped = false;
 }
 
+// Steps the bolts' per-step random wobble by one world tick, remembering the
+// previous step so the draw can interpolate between them at the render
+// rate.
+static void M_UpdateWibble(M_PRIV *const p)
+{
+    memcpy(p->wibble_prev, p->wibble, sizeof(p->wibble));
+    for (int32_t i = 0; i < M_STEPS; i++) {
+        XYZ_32 *const pos = &p->wibble[i];
+        pos->x += (Random_GetControl() - 0x4000) * M_RND / 0x8000;
+        pos->y += (Random_GetControl() - 0x4000) * M_RND / 0x8000;
+        pos->z += (Random_GetControl() - 0x4000) * M_RND / 0x8000;
+        if (i == M_STEPS - 1) {
+            pos->y = 0;
+        }
+    }
+
+    memcpy(p->shoot_prev, p->shoot, sizeof(p->shoot));
+    for (int32_t i = 0; i < M_SHOOTS; i++) {
+        const int32_t steps = M_STEPS - p->start[i];
+        for (int32_t k = 0; k < steps; k++) {
+            XYZ_32 *const pos = &p->shoot[i][k];
+            pos->x += (Random_GetControl() - 0x4000) * M_RND / 0x8000;
+            pos->y += (Random_GetControl() - 0x4000) * M_RND / 0x8000;
+            pos->z += (Random_GetControl() - 0x4000) * M_RND / 0x8000;
+            if (k == steps - 1) {
+                pos->y = 0;
+            }
+        }
+    }
+}
+
 static void M_Control(const int16_t item_num)
 {
     ITEM *const item = Item_Get(item_num);
@@ -65,6 +101,10 @@ static void M_Control(const int16_t item_num)
 
         Item_RemoveSimulated(item_num);
         return;
+    }
+
+    if (p->active) {
+        M_UpdateWibble(p);
     }
 
     p->count--;
@@ -88,6 +128,7 @@ static void M_Control(const int16_t item_num)
             p->wibble[i].y = 0;
             p->wibble[i].z = 0;
         }
+        memcpy(p->wibble_prev, p->wibble, sizeof(p->wibble));
 
         const int32_t radius = p->no_target ? WALL_L : WALL_L * 5 / 2;
         if (Lara_IsNearItem(&item->pos, radius)) {
@@ -128,6 +169,7 @@ static void M_Control(const int16_t item_num)
                 p->shoot[i][j].z = 0;
             }
         }
+        memcpy(p->shoot_prev, p->shoot, sizeof(p->shoot));
 
         if (!Room_GetFlipStatus()) {
             Room_FlipMap(0);
@@ -152,6 +194,16 @@ static void M_Collision(
     CLAMPG(lara->hit_frame, 34);
 }
 
+static XYZ_32 M_LerpWibble(
+    const XYZ_32 prev, const XYZ_32 cur, const double ratio)
+{
+    return (XYZ_32) {
+        .x = (int32_t)LERP(prev.x, cur.x, ratio),
+        .y = (int32_t)LERP(prev.y, cur.y, ratio),
+        .z = (int32_t)LERP(prev.z, cur.z, ratio),
+    };
+}
+
 static void M_DrawBolts(const ITEM *const item)
 {
     ANIM_FRAME *frmptr[2];
@@ -162,6 +214,8 @@ static void M_DrawBolts(const ITEM *const item)
     if (!p->active) {
         return;
     }
+
+    const double ratio = Interpolation_GetWorldRate();
 
     int32_t x1 = item->interp.result.pos.x + frmptr[0]->offset.x;
     int32_t y1 = item->interp.result.pos.y + frmptr[0]->offset.y;
@@ -175,32 +229,26 @@ static void M_DrawBolts(const ITEM *const item)
     int32_t dy = (y2 - y1) / M_STEPS;
     int32_t dz = (z2 - z1) / M_STEPS;
 
+    XYZ_32 prev_pos = {};
     for (int32_t i = 0; i < M_STEPS; i++) {
-        XYZ_32 *pos = &p->wibble[i];
-        if (Game_IsPlaying()) {
-            pos->x += (Random_GetDraw() - 0x4000) * M_RND / 0x8000;
-            pos->y += (Random_GetDraw() - 0x4000) * M_RND / 0x8000;
-            pos->z += (Random_GetDraw() - 0x4000) * M_RND / 0x8000;
-        }
-        if (i == M_STEPS - 1) {
-            pos->y = 0;
-        }
+        const XYZ_32 pos = M_LerpWibble(p->wibble_prev[i], p->wibble[i], ratio);
 
-        x2 = x1 + dx + pos->x;
-        y2 = y1 + dy + pos->y;
-        z2 = z1 + dz + pos->z;
+        x2 = x1 + dx + pos.x;
+        y2 = y1 + dy + pos.y;
+        z2 = z1 + dz + pos.z;
 
         if (i > 0) {
-            Output_DrawLightningSegment((LIGHTNING_SEGMENT) {
-                .from = { x1, y1 + p->wibble[i - 1].y, z1 },
-                .to = { x2, y2, z2 },
-                .thickness = M_MAIN_WIDTH });
+            Output_DrawLightningSegment(
+                (LIGHTNING_SEGMENT) { .from = { x1, y1 + prev_pos.y, z1 },
+                                      .to = { x2, y2, z2 },
+                                      .thickness = M_MAIN_WIDTH });
         } else {
             Output_DrawLightningSegment(
                 (LIGHTNING_SEGMENT) { .from = { x1, y1, z1 },
                                       .to = { x2, y2, z2 },
                                       .thickness = M_MAIN_WIDTH });
         }
+        prev_pos = pos;
 
         x1 = x2;
         y1 += dy;
@@ -226,24 +274,18 @@ static void M_DrawBolts(const ITEM *const item)
         dy = (y2 - y1) / steps;
         dz = (z2 - z1) / steps;
 
+        XYZ_32 prev_shoot_pos = {};
         for (int32_t k = 0; k < steps; k++) {
-            XYZ_32 *pos = &p->shoot[i][k];
-            if (Game_IsPlaying()) {
-                pos->x += (Random_GetDraw() - 0x4000) * M_RND / 0x8000;
-                pos->y += (Random_GetDraw() - 0x4000) * M_RND / 0x8000;
-                pos->z += (Random_GetDraw() - 0x4000) * M_RND / 0x8000;
-            }
-            if (k == steps - 1) {
-                pos->y = 0;
-            }
+            const XYZ_32 pos =
+                M_LerpWibble(p->shoot_prev[i][k], p->shoot[i][k], ratio);
 
-            x2 = x1 + dx + pos->x;
-            y2 = y1 + dy + pos->y;
-            z2 = z1 + dz + pos->z;
+            x2 = x1 + dx + pos.x;
+            y2 = y1 + dy + pos.y;
+            z2 = z1 + dz + pos.z;
 
             if (k > 0) {
                 Output_DrawLightningSegment((LIGHTNING_SEGMENT) {
-                    .from = { x1, y1 + p->shoot[i][k - 1].y, z1 },
+                    .from = { x1, y1 + prev_shoot_pos.y, z1 },
                     .to = { x2, y2, z2 },
                     .thickness = M_SHOOT_WIDTH });
             } else {
@@ -252,6 +294,7 @@ static void M_DrawBolts(const ITEM *const item)
                                           .to = { x2, y2, z2 },
                                           .thickness = M_SHOOT_WIDTH });
             }
+            prev_shoot_pos = pos;
 
             x1 = x2;
             y1 += dy;
