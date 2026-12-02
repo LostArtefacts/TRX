@@ -176,7 +176,9 @@ static void M_ControlEffect(const int16_t effect_num)
             } else {
                 effect->rot.y -= 512;
             }
-            effect->speed = 48 - (ABS(angle) >> 7);
+            const int32_t lit_torch_shift =
+                Lara_GetLaraInfo()->lit_torch ? 64 : 0;
+            effect->speed = 48 - lit_torch_shift - (ABS(angle) >> 7);
             if (effect->speed < -16) {
                 effect->speed = idx & 0xF;
             }
