@@ -153,6 +153,7 @@
 - Fixed the firelight missing from the cutscenes in Hall of Demetrius and Citadel Gate (TRX2102)
 - Fixed the lightning flash missing from a cutscene in The Sphinx Complex (TRX2102)
 - Fixed Lara not holding her pistols in the detonator cutscene in Street Bazaar or the big scorpion cutscene in Menkaure's Pyramid (TRX2112)
+- Fixed Lara sidestepping or walking backwards to reach some turn switches (OG bug) (TRX2135)
 
 **Lua**
 - Added `trx.ui.PictureContext.is_legal`, which reports whether a picture is a legal notice (#6929 / TRX1810)

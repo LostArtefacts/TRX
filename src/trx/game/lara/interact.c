@@ -129,7 +129,14 @@ void Lara_Interact_Release(const int16_t item_num)
 
 bool Lara_Interact_MoveTo(const ITEM *const item, const XYZ_32 *const position)
 {
-    if (Lara_MovePosition(item, position)) {
+    return Lara_Interact_MoveToEx(item, position, 0);
+}
+
+bool Lara_Interact_MoveToEx(
+    const ITEM *const item, const XYZ_32 *const position,
+    const int16_t extra_y_rot)
+{
+    if (Lara_MovePositionEx(item, position, extra_y_rot)) {
         return true;
     }
     Lara_GetLaraInfo()->interact_target.item_num = Item_GetIndex(item);
