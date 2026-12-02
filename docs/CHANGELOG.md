@@ -48,6 +48,7 @@
 - Fixed pickup aids not showing in heavy rain when rain splashes are enabled (TRX1962, regression from 1.12)
 - Fixed rain falling in some indoor areas, such as in Highland Fling (#7113 / TRX2031, regression from 1.12)
 - Fixed tall enemies stopping under an opening into the room above them (TRX2110)
+- Fixed lightning bolts jittering at high frame rates and freezing in photo mode (TRX2143)
 
 **TR4**
 - Added hubs: a level now keeps its state when Lara leaves it, such as opened doors, killed enemies and collected items, and she finds it as she left it when she comes back. Saves made before this change start these levels fresh (TRX459)
