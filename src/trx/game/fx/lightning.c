@@ -52,6 +52,7 @@ typedef struct {
     // The random offset of each point from the line or curve, picked anew
     // each tick.
     XYZ_16 jitter[M_MAX_POINTS];
+    XYZ_16 prev_jitter[M_MAX_POINTS];
     RGB_888 color;
     uint8_t life;
     uint8_t size;
@@ -102,6 +103,16 @@ static void M_Jitter(M_BOLT *const bolt)
     }
 }
 
+static XYZ_16 M_LerpJitter(
+    const XYZ_16 prev, const XYZ_16 cur, const double ratio)
+{
+    return (XYZ_16) {
+        .x = (int16_t)LERP(prev.x, cur.x, ratio),
+        .y = (int16_t)LERP(prev.y, cur.y, ratio),
+        .z = (int16_t)LERP(prev.z, cur.z, ratio),
+    };
+}
+
 static void M_GetPoints(
     const M_BOLT *const bolt, const double ratio, XYZ_32 *const points)
 {
@@ -139,7 +150,8 @@ static void M_GetPoints(
 
         const int32_t step = SPLINE_ONE / (count - 1);
         for (int32_t i = 1; i < count - 1; i++) {
-            const XYZ_16 jitter = bolt->jitter[i];
+            const XYZ_16 jitter =
+                M_LerpJitter(bolt->prev_jitter[i], bolt->jitter[i], ratio);
             points[i] = (XYZ_32) {
                 .x = Spline_Calculate(i * step, kx, M_SPLINE_KNOTS) + jitter.x,
                 .y = Spline_Calculate(i * step, ky, M_SPLINE_KNOTS) + jitter.y,
@@ -153,7 +165,8 @@ static void M_GetPoints(
             .z = (dst.z - src.z) / (count - 1),
         };
         for (int32_t i = 1; i < count - 1; i++) {
-            const XYZ_16 jitter = bolt->jitter[i];
+            const XYZ_16 jitter =
+                M_LerpJitter(bolt->prev_jitter[i], bolt->jitter[i], ratio);
             points[i] = (XYZ_32) {
                 .x = src.x + step.x * i + jitter.x,
                 .y = src.y + step.y * i + jitter.y,
@@ -317,6 +330,7 @@ static void M_Control(void)
             vel->y -= vel->y >> 4;
             vel->z -= vel->z >> 4;
         }
+        memcpy(bolt->prev_jitter, bolt->jitter, sizeof(bolt->jitter));
         M_Jitter(bolt);
     }
 }
@@ -394,6 +408,7 @@ static RESULT M_LoadBolt(JSON_READ_IO *const io, M_BOLT *const bolt)
     CLAMP(bolt->segments, 1, M_MAX_SEGMENTS);
     memcpy(bolt->prev_knots, bolt->knots, sizeof(bolt->knots));
     M_Jitter(bolt);
+    memcpy(bolt->prev_jitter, bolt->jitter, sizeof(bolt->jitter));
     return OK;
 }
 
@@ -473,6 +488,7 @@ void FX_Lightning_Create(const FX_LIGHTNING_SETUP *const setup)
 
     memcpy(bolt->prev_knots, bolt->knots, sizeof(bolt->knots));
     M_Jitter(bolt);
+    memcpy(bolt->prev_jitter, bolt->jitter, sizeof(bolt->jitter));
 }
 
 void FX_Lightning_CreateGlow(
