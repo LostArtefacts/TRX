@@ -46,6 +46,13 @@ order: 3
    - `trx.catalog.samples.rib_moving` → `trx.catalog.samples.electric_arcing_loop`
    - `trx.catalog.samples.rib_idle` → nothing
 
+6. **Allies are registered outside `on_game_start`**
+   The kill count in the statistics now leaves allies out only if the level
+   script registers them at its top level. A script that calls
+   `trx.creatures.add_ally` or `trx.creatures.add_ally_target` inside
+   `trx.events.on_game_start` still works in game, but the statistics count
+   those allies as enemies. Move the calls out of the handler.
+
 ### Version 1.11 to 1.12
 
 1. **`display_time` no longer counts the fades**

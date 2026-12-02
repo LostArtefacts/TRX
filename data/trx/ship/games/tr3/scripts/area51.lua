@@ -1,7 +1,8 @@
+trx.creatures.add_ally(trx.catalog.objects.prisoner)
+
 trx.events.on_game_start(function()
   local props = trx.objects.strobe_light.properties
   props.requires_alarm_active = true
-  trx.creatures.add_ally(trx.catalog.objects.prisoner)
 
   props = trx.objects.quest_item_2.properties
   props.glow_color = "#00F87C"
