@@ -488,7 +488,8 @@ int32_t Lara_FloorFront(
     pos.y -= LARA_HEIGHT;
     pos = XYZ_32_OffsetYaw(pos, ang, dist);
     if (Room_IsPathBlocked(
-            item->pos, pos, item->room_num, LARA_HEIGHT, LARA_RADIUS)) {
+            item->pos, pos, item->room_num, MOVER_LARA, LARA_HEIGHT,
+            LARA_RADIUS)) {
         return NO_HEIGHT;
     }
 
@@ -514,7 +515,7 @@ int32_t Lara_CeilingFront(
     // Something reaching down to where Lara's head would be leaves her no more
     // room than a ceiling at her feet does.
     if (Room_IsPathBlocked(
-            item->pos, pos, item->room_num, STEP_L, LARA_RADIUS)) {
+            item->pos, pos, item->room_num, MOVER_LARA, STEP_L, LARA_RADIUS)) {
         return item_height;
     }
 

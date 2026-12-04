@@ -110,8 +110,8 @@ typedef struct OBJECT {
     // height is how tall the mover is, for judging what it passes under, and
     // reach how near the item the way may end before it counts as barred.
     bool (*block_func)(
-        const ITEM *item, XYZ_32 from, XYZ_32 to, int32_t height,
-        int32_t reach);
+        const ITEM *item, XYZ_32 from, XYZ_32 to, const ROOM_BLOCK_MOVER mover,
+        int32_t height, int32_t reach);
     void (*activate_func)(ITEM *item);
     void (*event_func)(ITEM *item, OBJECT_EVENT event, const void *data);
     bool (*trigger_func)(ITEM *item, const ITEM_TRIGGER *trigger);

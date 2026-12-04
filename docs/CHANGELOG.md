@@ -52,6 +52,7 @@
 - Fixed rain falling in some indoor areas, such as in Highland Fling (#7113 / TRX2031, regression from 1.12)
 - Fixed tall enemies stopping under an opening into the room above them (TRX2110)
 - Fixed lightning bolts jittering at high frame rates and freezing in photo mode (TRX2143)
+- Fixed bullet casings going through smashable walls (OG bug)
 - Fixed the repeating flood/drain sound effect in Madubu Gorge when pulling the lever in room 118 (OG bug) (#5074)
 
 **TR4**

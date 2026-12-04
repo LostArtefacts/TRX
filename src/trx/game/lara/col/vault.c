@@ -49,7 +49,8 @@ static void M_Sample(
 
     if (side->type == HT_BIG_SLOPE
         || Room_IsPathBlocked(
-            item->pos, pos, item->room_num, LARA_HEIGHT, LARA_RADIUS)) {
+            item->pos, pos, item->room_num, MOVER_LARA, LARA_HEIGHT,
+            LARA_RADIUS)) {
         side->floor = NO_HEIGHT;
         side->ceiling = NO_HEIGHT;
         return;

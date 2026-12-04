@@ -89,7 +89,8 @@ static void M_BlockSideIfUnreachable(
     };
     // The step of headroom counts something standing on the ledge in front of
     // her, which is as impassable as something at her own height.
-    if (Room_IsPathBlocked(pos, sample_pos, room_num, obj_height + STEP_L, 0)) {
+    if (Room_IsPathBlocked(
+            pos, sample_pos, room_num, MOVER_LARA, obj_height + STEP_L, 0)) {
         side->floor = NO_HEIGHT;
         side->ceiling = NO_HEIGHT;
     }

@@ -818,7 +818,7 @@ static bool M_IsDestinationBlocked(
         item->pos, Lara_GetLaraInfo()->move_angle, coll->radius);
     pos.y += coll->side_front.floor;
     return Room_IsPathBlocked(
-        item->pos, pos, item->room_num, LARA_HEIGHT, LARA_RADIUS);
+        item->pos, pos, item->room_num, MOVER_LARA, LARA_HEIGHT, LARA_RADIUS);
 }
 
 static bool M_CanHangDownLadder(ITEM *const item, const COLL_INFO *const coll)
