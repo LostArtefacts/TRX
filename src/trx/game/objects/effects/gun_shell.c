@@ -66,8 +66,11 @@ static void M_Control(const int16_t effect_num)
         effect->pos.y = ceiling;
     }
 
+    const bool path_is_blocked = Room_IsPathBlocked(
+        (XYZ_32) { old_x, old_y, old_z }, effect->pos, room_num, MOVER_OTHER, 1,
+        1);
     const int32_t height = Room_GetHeight(sector, effect->pos);
-    if (effect->pos.y >= height) {
+    if (effect->pos.y >= height || path_is_blocked) {
         Sound_Effect(SFX_LARA_SHOTGUN_SHELL, &effect->pos, SPM_NORMAL);
         effect->speed -= 8;
         effect->counter--;
@@ -77,8 +80,8 @@ static void M_Control(const int16_t effect_num)
             return;
         }
 
-        if (old_y > height) {
-            effect->flag1 += 0x8000;
+        if (old_y > height || path_is_blocked) {
+            effect->flag1 += DEG_180;
             effect->pos.x = old_x;
             effect->pos.z = old_z;
         } else {

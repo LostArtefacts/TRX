@@ -100,10 +100,10 @@ static void M_Control2(const int16_t item_num)
 // that ground asks here instead.
 static bool M_Block(
     const ITEM *const item, const XYZ_32 from, const XYZ_32 to,
-    const int32_t height, const int32_t reach)
+    const ROOM_BLOCK_MOVER mover, const int32_t height, const int32_t reach)
 {
-    if (!g_Config.gameplay.fix_breakable_wall_clip || item->trigger.spent
-        || !item->is_collidable) {
+    if ((!g_Config.gameplay.fix_breakable_wall_clip && mover == MOVER_LARA)
+        || item->trigger.spent || !item->is_collidable) {
         return false;
     }
 

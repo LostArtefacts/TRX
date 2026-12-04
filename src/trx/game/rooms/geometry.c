@@ -598,7 +598,7 @@ int32_t Room_FindGridShift(int32_t src, const int32_t dst)
 
 bool Room_IsPathBlocked(
     const XYZ_32 from, const XYZ_32 to, const int16_t room_num,
-    const int32_t height, const int32_t reach)
+    const ROOM_BLOCK_MOVER mover, const int32_t height, const int32_t reach)
 {
     int16_t rooms[M_MAX_BLOCK_ROOMS];
     const int32_t room_count =
@@ -610,7 +610,7 @@ bool Room_IsPathBlocked(
             const ITEM *const item = Item_Get(item_num);
             const OBJECT *const obj = Object_Get(item->object_id);
             if (obj->block_func != nullptr
-                && obj->block_func(item, from, to, height, reach)) {
+                && obj->block_func(item, from, to, mover, height, reach)) {
                 return true;
             }
         }

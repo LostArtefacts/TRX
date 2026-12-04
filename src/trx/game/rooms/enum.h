@@ -128,3 +128,8 @@ typedef enum {
     MINE_CART_STOP,
     NUM_MINE_CART_TYPES,
 } MINE_CART_TYPE;
+
+typedef enum {
+    MOVER_LARA,
+    MOVER_OTHER,
+} ROOM_BLOCK_MOVER;
