@@ -89,8 +89,10 @@
 290, footsteps_gravel
 291, footsteps_sand_or_grass
 292, footsteps_wood
+292, footsteps_old_wood
 293, footsteps_snow
 294, footsteps_metal
+294, footsteps_old_metal
 299, english_hoy
 300, american_hoy
 305, security_guard_fire
