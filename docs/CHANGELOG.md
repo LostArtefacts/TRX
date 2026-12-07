@@ -19,6 +19,7 @@
 - Fixed a flyby sequence not advancing while stepping through it in photo mode (TRX2142)
 
 **Rendering**
+- Added water ripples and small splashes when flares hit a water surface (#7249)
 - Changed pickup aids to hide during cutscenes (TRX2115)
 - Fixed Lara, statics and inventory models not being drawn on some AMD graphics drivers (TRX2024, regression from 1.12)
 - Fixed certain sparks, such as smoke and gas, not being drawn during fixed or cinematic camera sequences when Lara is far from the spawn position (OG bug) (TRX1966)
