@@ -3,6 +3,7 @@
 #include <trx/core/json/util/read_io.h>
 #include <trx/core/json/util/write_io.h>
 #include <trx/core/utils.h>
+#include <trx/game/fx/water.h>
 #include <trx/game/gun.h>
 #include <trx/game/items/anim.h>
 #include <trx/game/matrix.h>
@@ -80,6 +81,7 @@ static void M_Control(const int16_t item_num)
 {
     ITEM *const item = Item_Get(item_num);
     const ROOM *const room = Room_Get(item->room_num);
+    const bool was_underwater = room->flags.underwater;
     if (room->flags.swamp) {
         Item_Destroy(item_num);
         return;
@@ -105,6 +107,22 @@ static void M_Control(const int16_t item_num)
     item->pos.y += item->fall_speed;
 
     Collide_DoProperDetection(item, old_pos);
+
+    const ROOM *const new_room = Room_Get(item->room_num);
+    const bool is_underwater = new_room->flags.underwater;
+    if (is_underwater && !was_underwater) {
+        Sparks_TriggerSmallSplash(
+            (XYZ_32) { item->pos.x, new_room->max_ceiling, item->pos.z }, 8);
+        const XYZ_32 pos = { item->pos.x, new_room->max_ceiling, item->pos.z };
+        if (g_TRVersion == 4) {
+            FX_Water_SetupRipple(
+                pos, (Random_GetControl() & 3) + 8, FX_RIPPLE_SLOW);
+        } else if (g_TRVersion == 3) {
+            FX_Water_SetupRipple(
+                pos, 8 + (Random_GetControl() & 3),
+                FX_RIPPLE_SLOW | FX_RIPPLE_DARK | FX_RIPPLE_JITTER);
+        }
+    }
 
     int32_t flare_age = FlareItem_GetAge(item);
     bool is_active = FlareItem_IsActive(item);
