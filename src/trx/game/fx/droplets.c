@@ -128,6 +128,11 @@ static void M_TriggerLaraDrips(void)
             continue;
         }
 
+        if (lara_item->hit_points <= 0
+            && !Item_IsMeshVisible(lara_item, mesh)) {
+            continue;
+        }
+
         XYZ_32 pos = {
             .x = (Random_GetDraw() & 0x1F) - 16,
             .y = (Random_GetDraw() & 0xF) + 16,
