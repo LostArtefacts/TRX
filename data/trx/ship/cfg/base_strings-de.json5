@@ -338,6 +338,13 @@
                 "success": "\\{review}Lara wurde abgetrocknet - nichts tropft mehr",
                 "underwater": "\\{review}Lara ist gerade etwas beschäftigt - sie ist unter Wasser",
             },
+            "electric": {
+                "already_off": "\\{review}Lara ist derzeit nicht elektrisiert",
+                "already_on": "\\{review}Lara ist bereits elektrisiert",
+                "help": "\\{review}Schaltet die elektrischen Effekte bei Lara ein und aus",
+                "off": "\\{review}Lara spürt die Elektrizität nicht mehr",
+                "on": "\\{review}Lara spürt die Elektrizität",
+            },
             "end_level": {
                 "help": "Beendet das aktuelle Level.",
             },
