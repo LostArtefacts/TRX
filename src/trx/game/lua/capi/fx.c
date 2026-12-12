@@ -560,6 +560,7 @@ static int M_L_SpawnSpark(lua_State *const L)
     spark->draw_type = M_OptField(
         L, 1, "draw_type", DRAW_BLEND_ADD, 0, DRAW_REFLECTIVE_BLEND_ADD);
 
+    spark->flags = SPARK_F_SPRITE;
     if (M_OptFlagField(L, 1, "scales")) {
         spark->flags |= SPARK_F_SCALE;
     }
