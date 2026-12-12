@@ -338,6 +338,13 @@
                 "success": "Chaidh Lara a tiormachadh - chan eil sileadh ann tuilleadh",
                 "underwater": "Tha Lara caran trang an-dràsta - tha i fon uisge",
             },
+            "electric": {
+                "already_off": "\\{review}Chan eil Lara air a dealanachadh an-dràsta",
+                "already_on": "\\{review}Tha Lara air a dealanachadh mu thràth",
+                "help": "\\{review}Toglaich buaidhean dealain air Lara",
+                "off": "\\{review}Chan eil Lara a' faireachdainn an dealain tuille",
+                "on": "\\{review}Tha Lara a' faireachdainn an dealain",
+            },
             "end_level": {
                 "help": "Crìochnaicheas an ìre làithreach.",
             },
