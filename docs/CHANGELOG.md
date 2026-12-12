@@ -174,6 +174,7 @@
 - Changed TR4 cutscenes to leave Lara at the scene's origin, as in the original game, unless `trx.cutscenes.set_lara_return` names another place (TRX2062)
 - Changed `trx.store.level` to keep what it held when Lara comes back to a level (TRX459)
 - Changed `trx.game.play_level` without `select` to remember the level Lara leaves and to apply its `reset_hub` events, as finishing the level does (TRX459)
+- Fixed sparks spawned from `trx.fx.sparks.spawn` always using the explosion sprite, or at times inheriting visuals from other finished sparks (TRX2168)
 
 ## [1.12](https://github.com/LostArtefacts/TRX/compare/trx-1.11.1...trx-1.12) - 2026-11-02
 Showcase: https://youtu.be/80O5jT7Q1FY
