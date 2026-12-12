@@ -338,6 +338,13 @@
                 "success": "Lara se ha secado con la toalla; ya no gotea",
                 "underwater": "Lara está un poco ocupada estando bajo el agua ahora mismo",
             },
+            "electric": {
+                "already_off": "\\{review}Lara no está electrificada actualmente",
+                "already_on": "\\{review}Lara ya está electrificada",
+                "help": "\\{review}Activa o desactiva los efectos eléctricos en Lara",
+                "off": "\\{review}Lara ya no siente la electricidad",
+                "on": "\\{review}Lara siente la electricidad",
+            },
             "end_level": {
                 "help": "Termina el nivel actual.",
             },

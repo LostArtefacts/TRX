@@ -338,6 +338,13 @@
                 "success": "\\{review}Lara wytarta ręcznikiem - koniec kapania",
                 "underwater": "\\{review}Lara jest trochę zajęta - jest pod wodą",
             },
+            "electric": {
+                "already_off": "\\{review}Lara nie jest obecnie naelektryzowana",
+                "already_on": "\\{review}Lara jest już naelektryzowana",
+                "help": "\\{review}Przełącza efekty elektryczności na Larze",
+                "off": "\\{review}Lara nie odczuwa już elektryczności",
+                "on": "\\{review}Lara czuje przepływ elektryczności",
+            },
             "end_level": {
                 "help": "Kończy bieżący poziom.",
             },

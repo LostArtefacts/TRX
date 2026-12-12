@@ -338,6 +338,13 @@
                 "success": "Lara's been toweled off - no more dripping",
                 "underwater": "Lara's a bit busy being underwater right now",
             },
+            "electric": {
+                "already_off": "Lara is not electrified currently",
+                "already_on": "Lara is already electrified",
+                "help": "Toggles electricity effects on Lara",
+                "off": "Lara is not electric anymore",
+                "on": "Lara is feeling electric",
+            },
             "end_level": {
                 "help": "Ends the current level.",
             },

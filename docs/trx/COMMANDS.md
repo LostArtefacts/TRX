@@ -59,6 +59,11 @@ whichever key you have bound, and not include it as part of the command itself.
 - `/dry`  
   Dries Lara off after a swim, cutting the dramatic dripping short. Towel service, on demand!
 
+- `/electric`
+- `/electric on`
+- `/electric off`
+  Gives Lara electric effects, causing arc flashes and blue lighting to appear around her and making her impervious to certain electric traps.
+
 - `/give {item_name}`  
   `/give {num} {item_name}`  
   `/give all`  

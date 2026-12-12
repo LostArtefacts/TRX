@@ -338,6 +338,13 @@
                 "success": "\\{review}Lara a eu droit à sa serviette - plus une goutte",
                 "underwater": "\\{review}Lara est un peu occupée - elle est sous l'eau",
             },
+            "electric": {
+                "already_off": "\\{review}Lara n'est pas électrisée actuellement",
+                "already_on": "\\{review}Lara est déjà électrisée",
+                "help": "\\{review}Active ou désactive les effets électriques sur Lara",
+                "off": "\\{review}Lara ne ressent plus l'électricité",
+                "on": "\\{review}Lara ressent l'électricité",
+            },
             "end_level": {
                 "help": "Met fin au niveau actuel.",
             },

@@ -338,6 +338,13 @@
                 "success": "Lara è ora asciutta - niente più gocciolamenti",
                 "underwater": "In questo momento Lara è sott'acqua.",
             },
+            "electric": {
+                "already_off": "\\{review}Lara non è attualmente elettrificata",
+                "already_on": "\\{review}Lara è già elettrificata",
+                "help": "\\{review}Attiva o disattiva gli effetti elettrici su Lara",
+                "off": "\\{review}Lara non sente più l'elettricità",
+                "on": "\\{review}Lara sente l'elettricità",
+            },
             "end_level": {
                 "help": "Termina il livello attuale.",
             },

@@ -115,6 +115,7 @@ trx_lua_script_sources = files(
   'lua/commands/disco.lua',
   'lua/commands/dry.lua',
   'lua/commands/easy_config.lua',
+  'lua/commands/electric.lua',
   'lua/commands/end_level.lua',
   'lua/commands/exit_game.lua',
   'lua/commands/exit_to_title.lua',
