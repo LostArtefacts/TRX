@@ -21,6 +21,7 @@
 **Rendering**
 - Added water ripples and small splashes when flares hit a water surface (#7249)
 - Changed pickup aids to hide during cutscenes (TRX2115)
+- Fixed droplets still being produced at Lara's last position if she explodes while wet (OG bug)
 - Fixed Lara, statics and inventory models not being drawn on some AMD graphics drivers (TRX2024, regression from 1.12)
 - Fixed certain sparks, such as smoke and gas, not being drawn during fixed or cinematic camera sequences when Lara is far from the spawn position (OG bug) (TRX1966)
 - Fixed Lara's legs remaining invisible if the fly cheat is entered when she is in a kayak (#7085 / TRX1974)
