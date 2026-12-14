@@ -200,8 +200,6 @@ static bool M_Draw(const ITEM *const item)
     Matrix_Push();
     Matrix_TranslateAbs32(item->interp.result.pos);
     Matrix_Rot16(item->interp.result.rot);
-    const CLIP clip = Output_CheckBoundsClip(&frames[0]->bounds);
-
     const XYZ_32 flare_size = {
         .x = frames[0]->bounds.max.x - frames[0]->bounds.min.x,
         .y = frames[0]->bounds.max.y - frames[0]->bounds.min.y,
@@ -214,6 +212,7 @@ static bool M_Draw(const ITEM *const item)
     };
     Matrix_TranslateRel32(flare_offset);
 
+    const CLIP clip = Output_CheckBoundsClip(&frames[0]->bounds);
     if (clip == CLIP_NOT_VISIBLE) {
         goto end;
     }
