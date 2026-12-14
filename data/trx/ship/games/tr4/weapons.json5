@@ -6,7 +6,7 @@
         },
         "ammo": {
             "initial_shots": 6,
-            "box_shots": 6,
+            "box_shots": 12,
         },
         "flash": {
             "shade": 2048,
