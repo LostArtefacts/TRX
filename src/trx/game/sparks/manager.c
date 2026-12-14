@@ -358,6 +358,26 @@ static SPARK M_GetReflection(const SPARK *const spark)
     return reflection;
 }
 
+static void M_BurnLaraIfTouched(const SPARK *const spark)
+{
+    if (Lara_GetLaraInfo()->burn) {
+        return;
+    }
+
+    const ITEM *const lara_item = Lara_GetItem();
+    const BOUNDS_16 *const bounds = Item_GetBoundsAccurate(lara_item);
+    const XYZ_32 pos = Sparks_GetWorldPos(spark);
+    const int32_t rad = (spark->size.width << spark->scalar) >> 1;
+    if (pos.x + rad > lara_item->pos.x + bounds->min.x
+        && pos.x - rad < lara_item->pos.x + bounds->max.x
+        && pos.y + rad > lara_item->pos.y + bounds->min.y
+        && pos.y - rad < lara_item->pos.y + bounds->max.y
+        && pos.z + rad > lara_item->pos.z + bounds->min.z
+        && pos.z - rad < lara_item->pos.z + bounds->max.z) {
+        Lara_CatchFire();
+    }
+}
+
 void Sparks_SaveSpark(JSON_WRITE_IO *const io, const SPARK *const spark)
 {
     JSONW_WRITE(io, "s_life", spark->s_life);
@@ -890,6 +910,10 @@ void Sparks_Control(void)
                 (int32_t)spark->dst_size.height, fade);
         } else {
             spark->size = spark->src_size;
+        }
+
+        if ((spark->flags & SPARK_F_DEADLY) != 0) {
+            M_BurnLaraIfTouched(spark);
         }
 
         if (M_ShouldDetachFromNode(spark, lived)) {

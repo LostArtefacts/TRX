@@ -35,6 +35,10 @@ void Sparks_TriggerExplosionSmokeEnd(XYZ_32 pos, bool uw, int16_t room_num);
 void Sparks_TriggerFireFlame(XYZ_32 pos, int32_t body_part, int32_t type);
 void Sparks_TriggerStaticFlame(XYZ_32 pos, int32_t size);
 void Sparks_TriggerFireSmoke(XYZ_32 pos, int32_t body_part, int32_t type);
+// Spawns one particle of a super-jet flame. A deadly particle sets Lara on fire
+// when it touches her.
+void Sparks_TriggerSuperJetFlame(
+    XYZ_32 pos, int16_t rot_y, int32_t y_vel, bool is_upright, bool is_deadly);
 void Sparks_TriggerSideFlame(
     XYZ_32 pos, int32_t angle, int32_t speed, bool pilot);
 
