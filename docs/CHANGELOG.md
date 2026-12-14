@@ -58,6 +58,7 @@
 - Fixed Lara's body parts not catching on fire after using the 'die' or the easter egg commands
 - Fixed bullet casings going through smashable walls (OG bug)
 - Fixed the repeating flood/drain sound effect in Madubu Gorge when pulling the lever in room 118 (OG bug) (#5074)
+- Fixed a box of flares giving 6 flares instead of 8 (TRX2159)
 
 **TR4**
 - Added hubs: a level now keeps its state when Lara leaves it, such as opened doors, killed enemies and collected items, and she finds it as she left it when she comes back. Saves made before this change start these levels fresh (TRX459)
@@ -163,6 +164,7 @@
 - Fixed the lightning flash missing from a cutscene in The Sphinx Complex (TRX2102)
 - Fixed Lara not holding her pistols in the detonator cutscene in Street Bazaar or the big scorpion cutscene in Menkaure's Pyramid (TRX2112)
 - Fixed Lara sidestepping or walking backwards to reach some turn switches (OG bug) (TRX2135)
+- Fixed a box of flares giving 6 flares instead of 12 (TRX2159)
 
 **Lua**
 - Added `trx.ui.PictureContext.is_legal`, which reports whether a picture is a legal notice (#6929 / TRX1810)
