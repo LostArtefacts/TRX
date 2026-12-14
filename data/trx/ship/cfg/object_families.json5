@@ -1016,6 +1016,7 @@
     "smashable": [
         "bell",
         "scion_item_3",
+        "smashable_switch_2",
         "carcass",
         "fuse_box",
     ],

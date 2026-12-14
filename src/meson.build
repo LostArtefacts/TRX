@@ -809,6 +809,7 @@ common_sources = [
   'trx/game/objects/general/shoal.c',
   'trx/game/objects/general/small_beetle.c',
   'trx/game/objects/general/smashable.c',
+  'trx/game/objects/general/smashable_switch.c',
   'trx/game/objects/general/smoke_emitter.c',
   'trx/game/objects/general/sphere_of_doom.c',
   'trx/game/objects/general/sprinkler.c',

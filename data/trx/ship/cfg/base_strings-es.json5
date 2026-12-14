@@ -3816,6 +3816,9 @@
         "smashable_4": {
             "name": "Objeto rompible 4|Ventana rompible 4",
         },
+        "smashable_switch_2": {
+            "name": "\\{review}Interruptor rompible 2|Interruptor de disparo 2|Interruptor",
+        },
         "smoke_emitter_black": {
             "name": "Emisor de humo (negro)",
         },
