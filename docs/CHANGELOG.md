@@ -2,6 +2,7 @@
 **Lara's movement**
 - Fixed Lara using the ladder-to-crouch animation instead of pulling up onto a ledge from a ladder in some cases (regression from 1.3)
 - Fixed a pulley rope repeating part of its animation on its own while Lara is still walking towards it (TRX2138, regression from 1.11)
+- Fixed Lara not moving to the item when she picks it up while crawling in a low crawlspace (#7252 / TRX2160)
 
 **UI**
 - Added an option to change how the end-of-level statistics are presented when fade effects are enabled (Graphics → UI → Stats transition style) (#4260)
