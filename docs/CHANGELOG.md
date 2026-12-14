@@ -166,6 +166,7 @@
 - Fixed Lara not holding her pistols in the detonator cutscene in Street Bazaar or the big scorpion cutscene in Menkaure's Pyramid (TRX2112)
 - Fixed Lara sidestepping or walking backwards to reach some turn switches (OG bug) (TRX2135)
 - Fixed a box of flares giving 6 flares instead of 12 (TRX2159)
+- Fixed Werner falling behind at the start of the Angkor Wat race when the game runs faster than normal speed (TRX2153)
 
 **Lua**
 - Added `trx.ui.PictureContext.is_legal`, which reports whether a picture is a legal notice (#6929 / TRX1810)
