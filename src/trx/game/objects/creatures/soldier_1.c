@@ -437,6 +437,27 @@ finish:
     Creature_Animate(item_num, angle, 0);
 }
 
+static bool M_CanBeProjectileTarget(const ITEM *const item)
+{
+    if (!item->is_collidable || !item->is_visible) {
+        return false;
+    }
+
+    if (item->hit_points > 0) {
+        return Item_IsTargetable(item);
+    }
+
+    // A soldier at zero hit points that the scorpion still holds can be
+    // blown up, as in the original game.
+    const CREATURE *const soldier = item->creature_data;
+    const M_PRIV *const p = item->priv;
+    return Item_IsInPlay(item)
+        && (item->current_anim_state == M_STATE_SCORPION_DEATH
+            || (soldier != nullptr && soldier->enemy != nullptr
+                && soldier->enemy->object_id == O_BIG_SCORPION
+                && p->scorpion_wait < M_SCORPION_WAIT));
+}
+
 static void M_Setup(OBJECT *const obj)
 {
     if (!obj->loaded) {
@@ -447,6 +468,7 @@ static void M_Setup(OBJECT *const obj)
     obj->collision_func = Creature_Collision;
     obj->control_func = M_Control;
     obj->drop_pos_func = M_GetDropPos;
+    obj->can_be_projectile_target_func = M_CanBeProjectileTarget;
 
     obj->shadow_size = UNIT_SHADOW / 2;
     obj->radius = M_RADIUS;
