@@ -80,6 +80,7 @@
 - Added Turn Switch control (TRX798)
 - Added Bat control (TRX1988)
 - Added the spread flame emitter, which shows fires in Pharos, Temple of Isis and Cleopatra's Palaces, and electric arcs in Temple of Karnak and Sacred Lake (TRX1985)
+- Added the super-jet flame, which shoots fire out of some receptacles and walls in the Tomb of Semerkhet and Citadel levels, and sets Lara on fire (TRX2149)
 - Added Crocodile control (TRX1984)
 - Added Small Beetle control (TRX2007)
 - Added God Head control (TRX1994)

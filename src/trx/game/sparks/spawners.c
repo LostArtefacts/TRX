@@ -774,6 +774,91 @@ void Sparks_TriggerSideFlame(
     Sparks_FinishSetup(spark);
 }
 
+void Sparks_TriggerSuperJetFlame(
+    const XYZ_32 pos, const int16_t rot_y, const int32_t y_vel,
+    const bool is_upright, const bool is_deadly)
+{
+    const ITEM *const lara_item = Lara_GetItem();
+    if (ABS(lara_item->pos.x - pos.x) > 0x4000
+        || ABS(lara_item->pos.z - pos.z) > 0x4000) {
+        return;
+    }
+
+    int32_t dy = (Random_GetControl() & 0x1FF) - y_vel;
+    CLAMPL(dy, 512);
+
+    SPARK *const spark =
+        Sparks_InitialiseSpriteSpark(SPARK_TYPE_EXPLOSION, SPARK_CONTEXT_FIRE);
+    if (spark == nullptr) {
+        return;
+    }
+
+    spark->src_color.r = (Random_GetControl() & 0x1F) + 48;
+    spark->src_color.g = spark->src_color.r;
+    spark->src_color.b = (Random_GetControl() & 0x3F) + 192;
+    spark->dst_color.r = (Random_GetControl() & 0x3F) + 192;
+    spark->dst_color.g = (Random_GetControl() & 0x3F) + 128;
+    spark->dst_color.b = 32;
+    spark->col_fade_speed = 8;
+    spark->fade_to_black = 8;
+    spark->draw_type = DRAW_BLEND_ADD;
+    spark->extras = 0;
+    spark->life = (uint8_t)((dy >> 9) + (Random_GetControl() & 7) + 16);
+    spark->s_life = spark->life;
+    spark->dynamic = -1;
+    spark->pos.x = pos.x + (Random_GetControl() & 0x1F) - 16;
+    spark->pos.y = pos.y + (Random_GetControl() & 0x1F) - 16;
+    spark->pos.z = pos.z + (Random_GetControl() & 0x1F) - 16;
+    spark->friction = 51;
+    spark->max_y_vel = 0;
+    spark->flags =
+        SPARK_F_ALT_SPRITE | SPARK_F_ROTATE | SPARK_F_SPRITE | SPARK_F_SCALE;
+    if (is_deadly) {
+        spark->flags |= SPARK_F_DEADLY;
+    }
+    spark->scalar = 2;
+
+    const int32_t size = (Random_GetControl() & 0xF) + 16 + (dy >> 6);
+    spark->src_size.width = (uint8_t)(size >> 1);
+    spark->src_size.height = (uint8_t)(size >> 1);
+    spark->size = spark->src_size;
+    spark->dst_size.width = (uint8_t)size;
+    spark->dst_size.height = (uint8_t)size;
+
+    if (is_upright) {
+        spark->gravity = (int16_t)(-16 - (Random_GetControl() & 0x1F));
+        spark->vel.x = (Random_GetControl() & 0xFF) - 128;
+        spark->vel.y = -dy;
+        spark->vel.z = (Random_GetControl() & 0xFF) - 128;
+        spark->dst_size.width += spark->dst_size.width >> 2;
+        spark->dst_size.height += spark->dst_size.height >> 2;
+        Sparks_FinishSetup(spark);
+        return;
+    }
+
+    spark->gravity = (int16_t)(-((dy >> 9) + Random_GetControl() % (dy >> 8)));
+    spark->pos.y -= 64;
+    spark->vel.y = (Random_GetControl() & 0xFF) - 128;
+    spark->vel.x = (Random_GetControl() & 0xFF) - 128;
+    spark->vel.z = (Random_GetControl() & 0xFF) - 128;
+    dy -= dy >> 2;
+    switch (rot_y) {
+    case 0:
+        spark->vel.z = -dy;
+        break;
+    case DEG_90:
+        spark->vel.x = -dy;
+        break;
+    case -DEG_180:
+        spark->vel.z = dy;
+        break;
+    default:
+        spark->vel.x = dy;
+        break;
+    }
+    Sparks_FinishSetup(spark);
+}
+
 void Sparks_TriggerBloodTR3(
     const XYZ_32 pos, int32_t angle_12, const int32_t count)
 {

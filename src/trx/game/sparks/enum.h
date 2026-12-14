@@ -3,6 +3,7 @@
 enum {
     // clang-format off
     SPARK_F_NONE          = 0x0,
+    SPARK_F_DEADLY        = 0x1,
     SPARK_F_SCALE         = 0x2,
     SPARK_F_BLOOD         = 0x4,
     SPARK_F_SPRITE        = 0x8,
