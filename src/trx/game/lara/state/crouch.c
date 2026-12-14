@@ -256,6 +256,7 @@ static void M_CrawlIdle(ITEM *const item, COLL_INFO *const coll)
     LARA_INFO *const lara = Lara_GetLaraInfo();
     lara->torso_rot.x = 0;
     lara->torso_rot.y = 0;
+    lara->is_crouched = true;
     coll->enable_hit = 0;
     coll->enable_baddie_push = 1;
     g_Camera.target_elevation = M_CAM_CRAWL_ELEVATION;
@@ -296,6 +297,7 @@ static void M_CrawlForward(ITEM *const item, COLL_INFO *const coll)
         : g_Input.crouch || lara->keep_crouched;
     lara->torso_rot.x = 0;
     lara->torso_rot.y = 0;
+    lara->is_crouched = true;
     coll->enable_hit = 0;
     coll->enable_baddie_push = 1;
     g_Camera.target_elevation = M_CAM_CRAWL_ELEVATION;
@@ -358,6 +360,7 @@ static void M_CrawlBack(ITEM *const item, COLL_INFO *const coll)
     LARA_INFO *const lara = Lara_GetLaraInfo();
     lara->torso_rot.x = 0;
     lara->torso_rot.y = 0;
+    lara->is_crouched = true;
     coll->enable_hit = 0;
     coll->enable_baddie_push = 1;
     g_Camera.target_elevation = M_CAM_CRAWL_ELEVATION;
