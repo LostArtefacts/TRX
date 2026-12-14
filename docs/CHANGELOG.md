@@ -27,6 +27,7 @@
 - Fixed certain sparks, such as smoke and gas, not being drawn during fixed or cinematic camera sequences when Lara is far from the spawn position (OG bug) (TRX1966)
 - Fixed Lara's legs remaining invisible if the fly cheat is entered when she is in a kayak (#7085 / TRX1974)
 - Fixed a fire briefly appearing between two nearby fires when one of them starts to burn (TRX2070, regression from 1.12)
+- Fixed dropped flares disappearing near the edges of the screen (TRX2158, regression from 1.10)
 - Fixed shadows and footprints staying dark in the distance instead of fading out with the fog (OG bug) (TRX2125)
 - Fixed bats not moving smoothly while flying or falling (TRX2134)
 
