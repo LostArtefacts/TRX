@@ -51,8 +51,9 @@ static void M_HitItems(
 {
     for (int32_t i = 0; i < found->item_count; i++) {
         ITEM *const target = found->items[i];
-        // TODO: TR4 blasts also trip the shootable switches, which TRX lacks.
-        if (Gun_GetSmashPolicy(target) != GUN_SMASH_POLICY_NONE) {
+        if (target->object_id == O_SMASHABLE_SWITCH_2) {
+            Gun_SmashItem(Item_GetIndex(target));
+        } else if (Gun_GetSmashPolicy(target) != GUN_SMASH_POLICY_NONE) {
             Sparks_TriggerExplosionSparks(
                 target->pos, 3, -2, 0, target->room_num);
             M_TriggerShockwave(

@@ -9,6 +9,7 @@
 #include <trx/game/gun/common.h>
 #include <trx/game/gun/misc.h>
 #include <trx/game/gun/registry.h>
+#include <trx/game/gun/smashing.h>
 #include <trx/game/inventory.h>
 #include <trx/game/items.h>
 #include <trx/game/objects/common.h>
@@ -93,8 +94,11 @@ static void M_HitItems(
     };
     for (int32_t i = 0; i < collided->item_count; i++) {
         ITEM *const target = collided->items[i];
-        // TODO: TR4 bolts also trip the shootable switches and break the
-        // skeletons, which TRX lacks.
+        if (target->object_id == O_SMASHABLE_SWITCH_2) {
+            Gun_SmashItem(Item_GetIndex(target));
+            continue;
+        }
+        // TODO: TR4 bolts also break the skeletons, which TRX lacks.
         if (!Object_Get(target->object_id)->intelligent
             || !Item_CanBeProjectileTarget(target)) {
             continue;

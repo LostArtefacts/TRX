@@ -3873,6 +3873,9 @@
         "smashable_4": {
             "name": "\\{review}Разбиваемое окно 4",
         },
+        "smashable_switch_2": {
+            "name": "\\{review}Разбиваемый переключатель 2|Переключатель-мишень 2|Переключатель",
+        },
         "smashable_vehicle_wall": {
             "name": "\\{review}Стена для транспорта",
         },

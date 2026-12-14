@@ -4026,6 +4026,9 @@
         "smashable_4": {
             "name": "Smashable 4|Breakable Window 4",
         },
+        "smashable_switch_2": {
+            "name": "Smashable Switch 2|Shootable Switch 2|Switch",
+        },
         "smashable_vehicle_wall": {
             "name": "Smashable Vehicle Wall",
         },

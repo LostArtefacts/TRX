@@ -3873,6 +3873,9 @@
         "smashable_4": {
             "name": "Okno 4",
         },
+        "smashable_switch_2": {
+            "name": "\\{review}Rozbijalny przełącznik 2|Przełącznik do strzelania 2|Przełącznik",
+        },
         "smashable_vehicle_wall": {
             "name": "\\{review}Ściana do rozbicia pojazdem",
         },
