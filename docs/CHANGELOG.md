@@ -170,6 +170,9 @@
 - Fixed a box of flares giving 6 flares instead of 12 (TRX2159)
 - Fixed Werner falling behind at the start of the Angkor Wat race when the game runs faster than normal speed (TRX2153)
 
+**Windows**
+- Changed the Windows build to 64-bit, which loads levels faster. A 32-bit build is still offered next to it for older computers (#7273)
+
 **Lua**
 - Added `trx.ui.PictureContext.is_legal`, which reports whether a picture is a legal notice (#6929 / TRX1810)
 - Added `trx.fx.SparkContext.RAIN` for rain splashes, which reported `SPLASH` before. A spark spawned with it gives way to other sparks when the pool is full (TRX1962)
