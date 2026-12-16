@@ -17,9 +17,12 @@ def generate_version(repo_dir: Path | None = None) -> str:
 
 
 def generate_package_name(engine_version: str, platform: str) -> str:
-    if platform == "win":
-        platform = "windows"
-    elif platform == "win-installer":
-        platform = "windows_installer"
-    platform = platform.title()
+    if platform == "win32":
+        platform = "Windows_32-bit"
+    else:
+        if platform == "win":
+            platform = "windows"
+        elif platform == "win-installer":
+            platform = "windows_installer"
+        platform = platform.title()
     return "-".join(["TRX", engine_version, platform])
