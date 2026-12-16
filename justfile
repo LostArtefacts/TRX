@@ -48,11 +48,13 @@ _docker_run tag *args:
         {{args}}
 
 image-win force="1": (_docker_build "tools/shared/docker/game-win/Dockerfile" "rrdash/trx-win" force)
+image-win32 force="1": (_docker_build "tools/shared/docker/game-win32/Dockerfile" "rrdash/trx-win32" force)
 image-linux force="1": (_docker_build "tools/shared/docker/game-linux/Dockerfile" "rrdash/trx-linux" force)
 image-win-installer force="1": (_docker_build "tools/shared/docker/installer/Dockerfile" "rrdash/trx-installer" force)
 
 push-image-linux: (image-linux "0") (_docker_push "rrdash/trx-linux")
 push-image-win: (image-win "0") (_docker_push "rrdash/trx-win")
+push-image-win32: (image-win32 "0") (_docker_push "rrdash/trx-win32")
 
 download-assets tr_version='all':
     tools/download_assets {{tr_version}}
@@ -81,6 +83,7 @@ lint:
 trx-build-linux target='debug': (image-linux "0") (_docker_run "rrdash/trx-linux" "build" "--target" target)
 trx-build-win target='debug': (image-win "0") (_docker_run "rrdash/trx-win" "build" "--target" target)
 
+trx-build-win32 target='debug': (image-win32 "0") (_docker_run "rrdash/trx-win32" "build" "--target" target)
 trx-build-win-installer target='release' *args: \
     (trx-build-win target) \
     (_docker_run "rrdash/trx-win" "package" "-o" "tools/installer/TRX_Installer/Resources/release.zip") \
@@ -89,6 +92,7 @@ trx-build-win-installer target='release' *args: \
 
 trx-package-linux target='debug' *args: (trx-build-linux target) (_docker_run "rrdash/trx-linux" "package" args)
 trx-package-win target='debug' *args: (trx-build-win target) (_docker_run "rrdash/trx-win" "package" args)
+trx-package-win32 target='debug' *args: (trx-build-win32 target) (_docker_run "rrdash/trx-win32" "package" args)
 trx-package-win-te artifact_path output *args:
     python3 tools/lint/gen/te_symlinks
     python3 tools/package_te_bundle.py --artifact {{artifact_path}} --output {{output}} {{args}}
