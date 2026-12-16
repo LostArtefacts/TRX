@@ -223,6 +223,13 @@ if host_machine.system() == 'windows'
   common_build_opts += ['-Wno-error=incompatible-pointer-types']
 endif
 
+# 32-bit x86 compilers default to the x87 FPU, which is much slower than SSE2
+# for the engine's floating point maths. Every CPU that runs Windows 7 or later
+# has SSE2.
+if host_machine.cpu_family() == 'x86'
+  common_build_opts += ['-msse2', '-mfpmath=sse']
+endif
+
 # Some warning names are compiler-specific (e.g. Clang-only) and will spam notes
 # on GCC. Only add the ones the current compiler actually supports.
 compiler_specific_warning_opts = [
