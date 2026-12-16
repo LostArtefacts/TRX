@@ -66,7 +66,8 @@ void Log_Message(
     char timestamp_str[32];
     struct timeval tv;
     gettimeofday(&tv, nullptr);
-    struct tm *const tm_info = localtime(&tv.tv_sec);
+    const time_t seconds = tv.tv_sec;
+    struct tm *const tm_info = localtime(&seconds);
     const size_t timestamp_len = strftime(
         timestamp_str, sizeof(timestamp_str), "%Y-%m-%d %H:%M:%S", tm_info);
     snprintf(
