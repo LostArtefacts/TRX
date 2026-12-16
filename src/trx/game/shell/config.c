@@ -279,5 +279,6 @@ void Shell_ToggleUI(const bool *const config_setting)
     Config_Option_Write(option, &value);
     Config_Update();
     Console_Info(
+        "%s",
         *config_setting ? GS("general/osd/ui_on") : GS("general/osd/ui_off"));
 }
