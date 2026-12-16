@@ -167,7 +167,7 @@ void ConfigFile_ApplyEnforcedTo(CONFIG_OPTION *const option)
             const char *const name = JSON_ArrayGetString(hidden, i, nullptr);
             if (name == nullptr) {
                 LOG_WARNING(
-                    "Expected element %d in \"%s\" to be a string", i,
+                    "Expected element %zu in \"%s\" to be a string", i,
                     M_HIDDEN_KEY);
                 continue;
             }

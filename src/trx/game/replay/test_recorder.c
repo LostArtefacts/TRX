@@ -122,7 +122,7 @@ static void M_DumpQueue(M_PRIV *const p)
         return;
     }
 #endif
-    const size_t indent = 8;
+    const int indent = 8;
     File_WriteString(
         p->file, "%-*s", indent,
         String_FormatStatic("@+%d:", p->frame_idx - p->prev_frame_idx));
@@ -132,7 +132,7 @@ static void M_DumpQueue(M_PRIV *const p)
         if (event_str == nullptr) {
             continue;
         }
-        File_WriteString(p->file, event_str);
+        File_WriteString(p->file, "%s", event_str);
         if (i < p->queue_size - 1) {
             File_WriteString(p->file, "\n%*s", indent, "");
         }

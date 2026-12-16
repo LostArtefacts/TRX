@@ -684,7 +684,7 @@ JSON_VALUE *BSON_ParseEx(
             result->error_offset = state.offset;
         }
         LOG_ERROR(
-            "Error while reading BSON near offset %d: %s", state.offset,
+            "Error while reading BSON near offset %zu: %s", state.offset,
             BSON_GetErrorDescription(state.error));
         return nullptr;
     }
