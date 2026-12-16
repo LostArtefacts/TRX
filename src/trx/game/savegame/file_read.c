@@ -1585,7 +1585,7 @@ RESULT SG_File_LoadFlipmaps(JSON_READ_IO *const io)
     const size_t count = JSON_ARRAY_LEN(io);
     if (count != MAX_FLIP_MAPS) {
         return JSON_ReadIO_Fail(
-            io, "expected %d flipmap elements, got %d", MAX_FLIP_MAPS, count);
+            io, "expected %d flipmap elements, got %zu", MAX_FLIP_MAPS, count);
     }
     for (size_t i = 0; i < count; i++) {
         uint32_t flags;
@@ -1607,8 +1607,8 @@ RESULT SG_File_LoadCameras(JSON_READ_IO *const io)
         const size_t count = JSON_ARRAY_LEN(io);
         if (count != (size_t)Camera_GetFixedObjectCount()) {
             return JSON_ReadIO_Fail(
-                io, "expected %d cameras, got %d", Camera_GetFixedObjectCount(),
-                count);
+                io, "expected %d cameras, got %zu",
+                Camera_GetFixedObjectCount(), count);
         }
         for (size_t i = 0; i < count; i++) {
             OBJECT_VECTOR *const object = Camera_GetFixedObject(i);
@@ -1623,7 +1623,7 @@ RESULT SG_File_LoadCameras(JSON_READ_IO *const io)
         const int32_t expected_count = Camera_GetSequenceCount();
         if (count != (size_t)expected_count) {
             return JSON_ReadIO_Fail(
-                io, "expected %d flyby sequences, got %d", expected_count,
+                io, "expected %d flyby sequences, got %zu", expected_count,
                 count);
         }
         for (size_t i = 0; i < count; i++) {

@@ -270,7 +270,7 @@ static bool M_GetValueSize(size_t *size, const JSON_VALUE *value)
     case JSON_TYPE_OBJECT:
         return M_GetObjectSize(size, (JSON_OBJECT *)value->payload);
     default:
-        LOG_ERROR("Bad BSON root element: %d", value->type);
+        LOG_ERROR("Bad BSON root element: %zu", value->type);
     }
     return false;
 }
@@ -297,7 +297,7 @@ static bool M_GetValueWrappedSize(
     case JSON_TYPE_OBJECT:
         return M_GetObjectWrappedSize(size, key, (JSON_OBJECT *)value->payload);
     default:
-        LOG_ERROR("Unknown JSON element: %d", value->type);
+        LOG_ERROR("Unknown JSON element: %zu", value->type);
         return false;
     }
 }

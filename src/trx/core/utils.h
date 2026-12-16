@@ -5,6 +5,17 @@
 #define CONCAT_(a, b) a##b
 #define CONCAT(a, b) CONCAT_(a, b)
 
+// Makes the compiler check the arguments of a printf-like function against its
+// format string. The first number is the position of the format string, the
+// second the position of the first argument, or 0 for a va_list.
+#if defined(__MINGW32__) && !defined(__clang__)
+    #define PRINTF_FORMAT(fmt_index, args_index)                               \
+        __attribute__((format(gnu_printf, fmt_index, args_index)))
+#else
+    #define PRINTF_FORMAT(fmt_index, args_index)                               \
+        __attribute__((format(printf, fmt_index, args_index)))
+#endif
+
 #define ARRAY_SIZE(x) (sizeof((x)) / sizeof((x)[0]))
 #define SQUARE(A) ((A) * (A))
 #ifndef ABS

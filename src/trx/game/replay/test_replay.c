@@ -148,6 +148,7 @@ static inline M_PARSE_CTX M_ParseCtxInit(void)
     };
 }
 
+PRINTF_FORMAT(1, 2)
 static void M_TestPrint(const char *const fmt, ...)
 {
     va_list va;
@@ -520,7 +521,7 @@ static bool M_ParseKeyEvent(
         return false;
     }
     const size_t slen = end - (start + 1);
-    const char *desc = String_FormatStatic("%.*s", slen, start + 1);
+    const char *desc = String_FormatStatic("%.*s", (int)slen, start + 1);
     SDL_Keymod mod;
     if (!Input_ParseKeyDesc(desc, &event.key.keysym.scancode, &mod)) {
         return false;
@@ -887,7 +888,7 @@ static bool M_ParseBindKeyboard(const char *const line, M_PARSE_CTX *const ctx)
         return false;
     }
     const size_t slen = end - (start + 1);
-    const char *desc = String_FormatStatic("%.*s", slen, start + 1);
+    const char *desc = String_FormatStatic("%.*s", (int)slen, start + 1);
     SDL_Scancode sc = SDL_SCANCODE_UNKNOWN;
     SDL_Keymod mod = KMOD_NONE;
     if (desc[0] != '\0') {
@@ -1240,7 +1241,7 @@ SHELL_ARGS *TestReplay_Open(const char *path)
         }
     }
     Vector_Free(lines);
-    LOG_INFO("Loaded %zu frames for playback", p->frames->count);
+    LOG_INFO("Loaded %d frames for playback", p->frames->count);
     if (ctx.startup.seen) {
         M_ResetParseArgs(&ctx);
         ctx.args = M_BuildArgsFromStartupSnapshot(&ctx);

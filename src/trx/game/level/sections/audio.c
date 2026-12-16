@@ -86,7 +86,7 @@ RESULT Level_Section_ReadSamples(LEVEL_CONTEXT *const ctx, TRX_FILE *const file)
             case 3:
                 LOG_WARNING(
                     "Unexpected sample mode for sample %d. flags=%0X", i,
-                    sample_info->flags);
+                    sample_info->flags.all);
                 break;
             }
         } else {

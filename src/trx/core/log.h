@@ -1,5 +1,7 @@
 #pragma once
 
+#include <trx/core/utils.h>
+
 typedef enum {
     // from least important to most important
     LOG_LEVEL_DEBUG,
@@ -52,7 +54,7 @@ void Log_Flush(void);
 
 void Log_Message(
     LOG_LEVEL level, const char *file, int line, const char *func,
-    const char *fmt, ...);
+    const char *fmt, ...) PRINTF_FORMAT(5, 6);
 
 // platform-specific implementations
 bool Log_ShouldUseAnsiColors(void);

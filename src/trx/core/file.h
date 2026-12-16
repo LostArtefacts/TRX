@@ -1,6 +1,7 @@
 #pragma once
 
 #include <trx/core/result.h>
+#include <trx/core/utils.h>
 
 #include <stdarg.h>
 #include <stddef.h>
@@ -112,4 +113,4 @@ void File_WriteS32(TRX_FILE *file, int32_t value);
 void File_WriteU8(TRX_FILE *file, uint8_t value);
 void File_WriteU16(TRX_FILE *file, uint16_t value);
 void File_WriteU32(TRX_FILE *file, uint32_t value);
-void File_WriteString(TRX_FILE *file, const char *fmt, ...);
+void File_WriteString(TRX_FILE *file, const char *fmt, ...) PRINTF_FORMAT(2, 3);

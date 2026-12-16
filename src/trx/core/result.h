@@ -1,5 +1,7 @@
 #pragma once
 
+#include <trx/core/utils.h>
+
 // Warns when a RESULT is discarded without being handled. Attribute support
 // is still a little uneven across C23 toolchains, especially Apple clang.
 #if defined(__has_c_attribute)
@@ -58,7 +60,8 @@ typedef struct NODISCARD {
 //
 // Example:
 // return FAIL("%s: bad '%s' at line %d", path, key, line);
-RESULT Result_Fail(const RESULT_SITE *site, const char *fmt, ...);
+RESULT Result_Fail(const RESULT_SITE *site, const char *fmt, ...)
+    PRINTF_FORMAT(2, 3);
 #define FAIL(...) Result_Fail(RESULT_SITE_HERE, __VA_ARGS__)
 
 // Returns a failure from the enclosing function when the condition is true.
@@ -77,7 +80,7 @@ RESULT Result_Fail(const RESULT_SITE *site, const char *fmt, ...);
 //
 // This fits where the current function knows something the original failure
 // site did not, such as which file was being loaded.
-RESULT Result_Prefix(RESULT result, const char *fmt, ...);
+RESULT Result_Prefix(RESULT result, const char *fmt, ...) PRINTF_FORMAT(2, 3);
 
 // Returns from the enclosing function immediately if the result failed.
 // Optional arguments add context before the failure passes upward.
@@ -109,7 +112,7 @@ RESULT Result_Merge(RESULT a, RESULT b);
 //
 // This fits the boundary of a complete operation, such as loading a level or
 // script.
-void Result_ExitOnFail(RESULT result, const char *fmt, ...);
+void Result_ExitOnFail(RESULT result, const char *fmt, ...) PRINTF_FORMAT(2, 3);
 #define EXIT_ON_FAIL(r_, ...) Result_ExitOnFail((r_), __VA_ARGS__)
 
 // Logs a failed result as a warning, frees its message, and carries on.

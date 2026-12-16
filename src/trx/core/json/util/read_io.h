@@ -5,6 +5,7 @@
 #include <trx/core/log.h>
 #include <trx/core/math/types.h>
 #include <trx/core/result.h>
+#include <trx/core/utils.h>
 
 #include <stddef.h>
 #include <stdint.h>
@@ -56,9 +57,11 @@ uint16_t JSON_ReadIO_GetVersion(const JSON_READ_IO *io);
 void JSON_ReadIO_FormatError(
     const JSON_READ_IO *io, bool multiline, char *buffer, size_t buffer_size);
 
-void JSON_ReadIO_SetError(JSON_READ_IO *io, const char *fmt, ...);
+void JSON_ReadIO_SetError(JSON_READ_IO *io, const char *fmt, ...)
+    PRINTF_FORMAT(2, 3);
 void JSON_ReadIO_SetErrorAt(
-    JSON_READ_IO *io, int32_t line, int32_t col, const char *fmt, ...);
+    JSON_READ_IO *io, int32_t line, int32_t col, const char *fmt, ...)
+    PRINTF_FORMAT(4, 5);
 RESULT JSON_ReadIO_PushObject(JSON_READ_IO *io, const char *key);
 RESULT JSON_ReadIO_PushArrayElem(JSON_READ_IO *io, size_t index);
 RESULT JSON_ReadIO_Pop(JSON_READ_IO *io);
@@ -138,4 +141,5 @@ RESULT JSON_ReadIO_ReadIndex(
 
 // Records the trouble and hands it back as a failure, naming the file and the
 // place in it that the read had reached.
-RESULT JSON_ReadIO_Fail(JSON_READ_IO *io, const char *fmt, ...);
+RESULT JSON_ReadIO_Fail(JSON_READ_IO *io, const char *fmt, ...)
+    PRINTF_FORMAT(2, 3);
