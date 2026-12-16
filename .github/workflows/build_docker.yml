@@ -11,6 +11,7 @@ jobs:
       matrix:
         include:
           - platform: win
+          - platform: win32
           - platform: linux
     steps:
       - name: Login to Docker Hub

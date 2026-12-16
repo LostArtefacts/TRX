@@ -48,6 +48,16 @@ jobs:
       zip: true
     secrets: inherit
 
+  package_win32:
+    name: Build Windows (32-bit)
+    if: vars.RELEASE_ENABLE == 'true'
+    uses: ./.github/workflows/job_build.yml
+    with:
+      platform: win32
+      target: release
+      zip: true
+    secrets: inherit
+
   package_win_installer:
     name: Build Windows installer
     if: vars.RELEASE_ENABLE == 'true'
@@ -87,6 +97,7 @@ jobs:
     needs:
       - package_linux
       - package_win
+      - package_win32
       - package_win_te
       - package_win_installer
       - package_mac
