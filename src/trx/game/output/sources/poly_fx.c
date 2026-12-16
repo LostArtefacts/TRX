@@ -90,7 +90,7 @@ static int M_ComparePrimDepth(const void *const a, const void *const b)
     const M_PRIM_SORT *const prim_a = a;
     const M_PRIM_SORT *const prim_b = b;
     if (prim_b->sort_key == prim_a->sort_key) {
-        return (intptr_t)prim_b->prim - (intptr_t)prim_a->prim;
+        return (prim_b->prim > prim_a->prim) - (prim_b->prim < prim_a->prim);
     }
     return prim_b->sort_key - prim_a->sort_key;
 }
