@@ -318,7 +318,8 @@ static void M_HandleGameEvent(const EVENT *const event, void *const user_data)
     if (p->file == nullptr || p->queue_size >= M_MAX_EVENTS) {
         return;
     }
-    SDL_Event ev = { .type = SDL_USEREVENT };
+    SDL_Event ev = {};
+    ev.type = SDL_USEREVENT;
     ev.user.code = (strcmp(event->name, GAME_EVENT_SCREENSHOT) == 0)
         ? M_CUSTOM_EVENT_SCREENSHOT
         : M_CUSTOM_EVENT_COMMAND;
