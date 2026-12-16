@@ -32,8 +32,8 @@ RESULT JSONFile_Read(const char *const path, JSON_VALUE **const out_value)
     Memory_FreePointer(&file_data);
     if (value == nullptr) {
         return FAIL(
-            "%s (line %d, col %d): %s", path, pr.error_line_no, pr.error_row_no,
-            JSON_GetErrorDescription(pr.error));
+            "%s (line %zu, col %zu): %s", path, pr.error_line_no,
+            pr.error_row_no, JSON_GetErrorDescription(pr.error));
     }
 
     *out_value = value;

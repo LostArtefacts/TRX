@@ -1,6 +1,7 @@
 #pragma once
 
 #include <trx/core/colors.h>
+#include <trx/core/utils.h>
 #include <trx/core/vector.h>
 
 #include <stdarg.h>
@@ -43,20 +44,23 @@ char *String_FormatRanges(
 
 // ============================================================================
 
-char *String_Format(const char *fmt, ...);
+char *String_Format(const char *fmt, ...) PRINTF_FORMAT(1, 2);
 
 // Like String_Format, but prints into a specified string buffer.
 // If the buffer is too small, reallocates it to fit the string.
 void String_FormatInto(
-    char **target_buf, size_t *target_cap, const char *fmt, ...);
+    char **target_buf, size_t *target_cap, const char *fmt, ...)
+    PRINTF_FORMAT(3, 4);
 
 // Like String_FormatInto, but accepts a va_list of arguments.
 void String_FormatIntoV(
-    char **target_buf, size_t *target_cap, const char *fmt, va_list args);
+    char **target_buf, size_t *target_cap, const char *fmt, va_list args)
+    PRINTF_FORMAT(3, 0);
 
 // Like String_Format, but writes into a static buffer that grows as needed.
 // The caller must not free() the result; it will be freed on program exit.
-const char *String_FormatStatic(const char *fmt, ...);
+const char *String_FormatStatic(const char *fmt, ...) PRINTF_FORMAT(1, 2);
 
 // Like String_FormatStatic, but accepts a va_list of arguments.
-const char *String_FormatStaticV(const char *fmt, va_list args);
+const char *String_FormatStaticV(const char *fmt, va_list args)
+    PRINTF_FORMAT(1, 0);

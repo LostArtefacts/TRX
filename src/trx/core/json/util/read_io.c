@@ -124,6 +124,7 @@ static void M_SetErrorV(
 #pragma GCC diagnostic pop
 }
 
+PRINTF_FORMAT(2, 3)
 static void M_SetError(JSON_READ_IO *const io, const char *fmt, ...)
 {
     va_list ap;
@@ -134,6 +135,7 @@ static void M_SetError(JSON_READ_IO *const io, const char *fmt, ...)
 
 // Records the trouble on the io, so the path and location bookkeeping stays
 // as it was, and hands it back as a failure the caller can pass along.
+PRINTF_FORMAT(2, 3)
 static RESULT M_Fail(JSON_READ_IO *const io, const char *fmt, ...)
 {
     va_list ap;
@@ -145,6 +147,7 @@ static RESULT M_Fail(JSON_READ_IO *const io, const char *fmt, ...)
     return FAIL("%s", message);
 }
 
+PRINTF_FORMAT(4, 5)
 static void M_SetErrorAt(
     JSON_READ_IO *const io, const int32_t line, const int32_t col,
     const char *fmt, ...)
