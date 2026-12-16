@@ -218,9 +218,6 @@ if host_machine.system() == 'windows'
   ]
     common_build_opts += ['-fno-builtin-' + func]
   endforeach
-# In recent versions of GCC (starting with GCC 14) and Clang, -Wincompatible-pointer-types
-# became a hard error by default in many contexts, in order to improve code security.
-  common_build_opts += ['-Wno-error=incompatible-pointer-types']
 endif
 
 # 32-bit x86 compilers default to the x87 FPU, which is much slower than SSE2
