@@ -6,7 +6,7 @@
 # tools necessary to build TRX.
 
 # MinGW
-FROM ubuntu:latest AS mingw
+FROM ubuntu:26.10 AS mingw
 
 # don't prompt during potential installation/update of tzinfo
 ENV DEBIAN_FRONTEND=noninteractive
@@ -15,11 +15,11 @@ ENV TZ=Europe/Warsaw
 RUN apt-get update \
     && apt-get upgrade -y \
     && apt-get install -y \
-        gcc \
-        gcc-mingw-w64-i686 \
-        g++-mingw-w64-i686 \
-        git \
-        make
+       gcc \
+       gcc-mingw-w64-ucrt64 \
+       g++-mingw-w64-ucrt64 \
+       git \
+       make
 
 
 
@@ -30,7 +30,7 @@ RUN apt-get -y install libtool
 RUN cd pcre2 \
     && autoreconf -fi \
     && ./configure \
-        --host=i686-w64-mingw32 \
+        --host=x86_64-w64-mingw32ucrt \
         --prefix=/ext/ \
     && make -j 4 \
     && make install
@@ -46,7 +46,7 @@ RUN cd zlib \
         BINARY_PATH=/ext/bin \
         INCLUDE_PATH=/ext/include \
         LIBRARY_PATH=/ext/lib \
-        PREFIX=i686-w64-mingw32- \
+        PREFIX=x86_64-w64-mingw32ucrt- \
         -j 4 install
 
 
@@ -96,19 +96,19 @@ ENV PKG_CONFIG_LIBDIR=/ext/lib/pkgconfig/
 RUN git clone \
     https://github.com/FFmpeg/FFmpeg
 RUN cd FFmpeg && git checkout 066432ebcf
-COPY --from=zlib /ext/ /usr/i686-w64-mingw32/
+COPY --from=zlib /ext/ /usr/x86_64-w64-mingw32ucrt/
 COPY ./tools/ffmpeg_flags.txt /tmp/ffmpeg_flags.txt
 RUN cd FFmpeg \
     && ./configure \
-        --arch=x86 \
+        --arch=x86_64 \
         --target-os=mingw32 \
-        --cross-prefix=i686-w64-mingw32- \
+        --cross-prefix=x86_64-w64-mingw32ucrt- \
         --prefix=/ext/ \
-        --cc=i686-w64-mingw32-gcc \
-        --cxx=i686-w64-mingw32-g++ \
+        --cc=x86_64-w64-mingw32ucrt-gcc \
+        --cxx=x86_64-w64-mingw32ucrt-g++ \
         --host-cc=gcc \
-        --strip=i686-w64-mingw32-strip \
-        --pkg-config=i686-w64-mingw32-pkg-config \
+        --strip=x86_64-w64-mingw32ucrt-strip \
+        --pkg-config=x86_64-w64-mingw32ucrt-pkg-config \
         --enable-static \
         --disable-shared \
         --pkg-config-flags=--static \
@@ -130,8 +130,8 @@ RUN cd SDL \
     && mkdir build \
     && cd build \
     && ../configure \
-        --host=i686-w64-mingw32 \
-        --build=i686-pc-mingw32 \
+        --host=x86_64-w64-mingw32ucrt \
+        --build=x86_64-pc-mingw32ucrt \
         --prefix=/ext/ \
         --enable-shared \
         --enable-static \
@@ -181,9 +181,35 @@ RUN apt-get install -y \
     python3
 RUN cd glew/auto \
     && PYTHON=python3 make
+RUN cat <<EOF >glew/config/Makefile.linux-mingw64ucrt
+# For cross-compiling from Linux to Windows 64-bit using mingw64
+# http://mingw-w64.org/
+#
+# Ubuntu/Debian:
+# $ sudo apt install mingw-w64
+# $ make SYSTEM=linux-mingw64ucrt
+
+NAME      := glew32
+HOST      := x86_64-w64-mingw32ucrt
+GLEW_DEST ?= /usr/local/\$(HOST)
+CC    := \$(HOST)-gcc
+LD    := \$(HOST)-ld
+LN    :=
+STRIP :=
+LDFLAGS.GL = -L/usr/\$(HOST)/lib -lopengl32 -lgdi32 -luser32 -lkernel32
+CFLAGS.EXTRA  += -fno-builtin -fno-stack-protector -Wno-cast-function-type
+WARN = -Wall -W
+POPT = -O2
+BIN.SUFFIX = .exe
+LIB.SONAME    = lib\$(NAME).dll
+LIB.DEVLNK    = lib\$(NAME).dll.a    # for mingw this is the dll import lib
+LIB.SHARED    = \$(NAME).dll
+LIB.STATIC    = lib\$(NAME).a        # the static lib will be broken
+LDFLAGS.SO    = -nostdlib -shared -soname \$(LIB.SONAME) --out-implib lib/\$(LIB.DEVLNK)
+EOF
 RUN mkdir -p /ext/lib \
     && export \
-        SYSTEM=linux-mingw32 \
+        SYSTEM=linux-mingw64ucrt \
         GLEW_NO_GLU=-DGLEW_NO_GLU \
         GLEW_DEST=/ext \
     && cd glew \
@@ -197,7 +223,7 @@ RUN apt-get update && apt-get install -y wget build-essential
 RUN wget https://www.lua.org/ftp/lua-5.4.8.tar.gz \
     && tar xzf lua-5.4.8.tar.gz \
     && cd lua-5.4.8 \
-    && make mingw CROSS=i686-w64-mingw32- CC="i686-w64-mingw32-gcc" \
+    && make mingw CROSS=x86_64-w64-mingw32ucrt- CC="x86_64-w64-mingw32ucrt-gcc" \
     && make INSTALL_TOP=/ext TO_BIN="lua.exe luac.exe" install
 
 # Provide pkg-config file for Lua
