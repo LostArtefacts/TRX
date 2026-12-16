@@ -218,6 +218,9 @@ if host_machine.system() == 'windows'
   ]
     common_build_opts += ['-fno-builtin-' + func]
   endforeach
+# In recent versions of GCC (starting with GCC 14) and Clang, -Wincompatible-pointer-types
+# became a hard error by default in many contexts, in order to improve code security.
+  common_build_opts += ['-Wno-error=incompatible-pointer-types']
 endif
 
 # Some warning names are compiler-specific (e.g. Clang-only) and will spam notes
