@@ -18,10 +18,10 @@ static int M_StackTrace(
 {
     if (filename) {
         LOG_ERROR(
-            "0x%08X: %s (%s:%d)", pc, func_name ? func_name : "???",
+            "0x%08zX: %s (%s:%d)", pc, func_name ? func_name : "???",
             filename ? filename : "???", lineno);
     } else {
-        LOG_ERROR("0x%08X: %s", pc, func_name ? func_name : "???");
+        LOG_ERROR("0x%08zX: %s", pc, func_name ? func_name : "???");
     }
     return 0;
 }

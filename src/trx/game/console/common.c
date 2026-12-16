@@ -190,7 +190,7 @@ COMMAND_RESULT Console_Eval(const char *const cmdline)
         break;
 
     case CR_UNAVAILABLE:
-        Console_Error(GS("general/osd/command_unavailable"));
+        Console_Error("%s", GS("general/osd/command_unavailable"));
         break;
 
     case CR_SUCCESS:
