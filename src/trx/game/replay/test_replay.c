@@ -243,7 +243,8 @@ static void M_TerminateFromTestResult(void)
         p->test_mode.exit_code_override = 0;
     }
 
-    SDL_Event event = { .type = SDL_QUIT };
+    SDL_Event event = {};
+    event.type = SDL_QUIT;
     Shell_ProcessEvent(&event);
 }
 
@@ -500,7 +501,8 @@ static bool M_ParseQuitEvent(const char *const event_str)
         M_TerminateFromTestResult();
     }
 
-    SDL_Event event = { .type = SDL_QUIT };
+    SDL_Event event = {};
+    event.type = SDL_QUIT;
     Shell_ProcessEvent(&event);
     return true;
 }
@@ -512,7 +514,8 @@ static bool M_ParseKeyEvent(
     if (strncmp(event_str, prefix, strlen(prefix)) != 0) {
         return false;
     }
-    SDL_Event event = { .type = type };
+    SDL_Event event = {};
+    event.type = type;
     const char *p = event_str + strlen(prefix);
     const char *start = strchr(p, '"');
     const char *end = start ? strrchr(start + 1, '"') : nullptr;
@@ -544,7 +547,8 @@ static bool M_ParseKeyUpEvent(const char *event_str)
 
 static bool M_ParseTextInputEvent(const char *const event_str)
 {
-    SDL_Event event = { .type = SDL_TEXTINPUT };
+    SDL_Event event = {};
+    event.type = SDL_TEXTINPUT;
     const char *const fmt = String_FormatStatic(
         "text-input \"%%%d[^\"]\"", SDL_TEXTEDITINGEVENT_TEXT_SIZE - 1);
     if (sscanf(event_str, fmt, &event.text.text) != 1) {
@@ -585,7 +589,8 @@ static bool M_ParsePadButtonEvent(
         return false;
     }
 
-    SDL_Event event = { .type = type };
+    SDL_Event event = {};
+    event.type = type;
     event.cbutton.button = (Uint8)button;
     event.cbutton.state =
         type == SDL_CONTROLLERBUTTONDOWN ? SDL_PRESSED : SDL_RELEASED;
@@ -625,7 +630,8 @@ static bool M_ParsePadAxisEvent(const char *const event_str)
         return false;
     }
 
-    SDL_Event event = { .type = SDL_CONTROLLERAXISMOTION };
+    SDL_Event event = {};
+    event.type = SDL_CONTROLLERAXISMOTION;
     event.caxis.axis = (Uint8)axis;
     event.caxis.value = (Sint16)value;
     Shell_ProcessEvent(&event);
