@@ -202,6 +202,7 @@ common_build_opts = [
   '-DPCRE2_STATIC',
   '-DPCRE2_CODE_UNIT_WIDTH=8',
   '-DDEBUG=' + (get_option('buildtype') == 'debug' ? '1' : '0'),
+  '-Wno-format-zero-length',
 ]
 
 # Without this, the mingw headers route printf and scanf to the MSVCRT ones,
@@ -218,6 +219,13 @@ if host_machine.system() == 'windows'
   ]
     common_build_opts += ['-fno-builtin-' + func]
   endforeach
+endif
+
+# 32-bit x86 compilers default to the x87 FPU, which is much slower than SSE2
+# for the engine's floating point maths. Every CPU that runs Windows 7 or later
+# has SSE2.
+if host_machine.cpu_family() == 'x86'
+  common_build_opts += ['-msse2', '-mfpmath=sse']
 endif
 
 # Some warning names are compiler-specific (e.g. Clang-only) and will spam notes

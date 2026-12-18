@@ -196,11 +196,12 @@ bool Lara_Cheat_OpenNearestDoor(void)
 
     if (opened > 0 || closed > 0) {
         Console_Info(
+            "%s",
             opened > 0 ? GS("general/osd/door_open")
                        : GS("general/osd/door_close"));
         return true;
     }
-    Console_Error(GS("general/osd/door_open_fail"));
+    Console_Error("%s", GS("general/osd/door_open_fail"));
     return false;
 }
 
@@ -274,7 +275,7 @@ bool Lara_Cheat_EnterFlyMode(void)
     Lara_Skin_ApplyOutfit();
     g_Camera.type = CAM_CHASE;
 
-    Console_Info(GS("general/osd/fly_mode_on"));
+    Console_Info("%s", GS("general/osd/fly_mode_on"));
     return true;
 }
 
@@ -317,7 +318,7 @@ bool Lara_Cheat_ExitFlyMode(void)
         Lara_Control();
     }
 
-    Console_Info(GS("general/osd/fly_mode_off"));
+    Console_Info("%s", GS("general/osd/fly_mode_off"));
     return true;
 }
 

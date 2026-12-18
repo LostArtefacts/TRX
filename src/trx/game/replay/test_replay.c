@@ -148,6 +148,7 @@ static inline M_PARSE_CTX M_ParseCtxInit(void)
     };
 }
 
+PRINTF_FORMAT(1, 2)
 static void M_TestPrint(const char *const fmt, ...)
 {
     va_list va;
@@ -242,7 +243,8 @@ static void M_TerminateFromTestResult(void)
         p->test_mode.exit_code_override = 0;
     }
 
-    SDL_Event event = { .type = SDL_QUIT };
+    SDL_Event event = {};
+    event.type = SDL_QUIT;
     Shell_ProcessEvent(&event);
 }
 
@@ -499,7 +501,8 @@ static bool M_ParseQuitEvent(const char *const event_str)
         M_TerminateFromTestResult();
     }
 
-    SDL_Event event = { .type = SDL_QUIT };
+    SDL_Event event = {};
+    event.type = SDL_QUIT;
     Shell_ProcessEvent(&event);
     return true;
 }
@@ -511,7 +514,8 @@ static bool M_ParseKeyEvent(
     if (strncmp(event_str, prefix, strlen(prefix)) != 0) {
         return false;
     }
-    SDL_Event event = { .type = type };
+    SDL_Event event = {};
+    event.type = type;
     const char *p = event_str + strlen(prefix);
     const char *start = strchr(p, '"');
     const char *end = start ? strrchr(start + 1, '"') : nullptr;
@@ -520,7 +524,7 @@ static bool M_ParseKeyEvent(
         return false;
     }
     const size_t slen = end - (start + 1);
-    const char *desc = String_FormatStatic("%.*s", slen, start + 1);
+    const char *desc = String_FormatStatic("%.*s", (int)slen, start + 1);
     SDL_Keymod mod;
     if (!Input_ParseKeyDesc(desc, &event.key.keysym.scancode, &mod)) {
         return false;
@@ -543,7 +547,8 @@ static bool M_ParseKeyUpEvent(const char *event_str)
 
 static bool M_ParseTextInputEvent(const char *const event_str)
 {
-    SDL_Event event = { .type = SDL_TEXTINPUT };
+    SDL_Event event = {};
+    event.type = SDL_TEXTINPUT;
     const char *const fmt = String_FormatStatic(
         "text-input \"%%%d[^\"]\"", SDL_TEXTEDITINGEVENT_TEXT_SIZE - 1);
     if (sscanf(event_str, fmt, &event.text.text) != 1) {
@@ -584,7 +589,8 @@ static bool M_ParsePadButtonEvent(
         return false;
     }
 
-    SDL_Event event = { .type = type };
+    SDL_Event event = {};
+    event.type = type;
     event.cbutton.button = (Uint8)button;
     event.cbutton.state =
         type == SDL_CONTROLLERBUTTONDOWN ? SDL_PRESSED : SDL_RELEASED;
@@ -624,7 +630,8 @@ static bool M_ParsePadAxisEvent(const char *const event_str)
         return false;
     }
 
-    SDL_Event event = { .type = SDL_CONTROLLERAXISMOTION };
+    SDL_Event event = {};
+    event.type = SDL_CONTROLLERAXISMOTION;
     event.caxis.axis = (Uint8)axis;
     event.caxis.value = (Sint16)value;
     Shell_ProcessEvent(&event);
@@ -887,7 +894,7 @@ static bool M_ParseBindKeyboard(const char *const line, M_PARSE_CTX *const ctx)
         return false;
     }
     const size_t slen = end - (start + 1);
-    const char *desc = String_FormatStatic("%.*s", slen, start + 1);
+    const char *desc = String_FormatStatic("%.*s", (int)slen, start + 1);
     SDL_Scancode sc = SDL_SCANCODE_UNKNOWN;
     SDL_Keymod mod = KMOD_NONE;
     if (desc[0] != '\0') {
@@ -1240,7 +1247,7 @@ SHELL_ARGS *TestReplay_Open(const char *path)
         }
     }
     Vector_Free(lines);
-    LOG_INFO("Loaded %zu frames for playback", p->frames->count);
+    LOG_INFO("Loaded %d frames for playback", p->frames->count);
     if (ctx.startup.seen) {
         M_ResetParseArgs(&ctx);
         ctx.args = M_BuildArgsFromStartupSnapshot(&ctx);

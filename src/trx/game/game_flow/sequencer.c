@@ -21,7 +21,7 @@ static RESULT M_RunEvent(
     GF_COMMAND gf_cmd = { .action = GF_NOOP };
     const GF_SEQUENCE_EVENT *const event = &sequence->events[event_idx];
     LOG_DEBUG(
-        "event type=%s(%d) data=0x%x",
+        "event type=%s(%d) data=%p",
         ENUM_MAP_TO_STRING(GF_SEQUENCE_EVENT_TYPE, event->type), event->type,
         event->data);
 
@@ -35,7 +35,7 @@ static RESULT M_RunEvent(
     MUST(event_handler(
         level, sequence, event_idx, seq_ctx, seq_ctx_arg, &gf_cmd));
     LOG_DEBUG(
-        "event type=%s(%d) data=0x%x finished, result: action=%s, "
+        "event type=%s(%d) data=%p finished, result: action=%s, "
         "param=%d",
         ENUM_MAP_TO_STRING(GF_SEQUENCE_EVENT_TYPE, event->type), event->type,
         event->data, ENUM_MAP_TO_STRING(GF_ACTION, gf_cmd.action),

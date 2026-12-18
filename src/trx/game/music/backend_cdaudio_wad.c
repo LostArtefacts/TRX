@@ -75,7 +75,7 @@ static bool M_LoadTrackAsWaveFile(
     const size_t file_size = File_Size(fp);
     if ((size_t)track->offset >= file_size) {
         LOG_ERROR(
-            "Invalid track offset for %d: offset %lu, file size %zu", track_id,
+            "Invalid track offset for %d: offset %u, file size %zu", track_id,
             track->offset, file_size);
         File_Close(fp);
         return false;

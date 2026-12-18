@@ -57,7 +57,7 @@ class PackageOptions(BaseOptions):
         if self.platform == "linux":
             return [(self.build_root / "TRX", "TRX")]
 
-        elif self.platform == "win":
+        elif self.platform in ("win", "win32"):
             return [(self.build_root / "TRX.exe", "TRX.exe")]
         elif self.platform == "win-installer":
             return [
@@ -84,10 +84,12 @@ class BuildOptions(BaseOptions):
 
     @property
     def build_args(self) -> list[str]:
-        if self.platform == "win":
+        if self.platform in ("win", "win32"):
+            docker_dir = {"win": "game-win", "win32": "game-win32"}
             return [
                 "--cross",
-                "/app/tools/shared/docker/game-win/meson_linux_mingw32.txt",
+                f"/app/tools/shared/docker/{docker_dir[self.platform]}"
+                "/meson_linux_mingw32.txt",
             ]
         return []
 
@@ -95,7 +97,7 @@ class BuildOptions(BaseOptions):
     def compressable_exes(self) -> list[Path]:
         if self.platform == "linux":
             return [self.build_root / f"TRX"]
-        elif self.platform == "win":
+        elif self.platform in ("win", "win32"):
             return [self.build_root / f"TRX.exe"]
         return []
 

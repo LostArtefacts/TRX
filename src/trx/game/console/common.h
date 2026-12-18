@@ -1,6 +1,7 @@
 #pragma once
 
 #include <trx/core/log.h>
+#include <trx/core/utils.h>
 #include <trx/core/vector.h>
 #include <trx/game/console/types.h>
 
@@ -25,10 +26,10 @@ bool Console_IsOpened(void);
 
 void Console_LogImpl(
     LOG_LEVEL level, const char *file, int line, const char *func,
-    const char *fmt, ...);
+    const char *fmt, ...) PRINTF_FORMAT(5, 6);
 void Console_ShowImpl(
     LOG_LEVEL level, const char *file, int line, const char *func,
-    const char *fmt, ...);
+    const char *fmt, ...) PRINTF_FORMAT(5, 6);
 void Console_Clear(void);
 
 // Starts collecting console log text. Only one capture can be active.

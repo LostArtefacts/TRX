@@ -146,7 +146,7 @@ static RESULT M_LoadLevelsFromJSON(
     FAIL_IF(
         jlvl_arr->length != (size_t)level_table->count,
         "%s: '%s' length must match with the game flow level count (got: "
-        "%d, expected: %d)",
+        "%zu, expected: %d)",
         gs_file->path, key, jlvl_arr->length, level_table->count);
 
     gs_level_table->count = jlvl_arr->length;

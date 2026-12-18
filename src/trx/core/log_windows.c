@@ -95,8 +95,8 @@ void Log_StackTrace(void)
 LONG WINAPI Log_CrashHandler(EXCEPTION_POINTERS *ex)
 {
     LOG_ERROR("== CRASH REPORT ==");
-    LOG_INFO("EXCEPTION CODE: %x", ex->ExceptionRecord->ExceptionCode);
-    LOG_INFO("EXCEPTION ADDRESS: %x", ex->ExceptionRecord->ExceptionAddress);
+    LOG_INFO("EXCEPTION CODE: %lx", ex->ExceptionRecord->ExceptionCode);
+    LOG_INFO("EXCEPTION ADDRESS: %p", ex->ExceptionRecord->ExceptionAddress);
     LOG_INFO("STACK TRACE:");
 
     int32_t count = 0;
