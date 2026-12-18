@@ -50,6 +50,7 @@
 - Added a `flash_room_nums` property to the lightning conductor, which names the rooms where its strikes flash the screen (TRX2063)
 - Added `footsteps_water`, `footsteps_stone`, `footsteps_marble`, `footsteps_concrete`, `footsteps_old_wood` and `footsteps_old_metal` sample IDs for custom levels (TRX2150)
 - Changed the `reset_hub` game flow sequence event to also make the game forget the state of the levels Lara has left (TRX459)
+- Fixed FMVs showing a black screen when they play after a loading screen (TRX2182)
 
 **TR3**
 - Fixed inconsistent texturing and vertex alignment on Lara's holstered Desert Eagle meshes (OG bug) (TRX1964)

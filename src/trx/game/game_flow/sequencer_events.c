@@ -121,6 +121,22 @@ static bool M_IsPlayed(const GF_LEVEL *const level)
     return false;
 }
 
+// Returns whether an FMV plays between the given event and the start of play.
+// A loading picture cannot hand over to the level across an FMV.
+static bool M_IsBeforeFMV(
+    const GF_SEQUENCE *const sequence, const int32_t event_idx)
+{
+    for (int32_t i = event_idx + 1; i < sequence->length; i++) {
+        const GF_SEQUENCE_EVENT_TYPE type = sequence->events[i].type;
+        if (type == GFS_LOOP_GAME) {
+            return false;
+        } else if (type == GFS_PLAY_FMV) {
+            return true;
+        }
+    }
+    return false;
+}
+
 // Returns the level whose reset_hub events apply as Lara leaves the given one.
 // A level that is never played, such as the second Sacred Lake in TR4, only
 // passes her on, so the events of the level before it apply.
@@ -382,7 +398,8 @@ M_GF_HANDLER(M_HandlePicture)
         .display_time = data->display_time,
         .fade_in_time = data->fade_in_time,
         .fade_out_time = data->fade_out_time,
-        .loading_pic = event->type == GFS_LOADING_SCREEN,
+        .loading_pic = event->type == GFS_LOADING_SCREEN
+            && !M_IsBeforeFMV(sequence, event_idx),
         .is_legal = data->is_legal,
         .block_cross_fade_in = is_after_fmv,
     });
