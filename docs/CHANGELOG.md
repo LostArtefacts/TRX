@@ -30,6 +30,7 @@
 - Fixed dropped flares disappearing near the edges of the screen (TRX2158, regression from 1.10)
 - Fixed shadows and footprints staying dark in the distance instead of fading out with the fog (OG bug) (TRX2125)
 - Fixed bats not moving smoothly while flying or falling (TRX2134)
+- Fixed objects briefly showing a half-turned pose when their animation flips them around, such as the eye buttons in Guardian of Semerkhet (TRX2183)
 
 **Developer console**
 - Added an `/electric` command to toggle electricity effects on Lara
