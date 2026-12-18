@@ -1,6 +1,7 @@
 #include <trx/game/objects/common.h>
 
 #include <trx/core/memory.h>
+#include <trx/core/utils.h>
 #include <trx/core/vector.h>
 #include <trx/debug.h>
 #include <trx/game/anims.h>
@@ -9,6 +10,7 @@
 #include <trx/game/const.h>
 #include <trx/game/game_buf.h>
 #include <trx/game/items/actions/ids.h>
+#include <trx/game/items/anim.h>
 #include <trx/game/lara/common.h>
 #include <trx/game/objects/links.h>
 #include <trx/game/objects/names.h>
@@ -91,6 +93,41 @@ static int16_t M_FindReceptacle(
     }
 
     return NO_ITEM;
+}
+
+static bool M_IsHalfTurn(const XYZ_16 rot_a, const XYZ_16 rot_b)
+{
+    return ABS((int16_t)(rot_a.x - rot_b.x)) >= DEG_135
+        || ABS((int16_t)(rot_a.y - rot_b.y)) >= DEG_135
+        || ABS((int16_t)(rot_a.z - rot_b.z)) >= DEG_135;
+}
+
+// Reports whether a mesh turns by about half a turn between the key frames
+// of the last game frame. The pose halfway through such a turn is not part
+// of the animation, so it must not be drawn.
+static bool M_HasHalfTurn(const ITEM *const item)
+{
+    const OBJECT *const obj = Object_Get(item->object_id);
+    const ANIM *const anim = Item_GetAnim(item);
+    if (anim->frame_ptr == nullptr || obj->mesh_count <= 0) {
+        return false;
+    }
+
+    const int32_t span = anim->interpolation;
+    const int32_t last_key = (anim->frame_end - anim->frame_base) / span;
+    const int32_t first_key = (item->prev_frame_num - anim->frame_base) / span;
+    const int32_t end_key =
+        MIN(last_key, (item->frame_num - anim->frame_base + span - 1) / span);
+    for (int32_t key = MAX(first_key, 0); key < end_key; key++) {
+        const ANIM_FRAME *const frame_a = &anim->frame_ptr[key];
+        const ANIM_FRAME *const frame_b = &anim->frame_ptr[key + 1];
+        for (int32_t i = 0; i < obj->mesh_count; i++) {
+            if (M_IsHalfTurn(frame_a->mesh_rots[i], frame_b->mesh_rots[i])) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 void Object_Reset(void)
@@ -454,7 +491,7 @@ bool Object_CanInterpolate(
 {
     const OBJECT *const obj = Object_Get(item->object_id);
     return item->enable_interpolation && obj->enable_interpolation
-        && item->prev_frame_num != item->frame_num;
+        && item->prev_frame_num != item->frame_num && !M_HasHalfTurn(item);
 }
 
 bool Object_CanBeExploded(const ITEM *const item)
