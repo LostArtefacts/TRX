@@ -634,6 +634,11 @@ int32_t Sound_EffectBySlot(
         return -1;
     }
 
+    // A voice at this pitch never advances, so it would never end.
+    if (pitch <= 0) {
+        return -1;
+    }
+
     M_ACTIVE_SOUND *sound = nullptr;
     switch (sample->mode) {
     case SAMPLE_MODE_NORMAL:
