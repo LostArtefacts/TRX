@@ -23,7 +23,7 @@
 - Fixed a flyby sequence not advancing while stepping through it in photo mode (TRX2142)
 
 **Rendering**
-- Added water ripples and small splashes when flares hit a water surface (#7249)
+- Added water ripples and small splashes when flares and torches hit a water surface (#7249 / TRX2186)
 - Changed pickup aids to hide during cutscenes (TRX2115)
 - Fixed small water ripples briefly blinking at high frame rates (TRX2187, regression from 1.4)
 - Fixed droplets still being produced at Lara's last position if she explodes while wet (OG bug)

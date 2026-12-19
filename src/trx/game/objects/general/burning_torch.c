@@ -5,6 +5,7 @@
 #include <trx/core/json/util/write_io.h>
 #include <trx/game/collision.h>
 #include <trx/game/const.h>
+#include <trx/game/fx/water.h>
 #include <trx/game/items.h>
 #include <trx/game/lara.h>
 #include <trx/game/objects.h>
@@ -52,7 +53,8 @@ static void M_Move(ITEM *const item)
     item->pos = XYZ_32_OffsetYaw(item->pos, item->rot.y, item->speed);
 
     M_PRIV *const p = item->priv;
-    if (Room_Get(item->room_num)->flags.underwater) {
+    const bool was_underwater = Room_Get(item->room_num)->flags.underwater;
+    if (was_underwater) {
         item->fall_speed += (5 - item->fall_speed) / 2;
         item->speed += (5 - item->speed) / 2;
         p->is_lit = false;
@@ -62,6 +64,12 @@ static void M_Move(ITEM *const item)
     item->pos.y += item->fall_speed;
 
     Collide_DoProperDetection(item, old_pos);
+
+    const ROOM *const new_room = Room_Get(item->room_num);
+    if (new_room->flags.underwater && !was_underwater) {
+        FX_Water_SmallSplash(
+            (XYZ_32) { item->pos.x, new_room->max_ceiling, item->pos.z });
+    }
 
     COLLIDED_OBJECTS found;
     Collide_GetCollidedObjects(item, 0, true, false, &found);
