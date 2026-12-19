@@ -65,6 +65,9 @@ typedef struct {
 } FX_WATER_SPLASH_SETUP;
 
 FX_WATER_RIPPLE *FX_Water_SetupRipple(XYZ_32 pos, int32_t size, uint32_t flags);
+// Triggers a small splash and a ripple on the water surface at the given
+// position.
+void FX_Water_SmallSplash(XYZ_32 pos);
 void FX_Water_SetupSplash(const FX_WATER_SPLASH_SETUP *setup);
 void FX_Water_Splash(const ITEM *item);
 void FX_Water_WadeSplash(const ITEM *item, int32_t depth);
