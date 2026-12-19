@@ -18,6 +18,11 @@ RESULT SG_File_LoadFromFile(TRX_FILE *fp);
 RESULT SG_File_LoadOnlyResumeInfo(TRX_FILE *fp);
 RESULT SG_File_LoadLevelEndFromFile(TRX_FILE *fp);
 RESULT SG_File_SaveToFile(TRX_FILE *fp, SAVEGAME_INFO *info);
+// Returns the title a save of the level lists under. A save made as the level
+// ends lists under the level it continues into, where that is known. A level
+// that ends on the globe keeps its own title, as the player picks the next
+// level after the save.
+const char *SG_File_GetTitle(const GF_LEVEL *level, bool is_level_end);
 RESULT SG_File_UpdateDeathCounters(
     TRX_FILE *fp, const SAVEGAME_INFO *info, int32_t death_count);
 

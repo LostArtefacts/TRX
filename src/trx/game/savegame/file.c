@@ -76,6 +76,16 @@ static RESULT M_ReadRaw(
     return Result_Prefix(result, "%s", File_GetPath(fp));
 }
 
+static bool M_HasGlobeSelect(const GF_SEQUENCE *const sequence)
+{
+    for (int32_t i = 0; i < sequence->length; i++) {
+        if (sequence->events[i].type == GFS_GLOBE_SELECT) {
+            return true;
+        }
+    }
+    return false;
+}
+
 static RESULT M_SaveRaw(
     TRX_FILE *const fp, const JSON_VALUE *const root, const int32_t level_num,
     const bool is_quick, const bool is_level_end)
@@ -96,6 +106,7 @@ static RESULT M_SaveRaw(
     }
 
     const GF_LEVEL *const level = GF_GetLevel(GFLT_MAIN, level_num);
+    const char *const title = SG_File_GetTitle(level, is_level_end);
     const JSON_OBJECT *const root_obj = JSON_ValueAsObject(root);
     const SAVEGAME_BSON_HEADER header = {
         .magic = M_MAGIC_TRX,
@@ -111,14 +122,13 @@ static RESULT M_SaveRaw(
         .counter = JSON_ObjectGetInt(
             root_obj, "save_counter", SG_Manager_GetCounter()),
         .level_num = level->num,
-        .title_size = level->title != nullptr ? strlen(level->title) : 0,
+        .title_size = title != nullptr ? strlen(title) : 0,
     };
 
     File_WriteData(fp, &header, sizeof(header));
     File_WriteData(fp, compressed, compressed_size);
     File_WriteData(fp, &extra_header, sizeof(extra_header));
-    File_WriteData(
-        fp, level->title, level->title != nullptr ? strlen(level->title) : 0);
+    File_WriteData(fp, title, title != nullptr ? strlen(title) : 0);
     const int64_t saved_at = (int64_t)time(nullptr);
     File_WriteData(fp, &saved_at, sizeof(saved_at));
 
@@ -185,6 +195,24 @@ RESULT SG_File_LoadFromFile(TRX_FILE *const fp)
     JSON_ReadIO_Destroy(io);
     JSON_ValueFree(root);
     return result;
+}
+
+const char *SG_File_GetTitle(
+    const GF_LEVEL *const level, const bool is_level_end)
+{
+    if (!is_level_end) {
+        return level->title;
+    }
+    const GF_LEVEL *next_level = nullptr;
+    const int32_t hub_next = Hub_GetNextLevelIndex();
+    if (hub_next > 0) {
+        next_level = GF_GetLevel(GFLT_MAIN, hub_next - 1);
+    } else if (!M_HasGlobeSelect(&level->sequence)) {
+        next_level = GF_GetLevelAfter(level);
+    }
+    return next_level != nullptr && next_level->title != nullptr
+        ? next_level->title
+        : level->title;
 }
 
 RESULT SG_File_SaveToFile(TRX_FILE *const fp, SAVEGAME_INFO *const info)
