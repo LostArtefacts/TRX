@@ -443,6 +443,17 @@ const char *Input_GetKeyName(
     return Input_GetBackendImpl(backend)->get_name(layout, role, slot);
 }
 
+const char *Input_GetHintName(
+    const INPUT_BACKEND backend, const INPUT_LAYOUT layout,
+    const INPUT_ROLE role)
+{
+    const char *const name = Input_GetKeyName(backend, layout, role, 0);
+    if (name == nullptr && backend == INPUT_BACKEND_CONTROLLER) {
+        return Input_Controller_GetMenuDirectionName(role);
+    }
+    return name;
+}
+
 void Input_ResetLayout(const INPUT_BACKEND backend, const INPUT_LAYOUT layout)
 {
     Input_GetBackendImpl(backend)->reset_layout(layout);
