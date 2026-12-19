@@ -31,6 +31,7 @@ static void M_SeedNew(void)
             .is_available = true,
             .given_in_ngplus = i < Catalog_GetBuiltInCount(CATALOG_WEAPONS),
             .equip_input_role = (INPUT_ROLE)-1,
+            .sample_overlay_num = NO_CATALOG_ID,
             .glow.scale = 1.0f,
             .gun_object_id = NO_OBJECT,
             .ammo_object_id = NO_OBJECT,
