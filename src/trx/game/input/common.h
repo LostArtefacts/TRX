@@ -130,6 +130,11 @@ const char *const *Input_GetLayoutNamePtr(const INPUT_LAYOUT layout);
 const char *Input_GetKeyName(
     INPUT_BACKEND backend, INPUT_LAYOUT layout, INPUT_ROLE role, int32_t slot);
 
+// Gets the name a hint shows for the given role. A menu direction role without
+// a binding on the controller names the D-pad direction that drives it.
+const char *Input_GetHintName(
+    INPUT_BACKEND backend, INPUT_LAYOUT layout, INPUT_ROLE role);
+
 // Resets a layout to the default bindings.
 void Input_ResetLayout(INPUT_BACKEND backend, INPUT_LAYOUT layout);
 

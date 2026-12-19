@@ -11,6 +11,7 @@
 - Fixed the game closing at start on some computers that are slow to open the game window (TRX2120, regression from 1.12)
 - Fixed the total kills counting allies before Lara turns them hostile (TRX2128, regression from 1.10)
 - Fixed saves made at the end of a level listing the level just finished instead of the one they load (TRX2184)
+- Fixed menu hints showing "??" instead of the D-pad icons for the arrow keys with a controller, such as the ammo choice in the inventory (TRX2166)
 
 **Camera**
 - Fixed Lara's position not resetting in photo mode if her weapons are drawn (TRX2000, regression from 1.11)

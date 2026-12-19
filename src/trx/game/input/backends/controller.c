@@ -1087,6 +1087,22 @@ static bool M_ReadAndAssign(
     return false;
 }
 
+const char *Input_Controller_GetMenuDirectionName(const INPUT_ROLE role)
+{
+    switch (role) {
+    case INPUT_ROLE_MENU_UP:
+        return M_ICON_UP;
+    case INPUT_ROLE_MENU_DOWN:
+        return M_ICON_DOWN;
+    case INPUT_ROLE_MENU_LEFT:
+        return M_ICON_LEFT;
+    case INPUT_ROLE_MENU_RIGHT:
+        return M_ICON_RIGHT;
+    default:
+        return nullptr;
+    }
+}
+
 void Input_Controller_SetAssumeAttached(const bool enabled)
 {
     m_AssumeAttached = enabled;

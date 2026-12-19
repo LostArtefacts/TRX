@@ -108,6 +108,13 @@ const char *Input_GetKeyName(
     return m_KeyName;
 }
 
+const char *Input_GetHintName(
+    const INPUT_BACKEND backend, const INPUT_LAYOUT layout,
+    const INPUT_ROLE role)
+{
+    return m_KeyName;
+}
+
 void FakeUI_SetKeyName(const char *const key_name)
 {
     m_KeyName = key_name;

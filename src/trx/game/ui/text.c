@@ -497,7 +497,7 @@ static const M_GLYPH_INFO **M_GetInputGlyphs(
     const INPUT_BACKEND backend = g_Config.input.backend;
     const INPUT_LAYOUT layout = g_Config.input.layout[backend];
     const char *const key_name =
-        Input_GetKeyName(backend, layout, glyph->input_role, 0);
+        Input_GetHintName(backend, layout, glyph->input_role);
     if (key_name == nullptr) {
         return M_DecomposeWithCache("?", out_count);
     }
