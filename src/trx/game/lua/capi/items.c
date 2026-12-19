@@ -228,11 +228,28 @@ static const char *M_SetIsReversed(void *const self, const TRX_VALUE *const in)
     return nullptr;
 }
 
+// Finds the room by walking the portals from the room the point comes from, so
+// that where rooms overlap, the room next to the old position wins. Falls back
+// to the first room that contains the point.
+static int16_t M_FindRoom(
+    const XYZ_32 old_pos, const XYZ_32 new_pos, const int16_t start_room)
+{
+    if (start_room != NO_ROOM) {
+        const int16_t room_num =
+            Room_FindByTraversal(old_pos, new_pos, start_room);
+        if (room_num != NO_ROOM) {
+            return room_num;
+        }
+    }
+    return Room_GetIndexFromPos(new_pos);
+}
+
 static const char *M_SetPos(void *const self, const TRX_VALUE *const in)
 {
     ITEM *const item = self;
+    const XYZ_32 old_pos = item->pos;
     item->pos = in->as_xyz;
-    const int16_t room_num = Room_GetIndexFromPos(item->pos);
+    const int16_t room_num = M_FindRoom(old_pos, item->pos, item->room_num);
     if (room_num != NO_ROOM) {
         Item_UpdateRoom(Item_GetIndex(item), room_num);
     }
@@ -569,7 +586,10 @@ static int M_L_ItemsSpawn(lua_State *const L)
     }
 
     const XYZ_32 pos = LUA_CheckXYZ(L, 2);
-    const int16_t room_num = Room_GetIndexFromPos(pos);
+    const ITEM *const lara_item = Lara_GetItem();
+    const int16_t room_num = lara_item != nullptr
+        ? M_FindRoom(lara_item->pos, pos, lara_item->room_num)
+        : Room_GetIndexFromPos(pos);
     if (room_num == NO_ROOM) {
         return luaL_error(L, "position is outside the level");
     }
