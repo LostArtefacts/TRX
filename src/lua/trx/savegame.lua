@@ -99,7 +99,7 @@ end
 
 ---What a slot holds, as the save list shows it.
 ---@class (exact) trx.savegame.SlotInfo
----@field level_title string The name of the level the save was made in.
+---@field level_title string The name of the level the save was made in. For a save made as a level ends, it is the name of the level the save continues into, where the game knows it.
 ---@field counter integer The save count when this save was written.
 ---@field level_num integer Where the level sits in the main level table.
 ---@field is_quick boolean Whether the save is a quick save.

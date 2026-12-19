@@ -911,7 +911,8 @@ void SG_File_DumpLevelEndMisc(JSON_WRITE_IO *const io)
     }
     JSONW_POP_AND_SET(io, "misc");
 
-    JSONW_WRITE(io, "level_title", level->title != nullptr ? level->title : "");
+    const char *const title = SG_File_GetTitle(level, true);
+    JSONW_WRITE(io, "level_title", title != nullptr ? title : "");
     JSONW_WRITE(io, "save_counter", SG_Manager_GetCounter());
     JSONW_WRITE(io, "level_num", level->num);
 }
