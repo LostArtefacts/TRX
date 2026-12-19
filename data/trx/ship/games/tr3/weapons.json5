@@ -649,6 +649,8 @@
         },
         "sound": {
             "fire": "",
+            "overlay": "gun_fire_explosion",
+            "overlay_pitch": 327680,
             "rapid_fire": "m16",
         },
         "stow": {
