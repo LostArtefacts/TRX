@@ -14,6 +14,7 @@
 #include <trx/game/random.h>
 #include <trx/game/rooms.h>
 #include <trx/game/sound.h>
+#include <trx/game/sparks.h>
 #include <trx/version.h>
 
 #include <string.h>
@@ -496,6 +497,19 @@ FX_WATER_RIPPLE *FX_Water_SetupRipple(
     }
     M_RememberRipple(ripple);
     return ripple;
+}
+
+void FX_Water_SmallSplash(const XYZ_32 pos)
+{
+    Sparks_TriggerSmallSplash(pos, 8);
+    if (g_TRVersion == 4) {
+        FX_Water_SetupRipple(
+            pos, (Random_GetControl() & 3) + 8, FX_RIPPLE_SLOW);
+    } else if (g_TRVersion == 3) {
+        FX_Water_SetupRipple(
+            pos, 8 + (Random_GetControl() & 3),
+            FX_RIPPLE_SLOW | FX_RIPPLE_DARK | FX_RIPPLE_JITTER);
+    }
 }
 
 void FX_Water_SetupSplash(const FX_WATER_SPLASH_SETUP *const setup_)
