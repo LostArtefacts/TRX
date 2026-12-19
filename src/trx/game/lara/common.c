@@ -13,6 +13,7 @@
 #include <trx/game/gun/registry.h>
 #include <trx/game/hub.h>
 #include <trx/game/inventory.h>
+#include <trx/game/items/utils.h>
 #include <trx/game/lara.h>
 #include <trx/game/lara/draw.h>
 #include <trx/game/lara/poison.h>
@@ -106,6 +107,20 @@ static int16_t M_FindCrowbarReceptacle(void)
         }
     }
     return NO_ITEM;
+}
+
+static bool M_StartsOnVehicle(void)
+{
+    static const OBJECT_ID vehicle_ids[] = { O_BOAT, O_RIB, O_JEEP };
+    const ITEM *const lara_item = Lara_GetItem();
+    for (size_t i = 0; i < ARRAY_SIZE(vehicle_ids); i++) {
+        if (Item_FindTypeAtPos(
+                lara_item->room_num, lara_item->pos, vehicle_ids[i])
+            != NO_ITEM) {
+            return true;
+        }
+    }
+    return false;
 }
 
 static int32_t M_GetStartingHitPoints(void)
@@ -294,7 +309,7 @@ void Lara_InitialiseInventory(const GF_LEVEL *const level)
     }
 
     if (!g_Config.gameplay.remember_gun_status
-        || m_StartAnimState != LS_EXTRA_BREATH) {
+        || m_StartAnimState != LS_EXTRA_BREATH || M_StartsOnVehicle()) {
         lara_info->gun_status = LGS_ARMLESS;
         lara_info->gun_type = lara_info->last_gun_type;
     }
