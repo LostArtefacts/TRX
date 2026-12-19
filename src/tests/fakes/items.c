@@ -1011,3 +1011,9 @@ int16_t Room_GetIndexFromPos(const XYZ_32 pos)
 {
     return pos.x < 0 ? NO_ROOM : 0;
 }
+
+int16_t Room_FindByTraversal(
+    const XYZ_32 old_pos, const XYZ_32 new_pos, const int16_t start_room)
+{
+    return new_pos.x < 0 ? NO_ROOM : start_room;
+}
