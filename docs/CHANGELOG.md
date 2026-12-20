@@ -185,6 +185,7 @@
 - Fixed the cycle ammo key having no effect while looking through the laser sight (TRX2174, regression from 1.12)
 - Fixed the FMV before Tomb of Semerkhet playing when Lara leaves Sacred Lake for Temple of Karnak instead (TRX2205)
 - Fixed some enemies, such as scorpions, floating above the floor (TRX2208)
+- Fixed the helicopter in Desert Railroad being visible before activation, and remaining visible after it has finished (OG bug) (TRX2180)
 
 **Windows**
 - Changed the Windows build to 64-bit, which loads levels faster. A 32-bit build is still offered next to it for older computers (#7273)
