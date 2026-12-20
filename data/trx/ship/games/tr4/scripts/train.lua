@@ -23,3 +23,9 @@ trx.events.after_control(function()
     helicopter = nil
   end
 end)
+
+-- Runs on the last frame of Lara's train death roll, when the fog has hidden
+-- her.
+trx.events.on_flip_effect(200, function(timer, item_num)
+  trx.lara.item.mesh_bits = 0
+end)

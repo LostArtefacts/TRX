@@ -188,6 +188,7 @@
 - Fixed the helicopter in Desert Railroad being visible before activation, and remaining visible after it has finished (OG bug) (TRX2180)
 - Fixed Lara refusing a key chosen from the inventory after she missed the keyhole while walking to it (TRX2207)
 - Fixed Lara crouching before she stands up when she climbs onto some raising blocks, such as in Tomb of Seth and Tomb of Semerkhet (TRX2213, regression from 1.12)
+- Fixed Lara staying in view after she falls off the train in Desert Railroad (TRX2126)
 
 **Windows**
 - Changed the Windows build to 64-bit, which loads levels faster. A 32-bit build is still offered next to it for older computers (#7273)
