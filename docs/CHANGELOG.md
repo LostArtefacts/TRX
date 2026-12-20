@@ -178,6 +178,7 @@
 - Fixed a box of flares giving 6 flares instead of 12 (TRX2159)
 - Fixed Werner falling behind at the start of the Angkor Wat race when the game runs faster than normal speed (TRX2153)
 - Fixed an incorrect secret trigger in Desert Railroad which lead to an inaccurate statistics count (OG bug) (TRX1969)
+- Fixed the cycle ammo key having no effect while looking through the laser sight (TRX2174, regression from 1.12)
 
 **Windows**
 - Changed the Windows build to 64-bit, which loads levels faster. A 32-bit build is still offered next to it for older computers (#7273)
