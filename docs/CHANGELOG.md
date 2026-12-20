@@ -121,6 +121,7 @@
 - Added Smashable Switch 2 control, such as the boulder Lara shoots in The Great Hypostyle Hall (TRX2157)
 - Changed the start point an end-level trigger picks in the next level to count all of that level's AI objects, as in the original game, rather than only Lara's start positions
 - Fixed certain triggers in room 155 of Sacred Lake never activating the intended crocodile, depending on the path Lara takes (OG bug) (TRX1972)
+- Fixed crocodiles clipping into the ground when climbing out of water (OG bug) (TRX2100)
 - Fixed Lara's jeep closing gates 77 and 78 in KV5 after loading a save, potentially locking out the enemy jeep (TRX1977, regression from 1.12)
 - Fixed the animating 2 item in Guardian of Semerkhet disappearing at certain camera angles (OG bug) (TRX2001)
 - Fixed a stretched texture, holes in the fire bowls and a green panel that should be orange in Temple of Karnak, and a stretched texture and the glass pyramid panels in The Great Hypostyle Hall (OG bug) (TRX2118, TRX2204)
