@@ -168,15 +168,16 @@ static void M_DrawRipple(const FX_WATER_RIPPLE *r)
         Interpolation_IsActive() && ratio > 0.0 && ratio < 1.0;
     const int32_t size = do_interp ? (int32_t)LERP(r->prev_size, r->size, ratio)
                                    : (int32_t)r->size;
-    const int32_t init = do_interp ? (int32_t)LERP(r->prev_init, r->init, ratio)
-                                   : (int32_t)r->init;
     const int32_t life = do_interp ? (int32_t)LERP(r->prev_life, r->life, ratio)
                                    : (int32_t)r->life;
+    const int32_t prev_fade = r->prev_init != 0 ? r->prev_init : r->prev_life;
+    const int32_t cur_fade = r->init != 0 ? r->init : r->life;
+    const int32_t fade =
+        do_interp ? (int32_t)LERP(prev_fade, cur_fade, ratio) : cur_fade;
     const int32_t n = g_TRVersion == 4 ? size : size << 2;
     int32_t sprite_idx = Sparks_GetSpriteIndex(SPARK_TYPE_RIPPLE);
     RGBA_8888 color;
 
-    const int32_t fade = init != 0 ? init : life;
     if (g_TRVersion == 4) {
         if ((r->flags & FX_RIPPLE_BLOOD) != 0U) {
             sprite_idx = Sparks_GetSpriteIndex(SPARK_TYPE_EXPLOSION);
@@ -198,8 +199,7 @@ static void M_DrawRipple(const FX_WATER_RIPPLE *r)
     } else if ((r->flags & FX_RIPPLE_DARK) != 0U) {
         if ((r->flags & FX_RIPPLE_BLOOD) != 0U) {
             sprite_idx = Sparks_GetSpriteIndex(SPARK_TYPE_EXPLOSION);
-            const int32_t shade = g_TRVersion == 4 && init != 0 ? init : life;
-            if (!M_GetUnderwaterBloodColor(&color, shade)) {
+            if (!M_GetUnderwaterBloodColor(&color, life)) {
                 return;
             }
         } else {
