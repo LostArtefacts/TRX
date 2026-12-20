@@ -307,6 +307,7 @@
             "injections": [
                 "henchman_jeep.bin",
                 "train_textures.bin",
+                "train_fd.bin",
             ],
             "unobtainable_kills": 4,
         },
