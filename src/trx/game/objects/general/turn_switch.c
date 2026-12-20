@@ -192,7 +192,7 @@ static bool M_Grab(
 {
     if (!Lara_Interact_MoveToEx(
             item, is_behind ? &m_BackPosition : &m_FrontPosition,
-            is_behind ? DEG_180 : 0)) {
+            is_behind ? -DEG_180 : 0)) {
         return false;
     }
 
