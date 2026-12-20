@@ -68,20 +68,35 @@ static bool M_IsUnderwater(const int16_t room_num)
     return Room_Get(room_num)->flags.underwater;
 }
 
-static int32_t M_GetFloor(const ITEM *const item, const XYZ_32 pos)
+static bool M_GetFloor(
+    const ITEM *const item, const XYZ_32 pos, int32_t *const out_height)
 {
     int16_t room_num = item->room_num;
     const SECTOR *const sector = Room_GetSector(pos, &room_num);
     const int32_t height = Room_GetHeight(sector, pos);
-    return ABS(item->pos.y - height) > STEP_L * 2 ? item->pos.y : height;
+    *out_height = height;
+    return ABS(item->pos.y - height) <= STEP_L * 2;
 }
 
 static int16_t M_GetRoll(const ITEM *const item)
 {
-    const int32_t front = M_GetFloor(
-        item, XYZ_32_OffsetYaw(item->pos, item->rot.y, M_ROLL_PROBE));
-    const int32_t back = M_GetFloor(
-        item, XYZ_32_OffsetYaw(item->pos, item->rot.y, -M_ROLL_PROBE));
+    int32_t front = 0;
+    int32_t back = 0;
+    const bool has_front = M_GetFloor(
+        item, XYZ_32_OffsetYaw(item->pos, item->rot.y, M_ROLL_PROBE), &front);
+    const bool has_back = M_GetFloor(
+        item, XYZ_32_OffsetYaw(item->pos, item->rot.y, -M_ROLL_PROBE), &back);
+    // A probe over deep water is replaced by the croc's own height, which
+    // spans half the distance.
+    if (has_front && !has_back) {
+        return Math_Atan(M_ROLL_PROBE, item->pos.y - front);
+    }
+    if (!has_front && has_back) {
+        return Math_Atan(M_ROLL_PROBE, back - item->pos.y);
+    }
+    if (!has_front) {
+        return 0;
+    }
     return Math_Atan(M_ROLL_PROBE * 2, back - front);
 }
 
@@ -333,7 +348,8 @@ static void M_Control(const int16_t item_num)
     Creature_Joint(item, 2, -rot);
     Creature_Joint(item, 3, -rot);
 
-    if (item->current_anim_state < M_STATE_SWIM) {
+    if (item->current_anim_state < M_STATE_SWIM
+        || item->creature_data->lot.setup.fly == 0) {
         if (ABS(roll - item->rot.x) < M_ROLL_STEP) {
             item->rot.x = roll;
         } else if (roll > item->rot.x) {
