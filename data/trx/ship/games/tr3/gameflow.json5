@@ -293,6 +293,7 @@
                 "common_pickup_meshes.bin",
                 "pipeman_sfx.bin",
                 "infada_meshes.bin",
+                "breakable_tile_sfx.bin",
             ],
         },
 
@@ -345,6 +346,7 @@
                 "aldwych_animating_bounds.bin",
                 "bat_sprites.bin",
                 "infada_meshes.bin",
+                "breakable_tile_sfx.bin",
             ],
         },
 
@@ -371,6 +373,7 @@
                 "common_pickup_meshes.bin",
                 "luds_fd.bin",
                 "infada_meshes.bin",
+                "breakable_tile_sfx.bin",
             ],
             "unobtainable_pickups": 2,
         },

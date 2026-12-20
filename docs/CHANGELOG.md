@@ -68,6 +68,7 @@
 - Fixed the repeating flood/drain sound effect in Madubu Gorge when pulling the lever in room 118 (OG bug) (#5074)
 - Fixed a box of flares giving 6 flares instead of 8 (TRX2159)
 - Fixed sound effects stopping for good after firing the M16 for a few seconds (TRX2181)
+- Fixed breakable tiles making no sound in Temple of Puna, Aldwych and Lud's Gate (OG bug) (#7260 / TRX2167)
 
 **TR4**
 - Added hubs: a level now keeps its state when Lara leaves it, such as opened doors, killed enemies and collected items, and she finds it as she left it when she comes back. Saves made before this change start these levels fresh (TRX459)
