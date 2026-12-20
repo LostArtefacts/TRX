@@ -178,9 +178,27 @@ static void M_Control(const int16_t item_num)
     FlareItem_SetAge(item, flare_age, is_active);
 }
 
-static void M_DrawFlash(const CLIP clip)
+static void M_DrawFlash(void)
 {
-    Gun_DrawFlashMirrored(Gun_GetFlareType(), clip);
+    Gun_DrawFlashMirrored(Gun_GetFlareType(), CLIP_PARTIALLY_VISIBLE);
+}
+
+static BOUNDS_16 M_GetMeshBounds(const OBJECT_MESH *const mesh)
+{
+    BOUNDS_16 bounds = {
+        .min = { INT16_MAX, INT16_MAX, INT16_MAX },
+        .max = { INT16_MIN, INT16_MIN, INT16_MIN },
+    };
+    for (int32_t i = 0; i < mesh->num_vertices; i++) {
+        const XYZ_16 *const vertex = &mesh->vertices[i];
+        bounds.min.x = MIN(bounds.min.x, vertex->x);
+        bounds.min.y = MIN(bounds.min.y, vertex->y);
+        bounds.min.z = MIN(bounds.min.z, vertex->z);
+        bounds.max.x = MAX(bounds.max.x, vertex->x);
+        bounds.max.y = MAX(bounds.max.y, vertex->y);
+        bounds.max.z = MAX(bounds.max.z, vertex->z);
+    }
+    return bounds;
 }
 
 static bool M_Draw(const ITEM *const item)
@@ -203,24 +221,19 @@ static bool M_Draw(const ITEM *const item)
     };
     Matrix_TranslateRel32(flare_offset);
 
-    const CLIP clip = Output_CheckBoundsClip(&frames[0]->bounds);
-    if (clip == CLIP_NOT_VISIBLE) {
-        goto end;
+    const OBJECT_MESH *const mesh =
+        Object_GetMesh(Object_Get(O_FLARE_ITEM)->mesh_idx);
+    const BOUNDS_16 mesh_bounds = M_GetMeshBounds(mesh);
+    const CLIP clip = Output_CheckBoundsClip(&mesh_bounds);
+    if (clip != CLIP_NOT_VISIBLE) {
+        Output_CalculateObjectLighting(item, &frames[0]->bounds);
+        Object_DrawMesh(Object_Get(O_FLARE_ITEM)->mesh_idx, clip, false);
     }
 
-    Output_CalculateObjectLighting(item, &frames[0]->bounds);
-    Object_DrawMesh(Object_Get(O_FLARE_ITEM)->mesh_idx, clip, false);
-    if (!FlareItem_IsActive(item)) {
-        goto end;
+    if (FlareItem_IsActive(item) && g_TRVersion < 3) {
+        M_DrawFlash();
     }
 
-    if (g_TRVersion >= 3) {
-        goto end;
-    }
-
-    M_DrawFlash(clip);
-
-end:
     Matrix_Pop();
     return true;
 }
