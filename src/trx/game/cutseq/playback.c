@@ -454,6 +454,10 @@ static void M_Finish(void)
     Interpolation_CommitLara();
 
     g_Camera.type = m_State.old_cam_type;
+    g_Camera.target_angle = 0;
+    g_Camera.target_elevation = 0;
+    g_Camera.additional_angle = 0;
+    g_Camera.additional_elevation = 0;
     Viewport_AlterFOV(-1, FOV_MODE_GAME);
 
     m_State.phase = M_PHASE_INACTIVE;
