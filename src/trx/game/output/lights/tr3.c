@@ -402,9 +402,8 @@ static void M_CalculateLight(const XYZ_32 pos, const int16_t room_num)
 static void M_CalculateObjectLightingAt(
     const ITEM *const item, const GAME_VECTOR sample_pos)
 {
-    int16_t room_num = sample_pos.room_num;
-    Room_GetSector(sample_pos.pos, &room_num);
-    M_CalculateLightSmoothed(item, sample_pos.pos, Room_Get(room_num));
+    M_CalculateLightSmoothed(
+        item, sample_pos.pos, Room_Get(sample_pos.room_num));
 }
 
 static void M_CalculateStaticLight(const int16_t adder)

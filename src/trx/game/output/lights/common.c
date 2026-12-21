@@ -242,6 +242,7 @@ void Output_CalculateObjectRoomLighting(
     if (g_TRVersion == 3 && GF_GetCurrentLevel()->type == GFL_CUTSCENE) {
         GAME_VECTOR sample_pos = { .room_num = item->room_num };
         Collide_GetJointAbsPosition(item, &sample_pos.pos, 0);
+        Room_GetSector(sample_pos.pos, &sample_pos.room_num);
         Output_CalculateObjectLightingAt(item, sample_pos);
         return;
     }
