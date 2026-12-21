@@ -726,6 +726,25 @@ XYZ_16 Matrix_SlerpRot16(
     return M_ToRot16(&m1);
 }
 
+int32_t Matrix_GetTurnRot16(const XYZ_16 rotation_1, const XYZ_16 rotation_2)
+{
+    if (XYZ_16_AreEquivalent(rotation_1, rotation_2)) {
+        return 0;
+    }
+
+    MATRIX m1 = g_IDMatrix;
+    M_RotYXZ(&m1, rotation_1);
+    MATRIX m2 = g_IDMatrix;
+    M_RotYXZ(&m2, rotation_2);
+    QUATERNION q1, q2;
+    M_MatrixToQuaternion(&m1, &q1);
+    M_MatrixToQuaternion(&m2, &q2);
+
+    double dot = fabs(q1.x * q2.x + q1.y * q2.y + q1.z * q2.z + q1.w * q2.w);
+    CLAMPG(dot, 1.0);
+    return (int32_t)llround(2.0 * acos(dot) * DEG_360 / (2.0 * M_PI));
+}
+
 void Matrix_Slerp3x3_M(
     MATRIX *const lhs_out, const MATRIX *const rhs, const double t)
 {
