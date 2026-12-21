@@ -190,6 +190,10 @@ void LOT_InitialiseSlot(const int16_t item_num, const int32_t slot)
     creature->hurt_by_lara = false;
     creature->patrol_2 = false;
     creature->alerted = false;
+    creature->jump_ahead = false;
+    creature->monkey_ahead = false;
+    creature->lot.is_jumping = false;
+    creature->lot.is_monkeying = false;
 
     const OBJECT *const obj = Object_Get(item->object_id);
     creature->lot.setup = obj->lot_setup;
