@@ -392,7 +392,8 @@ void Lara_UseItem(const OBJECT_ID obj_id)
     case O_CROWBAR_OPTION: {
         const int16_t receptacle_item_num = M_FindCrowbarReceptacle();
         if (receptacle_item_num == NO_ITEM
-            || lara_info->interact_target.is_moving) {
+            || lara_info->interact_target.is_moving
+            || lara_info->gun_status == LGS_HANDS_BUSY) {
             Sound_Effect(SFX_LARA_NO, nullptr, SPM_NORMAL);
             return;
         }
@@ -432,7 +433,8 @@ void Lara_UseItem(const OBJECT_ID obj_id)
 
         const int16_t receptacle_item_num = Object_FindReceptacle(option_id);
         if (receptacle_item_num == NO_ITEM
-            || lara_info->interact_target.item_num != NO_ITEM) {
+            || lara_info->interact_target.is_moving
+            || lara_info->gun_status == LGS_HANDS_BUSY) {
             Sound_Effect(SFX_LARA_NO, nullptr, SPM_NORMAL);
             return;
         }
