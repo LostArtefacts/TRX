@@ -225,7 +225,6 @@
                 {"type": "loading_camera", "source_x": 60489, "source_y": -1166, "source_z": 49442, "target_x": 59885, "target_y": -1038, "target_z": 48261, "room": 156},
                 {"type": "reset_hub", "level_idx": 11},
                 {"type": "loop_game"},
-                {"type": "play_fmv", "fmv_id": 9}, // NB: only if next_level == 10; hardcoded
                 {"type": "level_complete"},
             ],
             "injections": [
@@ -239,6 +238,7 @@
             "path": "lake.tr4",
             "lara_outfit": "tr4_classic",
             "sequence":[
+                {"type": "play_fmv", "fmv_id": 9},
                 {"type": "level_complete"},
             ],
         },
