@@ -86,6 +86,11 @@ void Matrix_Slerp3x3_M(MATRIX *lhs_out, const MATRIX *rhs, double t);
 // and meeting them in the middle points the other way.
 XYZ_16 Matrix_SlerpRot16(XYZ_16 rotation_1, XYZ_16 rotation_2, double t);
 
+// Returns the angle of the shortest turn from one rotation to the other, from
+// 0 to half a turn. The three angles apart from each other do not give it:
+// two triples far apart on each axis can name nearly the same rotation.
+int32_t Matrix_GetTurnRot16(XYZ_16 rotation_1, XYZ_16 rotation_2);
+
 void Matrix_Mul3x3(const MATRIX *rhs);
 
 void Matrix_TranslateRel(int32_t x, int32_t y, int32_t z);

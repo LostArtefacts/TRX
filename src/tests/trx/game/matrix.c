@@ -119,6 +119,31 @@ TEST(test_slerp_rot16_reads_back_a_locked_rotation)
     M_CHECK_NEAR(Matrix_SlerpRot16(rot, rot, 0.5), rot, M_TOLERANCE);
 }
 
+TEST(test_turn_rot16_measures_a_turn_on_one_axis)
+{
+    const XYZ_16 from = { .y = 0 };
+    CHECK(Matrix_GetTurnRot16(from, from) == 0);
+    CHECK(
+        ABS(Matrix_GetTurnRot16(from, (XYZ_16) { .y = DEG_90 }) - DEG_90)
+        <= DEG_1);
+    CHECK(Matrix_GetTurnRot16(from, (XYZ_16) { .x = DEG_180 }) >= DEG_135);
+}
+
+TEST(test_turn_rot16_takes_the_short_way_around)
+{
+    const XYZ_16 from = { .y = DEG_1 * -1 };
+    const XYZ_16 to = { .y = DEG_1 * 1 };
+    CHECK(ABS(Matrix_GetTurnRot16(from, to) - DEG_1 * 2) <= DEG_1);
+}
+
+TEST(test_turn_rot16_sees_two_spellings_as_one_rotation)
+{
+    // Half a turn apart on Y and Z, yet nearly the same rotation.
+    const XYZ_16 from = { .x = 15616, .y = 0, .z = 0 };
+    const XYZ_16 to = { .x = 15936, .y = 32704, .z = -32768 };
+    CHECK(Matrix_GetTurnRot16(from, to) < DEG_45);
+}
+
 TEST(the_view_matrix_undoes_the_rotation_the_camera_stands_at)
 {
     // A point straight ahead of a camera has to land on the view's own z, and

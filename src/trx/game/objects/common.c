@@ -12,6 +12,7 @@
 #include <trx/game/items/actions/ids.h>
 #include <trx/game/items/anim.h>
 #include <trx/game/lara/common.h>
+#include <trx/game/matrix.h>
 #include <trx/game/objects/links.h>
 #include <trx/game/objects/names.h>
 #include <trx/game/output/common.h>
@@ -97,9 +98,7 @@ static int16_t M_FindReceptacle(
 
 static bool M_IsHalfTurn(const XYZ_16 rot_a, const XYZ_16 rot_b)
 {
-    return ABS((int16_t)(rot_a.x - rot_b.x)) >= DEG_135
-        || ABS((int16_t)(rot_a.y - rot_b.y)) >= DEG_135
-        || ABS((int16_t)(rot_a.z - rot_b.z)) >= DEG_135;
+    return Matrix_GetTurnRot16(rot_a, rot_b) >= DEG_135;
 }
 
 // Reports whether a mesh turns by about half a turn between the key frames
