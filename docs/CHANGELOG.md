@@ -123,7 +123,7 @@
 - Fixed certain triggers in room 155 of Sacred Lake never activating the intended crocodile, depending on the path Lara takes (OG bug) (TRX1972)
 - Fixed Lara's jeep closing gates 77 and 78 in KV5 after loading a save, potentially locking out the enemy jeep (TRX1977, regression from 1.12)
 - Fixed the animating 2 item in Guardian of Semerkhet disappearing at certain camera angles (OG bug) (TRX2001)
-- Fixed a stretched texture and holes in the fire bowls in Temple of Karnak, and the glass pyramid panels in The Great Hypostyle Hall (OG bug) (TRX2118)
+- Fixed a stretched texture and holes in the fire bowls in Temple of Karnak, and a stretched texture and the glass pyramid panels in The Great Hypostyle Hall (OG bug) (TRX2118, TRX2204)
 - Fixed the camera starting low and then moving up after some cutscenes (TRX2123)
 - Fixed a stretched texture in Tomb of Semerkhet, see-through gaps behind a receptacle in Tomb of Semerkhet and behind five switches in Guardian of Semerkhet, and the camera passing through those switches (OG bug) (TRX2117)
 - Fixed misplaced carriage connectors in Desert Railroad (OG bug) (TRX2119)
