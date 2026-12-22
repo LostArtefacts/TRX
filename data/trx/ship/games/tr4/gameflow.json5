@@ -258,6 +258,7 @@
             ],
             "injections": [
                 "semerkhet_bolt.bin",
+                "semerkhet_fd.bin",
                 "semerkhet_textures.bin",
             ],
             "unobtainable_kills": 8,
