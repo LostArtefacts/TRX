@@ -185,6 +185,7 @@
 - Fixed the cycle ammo key having no effect while looking through the laser sight (TRX2174, regression from 1.12)
 - Fixed the FMV before Tomb of Semerkhet playing when Lara leaves Sacred Lake for Temple of Karnak instead (TRX2205)
 - Fixed a flame in Tomb of Semerkhet staying off for good after Lara walks past it once (OG bug) (TRX2215)
+- Fixed the sarcophagus turning very dark when it opens in Tomb of Semerkhet (TRX2214, regression from 1.11)
 - Fixed some enemies, such as scorpions, floating above the floor (TRX2208)
 - Fixed the helicopter in Desert Railroad being visible before activation, and remaining visible after it has finished (OG bug) (TRX2180)
 - Fixed Lara refusing a key chosen from the inventory after she missed the keyhole while walking to it (TRX2207)

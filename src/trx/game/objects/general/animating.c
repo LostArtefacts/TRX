@@ -53,8 +53,15 @@ static void M_Control(const int16_t item_num)
         M_ControlHelicopter(item);
     }
 
+    // Tests half a click above the item, so an item resting on a portal
+    // stays in the room above it.
     int16_t room_num = item->room_num;
-    Room_GetSector(item->pos, &room_num);
+    const XYZ_32 pos = {
+        .x = item->pos.x,
+        .y = item->pos.y - STEP_L / 2,
+        .z = item->pos.z,
+    };
+    Room_GetSector(pos, &room_num);
     Item_UpdateRoom(item_num, room_num);
 }
 
