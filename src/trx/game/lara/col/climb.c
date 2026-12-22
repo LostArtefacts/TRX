@@ -51,9 +51,14 @@ static int32_t M_GetDestinationClearance(const ITEM *const item)
     pos = XYZ_32_OffsetYaw(pos, item->rot.y, LARA_RADIUS * 2);
     const SECTOR *const sector = Room_GetSector(pos, &room_num);
     const int32_t height = Room_GetHeight(sector, pos);
-    const int32_t ceiling = Room_GetCeiling(sector, pos);
+    if (height == NO_HEIGHT) {
+        return NO_HEIGHT;
+    }
 
-    if (height == NO_HEIGHT || ceiling == NO_HEIGHT) {
+    // A hand below the top of a raised block would sample inside it.
+    CLAMPG(pos.y, height - 1);
+    const int32_t ceiling = Room_GetCeiling(sector, pos);
+    if (ceiling == NO_HEIGHT) {
         return NO_HEIGHT;
     }
     return ABS(height - ceiling);
