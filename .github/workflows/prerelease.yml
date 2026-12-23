@@ -8,6 +8,10 @@ on:
     branches:
     - develop
 
+concurrency:
+  group: prerelease
+  cancel-in-progress: true
+
 jobs:
   package_linux:
     name: Build Linux
