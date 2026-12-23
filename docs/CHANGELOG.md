@@ -191,6 +191,7 @@
 - Fixed Lara refusing a key chosen from the inventory after she missed the keyhole while walking to it (TRX2207)
 - Fixed Lara crouching before she stands up when she climbs onto some raising blocks, such as in Tomb of Seth and Tomb of Semerkhet (TRX2213, regression from 1.12)
 - Fixed Lara staying in view after she falls off the train in Desert Railroad (TRX2126)
+- Fixed Lara crouching or being unable to climb out after climbing a ladder out of a trapdoor hole, such as in Tomb of Semerkhet (TRX2218, regression from 1.12)
 
 **Windows**
 - Changed the Windows build to 64-bit, which loads levels faster. A 32-bit build is still offered next to it for older computers (#7273)
