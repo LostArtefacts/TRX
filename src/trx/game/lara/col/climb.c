@@ -850,7 +850,9 @@ static void M_Hang(ITEM *const item, COLL_INFO *const coll)
     }
 
     Lara_Col_HangTest(item, coll);
-    if (item->goal_anim_state != LS(LS_HANG)) {
+    const bool on_ladder_grab =
+        g_TRVersion >= 4 && item->goal_anim_state == LS(LS_CLIMB_STANCE);
+    if (item->goal_anim_state != LS(LS_HANG) && !on_ladder_grab) {
         return;
     }
 
@@ -882,6 +884,8 @@ static void M_Hang(ITEM *const item, COLL_INFO *const coll)
                                                              : LS_PULL_UP);
             }
             return;
+        } else if (on_ladder_grab) {
+            return;
         } else if (
             lara->climb_status && Item_TestAnimEqual(item, LA(LA_REACH_TO_HANG))
             && Item_TestFrameEqual(item, M_LF_HANG)
@@ -891,6 +895,10 @@ static void M_Hang(ITEM *const item, COLL_INFO *const coll)
             Item_SwitchToAnim(item, LA(LA_LADDER_UP_HANGING), 0);
             return;
         }
+    }
+
+    if (on_ladder_grab) {
+        return;
     }
 
     if (g_Config.gameplay.enable_crawling && (g_Input.forward || g_Input.crouch)
