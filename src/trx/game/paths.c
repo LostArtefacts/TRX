@@ -8,6 +8,7 @@
 #include <trx/core/strings.h>
 #include <trx/core/utils.h>
 #include <trx/core/vector.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
 #include <trx/game/shell/common.h>
 #include <trx/game/shell/mod.h>
@@ -45,6 +46,9 @@ typedef struct {
     const char **extensions;
     bool check_exists;
     bool is_dir;
+    // Marks patterns as paths in the virtual filesystem rather than on disk.
+    // A pattern that expands to an absolute path still names a disk path.
+    bool is_virtual;
 } M_DYNAMIC_PATH_POLICY;
 
 typedef struct {
@@ -128,13 +132,13 @@ static const M_DYNAMIC_PATH_POLICY m_PathPolicies[GAME_DYNAMIC_PATH_NUMBER_OF] =
     },
     [GAME_DYNAMIC_PATH_IMAGE_FILE] = {
         .patterns = {
-            "%mod_dir%/images/%rel%",
-            "%base_mod_dir%/images/%rel%",
-            "%trx_dir%/%rel%",
+            "game/images/%rel%",
+            "trx/%rel%",
             nullptr,
         },
         .extensions = m_ImageExtensions,
         .check_exists = true,
+        .is_virtual = true,
     },
     [GAME_DYNAMIC_PATH_INJECTION_FILE] = {
         .patterns = {
@@ -242,6 +246,7 @@ static const M_DYNAMIC_PATH_POLICY m_PathPolicies[GAME_DYNAMIC_PATH_NUMBER_OF] =
 };
 
 static M_CONTEXT m_Context = {};
+static VFS *m_Vfs = nullptr;
 static VECTOR *m_DirCache = nullptr; // M_DIR_CACHE_ENTRY
 static VECTOR *m_ResolveCache = nullptr; // M_RESOLVE_CACHE_ENTRY
 static uint32_t m_ResolveCacheGeneration = 0;
@@ -677,6 +682,38 @@ static void M_BuildModChain(const SHELL_ARGS *const args)
     }
 }
 
+static void M_MountDir(
+    const char *const mount_at, const char *const path, const int32_t priority)
+{
+    if (path != nullptr && FS_DirExists(path)) {
+        SHOULD(Vfs_MountDir(m_Vfs, mount_at, path, priority));
+    }
+}
+
+// Mounts each directory that a path pattern token names: the mod chain under
+// game/, with each game over the one it extends, the TRX directory under
+// trx/, and the configuration directory under config/.
+static void M_MountLayers(void)
+{
+    m_Vfs = Vfs_Create();
+    M_MountDir("trx", m_Context.trx_dir, 0);
+    M_MountDir("config", m_Context.config_dir, 0);
+
+    // The base game of a mod outside the chain still provides files, because
+    // the %base_mod_dir% token names it even when the mod list lacks it.
+    if (m_Context.mod_chain_count == 1) {
+        char *const base_mod_dir = M_GetBaseModDir();
+        M_MountDir("game", base_mod_dir, 0);
+        Memory_Free(base_mod_dir);
+    }
+
+    for (int32_t i = m_Context.mod_chain_count - 1; i >= 0; i--) {
+        char *const mod_dir = M_GetModDir(m_Context.mod_chain[i]);
+        M_MountDir("game", mod_dir, m_Context.mod_chain_count - i);
+        Memory_Free(mod_dir);
+    }
+}
+
 static void M_SeedResolverCaches(void)
 {
     char *current_mod_dir = M_GetCurrentModDir();
@@ -731,6 +768,8 @@ __attribute__((destructor)) static void M_Shutdown(void)
         m_DirCache = nullptr;
     }
     M_ClearResolveCache();
+    Vfs_Destroy(m_Vfs);
+    m_Vfs = nullptr;
     m_Context.args = nullptr;
     m_Context.mod_chain_count = 0;
     m_Context.inited = false;
@@ -892,7 +931,9 @@ static bool M_ResolveAttemptVisitor(
         return false;
     }
 
-    char *full_path = M_ResolveCasePathCached(attempt_path);
+    char *full_path = ctx->policy->is_virtual && !FS_IsAbsolute(attempt_path)
+        ? Vfs_Locate(m_Vfs, attempt_path)
+        : M_ResolveCasePathCached(attempt_path);
     if (full_path == nullptr) {
         return true;
     }
@@ -1060,6 +1101,7 @@ void GamePath_Init(const SHELL_ARGS *const args)
     m_Context.legacy_saves_dir = String_Format("%s/saves", m_Context.trx_dir);
 
     M_BuildModChain(args);
+    M_MountLayers();
     M_SeedResolverCaches();
     m_Context.inited = true;
 }
@@ -1196,6 +1238,7 @@ VECTOR *GamePath_GetSearchDirs(const GAME_DYNAMIC_PATH path)
 
     VECTOR *const dirs = Vector_Create(sizeof(char *));
     const M_DYNAMIC_PATH_POLICY *const policy = &m_PathPolicies[path];
+    ASSERT(!policy->is_virtual);
     for (size_t i = 0; i < ARRAY_SIZE(policy->patterns); i++) {
         const char *const pattern = policy->patterns[i];
         if (pattern == nullptr) {
