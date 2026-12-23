@@ -533,6 +533,24 @@ unit_tests += {
 }
 
 unit_tests += {
+  'name': 'trx/core/vfs',
+  'engine': [
+    'core/result.c',
+    'core/file.c',
+    'core/filesystem.c',
+    'core/memory.c',
+    'core/strings/case_funcs.c',
+    'core/strings/common.c',
+    'core/vector.c',
+    'core/vfs.c',
+    'core/vfs/dir.c',
+  ],
+  'src': ['harness/stubs_result.c'],
+  'deps': [dep_pcre2],
+  'args': ['-DPCRE2_CODE_UNIT_WIDTH=8', '-D_DEFAULT_SOURCE'],
+}
+
+unit_tests += {
   'name': 'trx/game/items/actions',
   'engine': ['core/memory.c', 'game/catalog/table.c', 'game/items/actions/common.c'],
   'src': ['harness/stubs_catalog.c'],
