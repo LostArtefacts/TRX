@@ -4002,6 +4002,9 @@
         "swinging_axe": {
             "name": "Ascia Oscillante",
         },
+        "swinging_chain": {
+            "name": "\\{review}Catena oscillante",
+        },
         "switch_type_airlock": {
             "name": "Interruttore Camera Stagna|Interruttore",
         },

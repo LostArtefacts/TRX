@@ -3972,6 +3972,9 @@
         "swinging_axe": {
             "name": "\\{review}Hache Oscillante",
         },
+        "swinging_chain": {
+            "name": "\\{review}Chaîne oscillante",
+        },
         "switch_type_airlock": {
             "name": "\\{review}Interrupteur de Sas",
         },

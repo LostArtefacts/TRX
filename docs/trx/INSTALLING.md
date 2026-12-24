@@ -1545,110 +1545,187 @@ If you install everything correctly, your game directory should look more or les
 │       ├── strings-ru.json5
 │       ├── strings-uk.json5
 │       └── strings.json5
-├── modules
-│   ├── ui
-│   │   ├── flat_menu
-│   │   │   ├── arrows.lua
-│   │   │   ├── death.lua
-│   │   │   ├── init.lua
-│   │   │   ├── items.lua
-│   │   │   ├── list.lua
-│   │   │   ├── options.lua
-│   │   │   ├── pause.lua
-│   │   │   ├── saves.lua
-│   │   │   ├── sound.lua
-│   │   │   ├── stats.lua
-│   │   │   ├── strip.lua
-│   │   │   ├── text.lua
-│   │   │   └── title.lua
-│   │   ├── hud
-│   │   │   ├── overlay
-│   │   │   │   ├── ammo.lua
-│   │   │   │   ├── bars.lua
+├── lua
+│   ├── common
+│   │   ├── ui
+│   │   │   ├── flat_menu
+│   │   │   │   ├── arrows.lua
+│   │   │   │   ├── death.lua
 │   │   │   │   ├── init.lua
-│   │   │   │   ├── photo_mode.lua
-│   │   │   │   ├── pickups.lua
-│   │   │   │   ├── place.lua
-│   │   │   │   ├── readouts.lua
-│   │   │   │   └── speedometer.lua
-│   │   │   ├── assault.lua
-│   │   │   └── legend.lua
-│   │   ├── ring
-│   │   │   ├── entries.lua
-│   │   │   ├── init.lua
-│   │   │   ├── motion.lua
-│   │   │   ├── screen.lua
-│   │   │   └── weapon.lua
-│   │   ├── screens
-│   │   │   ├── passport
-│   │   │   │   ├── book.lua
+│   │   │   │   ├── items.lua
+│   │   │   │   ├── list.lua
+│   │   │   │   ├── options.lua
+│   │   │   │   ├── pause.lua
+│   │   │   │   ├── saves.lua
+│   │   │   │   ├── sound.lua
+│   │   │   │   ├── stats.lua
+│   │   │   │   ├── strip.lua
+│   │   │   │   ├── text.lua
+│   │   │   │   └── title.lua
+│   │   │   ├── hud
+│   │   │   │   ├── overlay
+│   │   │   │   │   ├── ammo.lua
+│   │   │   │   │   ├── bars.lua
+│   │   │   │   │   ├── init.lua
+│   │   │   │   │   ├── photo_mode.lua
+│   │   │   │   │   ├── pickups.lua
+│   │   │   │   │   ├── place.lua
+│   │   │   │   │   ├── readouts.lua
+│   │   │   │   │   └── speedometer.lua
+│   │   │   │   ├── assault.lua
+│   │   │   │   └── legend.lua
+│   │   │   ├── ring
+│   │   │   │   ├── entries.lua
 │   │   │   │   ├── init.lua
-│   │   │   │   ├── pages.lua
-│   │   │   │   └── rows.lua
-│   │   │   ├── stats
-│   │   │   │   ├── box.lua
-│   │   │   │   ├── counts.lua
-│   │   │   │   ├── init.lua
-│   │   │   │   └── rows.lua
-│   │   │   ├── combine.lua
-│   │   │   ├── examine.lua
-│   │   │   ├── globe.lua
-│   │   │   ├── level_view.lua
-│   │   │   ├── pause.lua
-│   │   │   ├── picture.lua
-│   │   │   └── settings.lua
-│   │   ├── settings
-│   │   │   ├── color_editor.lua
-│   │   │   ├── controls.lua
-│   │   │   ├── dialog.lua
-│   │   │   ├── editor.lua
-│   │   │   ├── handlers.lua
-│   │   │   ├── preset_tab.lua
-│   │   │   ├── presets.lua
-│   │   │   ├── rows.lua
-│   │   │   └── tabs.lua
-│   │   ├── widgets
-│   │   │   ├── color.lua
-│   │   │   ├── hold_button.lua
-│   │   │   ├── loading_bar.lua
-│   │   │   ├── requester.lua
-│   │   │   ├── row_arrows.lua
-│   │   │   ├── tab_switch.lua
-│   │   │   ├── text_dialog.lua
-│   │   │   └── window.lua
-│   │   ├── accent.lua
-│   │   ├── ammo.lua
-│   │   ├── attachment.lua
-│   │   ├── captions.lua
-│   │   ├── compass.lua
-│   │   ├── controls_model.lua
-│   │   ├── delete_save.lua
-│   │   ├── fade.lua
-│   │   ├── level_start.lua
-│   │   ├── menu.lua
-│   │   ├── metrics.lua
-│   │   ├── ring_hints.lua
-│   │   ├── scroll.lua
-│   │   ├── title_page.lua
-│   │   └── value.lua
-│   ├── ammo_cycle.lua
-│   ├── inv_ring.lua
-│   ├── ngplus.lua
-│   ├── save_crystal.lua
-│   ├── secret_music.lua
-│   ├── timer.lua
-│   ├── water_color.lua
-│   └── weapons.lua
-├── scripts
-│   ├── bignasty
-│   │   ├── bfg.bin
-│   │   └── init.lua
-│   ├── ammo_cycle.lua
-│   ├── inv_ring.lua
-│   ├── secret_music.lua
-│   ├── ui.lua
-│   └── weapons.lua
-└── TRX.exe</code></pre>
+│   │   │   │   ├── motion.lua
+│   │   │   │   ├── screen.lua
+│   │   │   │   └── weapon.lua
+│   │   │   ├── screens
+│   │   │   │   ├── passport
+│   │   │   │   │   ├── book.lua
+│   │   │   │   │   ├── init.lua
+│   │   │   │   │   ├── pages.lua
+│   │   │   │   │   └── rows.lua
+│   │   │   │   ├── stats
+│   │   │   │   │   ├── box.lua
+│   │   │   │   │   ├── counts.lua
+│   │   │   │   │   ├── init.lua
+│   │   │   │   │   └── rows.lua
+│   │   │   │   ├── combine.lua
+│   │   │   │   ├── examine.lua
+│   │   │   │   ├── globe.lua
+│   │   │   │   ├── level_view.lua
+│   │   │   │   ├── pause.lua
+│   │   │   │   ├── picture.lua
+│   │   │   │   └── settings.lua
+│   │   │   ├── settings
+│   │   │   │   ├── color_editor.lua
+│   │   │   │   ├── controls.lua
+│   │   │   │   ├── dialog.lua
+│   │   │   │   ├── editor.lua
+│   │   │   │   ├── handlers.lua
+│   │   │   │   ├── preset_tab.lua
+│   │   │   │   ├── presets.lua
+│   │   │   │   ├── rows.lua
+│   │   │   │   └── tabs.lua
+│   │   │   ├── widgets
+│   │   │   │   ├── color.lua
+│   │   │   │   ├── hold_button.lua
+│   │   │   │   ├── loading_bar.lua
+│   │   │   │   ├── requester.lua
+│   │   │   │   ├── row_arrows.lua
+│   │   │   │   ├── tab_switch.lua
+│   │   │   │   ├── text_dialog.lua
+│   │   │   │   └── window.lua
+│   │   │   ├── accent.lua
+│   │   │   ├── ammo.lua
+│   │   │   ├── attachment.lua
+│   │   │   ├── captions.lua
+│   │   │   ├── compass.lua
+│   │   │   ├── controls_model.lua
+│   │   │   ├── delete_save.lua
+│   │   │   ├── fade.lua
+│   │   │   ├── level_start.lua
+│   │   │   ├── menu.lua
+│   │   │   ├── metrics.lua
+│   │   │   ├── ring_hints.lua
+│   │   │   ├── scroll.lua
+│   │   │   ├── title_page.lua
+│   │   │   └── value.lua
+│   │   ├── ammo_cycle.lua
+│   │   ├── inv_ring.lua
+│   │   ├── ngplus.lua
+│   │   ├── save_crystal.lua
+│   │   ├── secret_music.lua
+│   │   ├── timer.lua
+│   │   ├── water_color.lua
+│   │   └── weapons.lua
+│   ├── startup
+│   │   ├── ammo_cycle.lua
+│   │   ├── inv_ring.lua
+│   │   ├── secret_music.lua
+│   │   ├── ui.lua
+│   │   └── weapons.lua
+│   └── trx
+│       ├── internal
+│       │   ├── check.lua
+│       │   ├── helpers.lua
+│       │   ├── paint.lua
+│       │   └── themes.lua
+│       ├── ui
+│       │   ├── widgets
+│       │   │   ├── bar.lua
+│       │   │   ├── base.lua
+│       │   │   ├── carousel.lua
+│       │   │   ├── custom.lua
+│       │   │   ├── digits.lua
+│       │   │   ├── image.lua
+│       │   │   ├── input_hint.lua
+│       │   │   ├── label.lua
+│       │   │   ├── layout.lua
+│       │   │   ├── list.lua
+│       │   │   ├── model.lua
+│       │   │   └── sleek_bar.lua
+│       │   ├── layers.lua
+│       │   ├── primitive.lua
+│       │   ├── regions.lua
+│       │   ├── screens.lua
+│       │   ├── tween.lua
+│       │   └── widgets.lua
+│       ├── api.lua
+│       ├── argparse.lua
+│       ├── assault.lua
+│       ├── camera.lua
+│       ├── catalog.lua
+│       ├── config.lua
+│       ├── console.lua
+│       ├── creatures.lua
+│       ├── cutscenes.lua
+│       ├── events.lua
+│       ├── files.lua
+│       ├── fx.lua
+│       ├── game.lua
+│       ├── games.lua
+│       ├── inject.lua
+│       ├── input.lua
+│       ├── inventory.lua
+│       ├── items.lua
+│       ├── json.lua
+│       ├── lara.lua
+│       ├── locale.lua
+│       ├── log.lua
+│       ├── lua.lua
+│       ├── math.lua
+│       ├── music.lua
+│       ├── objects.lua
+│       ├── overlay.lua
+│       ├── path.lua
+│       ├── query.lua
+│       ├── random.lua
+│       ├── rooms.lua
+│       ├── rules.lua
+│       ├── savegame.lua
+│       ├── scene.lua
+│       ├── signal.lua
+│       ├── sound.lua
+│       ├── stats.lua
+│       ├── store.lua
+│       ├── strings.lua
+│       ├── ui.lua
+│       ├── waypoints.lua
+│       ├── weapons.lua
+│       ├── weather.lua
+│       └── zones.lua
+├── mods
+│   └── bfg
+│       ├── lua
+│       │   └── startup
+│       │       └── bignasty
+│       │           ├── bfg.bin
+│       │           └── init.lua
+│       └── mod.txt
+├── TRX.exe
+└── TRX.log</code></pre>
 </details>
 
 *\* Will not be present until the game has been launched.*
@@ -3218,110 +3295,187 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │       ├── strings-ru.json5
     │   │       ├── strings-uk.json5
     │   │       └── strings.json5
-    │   ├── modules
-    │   │   ├── ui
-    │   │   │   ├── flat_menu
-    │   │   │   │   ├── arrows.lua
-    │   │   │   │   ├── death.lua
-    │   │   │   │   ├── init.lua
-    │   │   │   │   ├── items.lua
-    │   │   │   │   ├── list.lua
-    │   │   │   │   ├── options.lua
-    │   │   │   │   ├── pause.lua
-    │   │   │   │   ├── saves.lua
-    │   │   │   │   ├── sound.lua
-    │   │   │   │   ├── stats.lua
-    │   │   │   │   ├── strip.lua
-    │   │   │   │   ├── text.lua
-    │   │   │   │   └── title.lua
-    │   │   │   ├── hud
-    │   │   │   │   ├── overlay
-    │   │   │   │   │   ├── ammo.lua
-    │   │   │   │   │   ├── bars.lua
+    │   ├── lua
+    │   │   ├── common
+    │   │   │   ├── ui
+    │   │   │   │   ├── flat_menu
+    │   │   │   │   │   ├── arrows.lua
+    │   │   │   │   │   ├── death.lua
     │   │   │   │   │   ├── init.lua
-    │   │   │   │   │   ├── photo_mode.lua
-    │   │   │   │   │   ├── pickups.lua
-    │   │   │   │   │   ├── place.lua
-    │   │   │   │   │   ├── readouts.lua
-    │   │   │   │   │   └── speedometer.lua
-    │   │   │   │   ├── assault.lua
-    │   │   │   │   └── legend.lua
-    │   │   │   ├── ring
-    │   │   │   │   ├── entries.lua
-    │   │   │   │   ├── init.lua
-    │   │   │   │   ├── motion.lua
-    │   │   │   │   ├── screen.lua
-    │   │   │   │   └── weapon.lua
-    │   │   │   ├── screens
-    │   │   │   │   ├── passport
-    │   │   │   │   │   ├── book.lua
+    │   │   │   │   │   ├── items.lua
+    │   │   │   │   │   ├── list.lua
+    │   │   │   │   │   ├── options.lua
+    │   │   │   │   │   ├── pause.lua
+    │   │   │   │   │   ├── saves.lua
+    │   │   │   │   │   ├── sound.lua
+    │   │   │   │   │   ├── stats.lua
+    │   │   │   │   │   ├── strip.lua
+    │   │   │   │   │   ├── text.lua
+    │   │   │   │   │   └── title.lua
+    │   │   │   │   ├── hud
+    │   │   │   │   │   ├── overlay
+    │   │   │   │   │   │   ├── ammo.lua
+    │   │   │   │   │   │   ├── bars.lua
+    │   │   │   │   │   │   ├── init.lua
+    │   │   │   │   │   │   ├── photo_mode.lua
+    │   │   │   │   │   │   ├── pickups.lua
+    │   │   │   │   │   │   ├── place.lua
+    │   │   │   │   │   │   ├── readouts.lua
+    │   │   │   │   │   │   └── speedometer.lua
+    │   │   │   │   │   ├── assault.lua
+    │   │   │   │   │   └── legend.lua
+    │   │   │   │   ├── ring
+    │   │   │   │   │   ├── entries.lua
     │   │   │   │   │   ├── init.lua
-    │   │   │   │   │   ├── pages.lua
-    │   │   │   │   │   └── rows.lua
-    │   │   │   │   ├── stats
-    │   │   │   │   │   ├── box.lua
-    │   │   │   │   │   ├── counts.lua
-    │   │   │   │   │   ├── init.lua
-    │   │   │   │   │   └── rows.lua
-    │   │   │   │   ├── combine.lua
-    │   │   │   │   ├── examine.lua
-    │   │   │   │   ├── globe.lua
-    │   │   │   │   ├── level_view.lua
-    │   │   │   │   ├── pause.lua
-    │   │   │   │   ├── picture.lua
-    │   │   │   │   └── settings.lua
-    │   │   │   ├── settings
-    │   │   │   │   ├── color_editor.lua
-    │   │   │   │   ├── controls.lua
-    │   │   │   │   ├── dialog.lua
-    │   │   │   │   ├── editor.lua
-    │   │   │   │   ├── handlers.lua
-    │   │   │   │   ├── preset_tab.lua
-    │   │   │   │   ├── presets.lua
-    │   │   │   │   ├── rows.lua
-    │   │   │   │   └── tabs.lua
-    │   │   │   ├── widgets
-    │   │   │   │   ├── color.lua
-    │   │   │   │   ├── hold_button.lua
-    │   │   │   │   ├── loading_bar.lua
-    │   │   │   │   ├── requester.lua
-    │   │   │   │   ├── row_arrows.lua
-    │   │   │   │   ├── tab_switch.lua
-    │   │   │   │   ├── text_dialog.lua
-    │   │   │   │   └── window.lua
-    │   │   │   ├── accent.lua
-    │   │   │   ├── ammo.lua
-    │   │   │   ├── attachment.lua
-    │   │   │   ├── captions.lua
-    │   │   │   ├── compass.lua
-    │   │   │   ├── controls_model.lua
-    │   │   │   ├── delete_save.lua
-    │   │   │   ├── fade.lua
-    │   │   │   ├── level_start.lua
-    │   │   │   ├── menu.lua
-    │   │   │   ├── metrics.lua
-    │   │   │   ├── ring_hints.lua
-    │   │   │   ├── scroll.lua
-    │   │   │   ├── title_page.lua
-    │   │   │   └── value.lua
-    │   │   ├── ammo_cycle.lua
-    │   │   ├── inv_ring.lua
-    │   │   ├── ngplus.lua
-    │   │   ├── save_crystal.lua
-    │   │   ├── secret_music.lua
-    │   │   ├── timer.lua
-    │   │   ├── water_color.lua
-    │   │   └── weapons.lua
-    │   ├── scripts
-    │   │   ├── bignasty
-    │   │   │   ├── bfg.bin
-    │   │   │   └── init.lua
-    │   │   ├── ammo_cycle.lua
-    │   │   ├── inv_ring.lua
-    │   │   ├── secret_music.lua
-    │   │   ├── ui.lua
-    │   │   └── weapons.lua
-    │   └── icon.icns
+    │   │   │   │   │   ├── motion.lua
+    │   │   │   │   │   ├── screen.lua
+    │   │   │   │   │   └── weapon.lua
+    │   │   │   │   ├── screens
+    │   │   │   │   │   ├── passport
+    │   │   │   │   │   │   ├── book.lua
+    │   │   │   │   │   │   ├── init.lua
+    │   │   │   │   │   │   ├── pages.lua
+    │   │   │   │   │   │   └── rows.lua
+    │   │   │   │   │   ├── stats
+    │   │   │   │   │   │   ├── box.lua
+    │   │   │   │   │   │   ├── counts.lua
+    │   │   │   │   │   │   ├── init.lua
+    │   │   │   │   │   │   └── rows.lua
+    │   │   │   │   │   ├── combine.lua
+    │   │   │   │   │   ├── examine.lua
+    │   │   │   │   │   ├── globe.lua
+    │   │   │   │   │   ├── level_view.lua
+    │   │   │   │   │   ├── pause.lua
+    │   │   │   │   │   ├── picture.lua
+    │   │   │   │   │   └── settings.lua
+    │   │   │   │   ├── settings
+    │   │   │   │   │   ├── color_editor.lua
+    │   │   │   │   │   ├── controls.lua
+    │   │   │   │   │   ├── dialog.lua
+    │   │   │   │   │   ├── editor.lua
+    │   │   │   │   │   ├── handlers.lua
+    │   │   │   │   │   ├── preset_tab.lua
+    │   │   │   │   │   ├── presets.lua
+    │   │   │   │   │   ├── rows.lua
+    │   │   │   │   │   └── tabs.lua
+    │   │   │   │   ├── widgets
+    │   │   │   │   │   ├── color.lua
+    │   │   │   │   │   ├── hold_button.lua
+    │   │   │   │   │   ├── loading_bar.lua
+    │   │   │   │   │   ├── requester.lua
+    │   │   │   │   │   ├── row_arrows.lua
+    │   │   │   │   │   ├── tab_switch.lua
+    │   │   │   │   │   ├── text_dialog.lua
+    │   │   │   │   │   └── window.lua
+    │   │   │   │   ├── accent.lua
+    │   │   │   │   ├── ammo.lua
+    │   │   │   │   ├── attachment.lua
+    │   │   │   │   ├── captions.lua
+    │   │   │   │   ├── compass.lua
+    │   │   │   │   ├── controls_model.lua
+    │   │   │   │   ├── delete_save.lua
+    │   │   │   │   ├── fade.lua
+    │   │   │   │   ├── level_start.lua
+    │   │   │   │   ├── menu.lua
+    │   │   │   │   ├── metrics.lua
+    │   │   │   │   ├── ring_hints.lua
+    │   │   │   │   ├── scroll.lua
+    │   │   │   │   ├── title_page.lua
+    │   │   │   │   └── value.lua
+    │   │   │   ├── ammo_cycle.lua
+    │   │   │   ├── inv_ring.lua
+    │   │   │   ├── ngplus.lua
+    │   │   │   ├── save_crystal.lua
+    │   │   │   ├── secret_music.lua
+    │   │   │   ├── timer.lua
+    │   │   │   ├── water_color.lua
+    │   │   │   └── weapons.lua
+    │   │   ├── startup
+    │   │   │   ├── ammo_cycle.lua
+    │   │   │   ├── inv_ring.lua
+    │   │   │   ├── secret_music.lua
+    │   │   │   ├── ui.lua
+    │   │   │   └── weapons.lua
+    │   │   └── trx
+    │   │       ├── internal
+    │   │       │   ├── check.lua
+    │   │       │   ├── helpers.lua
+    │   │       │   ├── paint.lua
+    │   │       │   └── themes.lua
+    │   │       ├── ui
+    │   │       │   ├── widgets
+    │   │       │   │   ├── bar.lua
+    │   │       │   │   ├── base.lua
+    │   │       │   │   ├── carousel.lua
+    │   │       │   │   ├── custom.lua
+    │   │       │   │   ├── digits.lua
+    │   │       │   │   ├── image.lua
+    │   │       │   │   ├── input_hint.lua
+    │   │       │   │   ├── label.lua
+    │   │       │   │   ├── layout.lua
+    │   │       │   │   ├── list.lua
+    │   │       │   │   ├── model.lua
+    │   │       │   │   └── sleek_bar.lua
+    │   │       │   ├── layers.lua
+    │   │       │   ├── primitive.lua
+    │   │       │   ├── regions.lua
+    │   │       │   ├── screens.lua
+    │   │       │   ├── tween.lua
+    │   │       │   └── widgets.lua
+    │   │       ├── api.lua
+    │   │       ├── argparse.lua
+    │   │       ├── assault.lua
+    │   │       ├── camera.lua
+    │   │       ├── catalog.lua
+    │   │       ├── config.lua
+    │   │       ├── console.lua
+    │   │       ├── creatures.lua
+    │   │       ├── cutscenes.lua
+    │   │       ├── events.lua
+    │   │       ├── files.lua
+    │   │       ├── fx.lua
+    │   │       ├── game.lua
+    │   │       ├── games.lua
+    │   │       ├── inject.lua
+    │   │       ├── input.lua
+    │   │       ├── inventory.lua
+    │   │       ├── items.lua
+    │   │       ├── json.lua
+    │   │       ├── lara.lua
+    │   │       ├── locale.lua
+    │   │       ├── log.lua
+    │   │       ├── lua.lua
+    │   │       ├── math.lua
+    │   │       ├── music.lua
+    │   │       ├── objects.lua
+    │   │       ├── overlay.lua
+    │   │       ├── path.lua
+    │   │       ├── query.lua
+    │   │       ├── random.lua
+    │   │       ├── rooms.lua
+    │   │       ├── rules.lua
+    │   │       ├── savegame.lua
+    │   │       ├── scene.lua
+    │   │       ├── signal.lua
+    │   │       ├── sound.lua
+    │   │       ├── stats.lua
+    │   │       ├── store.lua
+    │   │       ├── strings.lua
+    │   │       ├── ui.lua
+    │   │       ├── waypoints.lua
+    │   │       ├── weapons.lua
+    │   │       ├── weather.lua
+    │   │       └── zones.lua
+    │   ├── mods
+    │   │   └── bfg
+    │   │       ├── lua
+    │   │       │   └── startup
+    │   │       │       └── bignasty
+    │   │       │           ├── bfg.bin
+    │   │       │           └── init.lua
+    │   │       └── mod.txt
+    │   ├── icon.icns
+    │   └── TRX.log
     ├── _CodeSignature
     ├── Frameworks
     ├── Info.plist

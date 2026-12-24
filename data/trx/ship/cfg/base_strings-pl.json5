@@ -3972,6 +3972,9 @@
         "swinging_axe": {
             "name": "Siekiera",
         },
+        "swinging_chain": {
+            "name": "\\{review}Wahadłowy łańcuch",
+        },
         "switch_type_airlock": {
             "name": "Pokretło",
         },
