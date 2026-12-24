@@ -5,6 +5,7 @@
 #include <trx/core/vector.h>
 #include <trx/core/vfs/priv.h>
 
+#include <stdlib.h>
 #include <string.h>
 
 typedef struct {
@@ -59,6 +60,86 @@ static RESULT M_NotFound(
               names);
     Memory_FreePointer(&names);
     return result;
+}
+
+static int M_CompareEntries(const void *const a, const void *const b)
+{
+    return strcmp(((const VFS_ENTRY *)a)->name, ((const VFS_ENTRY *)b)->name);
+}
+
+static int32_t M_FindName(const VECTOR *const entries, const char *const name)
+{
+    for (int32_t i = 0; i < entries->count; i++) {
+        const VFS_ENTRY *const entry = Vector_Get(entries, i);
+        if (strcmp(entry->name, name) == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+static void M_AddEntry(
+    VECTOR *const entries, const char *const name, const bool is_dir)
+{
+    if (M_FindName(entries, name) != -1) {
+        return;
+    }
+    const VFS_ENTRY entry = { .name = Memory_DupStr(name), .is_dir = is_dir };
+    Vector_Add(entries, &entry);
+}
+
+// Returns the index of the mount that a lookup prefers most among those not
+// yet visited, so that listing in this order lets the first source to name an
+// entry decide its kind.
+static int32_t M_NextMount(const VFS *const vfs, const bool *const visited)
+{
+    int32_t best = -1;
+    for (int32_t i = 0; i < vfs->mounts->count; i++) {
+        if (visited[i]) {
+            continue;
+        }
+        const M_MOUNT *const mount = Vector_Get(vfs->mounts, i);
+        const M_MOUNT *const best_mount =
+            best == -1 ? nullptr : Vector_Get(vfs->mounts, best);
+        if (best_mount == nullptr || mount->priority >= best_mount->priority) {
+            best = i;
+        }
+    }
+    return best;
+}
+
+// Adds what mount has in the directory at path to entries, and returns
+// whether mount has a directory there.
+static bool M_ListMount(
+    const M_MOUNT *const mount, const char *const path, VECTOR *const entries)
+{
+    const char *const below = Vfs_PathBelow(path, mount->mount_at);
+    if (below == nullptr) {
+        const char *const above = Vfs_PathBelow(mount->mount_at, path);
+        if (above == nullptr || above[0] == '\0') {
+            return false;
+        }
+        const size_t length = strcspn(above, "/");
+        char *const name = Memory_Alloc(length + 1);
+        memcpy(name, above, length);
+        M_AddEntry(entries, name, true);
+        Memory_Free(name);
+        return true;
+    }
+
+    if (mount->source->funcs->list == nullptr) {
+        return false;
+    }
+    VECTOR *const listed = mount->source->funcs->list(mount->source, below);
+    if (listed == nullptr) {
+        return false;
+    }
+    for (int32_t i = 0; i < listed->count; i++) {
+        const VFS_ENTRY *const entry = Vector_Get(listed, i);
+        M_AddEntry(entries, entry->name, entry->is_dir);
+    }
+    Vfs_FreeListing(listed);
+    return true;
 }
 
 RESULT Vfs_NormalizePath(const char *const path, char **const out_path)
@@ -194,4 +275,47 @@ char *Vfs_Locate(const VFS *const vfs, const char *const path)
         : nullptr;
     Memory_Free(normalized);
     return located;
+}
+
+VECTOR *Vfs_List(const VFS *const vfs, const char *const path)
+{
+    char *normalized;
+    if (!IGNORE(Vfs_NormalizePath(path, &normalized))) {
+        return nullptr;
+    }
+
+    VECTOR *const entries = Vector_Create(sizeof(VFS_ENTRY));
+    bool found = false;
+    bool *const visited =
+        Memory_Alloc(sizeof(bool) * (size_t)(vfs->mounts->count + 1));
+    for (int32_t step = 0; step < vfs->mounts->count; step++) {
+        const int32_t next = M_NextMount(vfs, visited);
+        visited[next] = true;
+        if (M_ListMount(Vector_Get(vfs->mounts, next), normalized, entries)) {
+            found = true;
+        }
+    }
+    Memory_Free(visited);
+    Memory_Free(normalized);
+
+    if (!found) {
+        Vfs_FreeListing(entries);
+        return nullptr;
+    }
+    qsort(
+        Vector_GetData(entries), (size_t)entries->count, sizeof(VFS_ENTRY),
+        M_CompareEntries);
+    return entries;
+}
+
+void Vfs_FreeListing(VECTOR *const entries)
+{
+    if (entries == nullptr) {
+        return;
+    }
+    for (int32_t i = 0; i < entries->count; i++) {
+        VFS_ENTRY *const entry = Vector_Get(entries, i);
+        Memory_FreePointer(&entry->name);
+    }
+    Vector_Free(entries);
 }
