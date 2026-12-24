@@ -10,7 +10,7 @@
 local raw_events = trxc.events
 local raw_game = trxc.game
 local raw_json = trxc.json
-local raw_path = trxc.path
+local raw_files = trxc.files
 local h = require("trx.internal.helpers")
 require("trx.config")
 require("trx.locale")
@@ -504,12 +504,11 @@ function M.menu()
 end
 
 raw_events.attach(h.constants("LUA_EVENT_TYPE").STARTUP, function()
-  local path = raw_path.resolve("common_config", "ui.json5")
-  local text = path ~= nil and raw_path.read_text(path) or nil
-  if path == nil or text == nil then
+  local text = raw_files.read("cfg/ui.json5")
+  if text == nil then
     error("ui.json5 could not be read", 0)
   end
-  M.load(raw_json.decode_from(text, path))
+  M.load(raw_json.decode_from(text, "cfg/ui.json5"))
 end)
 
 return M
