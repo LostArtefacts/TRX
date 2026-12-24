@@ -280,6 +280,7 @@ b_screen_module = {
     'core/vfs/dir.c',
     'core/vfs/file.c',
     'core/vfs/memory.c',
+    'core/vfs/zip.c',
     'game/lua/capi/assault.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
@@ -319,6 +320,7 @@ b_screen_module = {
     'game/ui/tween.c',
   ],
   'args': ['-D_DEFAULT_SOURCE'],
+  'deps': [dep_zlib],
 }
 
 # One stanza per test. `name` is the test source, minus its .c, and mirrors what
@@ -418,10 +420,12 @@ unit_tests += {
     'core/vfs.c',
     'core/vfs/dir.c',
     'core/vfs/file.c',
+    'core/vfs/zip.c',
     'game/game_strings/layers.c',
+    'game/mods.c',
     'game/paths.c',
   ],
-  'deps': [dep_pcre2],
+  'deps': [dep_pcre2, dep_zlib],
   'args': ['-DPCRE2_CODE_UNIT_WIDTH=8', '-D_DEFAULT_SOURCE'],
 }
 
@@ -575,6 +579,26 @@ unit_tests += {
   ],
   'src': ['harness/stubs_result.c'],
   'deps': [dep_pcre2],
+  'args': ['-DPCRE2_CODE_UNIT_WIDTH=8', '-D_DEFAULT_SOURCE'],
+}
+
+unit_tests += {
+  'name': 'trx/core/vfs/zip',
+  'engine': [
+    'core/result.c',
+    'core/file.c',
+    'core/filesystem.c',
+    'core/memory.c',
+    'core/strings/case_funcs.c',
+    'core/strings/common.c',
+    'core/vector.c',
+    'core/vfs.c',
+    'core/vfs/dir.c',
+    'core/vfs/file.c',
+    'core/vfs/zip.c',
+  ],
+  'src': ['harness/stubs_result.c'],
+  'deps': [dep_pcre2, dep_zlib],
   'args': ['-DPCRE2_CODE_UNIT_WIDTH=8', '-D_DEFAULT_SOURCE'],
 }
 
@@ -1454,6 +1478,7 @@ unit_tests += {
     'core/vfs/dir.c',
     'core/vfs/file.c',
     'core/vfs/memory.c',
+    'core/vfs/zip.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
     'game/lua/capi/config.c',
@@ -1490,6 +1515,7 @@ unit_tests += {
   ],
   'args': ['-D_DEFAULT_SOURCE'],
   'stubs': false,
+  'deps': [dep_zlib],
 }
 
 unit_tests += {
@@ -1538,6 +1564,7 @@ unit_tests += {
     'core/vfs.c',
     'core/vfs/dir.c',
     'core/vfs/file.c',
+    'core/vfs/zip.c',
     'game/lua/capi/assault.c',
     'game/lua/capi/catalog.c',
     'game/lua/capi/config.c',
@@ -1557,6 +1584,7 @@ unit_tests += {
   ],
   'args': ['-D_DEFAULT_SOURCE'],
   'stubs': false,
+  'deps': [dep_zlib],
 }
 
 unit_tests += {
@@ -1606,6 +1634,7 @@ unit_tests += {
     'core/vfs.c',
     'core/vfs/dir.c',
     'core/vfs/file.c',
+    'core/vfs/zip.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
     'game/lua/capi/config.c',
@@ -1637,6 +1666,7 @@ unit_tests += {
   ],
   'args': ['-D_DEFAULT_SOURCE'],
   'stubs': false,
+  'deps': [dep_zlib],
 }
 
 unit_tests += {
@@ -1690,6 +1720,7 @@ unit_tests += {
     'core/vfs/dir.c',
     'core/vfs/file.c',
     'core/vfs/memory.c',
+    'core/vfs/zip.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
     'game/lua/capi/config.c',
@@ -1726,6 +1757,7 @@ unit_tests += {
   ],
   'args': ['-D_DEFAULT_SOURCE'],
   'stubs': false,
+  'deps': [dep_zlib],
 }
 
 unit_tests += {
@@ -1779,6 +1811,7 @@ unit_tests += {
     'core/vfs/dir.c',
     'core/vfs/file.c',
     'core/vfs/memory.c',
+    'core/vfs/zip.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
     'game/lua/capi/config.c',
@@ -1815,6 +1848,7 @@ unit_tests += {
   ],
   'args': ['-D_DEFAULT_SOURCE'],
   'stubs': false,
+  'deps': [dep_zlib],
 }
 
 # The cookbook in docs/trx/lua/examples, run as the level scripts it shows,
@@ -1870,6 +1904,7 @@ unit_tests += {
     'core/vfs/dir.c',
     'core/vfs/file.c',
     'core/vfs/memory.c',
+    'core/vfs/zip.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
     'game/lua/capi/config.c',
@@ -1906,6 +1941,7 @@ unit_tests += {
   ],
   'args': ['-D_DEFAULT_SOURCE'],
   'stubs': false,
+  'deps': [dep_zlib],
 }
 
 unit_tests += {
@@ -1961,6 +1997,7 @@ unit_tests += {
     'core/vfs/dir.c',
     'core/vfs/file.c',
     'core/vfs/memory.c',
+    'core/vfs/zip.c',
     'game/lua/capi/assault.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
@@ -1999,6 +2036,7 @@ unit_tests += {
   ],
   'args': ['-D_DEFAULT_SOURCE'],
   'stubs': false,
+  'deps': [dep_zlib],
 }
 
 unit_tests += {
@@ -2054,6 +2092,7 @@ unit_tests += {
     'core/vfs/dir.c',
     'core/vfs/file.c',
     'core/vfs/memory.c',
+    'core/vfs/zip.c',
     'game/lua/capi/assault.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
@@ -2092,6 +2131,7 @@ unit_tests += {
   ],
   'args': ['-D_DEFAULT_SOURCE'],
   'stubs': false,
+  'deps': [dep_zlib],
 }
 
 unit_tests += {
@@ -2147,6 +2187,7 @@ unit_tests += {
     'core/vfs/dir.c',
     'core/vfs/file.c',
     'core/vfs/memory.c',
+    'core/vfs/zip.c',
     'game/lua/capi/assault.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
@@ -2185,6 +2226,7 @@ unit_tests += {
   ],
   'args': ['-D_DEFAULT_SOURCE'],
   'stubs': false,
+  'deps': [dep_zlib],
 }
 
 unit_tests += {
@@ -2581,6 +2623,7 @@ unit_tests += {
     'core/vfs/dir.c',
     'core/vfs/file.c',
     'core/vfs/memory.c',
+    'core/vfs/zip.c',
     'game/lua/capi/assault.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
@@ -2619,6 +2662,7 @@ unit_tests += {
   ],
   'args': ['-D_DEFAULT_SOURCE'],
   'stubs': false,
+  'deps': [dep_zlib],
 }
 
 unit_tests += {
@@ -2674,6 +2718,7 @@ unit_tests += {
     'core/vfs/dir.c',
     'core/vfs/file.c',
     'core/vfs/memory.c',
+    'core/vfs/zip.c',
     'game/lua/capi/assault.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
@@ -2712,6 +2757,7 @@ unit_tests += {
   ],
   'args': ['-D_DEFAULT_SOURCE'],
   'stubs': false,
+  'deps': [dep_zlib],
 }
 
 unit_tests += {
@@ -2804,14 +2850,37 @@ unit_tests += {
     'core/vfs/dir.c',
     'core/vfs/file.c',
     'core/vfs/memory.c',
+    'core/vfs/zip.c',
+    'game/mods.c',
     'game/paths.c',
   ],
-  'deps': [dep_pcre2],
+  'deps': [dep_pcre2, dep_zlib],
   'args': [
     '-DPCRE2_CODE_UNIT_WIDTH=8',
     '-D_DEFAULT_SOURCE',
     '-DTEST_SHIP_DIR="' + repo_root / 'data/trx/ship' + '"',
   ],
+}
+
+unit_tests += {
+  'name': 'trx/game/mods',
+  'src': ['harness/stubs_result.c'],
+  'engine': [
+    'core/file.c',
+    'core/filesystem.c',
+    'core/memory.c',
+    'core/result.c',
+    'core/strings/case_funcs.c',
+    'core/strings/common.c',
+    'core/vector.c',
+    'core/vfs.c',
+    'core/vfs/dir.c',
+    'core/vfs/file.c',
+    'core/vfs/zip.c',
+    'game/mods.c',
+  ],
+  'deps': [dep_pcre2, dep_zlib],
+  'args': ['-DPCRE2_CODE_UNIT_WIDTH=8', '-D_DEFAULT_SOURCE'],
 }
 
 unit_tests += {
@@ -2829,10 +2898,12 @@ unit_tests += {
     'core/vfs.c',
     'core/vfs/dir.c',
     'core/vfs/file.c',
+    'core/vfs/zip.c',
     'game/locale/chain.c',
+    'game/mods.c',
     'game/paths.c',
   ],
-  'deps': [dep_pcre2],
+  'deps': [dep_pcre2, dep_zlib],
   'args': ['-DPCRE2_CODE_UNIT_WIDTH=8', '-D_DEFAULT_SOURCE'],
 }
 
@@ -2852,12 +2923,14 @@ unit_tests += {
     'core/vfs.c',
     'core/vfs/dir.c',
     'core/vfs/file.c',
+    'core/vfs/zip.c',
     'game/locale/chain.c',
     'game/locale/common.c',
     'game/locale/path.c',
+    'game/mods.c',
     'game/paths.c',
   ],
-  'deps': [dep_pcre2],
+  'deps': [dep_pcre2, dep_zlib],
   'args': ['-DPCRE2_CODE_UNIT_WIDTH=8', '-D_DEFAULT_SOURCE'],
 }
 
@@ -2876,11 +2949,13 @@ unit_tests += {
     'core/vfs.c',
     'core/vfs/dir.c',
     'core/vfs/file.c',
+    'core/vfs/zip.c',
     'game/locale/chain.c',
     'game/locale/path.c',
+    'game/mods.c',
     'game/paths.c',
   ],
-  'deps': [dep_pcre2],
+  'deps': [dep_pcre2, dep_zlib],
   'args': ['-DPCRE2_CODE_UNIT_WIDTH=8', '-D_DEFAULT_SOURCE'],
 }
 
