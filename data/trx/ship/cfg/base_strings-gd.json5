@@ -2510,6 +2510,15 @@
         "clock_chimes": {
             "name": "Gleoc Bartoli",
         },
+        "clockwork_beetle": {
+            "name": "\\{review}Daolag obair-cloc",
+        },
+        "clockwork_beetle_combo_1": {
+            "name": "\\{review}Iuchair-lùbaidh",
+        },
+        "clockwork_beetle_combo_2": {
+            "name": "\\{review}Scarab meacanaigeach",
+        },
         "cobra": {
             "name": "Nathair",
         },

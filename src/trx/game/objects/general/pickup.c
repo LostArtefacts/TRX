@@ -1179,9 +1179,11 @@ void Pickup_Collect(const GAME_VECTOR pos, const PICKUP_MODE mode)
     M_CollectAllAtPos(pos.pos, pos.room_num, mode);
 }
 
-// O_FLARE_ITEM registers its own specialized setup.
+// O_FLARE_ITEM and the held items register their own specialized setups.
 #define X_PICKUP(item, option) REGISTER_OBJECT(item, Pickup_Setup)
 #define X_PICKUP_SUPPLY_VARIANT(item, option)
+#define X_PICKUP_HELD(item, option)
 #include <trx/game/objects/pickups.def>
+#undef X_PICKUP_HELD
 #undef X_PICKUP_SUPPLY_VARIANT
 #undef X_PICKUP
