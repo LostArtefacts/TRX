@@ -4,6 +4,7 @@
 - Added Harpy control (TRX2195)
 - Added Demigod 3 control (TRX2196)
 - Added the locust swarm (TRX2242)
+- Added the Cairo Dragon enemy (TRX2243)
 
 ## [1.13](https://github.com/LostArtefacts/TRX/compare/trx-1.12...trx-1.13) - 2026-12-24
 Showcase: https://youtu.be/z60YBXcOTO0

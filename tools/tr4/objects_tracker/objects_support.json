@@ -36,7 +36,7 @@
   "bridge_flat":              { "status": "fully implemented" },
   "bridge_tilt_1":            { "status": "fully implemented" },
   "burning_floor":            { "status": "fully implemented" },
-  "cairo_dragon":             { "status": "not implemented",       "todo": "port from MUTANT"                  },
+  "cairo_dragon":             { "status": "fully implemented" },
   "camera_target":            { "status": "fully implemented" },
   "catwalk_blade":            { "status": "fully implemented" },
   "ceiling_spikes":           { "status": "partially implemented", "todo": "check 100% parity"                 },

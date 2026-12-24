@@ -38,6 +38,7 @@
 55, big_scorpion
 57, jean_yves
 59, soldier_1
+63, cairo_dragon
 73, boar
 75, harpy
 81, demigod_3
@@ -468,7 +469,6 @@
 # 60: TROOPS_MIP
 # 61: KNIGHTS_TEMPLAR
 # 62: KNIGHTS_TEMPLAR_MIP
-# 63: MUTANT
 # 64: MUTANT_MIP
 # 65: HORSE
 # 66: HORSE_MIP

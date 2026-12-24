@@ -2474,6 +2474,9 @@
         "burning_torch_item": {
             "name": "\\{review}Leus a' losgadh",
         },
+        "cairo_dragon": {
+            "name": "\\{review}Dràgon Chàiro",
+        },
         "camera_target": {
             "name": "Targaid Camara",
         },

@@ -2474,6 +2474,9 @@
         "burning_torch_item": {
             "name": "\\{review}Płonąca pochodnia",
         },
+        "cairo_dragon": {
+            "name": "\\{review}Smok z Kairu",
+        },
         "camera_target": {
             "name": "Obiekt kamery",
         },

@@ -2489,6 +2489,9 @@
         "burning_torch_item": {
             "name": "Burning Torch|Torch",
         },
+        "cairo_dragon": {
+            "name": "Cairo Dragon",
+        },
         "camera_target": {
             "name": "Camera Target",
         },

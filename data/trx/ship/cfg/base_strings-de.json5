@@ -2474,6 +2474,9 @@
         "burning_torch_item": {
             "name": "\\{review}Brennende Fackel",
         },
+        "cairo_dragon": {
+            "name": "\\{review}Kairo-Drache",
+        },
         "camera_target": {
             "name": "Kamera-Ziel",
         },

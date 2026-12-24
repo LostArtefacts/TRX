@@ -2474,6 +2474,9 @@
         "burning_torch_item": {
             "name": "\\{review}Torche enflammée",
         },
+        "cairo_dragon": {
+            "name": "\\{review}Dragon du Caire",
+        },
         "camera_target": {
             "name": "\\{review}Cible de caméra",
         },

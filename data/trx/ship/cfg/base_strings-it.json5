@@ -2486,6 +2486,9 @@
         "burning_torch_item": {
             "name": "\\{review}Torcia Accesa",
         },
+        "cairo_dragon": {
+            "name": "\\{review}Drago del Cairo",
+        },
         "camera_target": {
             "name": "Obiettivo Telecamera",
         },
