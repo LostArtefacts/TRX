@@ -25,6 +25,7 @@
 #define M_TURN_SLOW           (DEG_1 * 2)
 #define M_DIVE_HEIGHT         (WALL_L * 2)
 #define M_REACH_HEIGHT        WALL_L
+#define M_DECOY_RANGE         SQUARE(WALL_L / 2)
 #define M_TAIL_RANGE          SQUARE(WALL_L / 3)
 #define M_CLAW_RANGE          SQUARE(WALL_L * 2)
 #define M_CAST_RANGE          SQUARE(WALL_L * 7 / 2)
@@ -248,6 +249,30 @@ static void M_Cast(ITEM *const item, const int16_t item_num)
     }
 }
 
+static void M_TargetDecoy(CREATURE *const harpy, const ITEM *const item)
+{
+    int32_t best_distance = INT32_MAX;
+    for (int32_t i = 0; i < LOT_SLOT_COUNT; i++) {
+        const CREATURE *const creature = LOT_GetBaddieSlot(i);
+        if (creature->item_num == NO_ITEM) {
+            continue;
+        }
+
+        ITEM *const candidate = Item_Get(creature->item_num);
+        if (candidate->object_id != O_LARA_DOUBLE) {
+            continue;
+        }
+
+        const int32_t dx = candidate->pos.x - item->pos.x;
+        const int32_t dz = candidate->pos.z - item->pos.z;
+        const int32_t distance = SQUARE(dx) + SQUARE(dz);
+        if (distance < best_distance) {
+            harpy->enemy = candidate;
+            best_distance = distance;
+        }
+    }
+}
+
 static void M_ControlDead(ITEM *const item)
 {
     item->hit_points = 0;
@@ -293,6 +318,7 @@ static int16_t M_ControlAlive(
         Creature_GetAITarget(harpy);
     }
     harpy->enemy = nullptr;
+    M_TargetDecoy(harpy, item);
 
     AI_INFO info;
     Creature_AIInfo(item, &info);
@@ -374,7 +400,9 @@ static int16_t M_ControlAlive(
     case M_STATE_CLAW:
         harpy->maximum_turn = M_TURN_SLOW;
         item->goal_anim_state = M_STATE_FLY;
-        if ((item->touch_bits & M_CLAW_TOUCH) != 0) {
+        if ((item->touch_bits & M_CLAW_TOUCH) != 0
+            || (enemy != lara_item && enemy_dy <= M_REACH_HEIGHT
+                && info.distance < M_DECOY_RANGE)) {
             Lara_TakeDamage(p->claw_damage, true);
             Creature_EffectEx(
                 item,
@@ -386,10 +414,13 @@ static int16_t M_ControlAlive(
 
     case M_STATE_TAIL:
         harpy->maximum_turn = M_TURN_SLOW;
-        if (harpy->flags == 0 && (item->touch_bits & M_TAIL_TOUCH) != 0) {
+        if (harpy->flags == 0
+            && ((item->touch_bits & M_TAIL_TOUCH) != 0
+                || (enemy != lara_item && enemy_dy <= M_REACH_HEIGHT
+                    && info.distance < M_DECOY_RANGE))) {
             Lara_TakeDamage(p->tail_damage, true);
             Creature_EffectEx(item, &m_Tail, 10, -1, Spawn_Blood);
-            if (p->is_venomous) {
+            if (p->is_venomous && enemy == lara_item) {
                 Lara_GetLaraInfo()->poison.target += M_POISON_AMOUNT;
             }
             harpy->flags = 1;
