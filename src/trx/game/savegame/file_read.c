@@ -602,13 +602,14 @@ static RESULT M_ReadItemAt(JSON_READ_IO *const io, const int16_t item_num)
     }
 
     const OBJECT *const obj = Object_Get(object_id);
-    item->object_id = object_id;
     if (!M_IsValidItemObject(object_id, item->object_id)) {
-        return JSON_ReadIO_Fail(
-            io, "level has %d (%s), save has %d (%s)", item->object_id,
-            Object_GetName(item->object_id), object_id,
-            Object_GetName(object_id));
+        LOG_WARNING(
+            "Not restoring an item: the level has %s there, the save has %s",
+            Object_GetName(item->object_id), Object_GetName(object_id));
+        SaveGame_NoteDropped("an item");
+        return OK;
     }
+    item->object_id = object_id;
 
     {
         // Introduced in TRX 1.9
