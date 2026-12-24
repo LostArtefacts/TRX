@@ -40,6 +40,8 @@
 #define M_HEAD_MESH           21
 #define M_WAYPOINT_UNSET      (-1)
 #define M_STEP_AHEAD          808
+#define M_TURN                (DEG_1 * 6) // = 1092
+#define M_TURN_FAST           (DEG_1 * 8) // = 1456
 
 // How a scene of his frames the camera. The flag word says whether the
 // position and the target are places of their own or offsets from where the
@@ -867,7 +869,7 @@ static void M_RaceControl(const int16_t item_num)
     case M_STATE_WALK:
         creature->lot.is_jumping = false;
         creature->lot.is_monkeying = false;
-        creature->maximum_turn = 1092;
+        creature->maximum_turn = M_TURN;
 
         if (ahead) {
             head = (int16_t)lara_angle;
@@ -907,7 +909,7 @@ static void M_RaceControl(const int16_t item_num)
 
         if (Item_TestFrameEqual(item, 0)) {
             creature->lot.is_jumping = false;
-            creature->maximum_turn = 1456;
+            creature->maximum_turn = M_TURN_FAST;
         }
 
         tilt = angle >> 1;
@@ -964,7 +966,7 @@ static void M_RaceControl(const int16_t item_num)
     case M_STATE_MONKEY_FORWARD:
         creature->lot.is_jumping = true;
         creature->lot.is_monkeying = true;
-        creature->maximum_turn = 1092;
+        creature->maximum_turn = M_TURN;
 
         if (item->box_num == creature->lot.target_box
             || !creature->monkey_ahead) {
@@ -1045,12 +1047,12 @@ static void M_RaceControl(const int16_t item_num)
 
         creature->maximum_turn = 0;
 
-        if (ABS(info.angle) < 1092) {
+        if (ABS(info.angle) < M_TURN) {
             item->rot.y += info.angle;
         } else if (info.angle < 0) {
-            item->rot.y -= 1092;
+            item->rot.y -= M_TURN;
         } else {
-            item->rot.y += 1092;
+            item->rot.y += M_TURN;
         }
 
         if (enemy != nullptr && Creature_GetAIObjectFlags(enemy) == 6
@@ -1527,7 +1529,7 @@ static void M_GuideControl(const int16_t item_num)
     case M_STATE_WALK:
         creature->lot.is_jumping = false;
         creature->lot.is_monkeying = false;
-        creature->maximum_turn = 1092;
+        creature->maximum_turn = M_TURN;
 
         if (m_LaraAI.ahead) {
             head = m_LaraAI.angle;
@@ -1574,7 +1576,7 @@ static void M_GuideControl(const int16_t item_num)
 
         if (Item_TestFrameEqual(item, 0)) {
             creature->lot.is_jumping = false;
-            creature->maximum_turn = 1456;
+            creature->maximum_turn = M_TURN_FAST;
         }
 
         tilt = angle >> 1;
@@ -1629,7 +1631,7 @@ static void M_GuideControl(const int16_t item_num)
     case M_STATE_MONKEY_FORWARD:
         creature->lot.is_jumping = true;
         creature->lot.is_monkeying = true;
-        creature->maximum_turn = 1092;
+        creature->maximum_turn = M_TURN;
 
         if (item->box_num == creature->lot.target_box
             || !creature->monkey_ahead) {
@@ -1706,7 +1708,7 @@ static void M_GuideControl(const int16_t item_num)
         }
 
         creature->maximum_turn = 0;
-        Creature_TurnTo(item, m_AI.angle, 1092);
+        Creature_TurnTo(item, m_AI.angle, M_TURN);
 
         if (creature->flags == 0 && enemy != nullptr
             && Item_TestFrameRange(item, 21, 44)) {
@@ -1761,7 +1763,7 @@ static void M_GuideControl(const int16_t item_num)
         }
 
         creature->maximum_turn = 0;
-        Creature_TurnTo(item, m_AI.angle, 1092);
+        Creature_TurnTo(item, m_AI.angle, M_TURN);
 
         if (enemy != nullptr && Creature_GetAIObjectFlags(enemy) == 6
             && Item_GetRelativeFrame(item) > 21) {
@@ -1791,7 +1793,7 @@ static void M_GuideControl(const int16_t item_num)
         }
 
         creature->maximum_turn = 0;
-        Creature_TurnTo(item, m_AI.angle, 1092);
+        Creature_TurnTo(item, m_AI.angle, M_TURN);
 
         if (Item_TestAnimEqual(item, M_ANIM_RAISE_ARM)) {
             if (Item_TestFrameEqual(item, 0)) {

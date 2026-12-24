@@ -21,7 +21,7 @@
 #define M_MIN_SPEED          32
 #define M_SLOW_DOWN          12
 #define M_TRAIL_POINTS       8
-#define M_TRAIL_TURN         1092
+#define M_TRAIL_TURN         (DEG_1 * 6) // = 1092
 #define M_TRAIL_HALF_WIDTH   4.0f
 #define M_TRAIL_FADE_START   (12 * WALL_L)
 #define M_TRAIL_FADE_END     (20 * WALL_L)

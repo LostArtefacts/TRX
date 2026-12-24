@@ -33,6 +33,9 @@
 #define M_UPDOWN_FRICTION  0xB60000
 #define M_MAX_UPDOWN       0x16C0000
 #define M_CAM_ELEVATION    (DEG_1 * -60) // = -10920
+#define M_PITCH_REST       (DEG_1 * 50) // = 9100
+#define M_PITCH_FORWARD    (DEG_1 * -15) // = -2730
+#define M_ROT_STEP         (DEG_1 * 5) // = 910
 // clang-format on
 typedef struct {
     int32_t vel;
@@ -431,10 +434,10 @@ static void M_UserInput(
         }
 
         if (p->flags.surface) {
-            if (item->rot.x > 9100) {
-                item->rot.x -= 182;
-            } else if (item->rot.x < 9100) {
-                item->rot.x += 182;
+            if (item->rot.x > M_PITCH_REST) {
+                item->rot.x -= DEG_1;
+            } else if (item->rot.x < M_PITCH_REST) {
+                item->rot.x += DEG_1;
             }
         } else if (g_Input.forward) {
             p->rot_x -= M_UPDOWN_ACCEL;
@@ -443,7 +446,8 @@ static void M_UserInput(
         }
 
         if (g_Input.jump) {
-            if (p->flags.surface && g_Input.forward && item->rot.x > -2730) {
+            if (p->flags.surface && g_Input.forward
+                && item->rot.x > M_PITCH_FORWARD) {
                 p->flags.dive = true;
             }
 
@@ -466,10 +470,10 @@ static void M_UserInput(
         }
 
         if (p->flags.surface) {
-            if (item->rot.x > 9100) {
-                item->rot.x -= 182;
-            } else if (item->rot.x < 9100) {
-                item->rot.x += 182;
+            if (item->rot.x > M_PITCH_REST) {
+                item->rot.x -= DEG_1;
+            } else if (item->rot.x < M_PITCH_REST) {
+                item->rot.x += DEG_1;
             }
         } else if (g_Input.forward) {
             p->rot_x -= M_UPDOWN_ACCEL;
@@ -488,7 +492,8 @@ static void M_UserInput(
             Sound_StopEffect(SFX_UPV_LOOP);
             Sound_Effect(SFX_UPV_STOP, &item->pos, SPM_ALWAYS);
         } else if (g_Input.jump) {
-            if (p->flags.surface && g_Input.forward && item->rot.x > -2730) {
+            if (p->flags.surface && g_Input.forward
+                && item->rot.x > M_PITCH_FORWARD) {
                 p->flags.dive = true;
             }
 
@@ -498,7 +503,7 @@ static void M_UserInput(
 
     case M_STATE_GET_ON:
         if (anim == M_ANIM_GET_ON_SURFACE_1) {
-            item->rot.x += 182;
+            item->rot.x += DEG_1;
             item->pos.y += 4;
 
             if (Item_TestFrameEqual(lara_item, 30)) {
@@ -549,8 +554,8 @@ static void M_UserInput(
     }
 
     if (p->flags.dive) {
-        if (item->rot.x > -2730) {
-            item->rot.x -= 910;
+        if (item->rot.x > M_PITCH_FORWARD) {
+            item->rot.x -= M_ROT_STEP;
         } else {
             p->flags.dive = false;
         }
@@ -739,11 +744,11 @@ static void M_BackgroundCollision(
         break;
 
     case COLL_LEFT:
-        item->rot.y += 910;
+        item->rot.y += M_ROT_STEP;
         break;
 
     case COLL_RIGHT:
-        item->rot.y -= 910;
+        item->rot.y -= M_ROT_STEP;
         break;
 
     case COLL_CLAMP:
@@ -848,7 +853,7 @@ static void M_Control(int16_t item_num)
                 Spawn_BubbleEx(&bubble_pos, room_num, 4, 8);
             }
         } else {
-            p->fan_rot += 364;
+            p->fan_rot += DEG_1 * 2;
         }
     }
 
