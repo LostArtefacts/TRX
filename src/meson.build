@@ -293,6 +293,7 @@ common_sources = [
   'trx/av/audio_reverb.c',
   'trx/av/audio_sample.c',
   'trx/av/audio_stream.c',
+  'trx/av/file_io.c',
   'trx/av/image.c',
   'trx/av/video.c',
   'trx/config/common.c',
