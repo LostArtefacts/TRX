@@ -279,6 +279,12 @@ static void M_PrepareTR4Items(LEVEL_CONTEXT *const ctx)
                     .type = TVT_BOOL,
                     .as_bool = true,
                 });
+            ObjectProperty_SetItemValueRaw(
+                item, "invisible",
+                (TRX_VALUE) {
+                    .type = TVT_BOOL,
+                    .as_bool = true,
+                });
         }
     }
 }
