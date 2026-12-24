@@ -920,6 +920,13 @@
         "pushable_object_4",
         "pushable_object_5",
     ],
+    "pushable_object": [
+        "pushable_object_1",
+        "pushable_object_2",
+        "pushable_object_3",
+        "pushable_object_4",
+        "pushable_object_5",
+    ],
     "puzzle": [
         "puzzle_item_1",
         "puzzle_item_2",
