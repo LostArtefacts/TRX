@@ -1600,6 +1600,7 @@ objects/kick_door_1/name = Doras breabaidh 1
 objects/kick_door_2/name = Doras breabaidh 2
 objects/kill_all_triggered/name = Cur às do gach rud
 objects/killer_statue/name = Ìomhaigh le Claidheamh
+objects/knight_templar/name = \{review}Ridire an Templar
 objects/lara/name = Lara
 objects/lara_alarm/name = Rabhadair-mhèirleach
 objects/lara_autos/name = Beòthalachd Piostalan Fèin-obrachail

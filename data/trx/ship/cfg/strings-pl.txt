@@ -1600,6 +1600,7 @@ objects/kick_door_1/name = \{review}Drzwi do kopnięcia 1
 objects/kick_door_2/name = \{review}Drzwi do kopnięcia 2
 objects/kill_all_triggered/name = Eliminacja wszystkich wyzwolonych obiektów
 objects/killer_statue/name = Posąg z mieczem
+objects/knight_templar/name = \{review}Templariusz
 objects/lara/name = Lara
 objects/lara_alarm/name = Alarm
 objects/lara_autos/name = Animacja pistoletów automatycznych

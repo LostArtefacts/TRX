@@ -1604,6 +1604,7 @@ objects/kick_door_1/name = Porta da Sfondare 1
 objects/kick_door_2/name = Porta da Sfondare 2
 objects/kill_all_triggered/name = Eliminazione Totale Attivata
 objects/killer_statue/name = Statua con Spada
+objects/knight_templar/name = \{review}Cavaliere templare
 objects/lara/name = Lara
 objects/lara_alarm/name = Campanello d'Allarme
 objects/lara_autos/name = Animazione Pistole Automatiche
