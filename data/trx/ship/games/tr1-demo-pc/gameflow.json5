@@ -7,59 +7,59 @@
     "name": "TR1 PC Demo",
 
     // path to the main menu background image
-    "main_menu_picture": "title.webp",
+    "main_menu_picture": "images/title.webp",
 
     // path to the savegame file
     "savegame_file_fmt": "save_demo_pc_%02d.dat",
 
     "injections": [
-        "bubbles.bin",
-        "gun_glow.bin",
-        "lara_animations.bin",
-        "lara_guns.bin",
-        "uzi_sfx.bin",
-        "explosion.bin",
-        "pickup_aid.bin",
-        "sprite_alignment.bin",
-        "pda_model.bin",
-        "controls_models.bin",
-        "font.bin",
-        "winston_model.bin",
-        "misc_sprites.bin",
-        "lara_outfits.bin",
-        "shimmy_sfx.bin",
-        "inv_background.bin",
-        "binoculars.bin",
+        "injections/bubbles.bin",
+        "injections/gun_glow.bin",
+        "injections/lara_animations.bin",
+        "injections/lara_guns.bin",
+        "injections/uzi_sfx.bin",
+        "injections/explosion.bin",
+        "injections/pickup_aid.bin",
+        "injections/sprite_alignment.bin",
+        "injections/pda_model.bin",
+        "injections/controls_models.bin",
+        "injections/font.bin",
+        "injections/winston_model.bin",
+        "injections/misc_sprites.bin",
+        "injections/lara_outfits.bin",
+        "injections/shimmy_sfx.bin",
+        "injections/inv_background.bin",
+        "injections/binoculars.bin",
     ],
 
     "enable_tr2_item_drops": false,
     "convert_dropped_guns": false,
 
     "title": {
-        "path": "title.phd",
+        "path": "levels/title.phd",
         "music_track": 0,
         "inherit_injections": false,
         "sequence": [
             {"type": "exit_to_title"},
         ],
         "injections": [
-            "pda_model.bin",
-            "controls_models.bin",
-            "font.bin",
-            "title_textures.bin",
-            "misc_sprites.bin",
-            "inv_background.bin",
+            "injections/pda_model.bin",
+            "injections/controls_models.bin",
+            "injections/font.bin",
+            "injections/title_textures.bin",
+            "injections/misc_sprites.bin",
+            "injections/inv_background.bin",
         ],
     },
 
     "levels": [
         // Level 2: City of Vilcabamba
         {
-            "path": "level2.phd",
+            "path": "levels/level2.phd",
             "music_track": 0,
             "lara_outfit": "tr1_classic",
             "sequence": [
-                {"type": "loading_screen", "path": "peru.webp"},
+                {"type": "loading_screen", "path": "images/peru.webp"},
                 {"type": "give_item", "object_id": "binoculars_item"},
                 {"type": "loop_game"},
                 {"type": "level_stats"},

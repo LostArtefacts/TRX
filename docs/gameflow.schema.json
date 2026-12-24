@@ -3,6 +3,7 @@
   "title": "TRX gameflow schema",
   "$defs": {
     "path": {
+      "description": "Path of a file below the game folder, with its folder: levels/gym.phd, images/title.webp, fmv/intro.avi, injections/font.bin. A bare name such as gym.phd is found in the usual folder for its kind. A list names alternatives, of which the first existing file is used.",
       "oneOf": [
         {
           "type": "string"

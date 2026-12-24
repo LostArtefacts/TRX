@@ -1,0 +1,259 @@
+INF | 2026-12-26 21:09:09.056 [game/shell/main.c:62:main] Starting TRX ?
+INF | 2026-12-26 21:09:09.056 [game/paths.c:518:M_DetectInstall] Install: portable, ship root data/trx/ship
+INF | 2026-12-26 21:09:09.056 [core/vfs.c:814:Vfs_LogMounts] Mount /games: data/trx/ship/games (priority 1000)
+INF | 2026-12-26 21:09:09.056 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: data/trx/ship/screenshots (priority 1000, writable)
+INF | 2026-12-26 21:09:09.056 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: data/trx/ship/saves (priority 1000, writable)
+INF | 2026-12-26 21:09:09.056 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: data/trx/ship/cache (priority 1000, writable)
+INF | 2026-12-26 21:09:09.056 [core/vfs.c:814:Vfs_LogMounts] Mount /: data/trx/ship/games/tr1 (priority 1)
+INF | 2026-12-26 21:09:09.056 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: data/trx/ship/lua (priority 0)
+INF | 2026-12-26 21:09:09.056 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: data/trx/ship/cfg (priority 0, writable)
+ERR | 2026-12-26 21:09:09.057 [game/game_flow/reader.c:213:M_FindFile] Failed to find file: images/title.webp
+WRN | 2026-12-26 21:09:09.057 [game/game_flow/reader.c:1364:GF_ValidateMod] Mod 'tr1' has invalid gameflow data
+INF | 2026-12-26 21:09:09.057 [game/paths.c:518:M_DetectInstall] Install: portable, ship root data/trx/ship
+INF | 2026-12-26 21:09:09.057 [core/vfs.c:814:Vfs_LogMounts] Mount /games: data/trx/ship/games (priority 1000)
+INF | 2026-12-26 21:09:09.057 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: data/trx/ship/screenshots (priority 1000, writable)
+INF | 2026-12-26 21:09:09.057 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: data/trx/ship/saves (priority 1000, writable)
+INF | 2026-12-26 21:09:09.057 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: data/trx/ship/cache (priority 1000, writable)
+INF | 2026-12-26 21:09:09.057 [core/vfs.c:814:Vfs_LogMounts] Mount /: data/trx/ship/games/tr1-ub (priority 2)
+INF | 2026-12-26 21:09:09.057 [core/vfs.c:814:Vfs_LogMounts] Mount /: data/trx/ship/games/tr1 (priority 1)
+INF | 2026-12-26 21:09:09.057 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: data/trx/ship/lua (priority 0)
+INF | 2026-12-26 21:09:09.057 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: data/trx/ship/cfg (priority 0, writable)
+ERR | 2026-12-26 21:09:09.058 [game/game_flow/reader.c:213:M_FindFile] Failed to find file: images/title_ub.webp
+WRN | 2026-12-26 21:09:09.058 [game/game_flow/reader.c:1364:GF_ValidateMod] Mod 'tr1-ub' has invalid gameflow data
+INF | 2026-12-26 21:09:09.058 [game/paths.c:518:M_DetectInstall] Install: portable, ship root data/trx/ship
+INF | 2026-12-26 21:09:09.058 [core/vfs.c:814:Vfs_LogMounts] Mount /games: data/trx/ship/games (priority 1000)
+INF | 2026-12-26 21:09:09.058 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: data/trx/ship/screenshots (priority 1000, writable)
+INF | 2026-12-26 21:09:09.058 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: data/trx/ship/saves (priority 1000, writable)
+INF | 2026-12-26 21:09:09.058 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: data/trx/ship/cache (priority 1000, writable)
+INF | 2026-12-26 21:09:09.058 [core/vfs.c:814:Vfs_LogMounts] Mount /: data/trx/ship/games/tr1-demo-pc (priority 2)
+INF | 2026-12-26 21:09:09.058 [core/vfs.c:814:Vfs_LogMounts] Mount /: data/trx/ship/games/tr1 (priority 1)
+INF | 2026-12-26 21:09:09.058 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: data/trx/ship/lua (priority 0)
+INF | 2026-12-26 21:09:09.058 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: data/trx/ship/cfg (priority 0, writable)
+ERR | 2026-12-26 21:09:09.058 [game/game_flow/reader.c:213:M_FindFile] Failed to find file: images/title.webp
+WRN | 2026-12-26 21:09:09.058 [game/game_flow/reader.c:1364:GF_ValidateMod] Mod 'tr1-demo-pc' has invalid gameflow data
+INF | 2026-12-26 21:09:09.059 [game/paths.c:518:M_DetectInstall] Install: portable, ship root data/trx/ship
+INF | 2026-12-26 21:09:09.059 [core/vfs.c:814:Vfs_LogMounts] Mount /games: data/trx/ship/games (priority 1000)
+INF | 2026-12-26 21:09:09.059 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: data/trx/ship/screenshots (priority 1000, writable)
+INF | 2026-12-26 21:09:09.059 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: data/trx/ship/saves (priority 1000, writable)
+INF | 2026-12-26 21:09:09.059 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: data/trx/ship/cache (priority 1000, writable)
+INF | 2026-12-26 21:09:09.059 [core/vfs.c:814:Vfs_LogMounts] Mount /: data/trx/ship/games/tr1-level (priority 2)
+INF | 2026-12-26 21:09:09.059 [core/vfs.c:814:Vfs_LogMounts] Mount /: data/trx/ship/games/tr1 (priority 1)
+INF | 2026-12-26 21:09:09.059 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: data/trx/ship/lua (priority 0)
+INF | 2026-12-26 21:09:09.059 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: data/trx/ship/cfg (priority 0, writable)
+WRN | 2026-12-26 21:09:09.059 [game/game_flow/reader.c:1364:GF_ValidateMod] Mod 'tr1-level' has invalid gameflow data
+INF | 2026-12-26 21:09:09.059 [game/paths.c:518:M_DetectInstall] Install: portable, ship root data/trx/ship
+INF | 2026-12-26 21:09:09.060 [core/vfs.c:814:Vfs_LogMounts] Mount /games: data/trx/ship/games (priority 1000)
+INF | 2026-12-26 21:09:09.060 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: data/trx/ship/screenshots (priority 1000, writable)
+INF | 2026-12-26 21:09:09.060 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: data/trx/ship/saves (priority 1000, writable)
+INF | 2026-12-26 21:09:09.060 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: data/trx/ship/cache (priority 1000, writable)
+INF | 2026-12-26 21:09:09.060 [core/vfs.c:814:Vfs_LogMounts] Mount /: data/trx/ship/games/tr2 (priority 1)
+INF | 2026-12-26 21:09:09.060 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: data/trx/ship/lua (priority 0)
+INF | 2026-12-26 21:09:09.060 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: data/trx/ship/cfg (priority 0, writable)
+ERR | 2026-12-26 21:09:09.060 [game/game_flow/reader.c:213:M_FindFile] Failed to find file: images/title_eu.webp
+WRN | 2026-12-26 21:09:09.060 [core/json/util/read_io.c:703:JSON_ReadIO_Fail] Error parsing 'games/tr2/gameflow.json5' (line 35, col 17): sfx_path - no file named by 'sfx_path' is installed, starting with 'main.sfx'
+WRN | 2026-12-26 21:09:09.060 [game/game_flow/reader.c:1364:GF_ValidateMod] Mod 'tr2' has invalid gameflow data
+INF | 2026-12-26 21:09:09.060 [game/paths.c:518:M_DetectInstall] Install: portable, ship root data/trx/ship
+INF | 2026-12-26 21:09:09.061 [core/vfs.c:814:Vfs_LogMounts] Mount /games: data/trx/ship/games (priority 1000)
+INF | 2026-12-26 21:09:09.061 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: data/trx/ship/screenshots (priority 1000, writable)
+INF | 2026-12-26 21:09:09.061 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: data/trx/ship/saves (priority 1000, writable)
+INF | 2026-12-26 21:09:09.061 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: data/trx/ship/cache (priority 1000, writable)
+INF | 2026-12-26 21:09:09.061 [core/vfs.c:814:Vfs_LogMounts] Mount /: data/trx/ship/games/tr2-gm (priority 2)
+INF | 2026-12-26 21:09:09.061 [core/vfs.c:814:Vfs_LogMounts] Mount /: data/trx/ship/games/tr2 (priority 1)
+INF | 2026-12-26 21:09:09.061 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: data/trx/ship/lua (priority 0)
+INF | 2026-12-26 21:09:09.061 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: data/trx/ship/cfg (priority 0, writable)
+ERR | 2026-12-26 21:09:09.061 [game/game_flow/reader.c:213:M_FindFile] Failed to find file: images/title_eu_gm.webp
+WRN | 2026-12-26 21:09:09.061 [core/json/util/read_io.c:703:JSON_ReadIO_Fail] Error parsing 'games/tr2-gm/gameflow.json5' (line 35, col 17): sfx_path - no file named by 'sfx_path' is installed, starting with 'main_gm.sfx'
+WRN | 2026-12-26 21:09:09.061 [game/game_flow/reader.c:1364:GF_ValidateMod] Mod 'tr2-gm' has invalid gameflow data
+INF | 2026-12-26 21:09:09.061 [game/paths.c:518:M_DetectInstall] Install: portable, ship root data/trx/ship
+INF | 2026-12-26 21:09:09.062 [core/vfs.c:814:Vfs_LogMounts] Mount /games: data/trx/ship/games (priority 1000)
+INF | 2026-12-26 21:09:09.062 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: data/trx/ship/screenshots (priority 1000, writable)
+INF | 2026-12-26 21:09:09.062 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: data/trx/ship/saves (priority 1000, writable)
+INF | 2026-12-26 21:09:09.062 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: data/trx/ship/cache (priority 1000, writable)
+INF | 2026-12-26 21:09:09.062 [core/vfs.c:814:Vfs_LogMounts] Mount /: data/trx/ship/games/tr2-level (priority 2)
+INF | 2026-12-26 21:09:09.062 [core/vfs.c:814:Vfs_LogMounts] Mount /: data/trx/ship/games/tr2 (priority 1)
+INF | 2026-12-26 21:09:09.062 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: data/trx/ship/lua (priority 0)
+INF | 2026-12-26 21:09:09.062 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: data/trx/ship/cfg (priority 0, writable)
+WRN | 2026-12-26 21:09:09.062 [core/json/util/read_io.c:703:JSON_ReadIO_Fail] Error parsing 'games/tr2-level/gameflow.json5' (line 13, col 17): sfx_path - no file named by 'sfx_path' is installed, starting with 'main.sfx'
+WRN | 2026-12-26 21:09:09.062 [game/game_flow/reader.c:1364:GF_ValidateMod] Mod 'tr2-level' has invalid gameflow data
+INF | 2026-12-26 21:09:09.062 [game/paths.c:518:M_DetectInstall] Install: portable, ship root data/trx/ship
+INF | 2026-12-26 21:09:09.062 [core/vfs.c:814:Vfs_LogMounts] Mount /games: data/trx/ship/games (priority 1000)
+INF | 2026-12-26 21:09:09.062 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: data/trx/ship/screenshots (priority 1000, writable)
+INF | 2026-12-26 21:09:09.062 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: data/trx/ship/saves (priority 1000, writable)
+INF | 2026-12-26 21:09:09.062 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: data/trx/ship/cache (priority 1000, writable)
+INF | 2026-12-26 21:09:09.062 [core/vfs.c:814:Vfs_LogMounts] Mount /: data/trx/ship/games/tr3 (priority 1)
+INF | 2026-12-26 21:09:09.062 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: data/trx/ship/lua (priority 0)
+INF | 2026-12-26 21:09:09.062 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: data/trx/ship/cfg (priority 0, writable)
+ERR | 2026-12-26 21:09:09.063 [game/game_flow/reader.c:213:M_FindFile] Failed to find file: images/title_eu.webp
+WRN | 2026-12-26 21:09:09.063 [core/json/util/read_io.c:703:JSON_ReadIO_Fail] Error parsing 'games/tr3/gameflow.json5' (line 34, col 17): sfx_path - no file named by 'sfx_path' is installed, starting with 'main.sfx'
+WRN | 2026-12-26 21:09:09.063 [game/game_flow/reader.c:1364:GF_ValidateMod] Mod 'tr3' has invalid gameflow data
+INF | 2026-12-26 21:09:09.063 [game/paths.c:518:M_DetectInstall] Install: portable, ship root data/trx/ship
+INF | 2026-12-26 21:09:09.064 [core/vfs.c:814:Vfs_LogMounts] Mount /games: data/trx/ship/games (priority 1000)
+INF | 2026-12-26 21:09:09.064 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: data/trx/ship/screenshots (priority 1000, writable)
+INF | 2026-12-26 21:09:09.064 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: data/trx/ship/saves (priority 1000, writable)
+INF | 2026-12-26 21:09:09.064 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: data/trx/ship/cache (priority 1000, writable)
+INF | 2026-12-26 21:09:09.064 [core/vfs.c:814:Vfs_LogMounts] Mount /: data/trx/ship/games/tr3-la (priority 2)
+INF | 2026-12-26 21:09:09.064 [core/vfs.c:814:Vfs_LogMounts] Mount /: data/trx/ship/games/tr3 (priority 1)
+INF | 2026-12-26 21:09:09.064 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: data/trx/ship/lua (priority 0)
+INF | 2026-12-26 21:09:09.064 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: data/trx/ship/cfg (priority 0, writable)
+ERR | 2026-12-26 21:09:09.064 [game/game_flow/reader.c:213:M_FindFile] Failed to find file: images/title_eu_la.webp
+WRN | 2026-12-26 21:09:09.064 [core/json/util/read_io.c:703:JSON_ReadIO_Fail] Error parsing 'games/tr3-la/gameflow.json5' (line 35, col 17): sfx_path - no file named by 'sfx_path' is installed, starting with 'main_la.sfx'
+WRN | 2026-12-26 21:09:09.064 [game/game_flow/reader.c:1364:GF_ValidateMod] Mod 'tr3-la' has invalid gameflow data
+INF | 2026-12-26 21:09:09.064 [game/paths.c:518:M_DetectInstall] Install: portable, ship root data/trx/ship
+INF | 2026-12-26 21:09:09.064 [core/vfs.c:814:Vfs_LogMounts] Mount /games: data/trx/ship/games (priority 1000)
+INF | 2026-12-26 21:09:09.064 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: data/trx/ship/screenshots (priority 1000, writable)
+INF | 2026-12-26 21:09:09.064 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: data/trx/ship/saves (priority 1000, writable)
+INF | 2026-12-26 21:09:09.064 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: data/trx/ship/cache (priority 1000, writable)
+INF | 2026-12-26 21:09:09.064 [core/vfs.c:814:Vfs_LogMounts] Mount /: data/trx/ship/games/tr3-level (priority 2)
+INF | 2026-12-26 21:09:09.064 [core/vfs.c:814:Vfs_LogMounts] Mount /: data/trx/ship/games/tr3 (priority 1)
+INF | 2026-12-26 21:09:09.064 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: data/trx/ship/lua (priority 0)
+INF | 2026-12-26 21:09:09.064 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: data/trx/ship/cfg (priority 0, writable)
+WRN | 2026-12-26 21:09:09.064 [core/json/util/read_io.c:703:JSON_ReadIO_Fail] Error parsing 'games/tr3-level/gameflow.json5' (line 13, col 17): sfx_path - no file named by 'sfx_path' is installed, starting with 'main.sfx'
+WRN | 2026-12-26 21:09:09.065 [game/game_flow/reader.c:1364:GF_ValidateMod] Mod 'tr3-level' has invalid gameflow data
+INF | 2026-12-26 21:09:09.065 [game/paths.c:518:M_DetectInstall] Install: portable, ship root data/trx/ship
+INF | 2026-12-26 21:09:09.065 [core/vfs.c:814:Vfs_LogMounts] Mount /games: data/trx/ship/games (priority 1000)
+INF | 2026-12-26 21:09:09.065 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: data/trx/ship/screenshots (priority 1000, writable)
+INF | 2026-12-26 21:09:09.065 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: data/trx/ship/saves (priority 1000, writable)
+INF | 2026-12-26 21:09:09.065 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: data/trx/ship/cache (priority 1000, writable)
+INF | 2026-12-26 21:09:09.065 [core/vfs.c:814:Vfs_LogMounts] Mount /: data/trx/ship/games/tr4 (priority 1)
+INF | 2026-12-26 21:09:09.065 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: data/trx/ship/lua (priority 0)
+INF | 2026-12-26 21:09:09.065 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: data/trx/ship/cfg (priority 0, writable)
+WRN | 2026-12-26 21:09:09.066 [game/game_flow/reader.c:1364:GF_ValidateMod] Mod 'tr4' has invalid gameflow data
+INF | 2026-12-26 21:09:09.066 [game/paths.c:518:M_DetectInstall] Install: portable, ship root data/trx/ship
+INF | 2026-12-26 21:09:09.066 [core/vfs.c:814:Vfs_LogMounts] Mount /games: data/trx/ship/games (priority 1000)
+INF | 2026-12-26 21:09:09.066 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: data/trx/ship/screenshots (priority 1000, writable)
+INF | 2026-12-26 21:09:09.066 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: data/trx/ship/saves (priority 1000, writable)
+INF | 2026-12-26 21:09:09.066 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: data/trx/ship/cache (priority 1000, writable)
+INF | 2026-12-26 21:09:09.066 [core/vfs.c:814:Vfs_LogMounts] Mount /: data/trx/ship/games/tr4-level (priority 2)
+INF | 2026-12-26 21:09:09.066 [core/vfs.c:814:Vfs_LogMounts] Mount /: data/trx/ship/games/tr4 (priority 1)
+INF | 2026-12-26 21:09:09.066 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: data/trx/ship/lua (priority 0)
+INF | 2026-12-26 21:09:09.066 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: data/trx/ship/cfg (priority 0, writable)
+WRN | 2026-12-26 21:09:09.066 [game/game_flow/reader.c:1364:GF_ValidateMod] Mod 'tr4-level' has invalid gameflow data
+INF | 2026-12-26 21:09:09.066 [game/paths.c:518:M_DetectInstall] Install: portable, ship root data/trx/ship
+INF | 2026-12-26 21:09:09.067 [core/vfs.c:814:Vfs_LogMounts] Mount /games: data/trx/ship/games (priority 1000)
+INF | 2026-12-26 21:09:09.067 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: data/trx/ship/screenshots (priority 1000, writable)
+INF | 2026-12-26 21:09:09.067 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: data/trx/ship/saves (priority 1000, writable)
+INF | 2026-12-26 21:09:09.067 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: data/trx/ship/cache (priority 1000, writable)
+INF | 2026-12-26 21:09:09.067 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: data/trx/ship/lua (priority 0)
+INF | 2026-12-26 21:09:09.067 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: data/trx/ship/cfg (priority 0, writable)
+INF | 2026-12-26 21:09:09.067 [game/shell/flow.c:127:M_SetupSDL] SDL version: 2.33.0
+DBG | 2026-12-26 21:09:09.077 [game/random.c:22:Random_SeedControl] 74925
+DBG | 2026-12-26 21:09:09.077 [game/random.c:34:Random_SeedDraw] 73413
+DBG | 2026-12-26 21:09:09.087 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module api.lua
+DBG | 2026-12-26 21:09:09.090 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module argparse.lua
+DBG | 2026-12-26 21:09:09.090 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module assault.lua
+DBG | 2026-12-26 21:09:09.090 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module camera.lua
+DBG | 2026-12-26 21:09:09.090 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module catalog.lua
+DBG | 2026-12-26 21:09:09.093 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module config.lua
+DBG | 2026-12-26 21:09:09.093 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module console.lua
+DBG | 2026-12-26 21:09:09.093 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module creatures.lua
+DBG | 2026-12-26 21:09:09.093 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module cutscenes.lua
+DBG | 2026-12-26 21:09:09.093 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module events.lua
+DBG | 2026-12-26 21:09:09.093 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module files.lua
+DBG | 2026-12-26 21:09:09.093 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module fx.lua
+DBG | 2026-12-26 21:09:09.094 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module game.lua
+DBG | 2026-12-26 21:09:09.094 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module inject.lua
+DBG | 2026-12-26 21:09:09.094 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module input.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module internal/check.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module internal/helpers.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module internal/paint.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module internal/themes.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module inventory.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module items.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module json.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module lara.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module locale.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module log.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module lua.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module math.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module mod.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module music.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module objects.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module overlay.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module path.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module query.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module random.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module rooms.lua
+DBG | 2026-12-26 21:09:09.095 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module rules.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module savegame.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module scene.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module signal.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module sound.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module stats.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module store.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module strings.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/layers.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/primitive.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/regions.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/screens.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/tween.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/bar.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/base.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/carousel.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/custom.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/digits.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/image.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/input_hint.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/label.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/layout.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/list.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/model.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/sleek_bar.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module waypoints.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module weapons.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module weather.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module zones.lua
+DBG | 2026-12-26 21:09:09.096 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module internal/signatures.lua
+DBG | 2026-12-26 21:09:09.098 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script ui/console.lua
+DBG | 2026-12-26 21:09:09.098 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/clear.lua
+DBG | 2026-12-26 21:09:09.098 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/burn.lua
+DBG | 2026-12-26 21:09:09.098 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/copy.lua
+DBG | 2026-12-26 21:09:09.098 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/debug.lua
+DBG | 2026-12-26 21:09:09.098 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/die.lua
+DBG | 2026-12-26 21:09:09.099 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/disco.lua
+DBG | 2026-12-26 21:09:09.099 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/dry.lua
+DBG | 2026-12-26 21:09:09.099 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/easy_config.lua
+DBG | 2026-12-26 21:09:09.099 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/electric.lua
+DBG | 2026-12-26 21:09:09.099 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/end_level.lua
+DBG | 2026-12-26 21:09:09.099 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/exit_game.lua
+DBG | 2026-12-26 21:09:09.099 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/exit_to_title.lua
+DBG | 2026-12-26 21:09:09.099 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/flipmap.lua
+DBG | 2026-12-26 21:09:09.099 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/flood.lua
+DBG | 2026-12-26 21:09:09.099 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/fly.lua
+DBG | 2026-12-26 21:09:09.099 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/give.lua
+DBG | 2026-12-26 21:09:09.099 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/golden.lua
+DBG | 2026-12-26 21:09:09.099 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/heal.lua
+DBG | 2026-12-26 21:09:09.099 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/help.lua
+DBG | 2026-12-26 21:09:09.099 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/immune.lua
+DBG | 2026-12-26 21:09:09.099 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/inf_sprint.lua
+DBG | 2026-12-26 21:09:09.099 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/kill.lua
+DBG | 2026-12-26 21:09:09.100 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/load_game.lua
+DBG | 2026-12-26 21:09:09.100 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/lua.lua
+DBG | 2026-12-26 21:09:09.100 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/mod.lua
+DBG | 2026-12-26 21:09:09.101 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/play_cutscene.lua
+DBG | 2026-12-26 21:09:09.101 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/play_demo.lua
+DBG | 2026-12-26 21:09:09.101 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/play_fmv.lua
+DBG | 2026-12-26 21:09:09.101 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/music.lua
+DBG | 2026-12-26 21:09:09.101 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/outfit.lua
+DBG | 2026-12-26 21:09:09.101 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/play_gym.lua
+DBG | 2026-12-26 21:09:09.101 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/play_level.lua
+DBG | 2026-12-26 21:09:09.101 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/restart_level.lua
+DBG | 2026-12-26 21:09:09.101 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/pos.lua
+DBG | 2026-12-26 21:09:09.101 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/rule.lua
+DBG | 2026-12-26 21:09:09.101 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/save_game.lua
+DBG | 2026-12-26 21:09:09.101 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/screenshot.lua
+DBG | 2026-12-26 21:09:09.101 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/secret.lua
+DBG | 2026-12-26 21:09:09.101 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/set.lua
+DBG | 2026-12-26 21:09:09.101 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/poison.lua
+DBG | 2026-12-26 21:09:09.101 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/set_health.lua
+DBG | 2026-12-26 21:09:09.101 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/sfx.lua
+DBG | 2026-12-26 21:09:09.101 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/spawn.lua
+DBG | 2026-12-26 21:09:09.102 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/speed.lua
+DBG | 2026-12-26 21:09:09.102 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/strings.lua
+DBG | 2026-12-26 21:09:09.102 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/teleport.lua
+DBG | 2026-12-26 21:09:09.102 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/test_text.lua
+DBG | 2026-12-26 21:09:09.102 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/trigger.lua
+DBG | 2026-12-26 21:09:09.102 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/version.lua
+DBG | 2026-12-26 21:09:09.102 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/winston.lua
+DBG | 2026-12-26 21:09:09.102 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/weather.lua

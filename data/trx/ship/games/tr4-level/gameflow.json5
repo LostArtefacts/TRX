@@ -11,16 +11,16 @@
     "convert_dropped_guns": true,
 
     "injections": [
-        "font.bin",
-        "lara_outfits.bin",
-        "lara_animations.bin",
-        "sparks_gfx.bin",
-        "shadow_sprite.bin",
+        "injections/font.bin",
+        "injections/lara_outfits.bin",
+        "injections/lara_animations.bin",
+        "injections/sparks_gfx.bin",
+        "injections/shadow_sprite.bin",
     ],
 
     "levels": [
         {
-            "path": "direct.tr4",
+            "path": "levels/direct.tr4",
             "music_track": -1,
             "lara_outfit": "tr4_classic",
             "sequence": [
