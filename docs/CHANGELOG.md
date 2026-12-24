@@ -4,6 +4,7 @@
 - Changed config presets of a mod to add to the presets of the game, instead of replacing them
 - Changed the game flow to also accept the path of a file in the game folder, such as `levels/gym.phd`, and removed the path tokens
 - Changed the game folders to hold their files at the same paths as the engine, so that a game replaces any file of the `cfg` folder, such as a shader or a JSON5 table; the log names each file that is replaced
+- Changed the strings of a mod to add to the strings of every game it builds on, instead of only the first one
 - Changed the install to keep the files of the player in the XDG folders on Linux when the TRX folder cannot be written to; a file there replaces the one in the TRX folder
 - Changed the game to read levels, pictures, music, films and Lua scripts from any place that holds the game files, not only from folders on the disk
 - Removed support for game files in the `data`, `fmv`, `audio`, `music` and `cuts` folders at the top of the TRX folder. Each game reads its files from its own folder in `games/`
