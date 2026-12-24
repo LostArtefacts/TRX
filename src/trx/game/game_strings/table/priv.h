@@ -33,6 +33,7 @@ typedef struct {
 
 void GS_Table_Free(GS_TABLE *gs_table);
 
-RESULT GS_File_CreateFromPath(
-    const char *path, bool load_levels, GS_FILE **out_gs_file);
+RESULT GS_File_CreateFromData(
+    const char *name, const char *data, size_t size, bool load_levels,
+    GS_FILE **out_gs_file);
 void GS_File_Free(GS_FILE *gs_file);

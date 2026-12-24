@@ -404,6 +404,28 @@ unit_tests += {
 }
 
 unit_tests += {
+  'name': 'trx/game/game_strings/layers',
+  'src': ['harness/stubs_paths.c', 'harness/stubs_result.c'],
+  'engine': [
+    'core/file.c',
+    'core/filesystem.c',
+    'core/hash.c',
+    'core/memory.c',
+    'core/result.c',
+    'core/strings/case_funcs.c',
+    'core/strings/common.c',
+    'core/vector.c',
+    'core/vfs.c',
+    'core/vfs/dir.c',
+    'core/vfs/file.c',
+    'game/game_strings/layers.c',
+    'game/paths.c',
+  ],
+  'deps': [dep_pcre2],
+  'args': ['-DPCRE2_CODE_UNIT_WIDTH=8', '-D_DEFAULT_SOURCE'],
+}
+
+unit_tests += {
   'name': 'trx/game/game_strings/lang_match',
   'engine': [
     'core/memory.c',

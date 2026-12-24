@@ -104,10 +104,12 @@ void GameStringTable_Shutdown(void)
     }
 }
 
-RESULT GameStringTable_Load(const char *const path, const bool load_levels)
+RESULT GameStringTable_Load(
+    const char *const name, const char *const data, const size_t size,
+    const bool load_levels)
 {
     GS_FILE *gs_file = nullptr;
-    MUST(GS_File_CreateFromPath(path, load_levels, &gs_file));
+    MUST(GS_File_CreateFromData(name, data, size, load_levels, &gs_file));
     ASSERT(m_GST_Layers != nullptr);
     Vector_Add(m_GST_Layers, &gs_file);
     return OK;

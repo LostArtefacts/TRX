@@ -57,6 +57,12 @@ order: 3
    Music files stay in `music/` or `audio/`. TRX no longer reads
    `cdaudio.dat` or the shaders from the top of the TRX folder.
 
+4. **Strings come from every game of the chain**
+   TRX reads `strings.json5` and its language variants from each game in
+   the chain of a mod, the lowest game first, and `cfg/base_strings.json5`
+   below them. Before this, a mod read only the game it builds on. A mod
+   that copied the strings of the game below it can keep only its own keys.
+
 ### Version 1.12 to 1.13
 
 1. **`trx.weapons.all` lists the TR4 torch**
