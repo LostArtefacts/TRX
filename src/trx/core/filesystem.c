@@ -291,6 +291,40 @@ RESULT FS_Delete(const char *const path)
     return OK;
 }
 
+RESULT FS_Move(const char *const from, const char *const to)
+{
+    FAIL_IF(from == nullptr || to == nullptr, "no file was named");
+#if defined(_WIN32)
+    wchar_t *const wide_from = M_UTF8ToWide(from);
+    wchar_t *const wide_to = M_UTF8ToWide(to);
+    const bool moved = _wrename(wide_from, wide_to) == 0;
+    Memory_Free(wide_from);
+    Memory_Free(wide_to);
+#else
+    const bool moved = rename(from, to) == 0;
+#endif
+    FAIL_IF(
+        !moved, "%s: the file could not be moved to %s: %s", from, to,
+        strerror(errno));
+    return OK;
+}
+
+RESULT FS_DeleteDirectory(const char *const path)
+{
+    FAIL_IF(path == nullptr, "no directory was named");
+#if defined(_WIN32)
+    wchar_t *const wide_path = M_UTF8ToWide(path);
+    const bool removed = _wrmdir(wide_path) == 0;
+    Memory_Free(wide_path);
+#else
+    const bool removed = rmdir(path) == 0;
+#endif
+    FAIL_IF(
+        !removed, "%s: the directory could not be deleted: %s", path,
+        strerror(errno));
+    return OK;
+}
+
 RESULT FS_EnsureParentDirectories(const char *path)
 {
     ASSERT(path != nullptr);

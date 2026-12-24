@@ -279,6 +279,69 @@ RESULT File_OpenPathInMemory(const char *const path, TRX_FILE **const out_file)
     return OK;
 }
 
+RESULT File_IntoMemory(TRX_FILE *const file, TRX_FILE **const out_file)
+{
+    *out_file = nullptr;
+    const size_t size = File_Size(file);
+    char *const data = Memory_Alloc(size + 1);
+    const bool read = File_TrySeek(file, 0, FILE_SEEK_SET)
+        && File_TryReadData(file, data, size);
+    if (!read) {
+        const RESULT result = FAIL(
+            "%s: the file could not be read in full",
+            file->path != nullptr ? file->path : "the file");
+        Memory_Free(data);
+        File_Close(file);
+        return result;
+    }
+
+    TRX_FILE *const copy = File_OpenBuffer(data, size);
+    copy->path = file->path != nullptr ? Memory_DupStr(file->path) : nullptr;
+    Memory_Free(data);
+    File_Close(file);
+    *out_file = copy;
+    return OK;
+}
+
+RESULT File_OpenPathRange(
+    const char *const path, const size_t offset, const size_t size,
+    const char *const name, TRX_FILE **const out_file)
+{
+    *out_file = nullptr;
+    TRX_FILE *file = nullptr;
+    MUST(File_OpenPath(path, FILE_OPEN_READ, &file));
+    if (offset > file->size || size > file->size - offset) {
+        const RESULT result = FAIL(
+            "%s: %zu bytes from offset %zu reach past the end of the file",
+            path, size, offset);
+        File_Close(file);
+        return result;
+    }
+    file->base = offset;
+    file->size = size;
+    Memory_FreePointer(&file->path);
+    file->path = Memory_DupStr(name);
+    *out_file = file;
+    return OK;
+}
+
+TRX_FILE *File_OpenOwnedBuffer(
+    char *const data, const size_t size, const char *const name)
+{
+    M_BUFFER_STATE *const buffer = Memory_Alloc(sizeof(M_BUFFER_STATE));
+    buffer->data = data;
+    buffer->size = size;
+    buffer->owns_data = true;
+
+    TRX_FILE *const file = Memory_Alloc(sizeof(TRX_FILE));
+    file->strategy = &m_BufferStrategy;
+    file->state = buffer;
+    file->path = Memory_DupStr(name);
+    file->size = size;
+    file->contiguous = true;
+    return file;
+}
+
 TRX_FILE *File_OpenBuffer(const char *const data, const size_t size)
 {
     M_BUFFER_STATE *const buffer = Memory_Alloc(sizeof(M_BUFFER_STATE));
