@@ -3393,6 +3393,9 @@
         "pistols_item": {
             "name": "Pistolen",
         },
+        "planet_effect": {
+            "name": "\\{review}Planeteneffekt",
+        },
         "player_1": {
             "name": "Zwischensequenz-Schauspieler 1",
         },

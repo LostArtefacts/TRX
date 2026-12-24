@@ -3420,6 +3420,9 @@
         "pistols_item": {
             "name": "Pistole",
         },
+        "planet_effect": {
+            "name": "\\{review}Effetto pianeta",
+        },
         "player_1": {
             "name": "Attore Intermezzo 1",
         },

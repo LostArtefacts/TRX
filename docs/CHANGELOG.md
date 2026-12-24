@@ -1,5 +1,8 @@
 ## [Unreleased](https://github.com/LostArtefacts/TRX/compare/trx-1.13...develop) - ××××-××-××
 
+**TR4**
+- Added Planet Effect control (TRX2202)
+
 ## [1.13](https://github.com/LostArtefacts/TRX/compare/trx-1.12...trx-1.13) - 2026-12-24
 Showcase: https://youtu.be/z60YBXcOTO0
 **Lara's movement**

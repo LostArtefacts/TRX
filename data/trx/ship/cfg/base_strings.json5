@@ -3496,6 +3496,9 @@
             "name": "Pistols",
         },
         "pistols_option": "$objects/pistols_item",
+        "planet_effect": {
+            "name": "Planet Effect",
+        },
         "player_1": {
             "name": "Cutscene Actor 1",
         },
