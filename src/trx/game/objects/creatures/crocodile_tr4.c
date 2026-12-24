@@ -178,8 +178,7 @@ static int16_t M_Think(
 
     AI_INFO info = {};
     Creature_AIInfo(item, &info);
-    Creature_UpdateMood(item, &info, true);
-    Creature_ApplyMood(item, &info, true);
+    Creature_Mood(item, &info, true);
     *angle = Creature_Turn(item, croc->maximum_turn);
 
     if (item->hit_status || info.distance < M_ALERT_RANGE
