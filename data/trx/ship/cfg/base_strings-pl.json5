@@ -2600,6 +2600,9 @@
         "dart_emitter": {
             "name": "Wyzwalacz strzał",
         },
+        "dead_soldier": {
+            "name": "\\{review}Martwy żołnierz|Ranny żołnierz",
+        },
         "demigod_3": {
             "name": "\\{review}Półbóg 3",
         },

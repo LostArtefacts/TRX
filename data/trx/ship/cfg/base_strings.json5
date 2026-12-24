@@ -2622,6 +2622,9 @@
         "dart_emitter": {
             "name": "Dart Emitter",
         },
+        "dead_soldier": {
+            "name": "Dead Soldier|Wounded Soldier",
+        },
         "demigod_3": {
             "name": "Demigod 3",
         },
