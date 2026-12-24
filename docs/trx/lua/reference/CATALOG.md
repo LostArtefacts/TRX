@@ -48,7 +48,7 @@ convert between the two.
     - `trx.catalog.Context.FAMILIES`  
         The families an object can belong to.
 
-- <a id="catalog.objects" name="catalog.objects"></a>[lua]`trx.catalog.objects` - 915 names
+- <a id="catalog.objects" name="catalog.objects"></a>[lua]`trx.catalog.objects` - 916 names
 
     Every object TRX has a name for.
 
@@ -93,7 +93,7 @@ convert between the two.
     `CROSSBOW_ITEM`, `CROSSBOW_OPTION`, `CROW`, `CROWBAR_ANIM`, `CROWBAR_ITEM`,
     `CROWBAR_OPTION`, `CULT_1`, `CULT_1A`, `CULT_1B`, `CULT_2`, `CULT_3`,
     `CUT_SHOTGUN`, `DAMOCLES_SWORD`, `DART`, `DART_EFFECT`, `DART_EMITTER`,
-    `DEMIGOD_3`, `DEMIGOD_MISSILE`, `DESERT_EAGLE_AMMO_ITEM`,
+    `DEMIGOD_1`, `DEMIGOD_3`, `DEMIGOD_MISSILE`, `DESERT_EAGLE_AMMO_ITEM`,
     `DESERT_EAGLE_AMMO_OPTION`, `DESERT_EAGLE_ITEM`, `DESERT_EAGLE_OPTION`,
     `DETONATOR_BOX`, `DING_DONG`, `DINO_MUTANT`, `DISC`, `DISC_EMITTER`,
     `DIVER`, `DOG`, `DOLPHIN`, `DOOR_1`, `DOOR_10`, `DOOR_11`, `DOOR_12`,

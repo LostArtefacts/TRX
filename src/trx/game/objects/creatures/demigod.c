@@ -1,14 +1,18 @@
 #include <trx/core/math/func.h>
 #include <trx/core/math/trig.h>
 #include <trx/core/utils.h>
+#include <trx/game/camera.h>
 #include <trx/game/collision.h>
 #include <trx/game/creature.h>
+#include <trx/game/fx/shockwave.h>
 #include <trx/game/items.h>
 #include <trx/game/lara.h>
 #include <trx/game/objects.h>
 #include <trx/game/objects/projectiles/enemy_missile.h>
 #include <trx/game/output.h>
 #include <trx/game/random.h>
+#include <trx/game/rooms.h>
+#include <trx/game/sparks/spawners.h>
 #include <trx/game/waypoint.h>
 
 // clang-format off
@@ -29,6 +33,12 @@
 #define M_SHOT_NEAR         (-544)
 #define M_SHOT_FAR          (-900)
 #define M_SHOT_HEIGHT       96
+#define M_HAMMER_FRAME      26
+#define M_HAMMER_JOINT      17
+#define M_HAMMER_SHAKE      (-128)
+#define M_SMOKE_COUNT       8
+#define M_HAMMER_RISE       128
+#define M_FALL_SPEED        2
 // clang-format on
 
 typedef enum {
@@ -41,6 +51,8 @@ typedef enum {
     M_STATE_BARRAGE       = 10,
     M_STATE_AIM           = 11,
     M_STATE_SHOOT         = 12,
+    M_STATE_HAMMER_AIM    = 13,
+    M_STATE_HAMMER        = 14,
     M_STATE_RUN_DEATH     = 15,
     // clang-format on
 } M_STATE;
@@ -60,6 +72,33 @@ typedef struct {
     int16_t partner_num;
 } M_PRIV;
 
+static const LARA_STATE_ID m_ClimbingStates[] = {
+    // clang-format off
+    LS_CLIMB_STANCE,
+    LS_CLIMBING,
+    LS_CLIMB_LEFT,
+    LS_CLIMB_END,
+    LS_CLIMB_RIGHT,
+    LS_CLIMB_DOWN,
+    NO_CATALOG_ID,
+    // clang-format on
+};
+
+static bool M_IsHammerDemigod(const ITEM *const item)
+{
+    return item->object_id == O_DEMIGOD_1;
+}
+
+static bool M_IsLaraClimbing(void)
+{
+    return Lara_HasState(m_ClimbingStates) && Waypoint_Get() == 0;
+}
+
+static bool M_CanHammer(const AI_INFO *const info)
+{
+    return info->distance < M_MID_RANGE && (info->bite || M_IsLaraClimbing());
+}
+
 static void M_Initialise(const int16_t item_num)
 {
     Creature_Initialise(item_num);
@@ -71,7 +110,7 @@ static void M_Initialise(const int16_t item_num)
     M_PRIV *const p = item->priv;
     for (int32_t i = 0; i < Item_GetLevelCount(); i++) {
         const ITEM *const other = Item_Get(i);
-        if (i == item_num || other->object_id != item->object_id
+        if (i == item_num || other->object_id != O_DEMIGOD_3
             || other->priv == nullptr) {
             continue;
         }
@@ -80,6 +119,52 @@ static void M_Initialise(const int16_t item_num)
             p->partner_num = i;
             return;
         }
+    }
+}
+
+static void M_KnockLaraDown(void)
+{
+    ITEM *const lara_item = Lara_GetItem();
+    LARA_INFO *const lara = Lara_GetLaraInfo();
+    lara->torso_rot = (XYZ_16) {};
+    lara->head_rot = (XYZ_16) {};
+    Item_SwitchToAnim(lara_item, LA(LA_FALL_START), 0);
+    lara_item->current_anim_state = LS(LS_JUMP_FORWARD);
+    lara_item->goal_anim_state = LS(LS_JUMP_FORWARD);
+    lara_item->gravity = true;
+    lara_item->speed = M_FALL_SPEED;
+    lara_item->fall_speed = 1;
+    lara->gun_status = LGS_ARMLESS;
+}
+
+static void M_DoHammerEffects(const ITEM *const item)
+{
+    if (Item_GetRelativeFrame(item) != M_HAMMER_FRAME) {
+        return;
+    }
+
+    XYZ_32 pos = { .x = 80, .y = -8, .z = -40 };
+    Collide_GetJointAbsPosition(item, &pos, M_HAMMER_JOINT);
+    int16_t room_num = item->room_num;
+    const SECTOR *const sector = Room_GetSector(pos, &room_num);
+    const int32_t height = Room_GetHeight(sector, pos);
+    pos.y = (height != NO_HEIGHT ? height : pos.y) - M_HAMMER_RISE;
+
+    FX_Shockwave_Create(&(FX_SHOCKWAVE_SETUP) {
+        .pos = pos,
+        .inner_radius = 24,
+        .outer_radius = 88,
+        .speed = 256,
+        .color = { .r = 0x80, .g = 0x80, .b = 0x80 },
+        .life = 32,
+        .flags = FX_SHOCKWAVE_F_HURT_LESS,
+    });
+    pos.y += M_HAMMER_RISE;
+    Sparks_TriggerHammerSmoke(pos, M_SMOKE_COUNT, Lara_GetItem()->room_num);
+    g_Camera.bounce = M_HAMMER_SHAKE;
+
+    if (M_IsLaraClimbing()) {
+        M_KnockLaraDown();
     }
 }
 
@@ -203,7 +288,10 @@ static int16_t M_ControlAlive(ITEM *const item)
         if (info.ahead) {
             torso_x = -info.x_angle;
         }
-        if (Creature_CanTargetEnemy(item, &info)) {
+        if (M_IsHammerDemigod(item)) {
+            item->goal_anim_state =
+                M_CanHammer(&info) ? M_STATE_HAMMER_AIM : M_STATE_WALK;
+        } else if (Creature_CanTargetEnemy(item, &info)) {
             god->flags = 1;
             item->goal_anim_state = M_STATE_AIM;
         } else if (
@@ -218,7 +306,9 @@ static int16_t M_ControlAlive(ITEM *const item)
     case M_STATE_WALK:
         god->maximum_turn = M_TURN;
         if (info.distance < M_NEAR_RANGE
-            || Creature_CanTargetEnemy(item, &info)) {
+            || (M_IsHammerDemigod(item) && info.distance < M_MID_RANGE)
+            || (!M_IsHammerDemigod(item)
+                && Creature_CanTargetEnemy(item, &info))) {
             item->goal_anim_state = M_STATE_STOP;
         } else if (info.distance > M_MID_RANGE) {
             item->goal_anim_state = M_STATE_RUN;
@@ -227,7 +317,12 @@ static int16_t M_ControlAlive(ITEM *const item)
 
     case M_STATE_RUN:
         god->maximum_turn = M_TURN;
-        if (info.distance < M_NEAR_RANGE || Creature_CanTargetEnemy(item, &info)
+        if (M_IsHammerDemigod(item)) {
+            if (info.distance < M_MID_RANGE) {
+                item->goal_anim_state = M_STATE_STOP;
+            }
+        } else if (
+            info.distance < M_NEAR_RANGE || Creature_CanTargetEnemy(item, &info)
             || info.distance > M_NEAR_RANGE) {
             item->goal_anim_state = M_STATE_STOP;
         } else if (info.distance < M_MID_RANGE) {
@@ -255,6 +350,19 @@ static int16_t M_ControlAlive(ITEM *const item)
 
     case M_STATE_SHOOT:
         M_DoEffects(item);
+        break;
+
+    case M_STATE_HAMMER_AIM:
+        god->maximum_turn = 0;
+        torso_y = torso_z;
+        torso_z = 0;
+        Creature_TurnTo(item, info.angle, M_TURN);
+        item->goal_anim_state =
+            M_CanHammer(&info) ? M_STATE_HAMMER : M_STATE_STOP;
+        break;
+
+    case M_STATE_HAMMER:
+        M_DoHammerEffects(item);
         break;
 
     case M_STATE_BARRAGE_START:
@@ -345,4 +453,34 @@ static void M_Setup(OBJECT *const obj)
             "zone."));
 }
 
+// Zeroes the damage of every weapon, grenades included, as TR4 does for undead
+// objects other than skeletons and mummies.
+static bool M_GunHit(
+    ITEM *const item, const GAME_VECTOR *const start,
+    const GAME_VECTOR *const hit_pos, int32_t *const damage)
+{
+    *damage = 0;
+    if (item->creature_data != nullptr) {
+        item->creature_data->hurt_by_lara = true;
+    }
+    return true;
+}
+
+static ITEM_HIT_EFFECT M_GetHitEffect(const ITEM *const item)
+{
+    return ITEM_HIT_RICOCHET;
+}
+
+static void M_SetupHammer(OBJECT *const obj)
+{
+    M_Setup(obj);
+    if (!obj->loaded) {
+        return;
+    }
+
+    obj->gun_hit_func = M_GunHit;
+    obj->get_hit_effect_func = M_GetHitEffect;
+}
+
+REGISTER_OBJECT(O_DEMIGOD_1, M_SetupHammer)
 REGISTER_OBJECT(O_DEMIGOD_3, M_Setup)

@@ -2600,6 +2600,9 @@
         "dart_emitter": {
             "name": "Pfeilerzeuger",
         },
+        "demigod_1": {
+            "name": "\\{review}Halbgott 1",
+        },
         "demigod_3": {
             "name": "\\{review}Halbgott 3",
         },

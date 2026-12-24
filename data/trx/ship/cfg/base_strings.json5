@@ -2622,6 +2622,9 @@
         "dart_emitter": {
             "name": "Dart Emitter",
         },
+        "demigod_1": {
+            "name": "Demigod 1",
+        },
         "demigod_3": {
             "name": "Demigod 3",
         },
