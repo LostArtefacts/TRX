@@ -1,4 +1,5 @@
 local cutscenes = require("tr4.cutscenes")
+local enemies = require("tr4.enemies")
 
 local TROOPS_CUTSCENES = { 25, 26 }
 local LEVEL_END_CUTSCENE = 11
@@ -41,17 +42,6 @@ local function fade_out()
     ticks = FADE_TICKS,
     drop_on = { "title", "unload" },
   })
-end
-
--- Takes every running enemy out of the level, as the original game does when
--- this scene starts, so that none attacks Lara while it plays.
-local function remove_enemies()
-  for _, item in ipairs(trx.items.query:simulated():matches()) do
-    if trx.objects[item.object_id].is_intelligent then
-      item.is_visible = false
-      item:deactivate()
-    end
-  end
 end
 
 trx.events.on_game_start(function()
@@ -191,6 +181,6 @@ cutscenes.register(LEVEL_END_CUTSCENE, {
   },
   frames = { [FADE_FRAME] = fade_out },
   on_frame = flicker_fires,
-  on_start = remove_enemies,
+  on_start = enemies.remove_active,
   on_end = trx.game.end_level,
 })
