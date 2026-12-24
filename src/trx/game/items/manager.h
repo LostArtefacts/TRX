@@ -142,6 +142,9 @@ void Item_SetVisible(ITEM *item, bool value);
 // is_finished to record that the object's run has played out.
 void Item_SetFinished(ITEM *item, bool value);
 
+// Changes the object of an item and draws it from every room the animated
+// bounds of the new object reach.
+void Item_SetObject(int16_t item_num, OBJECT_ID object_id);
 void Item_UpdateRoom(int16_t item_num, int16_t room_num);
 void Item_InitialiseDrawQueues(void);
 

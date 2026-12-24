@@ -190,7 +190,7 @@ static void M_MarkDone(ITEM *const receptacle_item)
     const OBJECT_ID done_obj_id =
         ObjectLink_Get(receptacle_item->object_id, OBJ_LINK_RECEPTACLE_TO_DONE);
     if (done_obj_id != NO_OBJECT) {
-        receptacle_item->object_id = done_obj_id;
+        Item_SetObject(Item_GetIndex(receptacle_item), done_obj_id);
     }
     if (Item_IsInPlay(receptacle_item)) {
         return;

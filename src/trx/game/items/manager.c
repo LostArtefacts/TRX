@@ -946,6 +946,14 @@ void Item_SetFinished(ITEM *const item, const bool value)
     }
 }
 
+void Item_SetObject(const int16_t item_num, const OBJECT_ID object_id)
+{
+    ITEM *const item = &m_Items[item_num];
+    item->object_id = object_id;
+    M_RemoveFromDrawQueues(item_num);
+    M_AddToDrawQueues(item_num, item->room_num);
+}
+
 void Item_UpdateRoom(const int16_t item_num, const int16_t room_num)
 {
     ITEM *const item = &m_Items[item_num];
@@ -996,7 +1004,7 @@ int32_t Item_GlobalReplace(
     for (int32_t item_num = 0; item_num < m_MaxUsedItemCount; item_num++) {
         ITEM *const item = &m_Items[item_num];
         if (item->object_id == src_obj_id) {
-            item->object_id = dst_obj_id;
+            Item_SetObject(item_num, dst_obj_id);
             changed++;
         }
     }
