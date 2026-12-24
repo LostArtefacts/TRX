@@ -23,6 +23,14 @@
 #include <trx/game/sparks.h>
 #include <trx/game/spawn.h>
 
+// clang-format off
+#define M_WAKE_FWD_ANGLE_1  (DEG_1 * 170) // = 30940
+#define M_WAKE_FWD_ANGLE_2  (DEG_1 * 150) // = 27300
+#define M_WAKE_BACK_ANGLE_1 (DEG_1 * 10) // = 1820
+#define M_WAKE_BACK_ANGLE_2 (DEG_1 * 30) // = 5460
+#define M_CAM_ELEVATION     (DEG_1 * -30) // = -5460
+// clang-format on
+
 typedef enum {
     M_STATE_BACK,
     M_STATE_POSE,
@@ -990,19 +998,19 @@ static void M_DoWake(
 
     if (item->speed >= 0) {
         if (rotate) {
-            angle1 = item->rot.y + 30940;
-            angle2 = item->rot.y + 27300;
+            angle1 = item->rot.y + M_WAKE_FWD_ANGLE_1;
+            angle2 = item->rot.y + M_WAKE_FWD_ANGLE_2;
         } else {
-            angle1 = item->rot.y - 30940;
-            angle2 = item->rot.y - 27300;
+            angle1 = item->rot.y - M_WAKE_FWD_ANGLE_1;
+            angle2 = item->rot.y - M_WAKE_FWD_ANGLE_2;
         }
     } else {
         if (rotate) {
-            angle1 = item->rot.y + 1820;
-            angle2 = item->rot.y + 5460;
+            angle1 = item->rot.y + M_WAKE_BACK_ANGLE_1;
+            angle2 = item->rot.y + M_WAKE_BACK_ANGLE_2;
         } else {
-            angle1 = item->rot.y - 1820;
-            angle2 = item->rot.y - 5460;
+            angle1 = item->rot.y - M_WAKE_BACK_ANGLE_1;
+            angle2 = item->rot.y - M_WAKE_BACK_ANGLE_2;
         }
     }
 
@@ -1233,7 +1241,7 @@ bool Kayak_Control(void)
         Item_UpdateRoom(Lara_Vehicle_GetIndex(), room_num);
         Item_UpdateRoom(lara_info->item_num, room_num);
         Vehicle_TestTriggers(lara_item, item);
-        g_Camera.target_elevation = -5460;
+        g_Camera.target_elevation = M_CAM_ELEVATION;
         g_Camera.target_distance = 2048;
     }
 

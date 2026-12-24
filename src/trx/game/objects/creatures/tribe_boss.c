@@ -1209,7 +1209,7 @@ static void M_Control(const int16_t item_num)
             if (p->attack_flag == 0 || p->shared->lizard_active) {
                 creature->maximum_turn = 0;
             } else {
-                creature->maximum_turn = 546;
+                creature->maximum_turn = DEG_1 * 3;
             }
 
             if (item->goal_anim_state != M_STATE_ATTACK_HEAD
@@ -1355,7 +1355,7 @@ static void M_Control(const int16_t item_num)
         m_EnergyHit.pos.z = 4 * p->attack_count + 136;
     }
 
-    creature->joint_rotation[0] += 1274;
+    creature->joint_rotation[0] += DEG_1 * 7;
     Creature_Animate(item_num, angle, 0);
 
     p->trig_dynamics[0].x = 0;

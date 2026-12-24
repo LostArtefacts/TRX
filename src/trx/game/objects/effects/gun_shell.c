@@ -17,8 +17,8 @@ static void M_Control(const int16_t effect_num)
     const int32_t old_z = effect->pos.z;
 
     effect->fall_speed += 6;
-    effect->rot.x += 182 * ((effect->speed >> 1) + 7);
-    effect->rot.y += 182 * effect->speed;
+    effect->rot.x += DEG_1 * ((effect->speed >> 1) + 7);
+    effect->rot.y += DEG_1 * effect->speed;
     effect->rot.z += 4186;
 
     const XYZ_32 step =

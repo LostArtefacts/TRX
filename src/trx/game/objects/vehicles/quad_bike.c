@@ -24,7 +24,15 @@
 #include <trx/game/spawn.h>
 #include <trx/version.h>
 
-#define M_STATIC_RADIUS 100
+// clang-format off
+#define M_STATIC_RADIUS        100
+#define M_UNDO_TURN            (DEG_1 * 2) // = 364
+#define M_TURN                 (DEG_1 * 5 / 2) // = 455
+#define M_MAX_TURN             (DEG_1 * 5) // = 910
+#define M_MOMENTUM_DEAD_ANGLE  (DEG_1 * 3 / 2) // = 273
+#define M_MOMENTUM_MAX_ANGLE   (DEG_1 * 150) // = 27300
+#define M_CAM_ELEVATION        (DEG_1 * -30) // = -5460
+// clang-format on
 
 typedef enum {
     M_STATE_EMPTY,
@@ -806,10 +814,10 @@ static int32_t M_SkidooDynamics(ITEM *const item)
     if (item->pos.y <= item->floor - 256) {
         item->rot.y += quad->extra_rotation + quad->skidoo_turn;
     } else {
-        if (quad->skidoo_turn < -364) {
-            quad->skidoo_turn += 364;
-        } else if (quad->skidoo_turn > 364) {
-            quad->skidoo_turn -= 364;
+        if (quad->skidoo_turn < -M_UNDO_TURN) {
+            quad->skidoo_turn += M_UNDO_TURN;
+        } else if (quad->skidoo_turn > M_UNDO_TURN) {
+            quad->skidoo_turn -= M_UNDO_TURN;
         } else {
             quad->skidoo_turn = 0;
         }
@@ -822,17 +830,17 @@ static int32_t M_SkidooDynamics(ITEM *const item)
             vel += vel >> 2;
         }
 
-        if (ang < -273) {
-            if (ang >= -27300) {
+        if (ang < -M_MOMENTUM_DEAD_ANGLE) {
+            if (ang >= -M_MOMENTUM_MAX_ANGLE) {
                 quad->momentum_angle -= vel;
             } else {
-                quad->momentum_angle = item->rot.y + 27300;
+                quad->momentum_angle = item->rot.y + M_MOMENTUM_MAX_ANGLE;
             }
-        } else if (ang > 273) {
-            if (ang <= 27300) {
+        } else if (ang > M_MOMENTUM_DEAD_ANGLE) {
+            if (ang <= M_MOMENTUM_MAX_ANGLE) {
                 quad->momentum_angle += vel;
             } else {
-                quad->momentum_angle = item->rot.y - 27300;
+                quad->momentum_angle = item->rot.y - M_MOMENTUM_MAX_ANGLE;
             }
         } else {
             quad->momentum_angle = item->rot.y;
@@ -1209,16 +1217,16 @@ static bool M_UserControl(ITEM *item, int32_t height, int32_t *pitch)
                 }
             } else {
                 if (g_Input.left) {
-                    quad->skidoo_turn -= 455;
+                    quad->skidoo_turn -= M_TURN;
 
-                    if (quad->skidoo_turn < -910) {
-                        quad->skidoo_turn = -910;
+                    if (quad->skidoo_turn < -M_MAX_TURN) {
+                        quad->skidoo_turn = -M_MAX_TURN;
                     }
                 } else if (g_Input.right) {
-                    quad->skidoo_turn += 455;
+                    quad->skidoo_turn += M_TURN;
 
-                    if (quad->skidoo_turn > 910) {
-                        quad->skidoo_turn = 910;
+                    if (quad->skidoo_turn > M_MAX_TURN) {
+                        quad->skidoo_turn = M_MAX_TURN;
                     }
                 }
             }
@@ -1240,16 +1248,16 @@ static bool M_UserControl(ITEM *item, int32_t height, int32_t *pitch)
                 }
             } else {
                 if (g_Input.right) {
-                    quad->skidoo_turn -= 455;
+                    quad->skidoo_turn -= M_TURN;
 
-                    if (quad->skidoo_turn < -910) {
-                        quad->skidoo_turn = -910;
+                    if (quad->skidoo_turn < -M_MAX_TURN) {
+                        quad->skidoo_turn = -M_MAX_TURN;
                     }
                 } else if (g_Input.left) {
-                    quad->skidoo_turn += 455;
+                    quad->skidoo_turn += M_TURN;
 
-                    if (quad->skidoo_turn > 910) {
-                        quad->skidoo_turn = 910;
+                    if (quad->skidoo_turn > M_MAX_TURN) {
+                        quad->skidoo_turn = M_MAX_TURN;
                     }
                 }
             }
@@ -1506,7 +1514,7 @@ bool QuadBike_Control(void)
         }
         Item_Animate(lara_item);
         Lara_Vehicle_SyncItemAnim();
-        g_Camera.target_elevation = -5460;
+        g_Camera.target_elevation = M_CAM_ELEVATION;
 
         if (quad->flags & 0x40 && item->pos.y == item->floor) {
             if (g_Config.debug.enable_invulnerability) {

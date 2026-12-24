@@ -19,6 +19,7 @@
 // clang-format off
 #define M_HIT_POINTS 100
 #define M_RADIUS     (WALL_L / 10) // = 102
+#define M_TURN       (DEG_1 * 2) // = 364
 // clang-format on
 
 typedef enum {
@@ -388,14 +389,14 @@ static void M_Control(const int16_t item_num)
             if (Item_GetRelativeFrame(item) <= 16) {
                 tony->maximum_turn = 0;
             } else {
-                tony->maximum_turn = 364;
+                tony->maximum_turn = M_TURN;
             }
             break;
 
         case M_STATE_FLOAT:
             torso_y = info.angle;
             torso_x = info.x_angle;
-            tony->maximum_turn = 364;
+            tony->maximum_turn = M_TURN;
 
             if (p->explode_count == 0) {
                 if (item->goal_anim_state != M_STATE_BIG_ROOM
@@ -425,7 +426,7 @@ static void M_Control(const int16_t item_num)
         case M_STATE_ZAPP:
             torso_y = info.angle;
             torso_x = info.x_angle;
-            tony->maximum_turn = 182;
+            tony->maximum_turn = DEG_1;
             if (Item_TestFrameEqual(item, 28)) {
                 TonyBoss_TriggerFireBall(
                     item, 2, nullptr, item->room_num, item->rot.y, 0);
