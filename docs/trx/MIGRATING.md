@@ -90,6 +90,11 @@ order: 3
    `TRX_SCREENSHOTS_DIR` and `TRX_GAMES_DIR` variables still replace one
    folder each, and the new `TRX_LOG_DIR` replaces the folder of the log.
 
+8. **The old `<game>/gameflow.json5` check is gone**
+   TRX no longer stops at the start for a game folder in the
+   configuration folder that holds a `gameflow.json5`. A game is read
+   from `games/` only.
+
 ### Version 1.12 to 1.13
 
 1. **`trx.weapons.all` lists the TR4 torch**
