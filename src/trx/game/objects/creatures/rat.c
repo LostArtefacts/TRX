@@ -10,7 +10,6 @@
 #define M_RAT_BITE_DAMAGE 20
 #define M_RAT_CHARGE_DAMAGE 20
 #define M_RAT_TOUCH 0x300018F
-#define M_RAT_DIE_ANIM 8
 #define M_RAT_RUN_TURN (DEG_1 * 6) // = 1092
 #define M_RAT_BITE_RANGE SQUARE(341) // = 116281
 #define M_RAT_CHARGE_RANGE SQUARE(WALL_L * 3 / 2) // = 2359296
@@ -19,7 +18,6 @@
 #define M_RAT_RADIUS (WALL_L / 5) // = 204
 #define M_RAT_SMARTNESS 0x2000
 
-#define M_VOLE_DIE_ANIM 2
 #define M_VOLE_SWIM_TURN (DEG_1 * 3) // = 546
 
 typedef enum {
@@ -39,6 +37,11 @@ typedef enum {
     M_VOLE_STATE_DEATH = 3,
 } M_VOLE_STATE;
 
+typedef enum {
+    M_ANIM_RAT_DIE = 8,
+    M_ANIM_VOLE_DIE = 2,
+} M_ANIM;
+
 typedef struct {
     int32_t bite_damage;
     int32_t charge_damage;
@@ -49,11 +52,11 @@ static BITE m_RatBite = { .pos = { 0, -11, 108 }, .mesh_num = 3 };
 static const HYBRID_INFO m_RatInfo = {
     .land.id = O_RAT,
     .land.active_anim = M_RAT_STATE_EMPTY,
-    .land.death_anim = M_RAT_DIE_ANIM,
+    .land.death_anim = M_ANIM_RAT_DIE,
     .land.death_state = M_RAT_STATE_DEATH,
     .water.id = O_VOLE,
     .water.active_anim = M_VOLE_STATE_EMPTY,
-    .water.death_anim = M_VOLE_DIE_ANIM,
+    .water.death_anim = M_ANIM_VOLE_DIE,
     .water.death_state = M_VOLE_STATE_DEATH,
 };
 
@@ -79,7 +82,7 @@ static void M_ControlRat(const int16_t item_num)
     if (item->hit_points <= 0) {
         if (item->current_anim_state != M_RAT_STATE_DEATH) {
             item->current_anim_state = M_RAT_STATE_DEATH;
-            Item_SwitchToAnim(item, M_RAT_DIE_ANIM, 0);
+            Item_SwitchToAnim(item, M_ANIM_RAT_DIE, 0);
         }
     } else {
         AI_INFO info;
@@ -163,7 +166,7 @@ static void M_ControlVole(const int16_t item_num)
     if (item->hit_points <= 0) {
         if (item->current_anim_state != M_VOLE_STATE_DEATH) {
             item->current_anim_state = M_VOLE_STATE_DEATH;
-            Item_SwitchToAnim(item, M_VOLE_DIE_ANIM, 0);
+            Item_SwitchToAnim(item, M_ANIM_VOLE_DIE, 0);
             Carrier_TestItemDrops(item_num);
         }
 

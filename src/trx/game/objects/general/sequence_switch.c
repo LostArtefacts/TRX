@@ -4,12 +4,14 @@
 #include <trx/game/objects.h>
 #include <trx/game/objects/general/switch_sequence.h>
 
-#define M_ANIM_DOWN 2
-
 typedef enum {
     M_STATE_DOWN = 0,
     M_STATE_UP = 1,
 } M_STATE;
+
+typedef enum {
+    M_ANIM_DOWN = 2,
+} M_ANIM;
 
 typedef struct {
     bool is_pressed;
