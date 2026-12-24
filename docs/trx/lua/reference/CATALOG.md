@@ -7,7 +7,7 @@ order: 9
   GENERATED FILE - do not edit.
   Regenerate with: tools/lint/gen/lua_docs
   The public API is declared next to its implementation, in
-  src/lua/trx/catalog.lua. Edit it there.
+  data/trx/ship/lua/trx/catalog.lua. Edit it there.
 -->
 
 ## <a id="catalog" name="catalog"></a>Catalog module

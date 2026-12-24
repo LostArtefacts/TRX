@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # src/tests mirrors the tree it tests: src/tests/trx/core/vector.c exercises
 # src/trx/core/vector.c, src/tests/lua/trx/music.c stands trx.music up out of
-# src/lua/trx/music.lua, src/tests/modules/ui/pause.c runs the shipped module
-# data/trx/ship/modules/ui/pause.lua, and src/tests/docs/examples.c runs the
+# data/trx/ship/lua/trx/music.lua, src/tests/modules/ui/pause.c runs the shipped module
+# data/trx/ship/lua/common/ui/pause.lua, and src/tests/docs/examples.c runs the
 # examples in docs/trx/lua/examples. That is the whole convention, and it is
 # worth only as much as it is kept - a test filed under the wrong path is a test
 # nobody looking in the right place will find.
@@ -26,8 +26,8 @@ TEST_DIR = SRC_DIR / "tests"
 # src/tests - the harness, the fakes, the checks over tools/ - mirrors nothing.
 MIRRORS = {
     "trx": SRC_DIR / "trx",
-    "lua": SRC_DIR / "lua",
-    "modules": REPO_DIR / "data" / "trx" / "ship" / "modules",
+    "lua": (SRC_DIR / "lua", REPO_DIR / "data" / "trx" / "ship" / "lua"),
+    "modules": REPO_DIR / "data" / "trx" / "ship" / "lua" / "common",
     "docs": REPO_DIR / "docs" / "trx" / "lua",
 }
 
@@ -51,16 +51,19 @@ def declared_names() -> set[str]:
     )
 
 
-def mirrors_something(rel: Path, root: Path) -> bool:
+def mirrors_something(rel: Path, roots: Path | tuple[Path, ...]) -> bool:
     # The engine spells a module either as one file or as a directory beside a
     # header of the same name, and a test may cover either.
-    stem = root / rel.with_suffix("")
-    return (
-        stem.with_suffix(".c").is_file()
-        or stem.with_suffix(".h").is_file()
-        or stem.with_suffix(".lua").is_file()
-        or stem.is_dir()
-    )
+    for root in roots if isinstance(roots, tuple) else (roots,):
+        stem = root / rel.with_suffix("")
+        if (
+            stem.with_suffix(".c").is_file()
+            or stem.with_suffix(".h").is_file()
+            or stem.with_suffix(".lua").is_file()
+            or stem.is_dir()
+        ):
+            return True
+    return False
 
 
 def check() -> list[LintWarning]:
@@ -69,6 +72,7 @@ def check() -> list[LintWarning]:
     found: set[str] = set()
 
     for tree, root in sorted(MIRRORS.items()):
+        shown = root[0] if isinstance(root, tuple) else root
         for path in sorted((TEST_DIR / tree).rglob("*")):
             rel = path.relative_to(TEST_DIR)
             if path.is_dir():
@@ -98,7 +102,7 @@ def check() -> list[LintWarning]:
                     LintWarning(
                         path.relative_to(REPO_DIR),
                         f"mirrors nothing under "
-                        f"{root.relative_to(REPO_DIR)}; name it after what it "
+                        f"{shown.relative_to(REPO_DIR)}; name it after what it "
                         f"tests, or exempt it here",
                     )
                 )

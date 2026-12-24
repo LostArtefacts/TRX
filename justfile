@@ -111,4 +111,4 @@ test *args='--suite unit':
 # annotations and the modules disagree.
 [group('lint')]
 lua-api-check binary='build/trx/linux/TRX':
-    {{binary}} --check-lua-api
+    TRX_DIR=data/trx/ship {{binary}} --check-lua-api

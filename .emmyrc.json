@@ -18,7 +18,7 @@
     "moduleMap": [
       {
         "pattern": "^common\\.(.*)$",
-        "replace": "modules.$1"
+        "replace": "lua.common.$1"
       },
       {
         "pattern": "^(tr[0-9a-z-]*)\\.(.*)$",

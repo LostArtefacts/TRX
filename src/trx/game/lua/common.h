@@ -40,11 +40,12 @@ LUA_RESULT LUA_EvalFile(const char *path);
 // script could reach the filesystem. A name carries the directory it lives in,
 // so a call site says which file it means and no two directories compete:
 //
-//     require("tr1.my_module")     games/tr1/modules/my_module.lua
-//     require("common.my_module")  %trx_dir%/modules/my_module.lua
+//     require("tr1.my_module")     modules/my_module.lua of the layer of tr1,
+//                                  or of a layer above it
+//     require("common.my_module")  lua/common/my_module.lua of any layer
 //
 // The rest of the name spells directories the way Lua does, with dots, so
-// require("tr1.my_group.my_module") reaches tr1/modules/my_group/my_module.lua.
+// require("tr1.my_group.my_module") reaches modules/my_group/my_module.lua.
 // The module runs once, every later call handed what the first one returned.
 // "trx" is reserved: the engine's own modules are the global trx table. What
 // the engine runs lives in scripts/ instead, out of reach of a name.

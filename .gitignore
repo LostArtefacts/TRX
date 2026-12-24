@@ -1,10 +1,9 @@
 *.cache.json
 TR1X.dll
 TR1X.exe
-TR1X.log
+TRX.log
 TR2X.dll
 TR2X.exe
-TR2X.log
 
 # Docker builds garbage
 /build

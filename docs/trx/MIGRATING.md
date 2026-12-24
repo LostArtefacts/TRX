@@ -63,6 +63,33 @@ order: 3
    below them. Before this, a mod read only the game it builds on. A mod
    that copied the strings of the game below it can keep only its own keys.
 
+5. **The Lua folders moved below `lua/`**
+   The Lua of the engine sits in `lua/` at the top of the TRX folder.
+   TRX no longer reads the old folders.
+   - `modules/` → `lua/common/`
+   - `scripts/` → `lua/startup/`
+
+   `require("common.name")` reads `lua/common/name.lua` from the TRX
+   folder or from any game of the mod chain. `lua/startup/` holds
+   the scripts the engine runs at the start, from every game of the
+   mod chain. A game keeps its own `scripts/` and `modules/` folders.
+   A file in the `lua/` folder of a game replaces the shipped file at the
+   same path, a file of the Lua API in `lua/trx/` included.
+
+   For example, `scripts/my_scripts/init.lua` becomes
+   `lua/startup/my_scripts/init.lua`.
+
+6. **Where the files live**
+   An install with `cfg/` next to the executable that TRX can write to is
+   portable: every folder stays in the TRX folder. Any other install,
+   such as a package, keeps the files of the player in the XDG folders
+   on Linux. The settings go to the configuration folder, and a file in
+   it, such as `ui.json5`, replaces the shipped file of the same name in
+   `cfg`.
+   The `TRX_DIR`, `TRX_CONFIG_DIR`, `TRX_CACHE_DIR`, `TRX_SAVES_DIR`,
+   `TRX_SCREENSHOTS_DIR` and `TRX_GAMES_DIR` variables still replace one
+   folder each, and the new `TRX_LOG_DIR` replaces the folder of the log.
+
 ### Version 1.12 to 1.13
 
 1. **`trx.weapons.all` lists the TR4 torch**
