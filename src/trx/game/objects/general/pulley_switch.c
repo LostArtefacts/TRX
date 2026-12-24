@@ -98,11 +98,11 @@ static void M_ControlWithLara(ITEM *const item)
     }
 
     const bool is_pulling = Item_TestAnimEqual(lara_item, LA(LA_PULLEY_PULL));
-    const int16_t lara_frame = Item_GetRelativeFrame(lara_item);
     if (Item_TestAnimEqual(lara_item, LA(LA_PULLEY_GRAB))
-        && lara_frame == M_LARA_GRAB_FRAME) {
+        && Item_TestFrameEqual(lara_item, M_LARA_GRAB_FRAME)) {
         item->frame_num = M_PULLEY_GRAB_FRAME;
-    } else if (is_pulling && lara_frame == M_LARA_PULL_FRAME) {
+    } else if (
+        is_pulling && Item_TestFrameEqual(lara_item, M_LARA_PULL_FRAME)) {
         item->frame_num = M_PULLEY_PULL_FRAME;
     }
 
@@ -116,7 +116,7 @@ static void M_ControlWithLara(ITEM *const item)
         return;
     }
 
-    if (lara_frame != M_LARA_RESET_FRAME) {
+    if (!Item_TestFrameEqual(lara_item, M_LARA_RESET_FRAME)) {
         return;
     }
 

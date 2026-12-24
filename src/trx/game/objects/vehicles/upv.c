@@ -352,15 +352,14 @@ static void M_UserInput(
     GAME_VECTOR start_pos;
     GAME_VECTOR target_pos;
     int32_t water_height;
-    int16_t anim, frame;
+    int16_t anim;
 
     M_CanGetOff(item);
     anim = Lara_Vehicle_GetRelativeAnim();
-    frame = Item_GetRelativeFrame(lara_item);
 
     switch (lara_item->current_anim_state) {
     case M_STATE_DEATH:
-        if (anim == M_ANIM_DEATH && (frame == 16 || frame == 17)) {
+        if (anim == M_ANIM_DEATH && Item_TestFrameRange(lara_item, 16, 17)) {
             pos.x = 0;
             pos.y = 0;
             pos.z = 0;
@@ -381,7 +380,8 @@ static void M_UserInput(
         break;
 
     case M_STATE_GET_OFF_SURFACE:
-        if (anim == M_ANIM_GET_OFF_SURFACE && frame == 51) {
+        if (anim == M_ANIM_GET_OFF_SURFACE
+            && Item_TestFrameEqual(lara_item, 51)) {
             pos.x = 0;
             pos.y = 0;
             pos.z = 0;
@@ -501,26 +501,26 @@ static void M_UserInput(
             item->rot.x += 182;
             item->pos.y += 4;
 
-            if (frame == 30) {
+            if (Item_TestFrameEqual(lara_item, 30)) {
                 Sound_Effect(SFX_UPV_START, &item->pos, SPM_ALWAYS);
             }
 
-            if (frame == 50) {
+            if (Item_TestFrameEqual(lara_item, 50)) {
                 p->flags.control = true;
             }
         } else if (anim == M_ANIM_GET_ON) {
-            if (frame == 30) {
+            if (Item_TestFrameEqual(lara_item, 30)) {
                 Sound_Effect(SFX_UPV_START, &item->pos, SPM_ALWAYS);
             }
 
-            if (frame == 42) {
+            if (Item_TestFrameEqual(lara_item, 42)) {
                 p->flags.control = true;
             }
         }
         break;
 
     case M_STATE_GET_OFF:
-        if (anim == M_ANIM_GET_OFF && frame == 42) {
+        if (anim == M_ANIM_GET_OFF && Item_TestFrameEqual(lara_item, 42)) {
             pos.x = 0;
             pos.y = 0;
             pos.z = 0;

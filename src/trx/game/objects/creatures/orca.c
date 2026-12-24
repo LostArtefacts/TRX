@@ -109,7 +109,7 @@ static void M_Control(int16_t item_num)
 
     case M_STATE_ROLL_180:
         creature->maximum_turn = 0;
-        if (Item_GetRelativeFrame(item) == 59) {
+        if (Item_TestFrameEqual(item, 59)) {
             item->rot.x = -item->rot.x;
             item->rot.y += DEG_180;
             Interpolation_RememberItem(item);

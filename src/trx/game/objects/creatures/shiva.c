@@ -345,7 +345,7 @@ static void M_Control(const int16_t item_num)
             }
 
             if ((info.bite && info.distance < M_CHOPPER_RANGE)
-                || (Item_GetRelativeFrame(item) == 0 && creature->flags == 0)
+                || (Item_TestFrameEqual(item, 0) && creature->flags == 0)
                 || !info.ahead) {
                 item->goal_anim_state = M_STATE_WAIT;
                 creature->flags = 0;
@@ -353,7 +353,7 @@ static void M_Control(const int16_t item_num)
                 item->goal_anim_state = M_STATE_WAIT_DEF;
             }
 
-            if (Item_GetRelativeFrame(item) == 0 && creature->flags > 1) {
+            if (Item_TestFrameEqual(item, 0) && creature->flags > 1) {
                 creature->flags -= 2;
             }
             break;
@@ -369,14 +369,14 @@ static void M_Control(const int16_t item_num)
             }
 
             if ((info.bite && info.distance < M_PINCER_RANGE)
-                || (Item_GetRelativeFrame(item) == 0 && creature->flags == 0)) {
+                || (Item_TestFrameEqual(item, 0) && creature->flags == 0)) {
                 item->goal_anim_state = M_STATE_WALK;
                 creature->flags = 0;
             } else if (creature->flags != 0) {
                 item->goal_anim_state = M_STATE_WALK_DEF;
             }
 
-            if (Item_GetRelativeFrame(item) == 0) {
+            if (Item_TestFrameEqual(item, 0)) {
                 creature->flags = 0;
             }
             break;
@@ -423,8 +423,8 @@ static void M_Control(const int16_t item_num)
             head_y = 0;
             torso_x = 0;
             torso_y = 0;
-            const int32_t frame = Item_GetRelativeFrame(item);
-            if (frame == 10 || frame == 21 || frame == 33) {
+            if (Item_TestFrameEqual(item, 10) || Item_TestFrameEqual(item, 21)
+                || Item_TestFrameEqual(item, 33)) {
                 Creature_Effect(item, &m_RightBlade, Spawn_Blood);
                 Creature_Effect(item, &m_LeftBlade, Spawn_Blood);
             }
@@ -448,7 +448,7 @@ static void M_Control(const int16_t item_num)
             creature->maximum_turn = M_WALK_TURN;
 
             if ((info.ahead && info.distance < M_CHOPPER_RANGE)
-                || (Item_GetRelativeFrame(item) == 0 && creature->flags == 0)) {
+                || (Item_TestFrameEqual(item, 0) && creature->flags == 0)) {
                 item->goal_anim_state = M_STATE_WAIT;
             } else if (item->hit_status) {
                 creature->flags = 4;

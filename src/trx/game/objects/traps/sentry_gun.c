@@ -164,7 +164,7 @@ static void M_Control(const int16_t item_num)
     case M_STATE_FIRE:
         if (!Creature_CanTargetEnemy(item, &info)) {
             item->goal_anim_state = M_STATE_STILL;
-        } else if (Item_GetRelativeFrame(item) == 0) {
+        } else if (Item_TestFrameEqual(item, 0)) {
             p->has_fired = true;
 
             if (p->active_muzzle == M_MUZZLE_RIGHT) {

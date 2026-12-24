@@ -1071,7 +1071,7 @@ static void M_RaceControl(const int16_t item_num)
 
     case M_STATE_GRAB_CLIMB_ON:
         if (Item_TestAnimEqual(item, M_ANIM_GRAB_CLIMB_ON)
-            && Item_GetRelativeFrame(item) == 0) {
+            && Item_TestFrameEqual(item, 0)) {
             advance = 1;
         }
 
