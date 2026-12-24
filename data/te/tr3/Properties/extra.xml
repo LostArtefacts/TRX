@@ -59,6 +59,11 @@
         <property category="TRX" defaultValue="200" description="Damage dealt by the bear bite attack." displayName="Attack Damage" internalName="attack_damage" minValue="0" type="Int" />
         <property category="TRX" defaultValue="400" description="Damage dealt by the bear paw swipe." displayName="Pat Damage" internalName="pat_damage" minValue="0" type="Int" />
     </moveable>
+    <!--placeholder for O_BIG_BEETLE-->
+    <moveable id="-1">
+        <property category="TRX" defaultValue="30" description="Maximum hit points." displayName="Max Hit Points" internalName="max_hit_points" minValue="0" type="Int" />
+        <property category="TRX" defaultValue="50" description="Damage dealt by the bite." displayName="Damage" internalName="damage" minValue="0" type="Int" />
+    </moveable>
     <!--placeholder for O_BIG_BOWL-->
     <moveable id="-1">
         <property category="TRX" defaultValue="7" description="The amount of time hot liquid is poured from the bowl, in seconds." displayName="Pour Time" internalName="pour_time" minValue="3" type="Int" />

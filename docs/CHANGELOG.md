@@ -8,6 +8,7 @@
 - Added `trx.items.Item.include_in_kill_stats`, for leaving a spawned enemy out of the level kill statistics (TRX2206)
 
 **TR4**
+- Added the Big Beetle enemy (TRX2240)
 - Added a `remove_duplicates` property to pickups, which removes the other items of the same object from the level once Lara takes one (TRX2203)
 - Fixed the Sun Goddess disappearing from view during the flyby after Lara places it in Sacred Lake (TRX2212)
 - Fixed some animating objects being visible before they are triggered (TRX2226)
