@@ -1,6 +1,5 @@
 #include <trx/game/paths.h>
 
-#include <trx/core/file.h>
 #include <trx/core/filesystem.h>
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
@@ -28,7 +27,6 @@ typedef struct {
     char *screenshots_dir;
     char *saves_dir;
     char *legacy_saves_dir;
-    char *music_dir;
     const SHELL_ARGS *args;
     const char *mod_chain[M_MAX_MOD_CHAIN];
     int32_t mod_chain_count;
@@ -559,16 +557,6 @@ static char *M_GetBaseModDir(void)
     return M_GetModDir(M_GetBaseModID());
 }
 
-static const char *M_StripOptionalPrefix(
-    const char *const value, const char *const prefix)
-{
-    if (value != nullptr && prefix != nullptr
-        && String_CaseSubstring(value, prefix) == value) {
-        return value + strlen(prefix);
-    }
-    return value;
-}
-
 static void M_TrimTrailingSeparators(char *const path)
 {
     if (path == nullptr) {
@@ -781,17 +769,14 @@ __attribute__((destructor)) static void M_Shutdown(void)
 }
 
 static char *M_ExpandDynamicPattern(
-    const GAME_DYNAMIC_PATH path, const char *const pattern,
-    const char *const rel, const char *const mod_dir_override)
+    const char *const pattern, const char *const rel)
 {
     ASSERT(pattern != nullptr);
 
     const char *rel_value = rel;
     const char *const mod_id = M_GetCurrentModID();
     const char *const base_mod_id = M_GetBaseModID();
-    char *mod_dir = mod_dir_override != nullptr
-        ? Memory_DupStr(mod_dir_override)
-        : M_GetCurrentModDir();
+    char *mod_dir = M_GetCurrentModDir();
     char *base_mod_dir = M_GetBaseModDir();
     char *tr_version = String_Format("%d", g_TRVersion);
 
@@ -846,8 +831,7 @@ static bool M_ForEachResolveAttempt(
             break;
         }
 
-        char *candidate =
-            M_ExpandDynamicPattern(path, pattern, effective_rel, nullptr);
+        char *candidate = M_ExpandDynamicPattern(pattern, effective_rel);
         if (strchr(candidate, '%') != nullptr) {
             Memory_FreePointer(&candidate);
             continue;
@@ -1239,31 +1223,6 @@ RESULT GamePath_Resolve(
     return OK;
 }
 
-RESULT GamePath_OpenFile(
-    const GAME_DYNAMIC_PATH path, const char *const rel,
-    const FILE_OPEN_MODE mode, TRX_FILE **const out_file)
-{
-    *out_file = nullptr;
-    const char *const resolved = GamePath_TryResolve(path, rel);
-    FAIL_IF(resolved == nullptr, "%s: the path names nothing", rel);
-    return File_OpenPath(resolved, mode, out_file);
-}
-
-RESULT GamePath_LoadFile(
-    const GAME_DYNAMIC_PATH path, const char *const rel, char **const out_data,
-    size_t *const out_size)
-{
-    if (out_data != nullptr) {
-        *out_data = nullptr;
-    }
-    if (out_size != nullptr) {
-        *out_size = 0;
-    }
-    const char *const resolved = GamePath_TryResolve(path, rel);
-    FAIL_IF(resolved == nullptr, "%s: the path names nothing", rel);
-    return FS_Load(resolved, out_data, out_size);
-}
-
 bool GamePath_Exists(const GAME_DYNAMIC_PATH path, const char *const rel)
 {
     const char *const resolved = GamePath_PeekResolve(path, rel);
@@ -1289,7 +1248,7 @@ VECTOR *GamePath_GetSearchDirs(const GAME_DYNAMIC_PATH path)
             break;
         }
 
-        char *candidate = M_ExpandDynamicPattern(path, pattern, "", nullptr);
+        char *candidate = M_ExpandDynamicPattern(pattern, "");
         M_TrimTrailingSeparators(candidate);
         char *const dir = strchr(candidate, '%') == nullptr
             ? M_ResolveCasePathCached(candidate)
