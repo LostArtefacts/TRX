@@ -431,10 +431,12 @@ TEST(a_fresh_playthrough_resets_the_rest_of_it_too)
 {
     M_SetUp();
     m_Lara.wet[0] = 1;
+    m_Lara.has_bike_booster = true;
 
     SG_Resume_ResetAllEntries();
 
     CHECK_EQ_INT(m_Lara.wet[0], 0);
+    CHECK(!m_Lara.has_bike_booster);
     CHECK_EQ_INT(m_RulesResets, 1);
     CHECK_EQ_INT(m_CutSeqResets, 1);
     CHECK_EQ_INT(m_HubResets, 1);

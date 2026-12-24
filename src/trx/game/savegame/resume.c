@@ -149,10 +149,11 @@ void SG_Resume_ResetAllEntries(void)
 {
     SG_Resume_ClearEntries();
 
-    // Lara's wetness survives level transitions; a fresh playthrough starts
-    // dry.
+    // Lara's wetness and the bike booster survive level transitions; a fresh
+    // playthrough starts dry and without the booster.
     LARA_INFO *const lara = Lara_GetLaraInfo();
     memset(lara->wet, 0, sizeof(lara->wet));
+    lara->has_bike_booster = false;
 
     // The rules last as long as the playthrough too; a load restores the saved
     // ones over these once the file is read.
