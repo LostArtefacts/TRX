@@ -48,7 +48,7 @@ convert between the two.
     - `trx.catalog.Context.FAMILIES`  
         The families an object can belong to.
 
-- <a id="catalog.objects" name="catalog.objects"></a>[lua]`trx.catalog.objects` - 920 names
+- <a id="catalog.objects" name="catalog.objects"></a>[lua]`trx.catalog.objects` - 922 names
 
     Every object TRX has a name for.
 
@@ -182,8 +182,9 @@ convert between the two.
     `LARGE_MEDIPACK_OPTION`, `LARSON`, `LASERSIGHT_ITEM`, `LASERSIGHT_OPTION`,
     `LAVA_WEDGE`, `LEAD_BAR_ITEM`, `LEAD_BAR_OPTION`, `LENS_FLARE`, `LIFT`,
     `LIGHTNING_CONDUCTOR`, `LIGHTNING_EMITTER`, `LION`, `LIONESS`, `LIZARD`,
-    `LOAD_OPTION`, `M16_AMMO_ITEM`, `M16_AMMO_OPTION`, `M16_FLASH`, `M16_ITEM`,
-    `M16_OPTION`, `MAGNUMS_AMMO_ITEM`, `MAGNUMS_AMMO_OPTION`, `MAGNUMS_ITEM`,
+    `LOAD_OPTION`, `LOCUST_EMITTER`, `LOCUST_GFX`, `M16_AMMO_ITEM`,
+    `M16_AMMO_OPTION`, `M16_FLASH`, `M16_ITEM`, `M16_OPTION`,
+    `MAGNUMS_AMMO_ITEM`, `MAGNUMS_AMMO_OPTION`, `MAGNUMS_ITEM`,
     `MAGNUMS_OPTION`, `MAPPER`, `MESH_SWAP_1`, `MESH_SWAP_2`, `MESH_SWAP_3`,
     `MIDAS_TOUCH`, `MINE`, `MINE_CART`, `MINI_COPTER`, `MISSILE_ATLANTEAN_BOMB`,
     `MISSILE_ATLANTEAN_SHARD`, `MISSILE_FLAME`, `MISSILE_HARPOON`,
@@ -295,7 +296,7 @@ convert between the two.
 
     </details>
 
-- <a id="catalog.samples" name="catalog.samples"></a>[lua]`trx.catalog.samples` - 242 names
+- <a id="catalog.samples" name="catalog.samples"></a>[lua]`trx.catalog.samples` - 243 names
 
     Every sound sample TRX has a name for.
 
@@ -336,9 +337,9 @@ convert between the two.
     `LARA_NO`, `LARA_PISTOLS`, `LARA_POLE_LOOP`, `LARA_RELOAD`, `LARA_RICOCHET`,
     `LARA_ROPE_CREAK`, `LARA_SHOTGUN`, `LARA_SHOTGUN_SHELL`, `LARA_SLIDING`,
     `LARA_SPLASH`, `LARA_THUD`, `LARA_UZI_FIRE`, `LARA_UZI_STOP`,
-    `LARSON_SPEECH`, `LAVA_FOUNTAIN`, `LION_HURT`, `LONDON_SWAT_FIRE`,
-    `LOOP_FOR_SMALL_FIRES`, `LOWERING_BLOCK`, `M16_FIRE`, `M16_STOP`,
-    `MACAQUE_ROLL`, `MAPPER_LASER`, `MAPPER_PYRAMID_OPEN`,
+    `LARSON_SPEECH`, `LAVA_FOUNTAIN`, `LION_HURT`, `LOCUSTS`,
+    `LONDON_SWAT_FIRE`, `LOOP_FOR_SMALL_FIRES`, `LOWERING_BLOCK`, `M16_FIRE`,
+    `M16_STOP`, `MACAQUE_ROLL`, `MAPPER_LASER`, `MAPPER_PYRAMID_OPEN`,
     `MARCO_BARTOLLI_TRANSFORM`, `MASSIVE_CRASH`, `MENU_CHOOSE`, `MENU_COMPASS`,
     `MENU_GAMEBOY`, `MENU_GUNS`, `MENU_LARA_HOME`, `MENU_MEDI`, `MENU_PASSPORT`,
     `MENU_ROTATE`, `MENU_SPININ`, `MENU_SPINOUT`, `MENU_STOPWATCH`,

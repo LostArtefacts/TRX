@@ -1645,6 +1645,7 @@ objects/lion/name = Lew
 objects/lioness/name = Lwica|Lew
 objects/lizard/name = Jaszczur
 objects/load_option/name = \{review}Wczytaj
+objects/locust_emitter/name = \{review}Emiter szarańczy
 objects/m16_ammo_item/name = Magazynki do M16
 objects/m16_flash/name = Rozbłysk M16
 objects/m16_item/name = M16

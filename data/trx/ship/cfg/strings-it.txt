@@ -1654,6 +1654,7 @@ objects/lion/name = Leone
 objects/lioness/name = Leonessa|Leone
 objects/lizard/name = Lucertola
 objects/load_option/name = Carica
+objects/locust_emitter/name = \{review}Emettitore di locuste
 objects/m16_ammo_item/name = Caricatori per M16
 objects/m16_flash/name = Lampo M16
 objects/m16_item/name = M16
