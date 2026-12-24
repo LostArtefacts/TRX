@@ -1,4 +1,7 @@
-## [Unreleased](https://github.com/LostArtefacts/TRX/compare/trx-1.12...develop) - ××××-××-××
+## [Unreleased](https://github.com/LostArtefacts/TRX/compare/trx-1.13...develop) - ××××-××-××
+
+## [1.13](https://github.com/LostArtefacts/TRX/compare/trx-1.12...trx-1.13) - 2026-12-24
+Showcase: https://youtu.be/z60YBXcOTO0
 **Lara's movement**
 - Fixed Lara using the ladder-to-crouch animation instead of pulling up onto a ledge from a ladder in some cases (regression from 1.3)
 - Fixed a pulley rope repeating part of its animation on its own while Lara is still walking towards it (TRX2138, regression from 1.11)
