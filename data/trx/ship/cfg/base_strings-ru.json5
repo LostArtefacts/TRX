@@ -3405,6 +3405,9 @@
         "pistols_item": {
             "name": "Пистолеты",
         },
+        "planet_effect": {
+            "name": "\\{review}Эффект планет",
+        },
         "player_1": {
             "name": "Актёр заставки 1",
         },
