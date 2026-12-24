@@ -1,9 +1,12 @@
+#include <trx/game/objects/general/animating.h>
+
 #include <trx/game/collision.h>
 #include <trx/game/items.h>
 #include <trx/game/objects.h>
 #include <trx/game/rooms.h>
 #include <trx/game/sound.h>
 
+#define M_INVISIBLE_OCB 2
 #define M_HELICOPTER_OCB 666
 
 typedef struct {
@@ -40,14 +43,32 @@ static void M_Collision(
     }
 }
 
-static void M_Control(const int16_t item_num)
+static void M_Setup(OBJECT *const obj)
+{
+    obj->control_func = Animating_Control;
+    obj->collision_func = M_Collision;
+    obj->save_flags = true;
+    obj->save_anim = true;
+    obj->priv_size = sizeof(M_PRIV);
+    OBJECT_PROPERTIES(
+        obj,
+        OBJECT_PROPERTY(
+            M_PRIV, collidable, true,
+            "Whether or not Lara can collide with the animating."));
+}
+
+void Animating_Control(const int16_t item_num)
 {
     ITEM *const item = Item_Get(item_num);
 
     if (!Item_IsTriggerActive(item)) {
+        if (M_GetOCB(item) == M_INVISIBLE_OCB) {
+            item->is_visible = false;
+        }
         return;
     }
 
+    item->is_visible = true;
     Item_Animate(item);
     if (M_GetOCB(item) == M_HELICOPTER_OCB) {
         M_ControlHelicopter(item);
@@ -63,20 +84,6 @@ static void M_Control(const int16_t item_num)
     };
     Room_GetSector(pos, &room_num);
     Item_UpdateRoom(item_num, room_num);
-}
-
-static void M_Setup(OBJECT *const obj)
-{
-    obj->control_func = M_Control;
-    obj->collision_func = M_Collision;
-    obj->save_flags = true;
-    obj->save_anim = true;
-    obj->priv_size = sizeof(M_PRIV);
-    OBJECT_PROPERTIES(
-        obj,
-        OBJECT_PROPERTY(
-            M_PRIV, collidable, true,
-            "Whether or not Lara can collide with the animating."));
 }
 
 REGISTER_OBJECT(O_ANIMATING_1, M_Setup)
