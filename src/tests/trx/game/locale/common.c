@@ -20,7 +20,7 @@
 static LOCALE_PATH_ENTRY m_FrenchIntro = {
     .lang = "fr",
     .name_count = 1,
-    .names = (char *[]) { "intr_fre.avi" },
+    .names = (char *[]) { "fmv/intr_fre.avi" },
 };
 static GF_FMV m_FMV = {
     .localized_path = { .entry_count = 1, .entries = &m_FrenchIntro },
@@ -63,6 +63,7 @@ static const char *M_MakeInstall(void)
     if (mkdtemp(dir) == nullptr) {
         return nullptr;
     }
+    M_MakeDir(dir, "cfg");
     M_MakeDir(dir, "games");
     M_MakeDir(dir, "games/tr1");
     M_MakeDir(dir, "games/tr1/fmv");
@@ -90,6 +91,7 @@ static void M_RemoveInstall(const char *const dir)
         "games/tr1/fmv",
         "games/tr1",
         "games",
+        "cfg",
         "",
     };
     for (size_t i = 0; i < sizeof(entries) / sizeof(entries[0]); i++) {

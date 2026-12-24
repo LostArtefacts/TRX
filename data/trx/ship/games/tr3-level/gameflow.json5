@@ -28,7 +28,7 @@
 
     "levels": [
         {
-            "path": "%direct_level%",
+            "path": "direct.tr2",
             "music_track": -1,
             "lara_outfit": "tr3_classic",
             "sequence": [

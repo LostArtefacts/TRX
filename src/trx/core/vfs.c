@@ -386,6 +386,21 @@ char *Vfs_FindExtFrom(
     return nullptr;
 }
 
+char *Vfs_FindPrefixedFrom(
+    const VFS *const vfs, const char *const path,
+    const char *const *const prefixes, const char *const *const extensions)
+{
+    char *found = Vfs_FindExtFrom(vfs, path, extensions);
+    for (int32_t i = 0;
+         found == nullptr && prefixes != nullptr && prefixes[i] != nullptr;
+         i++) {
+        char *const prefixed = String_Format("%s%s", prefixes[i], path);
+        found = Vfs_FindExtFrom(vfs, prefixed, extensions);
+        Memory_Free(prefixed);
+    }
+    return found;
+}
+
 bool Vfs_IsWritableFrom(const VFS *const vfs, const char *const path)
 {
     char *normalized;
@@ -729,6 +744,13 @@ bool Vfs_Exists(const char *const path)
 char *Vfs_FindExt(const char *const path, const char *const *const extensions)
 {
     return Vfs_FindExtFrom(Vfs_GetGameTree(), path, extensions);
+}
+
+char *Vfs_FindPrefixed(
+    const char *const path, const char *const *const prefixes,
+    const char *const *const extensions)
+{
+    return Vfs_FindPrefixedFrom(Vfs_GetGameTree(), path, prefixes, extensions);
 }
 
 bool Vfs_IsWritable(const char *const path)

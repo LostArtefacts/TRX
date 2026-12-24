@@ -20,10 +20,12 @@
 
 #include <trx/av/video.h>
 
+#include <trx/av/file_io.h>
 #include <trx/core/filesystem.h>
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
+#include <trx/debug.h>
 
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_audio.h>
@@ -845,7 +847,7 @@ static void M_StreamClose(M_STATE *is)
     }
 
     if (is->ic != nullptr) {
-        avformat_close_input(&is->ic);
+        AvFile_CloseInput(&is->ic);
     }
 
     M_PacketQueueDestroy(&is->videoq);
@@ -1733,7 +1735,7 @@ static int M_ReadThread(void *arg)
     }
     ic->interrupt_callback.callback = M_DecodeInterruptCB;
     ic->interrupt_callback.opaque = is;
-    err = avformat_open_input(&ic, is->filename, nullptr, nullptr);
+    err = AvFile_OpenInput(&ic, is->filename);
     if (err < 0) {
         LOG_ERROR(
             "Error while opening file %s: %s", is->filename, av_err2str(err));
@@ -1872,7 +1874,7 @@ static int M_ReadThread(void *arg)
     ret = 0;
 fail:
     if (ic && !is->ic) {
-        avformat_close_input(&ic);
+        AvFile_CloseInput(&ic);
     }
 
     av_packet_free(&pkt);
@@ -1881,7 +1883,7 @@ fail:
     return 0;
 }
 
-static M_STATE *M_StreamOpen(const char *filename)
+static M_STATE *M_StreamOpen(const char *const path)
 {
     M_STATE *const is = av_mallocz(sizeof(M_STATE));
     if (is == nullptr) {
@@ -1890,7 +1892,7 @@ static M_STATE *M_StreamOpen(const char *filename)
     is->video_stream = -1;
     is->audio_stream = -1;
 
-    is->filename = av_strdup(filename);
+    is->filename = av_strdup(path);
     if (is->filename == nullptr) {
         goto fail;
     }
@@ -1930,18 +1932,20 @@ fail:
     return nullptr;
 }
 
-RESULT Video_Open(const char *const file_path, VIDEO **const out_video)
+RESULT Video_Open(const char *const path, VIDEO **const out_video)
 {
     *out_video = nullptr;
-    FAIL_IF(
-        file_path == nullptr || String_IsEmpty(file_path),
-        "the video has no path to play from");
+    ASSERT(path != nullptr);
+    char *const file_path = Memory_DupStr(path);
 
     LOG_DEBUG("Playing video: %s", file_path);
     int flags = SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_TIMER;
-    FAIL_IF(
-        SDL_Init(flags), "%s: SDL could not be brought up: %s", file_path,
-        SDL_GetError());
+    if (SDL_Init(flags) != 0) {
+        const RESULT result = FAIL(
+            "%s: SDL could not be brought up: %s", file_path, SDL_GetError());
+        Memory_Free(file_path);
+        return result;
+    }
 
     SDL_EventState(SDL_SYSWMEVENT, SDL_IGNORE);
     SDL_EventState(SDL_USEREVENT, SDL_IGNORE);
@@ -1951,13 +1955,15 @@ RESULT Video_Open(const char *const file_path, VIDEO **const out_video)
     result->priv = M_StreamOpen(file_path);
     if (result->priv == nullptr) {
         Memory_Free(result);
-        return FAIL(
+        const RESULT failure = FAIL(
             "%s: the video could not be opened, and the log says where the "
             "reader stopped",
             file_path);
+        Memory_Free(file_path);
+        return failure;
     }
 
-    result->path = Memory_DupStr(file_path);
+    result->path = file_path;
     result->is_playing = true;
     *out_video = result;
     return OK;

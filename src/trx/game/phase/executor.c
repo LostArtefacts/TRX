@@ -67,7 +67,7 @@ static GF_COMMAND M_HandleOverride(const PHASE *const phase)
         const GF_FMV *const fmv = GF_GetFMV(gf_override_cmd.param);
         if (fmv != nullptr) {
             char *path = Locale_ResolvePath(
-                LOCALE_ROLE_AUDIO, GAME_DYNAMIC_PATH_FMV_FILE,
+                LOCALE_ROLE_AUDIO, g_GamePathFmvExtensions,
                 &fmv->localized_path);
             SHOULD(FMV_Play(path));
             Memory_FreePointer(&path);

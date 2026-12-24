@@ -4,6 +4,7 @@
 #include <trx/core/filesystem.h>
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
+#include <trx/core/vfs.h>
 #include <trx/game/camera.h>
 #include <trx/game/inject.h>
 #include <trx/game/items/carrier.h>
@@ -45,8 +46,7 @@ static void M_InitialiseSamplesFromFile(
     }
 
     if (!SHOULD(
-            File_OpenPath(file_name, FILE_OPEN_READ, &fp),
-            "the level plays without its sounds")) {
+            Vfs_Open(file_name, &fp), "the level plays without its sounds")) {
         goto finish;
     }
     File_SetSoftFailure(fp, true);

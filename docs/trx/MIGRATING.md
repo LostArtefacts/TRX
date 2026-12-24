@@ -16,6 +16,11 @@ order: 3
    `%levels_dir%`, `%images_dir%`, `%injections_dir%` and `%scripts_dir%`
    are removed.
 
+   The path tokens `%trx_dir%`, `%games_dir%`, `%mod_dir%`,
+   `%base_mod_dir%`, `%mod%`, `%base_mod%` and `%direct_level%` are also
+   removed. Name a file by its name, such as `gym.phd`, or by its path in
+   the game folder, such as `levels/gym.phd`.
+
 2. **`trx.path.resolve` finds files only**
    `trx.path.resolve` no longer returns a folder. To read the files of a
    folder, such as `presets`, use `trx.path.resolve_all`. It lists the

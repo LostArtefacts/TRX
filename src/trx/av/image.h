@@ -1,6 +1,7 @@
 #pragma once
 
 #include <trx/core/colors.h>
+#include <trx/core/file.h>
 #include <trx/core/result.h>
 
 #include <stddef.h>
@@ -26,8 +27,8 @@ typedef enum {
 // Creates an opaque black image.
 IMAGE *Image_Create(int width, int height);
 
-// Reads an image from disk, reporting a file that does not exist and one the
-// reader cannot decode. Caller frees it with Image_Free().
+// Reads the image at path, which Vfs_Open opens, reporting one the reader
+// cannot decode. Caller frees the image with Image_Free().
 RESULT Image_CreateFromFile(const char *path, IMAGE **out_image);
 
 // As Image_CreateFromFile, but scales the image to the given size during the

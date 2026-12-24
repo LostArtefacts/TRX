@@ -2,15 +2,16 @@
 
 #include <trx/av/audio.h>
 #include <trx/core/csv.h>
-#include <trx/core/filesystem.h>
+#include <trx/core/file.h>
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
+#include <trx/core/utils.h>
 #include <trx/core/vector.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
 #include <trx/game/locale/common.h>
 #include <trx/game/music/const.h>
-#include <trx/game/paths.h>
 
 #include <stdio.h>
 #include <string.h>
@@ -23,7 +24,6 @@ typedef struct {
 typedef struct {
     const char *dir;
     const char *catalog_path;
-    char *catalog_dir;
     const char *description;
     M_CATALOG_TRACK catalog_tracks[MAX_MUSIC_TRACKS];
     bool available_tracks[MAX_MUSIC_TRACKS];
@@ -51,44 +51,30 @@ static bool M_ParseCatalogTrackID(
     return true;
 }
 
-static char *M_GetCatalogFilePath(
-    const char *const catalog_dir, const char *const file_path)
+static char *M_GetCatalogFilePath(const char *const file_path)
 {
-    ASSERT(catalog_dir != nullptr);
     ASSERT(file_path != nullptr);
 
-    if (FS_IsAbsolute(file_path)) {
-        return GamePath_GuessExtension(file_path, m_ExtensionsToTry);
+    static const char *const folders[] = { "", "music/", "audio/" };
+    for (size_t i = 0; i < ARRAY_SIZE(folders); i++) {
+        char *const path = String_Format("%s%s", folders[i], file_path);
+        char *const located = Vfs_FindExt(path, m_ExtensionsToTry);
+        Memory_Free(path);
+        if (located != nullptr) {
+            return located;
+        }
     }
-
-    const char *resolved_path =
-        GamePath_PeekResolve(GAME_DYNAMIC_PATH_CATALOG, file_path);
-    if (resolved_path != nullptr) {
-        return Memory_DupStr(resolved_path);
-    }
-
-    resolved_path =
-        GamePath_PeekResolve(GAME_DYNAMIC_PATH_CDAUDIO_FILE, file_path);
-    if (resolved_path != nullptr) {
-        return Memory_DupStr(resolved_path);
-    }
-
-    char *local_path = String_Format("%s/%s", catalog_dir, file_path);
-    char *canonical_path =
-        GamePath_GuessExtension(local_path, m_ExtensionsToTry);
-    Memory_FreePointer(&local_path);
-    return canonical_path;
+    return nullptr;
 }
 
 static char *M_FindCatalogFile(const char *const path, void *const user_data)
 {
-    const M_BACKEND_DATA *const data = user_data;
-    return M_GetCatalogFilePath(data->catalog_dir, path);
+    return M_GetCatalogFilePath(path);
 }
 
 static char *M_FindTrackFile(const char *const path, void *const user_data)
 {
-    return GamePath_GuessExtension(path, m_ExtensionsToTry);
+    return Vfs_FindExt(path, m_ExtensionsToTry);
 }
 
 static char *M_ResolveCatalogTrack(
@@ -284,20 +270,12 @@ static void M_LoadCatalog(M_BACKEND_DATA *const data)
         return;
     }
 
-    char *file_data = nullptr;
+    TRX_FILE *catalog_file = nullptr;
+    if (!IGNORE(Vfs_OpenInMemory(data->catalog_path, &catalog_file))) {
+        return;
+    }
     size_t file_size = 0;
-    if (!IGNORE(FS_Load(data->catalog_path, &file_data, &file_size))) {
-        return;
-    }
-
-    data->catalog_dir = FS_GetParentDirectory(data->catalog_path);
-    if (data->catalog_dir == nullptr) {
-        LOG_WARNING(
-            "Cannot determine parent directory for music file catalog: %s",
-            data->catalog_path);
-        Memory_FreePointer(&file_data);
-        return;
-    }
+    const char *const file_data = File_PeekBytes(catalog_file, &file_size);
 
     const char *pos = file_data;
     const char *const end = file_data + file_size;
@@ -324,27 +302,21 @@ static void M_LoadCatalog(M_BACKEND_DATA *const data)
         line_num++;
     }
 
-    Memory_FreePointer(&file_data);
+    File_Close(catalog_file);
 }
 
 static void M_IndexAvailableTracks(M_BACKEND_DATA *const data)
 {
     ASSERT(data != nullptr);
-    void *const dir = FS_OpenDirectory(data->dir);
-    if (dir == nullptr) {
-        return;
-    }
-
-    const char *entry_name = nullptr;
-    while ((entry_name = FS_ReadDirectory(dir)) != nullptr) {
+    VECTOR *const entries = Vfs_List(data->dir);
+    for (int32_t i = 0; entries != nullptr && i < entries->count; i++) {
+        const VFS_ENTRY *const entry = Vector_Get(entries, i);
         int32_t track_id = -1;
-        if (!M_TryParseTrackID(entry_name, &track_id)) {
-            continue;
+        if (!entry->is_dir && M_TryParseTrackID(entry->name, &track_id)) {
+            M_MarkTrackAvailable(data, track_id);
         }
-        M_MarkTrackAvailable(data, track_id);
     }
-
-    FS_CloseDirectory(dir);
+    Vfs_FreeListing(entries);
 }
 
 static bool M_IsTrackAvailableValue(const int32_t value, void *const user_data)
@@ -377,8 +349,7 @@ static bool M_Init(MUSIC_BACKEND *const backend)
     data->track_limit = 0;
     M_LoadCatalog(data);
 
-    const bool dir_exists = data->dir != nullptr && FS_DirExists(data->dir);
-    if (dir_exists) {
+    if (data->dir != nullptr) {
         M_IndexAvailableTracks(data);
     } else if (data->track_limit == 0) {
         return false;
@@ -467,7 +438,6 @@ static void M_Shutdown(MUSIC_BACKEND *backend)
         for (int32_t i = 0; i < MAX_MUSIC_TRACKS; i++) {
             M_FreeCatalogTrack(&data->catalog_tracks[i]);
         }
-        Memory_FreePointer(&data->catalog_dir);
         Memory_FreePointer(&data->dir);
         Memory_FreePointer(&data->catalog_path);
         Memory_FreePointer(&data->description);

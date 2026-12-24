@@ -5,8 +5,10 @@
 #include <trx/config.h>
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
+#include <trx/core/strings.h>
 #include <trx/core/subsystem.h>
 #include <trx/core/vector.h>
+#include <trx/core/vfs.h>
 #include <trx/game/clock.h>
 #include <trx/game/const.h>
 #include <trx/game/game.h>
@@ -18,7 +20,6 @@
 #include <trx/game/music/backend_cdaudio.h>
 #include <trx/game/music/backend_cdaudio_wad.h>
 #include <trx/game/music/backend_files.h>
-#include <trx/game/paths.h>
 #include <trx/game/rules.h>
 #include <trx/game/shell/common.h>
 #include <trx/version.h>
@@ -66,13 +67,35 @@ static M_MUSIC_STREAM m_FadingStream = {
     .active = false,
 };
 
+static char *M_FindCDAudio(const char *const path, void *const user_data)
+{
+    return Vfs_FindExt(path, nullptr);
+}
+
+static char *M_ResolveCDAudio(const char *const name)
+{
+    static const char *const folders[] = { "music/", "audio/" };
+    for (size_t i = 0; i < ARRAY_SIZE(folders); i++) {
+        char *const path = String_Format("%s%s", folders[i], name);
+        char *const resolved =
+            Locale_Find(LOCALE_ROLE_AUDIO, path, M_FindCDAudio, nullptr);
+        Memory_Free(path);
+        if (resolved != nullptr) {
+            return resolved;
+        }
+    }
+    return nullptr;
+}
+
 static MUSIC_BACKEND *M_FindBackend(void)
 {
     VECTOR *all_backends = Vector_Create(sizeof(MUSIC_BACKEND *));
-    const char *const music_dir =
-        GamePath_PeekResolve(GAME_DYNAMIC_PATH_MUSIC_DIR, nullptr);
-    const char *const music_catalog_path = GamePath_PeekResolve(
-        GAME_DYNAMIC_PATH_CATALOG, "catalog_music_files.csv");
+    VECTOR *const music_listing = Vfs_List("music");
+    const char *const music_dir = music_listing != nullptr ? "music" : nullptr;
+    Vfs_FreeListing(music_listing);
+    const char *const music_catalog_path = Vfs_Exists("catalog_music_files.csv")
+        ? "catalog_music_files.csv"
+        : nullptr;
     if (music_dir != nullptr || music_catalog_path != nullptr) {
         Vector_Add(
             all_backends,
@@ -81,12 +104,9 @@ static MUSIC_BACKEND *M_FindBackend(void)
     }
 
     if (g_TRVersion >= 2) {
-        char *cdaudio_dat_path = Locale_Resolve(
-            LOCALE_ROLE_AUDIO, GAME_DYNAMIC_PATH_CDAUDIO_FILE, "cdaudio.dat");
-        char *cdaudio_wav_path = Locale_Resolve(
-            LOCALE_ROLE_AUDIO, GAME_DYNAMIC_PATH_CDAUDIO_FILE, "cdaudio.wav");
-        char *cdaudio_mp3_path = Locale_Resolve(
-            LOCALE_ROLE_AUDIO, GAME_DYNAMIC_PATH_CDAUDIO_FILE, "cdaudio.mp3");
+        char *cdaudio_dat_path = M_ResolveCDAudio("cdaudio.dat");
+        char *cdaudio_wav_path = M_ResolveCDAudio("cdaudio.wav");
+        char *cdaudio_mp3_path = M_ResolveCDAudio("cdaudio.mp3");
 
         if (cdaudio_dat_path != nullptr && cdaudio_wav_path != nullptr) {
             Vector_Add(
@@ -105,8 +125,7 @@ static MUSIC_BACKEND *M_FindBackend(void)
         Memory_FreePointer(&cdaudio_dat_path);
     }
     if (g_TRVersion >= 3) {
-        char *cdaudio_wad_path = Locale_Resolve(
-            LOCALE_ROLE_AUDIO, GAME_DYNAMIC_PATH_CDAUDIO_FILE, "cdaudio.wad");
+        char *cdaudio_wad_path = M_ResolveCDAudio("cdaudio.wad");
         if (cdaudio_wad_path != nullptr) {
             Vector_Add(
                 all_backends,
@@ -622,7 +641,7 @@ double Music_GetTrackDuration(const MUSIC_SLOT track)
     char *const path = Music_GetTrackPath(track);
     if (path != nullptr) {
         AUDIO_DECODER *decoder = nullptr;
-        if (SHOULD(AudioDecoder_CreateFromPath(path, 2, &decoder))) {
+        if (SHOULD(AudioDecoder_CreateFromFile(path, 2, &decoder))) {
             duration = AudioDecoder_GetDuration(decoder);
             AudioDecoder_Free(&decoder);
         }

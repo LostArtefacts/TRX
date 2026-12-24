@@ -16,7 +16,7 @@ typedef void *(*VIDEO_SURFACE_ALLOCATOR_FUNC)(
 
 // Opens a video and prepares it for playback, reporting a path that does not
 // exist and a file the reader cannot decode. Caller closes it with
-// Video_Close().
+// Video_Close(). Vfs_Open opens path.
 RESULT Video_Open(const char *path, VIDEO **out_video);
 void Video_SetAudioEnabled(VIDEO *video, bool enabled);
 void Video_SetVolume(VIDEO *video, double volume);

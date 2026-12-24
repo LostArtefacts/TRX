@@ -334,7 +334,7 @@ M_GF_HANDLER(M_HandlePlayFMV)
         return OK;
     }
     char *path = Locale_ResolvePath(
-        LOCALE_ROLE_AUDIO, GAME_DYNAMIC_PATH_FMV_FILE, &fmv->localized_path);
+        LOCALE_ROLE_AUDIO, g_GamePathFmvExtensions, &fmv->localized_path);
     SHOULD(FMV_Play(path));
     Memory_FreePointer(&path);
     *out_cmd = gf_cmd;

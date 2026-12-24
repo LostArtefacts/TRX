@@ -9,6 +9,7 @@
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
 #include <trx/core/utils.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
 #include <trx/game/game_flow/common.h>
 #include <trx/game/game_flow/types.h>
@@ -18,6 +19,7 @@
 #include <trx/game/locale/path.h>
 #include <trx/game/objects/names.h>
 #include <trx/game/output/sky.h>
+#include <trx/game/paths.h>
 #include <trx/game/rooms/const.h>
 #include <trx/game/shell.h>
 #include <trx/version.h>
@@ -40,6 +42,12 @@ typedef struct {
     JSON_READ_IO *io;
     bool validation_mode;
 } M_CONTEXT;
+
+typedef struct {
+    const char *const *extensions;
+    // Folders to try in order when the name as written is not in the tree.
+    const char *const *prefixes;
+} M_PATH_KIND;
 
 typedef int32_t (*M_SEQUENCE_EVENT_HANDLER_FUNC)(
     const M_CONTEXT *ctx, GF_SEQUENCE_EVENT *event, void *extra_data,
@@ -72,6 +80,23 @@ static M_DECLARE_SEQUENCE_EVENT_HANDLER_FUNC(M_HandleSetupHorizonEvent);
 static M_DECLARE_SEQUENCE_EVENT_HANDLER_FUNC(M_HandleSetupLensFlareEvent);
 static M_DECLARE_SEQUENCE_EVENT_HANDLER_FUNC(M_HandleSetupMirrorEvent);
 static M_DECLARE_SEQUENCE_EVENT_HANDLER_FUNC(M_HandleLoadingCameraEvent);
+
+static const M_PATH_KIND m_SfxPath = {};
+static const M_PATH_KIND m_ImagePath = {
+    .extensions = g_GamePathImageExtensions,
+    .prefixes = (const char *const[]) { "images/", nullptr },
+};
+static const M_PATH_KIND m_LevelPath = {
+    .prefixes = (const char *const[]) { "levels/", "cuts/", nullptr },
+};
+static const M_PATH_KIND m_InjectionPath = {
+    .prefixes = (const char *const[]) { "injections/", nullptr },
+};
+static const M_PATH_KIND m_ScriptPath = {};
+static const M_PATH_KIND m_FmvPath = {
+    .extensions = g_GamePathFmvExtensions,
+    .prefixes = (const char *const[]) { "fmv/", nullptr },
+};
 
 static M_SEQUENCE_EVENT_HANDLER m_SequenceEventHandlers[] = {
     // clang-format off
@@ -171,16 +196,33 @@ static char *M_MakeLevelKey(const char *const path)
 // candidate strings tried in order.
 // Pass optional=true to allow the key to be absent (out_path is set to nullptr
 // in that case).
-// Pass path_type=(GAME_DYNAMIC_PATH)-1 to skip resolution and return the first
-// candidate as-is.
+// Pass kind=nullptr to skip resolution and return the first
+// candidate as-is. The result is a tree path.
+// Returns the tree path of the file that path names, trying each of
+// extensions in place of its own, or nullptr. Logs an error on a miss when
+// required is set. The caller frees the result.
+static char *M_FindFile(
+    const char *const path, const M_PATH_KIND *const kind, const bool required)
+{
+    if (path == nullptr) {
+        return nullptr;
+    }
+    char *const found =
+        Vfs_FindPrefixed(path, kind->prefixes, kind->extensions);
+    if (found == nullptr && required) {
+        LOG_ERROR("Failed to find file: %s", path);
+    }
+    return found;
+}
+
 static RESULT M_ReadPath(
     JSON_READ_IO *const io, const char *const key, const bool optional,
-    const GAME_DYNAMIC_PATH path_type, char **const out_path,
+    const M_PATH_KIND *const kind, char **const out_path,
     const bool suppress_errors)
 {
     ASSERT(key != nullptr);
     *out_path = nullptr;
-    const bool resolve = path_type != (GAME_DYNAMIC_PATH)-1;
+    const bool resolve = kind != nullptr;
 
     if (!JSON_ReadIO_HasKey(io, key)) {
         if (suppress_errors || optional) {
@@ -216,9 +258,9 @@ static RESULT M_ReadPath(
                 *out_path = Memory_DupStr(path);
                 break;
             }
-            const char *const resolved = GamePath_PeekResolve(path_type, path);
+            char *const resolved = M_FindFile(path, kind, false);
             if (resolved != nullptr) {
-                *out_path = Memory_DupStr(resolved);
+                *out_path = resolved;
                 break;
             }
         }
@@ -273,8 +315,7 @@ static RESULT M_LoadSettings(
         MUST(JSON_PUSH(io, "sfx_path"));
         MUST(JSON_POP(io));
         SHOULD(M_ReadPath(
-            io, "sfx_path", false, GAME_DYNAMIC_PATH_SFX_FILE,
-            &settings->sfx_path, false));
+            io, "sfx_path", false, &m_SfxPath, &settings->sfx_path, false));
     }
     return OK;
 }
@@ -400,8 +441,8 @@ static RESULT M_LoadRoot(const M_CONTEXT *const ctx)
     tmp_s = nullptr;
     MUST(JSON_READ_OPT(io, "main_menu_picture", &tmp_s));
     if (tmp_s != nullptr) {
-        ctx->gf->main_menu_background_path = Memory_DupStr(
-            GamePath_TryResolve(GAME_DYNAMIC_PATH_IMAGE_FILE, tmp_s));
+        ctx->gf->main_menu_background_path =
+            M_FindFile(tmp_s, &m_ImagePath, true);
     }
     ctx->gf->main_menu_use_live_scene = tmp_s == nullptr;
 
@@ -495,8 +536,8 @@ static M_DECLARE_SEQUENCE_EVENT_HANDLER_FUNC(M_HandlePictureEvent)
     const bool is_path_optional =
         event != nullptr && event->type == GFS_DISPLAY_PICTURE;
     SHOULD(M_ReadPath(
-        io, "path", is_path_optional, GAME_DYNAMIC_PATH_IMAGE_FILE,
-        &expanded_path, event == nullptr));
+        io, "path", is_path_optional, &m_ImagePath, &expanded_path,
+        event == nullptr));
 
     if (event != nullptr) {
         GF_DISPLAY_PICTURE_DATA *const event_data = extra_data;
@@ -537,8 +578,8 @@ static M_DECLARE_SEQUENCE_EVENT_HANDLER_FUNC(M_HandleTotalStatsEvent)
     JSON_READ_IO *const io = ctx->io;
     char *expanded_path = nullptr;
     SHOULD(M_ReadPath(
-        io, "background_path", false, GAME_DYNAMIC_PATH_IMAGE_FILE,
-        &expanded_path, event == nullptr));
+        io, "background_path", false, &m_ImagePath, &expanded_path,
+        event == nullptr));
     if (expanded_path == nullptr) {
         if (event != nullptr) {
             event->data = nullptr;
@@ -718,8 +759,7 @@ static M_DECLARE_SEQUENCE_EVENT_HANDLER_FUNC(M_HandleGlobeSelectEvent)
     JSON_READ_IO *const io = ctx->io;
     const char *image;
     SHOULD(JSON_READ_D(io, "image", &image, nullptr));
-    char *expanded_image =
-        Memory_DupStr(GamePath_TryResolve(GAME_DYNAMIC_PATH_IMAGE_FILE, image));
+    char *expanded_image = M_FindFile(image, &m_ImagePath, true);
     if (expanded_image == nullptr) {
         if (event != nullptr) {
             event->data = nullptr;
@@ -912,8 +952,8 @@ static RESULT M_LoadLevelInjections(
     for (int32_t i = 0; i < local_count; i++) {
         const char *str = nullptr;
         MUST(JSON_READ_A(io, i, &str));
-        level->injections.data_paths[base_index + i] = Memory_DupStr(
-            GamePath_TryResolve(GAME_DYNAMIC_PATH_INJECTION_FILE, str));
+        level->injections.data_paths[base_index + i] =
+            M_FindFile(str, &m_InjectionPath, true);
     }
     MUST(JSON_POP(io));
     return OK;
@@ -972,24 +1012,19 @@ static RESULT M_LoadLevel(
     }
 
     {
-        const GAME_DYNAMIC_PATH path_type =
+        const M_PATH_KIND *const kind =
             (level->type == GFL_DUMMY || level->type == GFL_CURRENT)
-            ? (GAME_DYNAMIC_PATH)-1
-            : (level->type == GFL_TITLE || level->type == GFL_GYM)
-            ? GAME_DYNAMIC_PATH_SHARED_LEVEL_FILE
-            : GAME_DYNAMIC_PATH_LEVEL_FILE;
-        MUST(M_ReadPath(io, "path", false, path_type, &level->path, false));
+            ? nullptr
+            : &m_LevelPath;
+        MUST(M_ReadPath(io, "path", false, kind, &level->path, false));
         level->key = M_MakeLevelKey(level->path);
     }
     // A level's script is named after the level: wall.tr2 runs
     // scripts/wall.lua where the game ships one. Nothing declares it, and a
     // level without one is the common case, so a miss is silent.
     if (level->key != nullptr) {
-        // The resolver spells its answer into the same rotating buffers
-        // String_FormatStatic hands out, so what it is asked for is owned here.
-        char *rel = String_Format("%s.lua", level->key);
-        level->script_path = Memory_DupStr(
-            GamePath_PeekResolve(GAME_DYNAMIC_PATH_LEVEL_SCRIPT_FILE, rel));
+        char *rel = String_Format("scripts/%s.lua", level->key);
+        level->script_path = M_FindFile(rel, &m_ScriptPath, false);
         Memory_FreePointer(&rel);
     }
 
@@ -1179,6 +1214,24 @@ static RESULT M_ReadLocalizedPath(
     return popped;
 }
 
+// Replaces each name found in the tree by its tree path, so that a language
+// folder goes in front of the file name and not in front of the prefix.
+static void M_ResolveLocalizedNames(
+    LOCALE_PATH *const path, const M_PATH_KIND *const kind)
+{
+    for (int32_t i = 0; i < path->entry_count; i++) {
+        LOCALE_PATH_ENTRY *const entry = &path->entries[i];
+        for (int32_t j = 0; j < entry->name_count; j++) {
+            char *const name = Vfs_FindPrefixed(
+                entry->names[j], kind->prefixes, kind->extensions);
+            if (name != nullptr) {
+                Memory_Free(entry->names[j]);
+                entry->names[j] = name;
+            }
+        }
+    }
+}
+
 static RESULT M_LoadFMV(
     const M_CONTEXT *const ctx, void *const target_elem, size_t idx,
     void *const user_arg)
@@ -1187,9 +1240,10 @@ static RESULT M_LoadFMV(
     ASSERT(user_arg == nullptr);
     JSON_READ_IO *const io = ctx->io;
     if (SHOULD(M_ReadLocalizedPath(io, "path", &fmv->localized_path))) {
+        M_ResolveLocalizedNames(&fmv->localized_path, &m_FmvPath);
         const LOCALE_CHAIN retail = {};
         fmv->path = LocalePath_Resolve(
-            &fmv->localized_path, &retail, GAME_DYNAMIC_PATH_FMV_FILE);
+            &fmv->localized_path, &retail, g_GamePathFmvExtensions);
         const LOCALE_PATH_ENTRY *const first = &fmv->localized_path.entries[0];
         if (fmv->path == nullptr && first->name_count > 0) {
             LOG_ERROR(
@@ -1229,8 +1283,8 @@ static RESULT M_LoadGlobalInjections(const M_CONTEXT *const ctx)
     for (int32_t i = 0; i < ctx->gf->injections.count; i++) {
         const char *str = nullptr;
         MUST(JSON_READ_A(io, i, &str));
-        ctx->gf->injections.data_paths[i] = Memory_DupStr(
-            GamePath_TryResolve(GAME_DYNAMIC_PATH_INJECTION_FILE, str));
+        ctx->gf->injections.data_paths[i] =
+            M_FindFile(str, &m_InjectionPath, true);
     }
     MUST(JSON_POP(io));
     return OK;

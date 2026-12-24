@@ -1,11 +1,13 @@
 #include <trx/core/benchmark.h>
 #include <trx/core/file.h>
 #include <trx/core/vector.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
 #include <trx/game/game_buf.h>
 #include <trx/game/level/context.h>
 #include <trx/game/level/format/format.h>
 #include <trx/game/level/format/priv.h>
+#include <trx/game/paths.h>
 #include <trx/game/shell.h>
 #include <trx/version.h>
 
@@ -93,7 +95,7 @@ RESULT Level_Format_LoadFromFile(
 
     BENCHMARK benchmark = Benchmark_Start();
     TRX_FILE *file = nullptr;
-    MUST(File_OpenPathInMemory(level->path, &file));
+    MUST(Vfs_OpenInMemory(level->path, &file));
     File_SetSoftFailure(file, true);
 
     const LEVEL_FORMAT_LOADER *const loader = Level_Format_GuessLoader(file);

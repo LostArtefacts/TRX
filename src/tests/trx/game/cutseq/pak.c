@@ -22,7 +22,7 @@
 #define M_CAMERA_OFFSET 180
 #define M_IMAGE_SIZE 4096
 
-// What the fake FS_Load hands back. The loader owns neither, and reads the
+// What the fake Vfs_Load hands back. The loader owns neither, and reads the
 // image only until it has inflated it.
 static uint8_t m_Image[M_IMAGE_SIZE];
 static uint32_t m_ImageSize = 0;
@@ -301,13 +301,12 @@ TEST(a_missing_file_is_not_a_loaded_pak)
 // The loader's view of the outside world: a file that holds what the test
 // last published, and object ids it does not act on here.
 
-const char *GamePath_TryResolve(
-    const GAME_DYNAMIC_PATH path, const char *const rel)
+bool Vfs_Exists(const char *const path)
 {
-    return m_FileExists ? rel : nullptr;
+    return m_FileExists;
 }
 
-RESULT FS_Load(
+RESULT Vfs_Load(
     const char *const path, char **const output_data, size_t *const output_size)
 {
     if (!m_FileExists) {

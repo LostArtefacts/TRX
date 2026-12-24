@@ -137,6 +137,13 @@ bool Vfs_ExistsFrom(const VFS *vfs, const char *path);
 // miss. The result must be freed.
 char *Vfs_FindExtFrom(
     const VFS *vfs, const char *path, const char *const *extensions);
+
+// Returns Vfs_FindExtFrom of path when it finds a file. Otherwise tries each
+// of prefixes, a list that ends with nullptr, in front of path, and returns
+// the first match. Returns nullptr on a miss. The result must be freed.
+char *Vfs_FindPrefixedFrom(
+    const VFS *vfs, const char *path, const char *const *prefixes,
+    const char *const *extensions);
 // Returns whether a writable source is mounted over path, so that
 // Vfs_OpenWritableFrom can write there.
 bool Vfs_IsWritableFrom(const VFS *vfs, const char *path);
@@ -220,11 +227,15 @@ RESULT Vfs_Open(const char *path, TRX_FILE **out_file);
 // As Vfs_Open, but reads the whole file into memory.
 RESULT Vfs_OpenInMemory(const char *path, TRX_FILE **out_file);
 
-// Vfs_ExistsFrom, Vfs_FindExtFrom, Vfs_IsWritableFrom, Vfs_LocateFrom,
-// Vfs_GetMetaFrom, Vfs_ListFrom, Vfs_OpenWritableFrom, Vfs_DeleteFrom,
-// Vfs_RenameFrom, Vfs_LoadFrom and Vfs_LoadAllFrom on the game tree.
+// Vfs_ExistsFrom, Vfs_FindExtFrom, Vfs_FindPrefixedFrom, Vfs_IsWritableFrom,
+// Vfs_LocateFrom, Vfs_GetMetaFrom, Vfs_ListFrom, Vfs_OpenWritableFrom,
+// Vfs_DeleteFrom, Vfs_RenameFrom, Vfs_LoadFrom and Vfs_LoadAllFrom on the game
+// tree.
 bool Vfs_Exists(const char *path);
 char *Vfs_FindExt(const char *path, const char *const *extensions);
+char *Vfs_FindPrefixed(
+    const char *path, const char *const *prefixes,
+    const char *const *extensions);
 bool Vfs_IsWritable(const char *path);
 char *Vfs_Locate(const char *path);
 RESULT Vfs_GetMeta(const char *path, VFS_META *out_meta);
