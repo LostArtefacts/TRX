@@ -830,6 +830,7 @@ common_sources = [
   'trx/game/objects/general/trigger_gate.c',
   'trx/game/objects/general/turn_switch.c',
   'trx/game/objects/general/vehicle_smashable.c',
+  'trx/game/objects/general/vehicle_smashable_floor.c',
   'trx/game/objects/general/waterfall.c',
   'trx/game/objects/general/waterfall_mist.c',
   'trx/game/objects/general/zipline.c',

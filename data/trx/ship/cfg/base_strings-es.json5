@@ -3819,6 +3819,9 @@
         "smashable_switch_2": {
             "name": "\\{review}Interruptor rompible 2|Interruptor de disparo 2|Interruptor",
         },
+        "smashable_vehicle_floor": {
+            "name": "\\{review}Suelo rompible por vehículo",
+        },
         "smoke_emitter_black": {
             "name": "Emisor de humo (negro)",
         },

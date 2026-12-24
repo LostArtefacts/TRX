@@ -4029,6 +4029,9 @@
         "smashable_switch_2": {
             "name": "Smashable Switch 2|Shootable Switch 2|Switch",
         },
+        "smashable_vehicle_floor": {
+            "name": "Smashable Vehicle Floor",
+        },
         "smashable_vehicle_wall": {
             "name": "Smashable Vehicle Wall",
         },
