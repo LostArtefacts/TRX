@@ -1463,6 +1463,7 @@ If you install everything correctly, your game directory should look more or les
 │   │   │   └── valley_textures.bin
 │   │   ├── modules
 │   │   │   ├── cutscenes.lua
+│   │   │   ├── enemies.lua
 │   │   │   ├── expanding_blocks.lua
 │   │   │   ├── fog.lua
 │   │   │   ├── inv_setup.lua
@@ -3133,6 +3134,7 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   │   └── valley_textures.bin
     │   │   │   ├── modules
     │   │   │   │   ├── cutscenes.lua
+    │   │   │   │   ├── enemies.lua
     │   │   │   │   ├── expanding_blocks.lua
     │   │   │   │   ├── fog.lua
     │   │   │   │   ├── inv_setup.lua
