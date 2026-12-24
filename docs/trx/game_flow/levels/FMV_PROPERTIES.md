@@ -13,7 +13,7 @@ Following are each of the properties available within an FMV.
 
 ```json5
 {
-    "path": "data/example.avi",
+    "path": "example.avi",
 }
 ```
 

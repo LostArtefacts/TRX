@@ -55,14 +55,19 @@ static bool M_MakeInstall(void)
     if (mkdtemp(m_Dir) == nullptr) {
         return false;
     }
-    M_MakeDir("fmv");
-    M_MakeDir("fmv/fr");
-    M_Touch("fmv/intr_eng.avi");
-    M_Touch("fmv/intr_ita.avi");
-    M_Touch("fmv/fr/intr_eng.avi");
-    M_Touch("fmv/ende.avi");
+    M_MakeDir("games");
+    M_MakeDir("games/tr1");
+    M_MakeDir("games/tr1/fmv");
+    M_MakeDir("games/tr1/fmv/fr");
+    M_Touch("games/tr1/fmv/intr_eng.avi");
+    M_Touch("games/tr1/fmv/intr_ita.avi");
+    M_Touch("games/tr1/fmv/fr/intr_eng.avi");
+    M_Touch("games/tr1/fmv/ende.avi");
 
-    static const SHELL_ARGS args = {};
+    static const SHELL_MOD mod = { .name = "tr1" };
+    FakePaths_SetMods(&mod, 1);
+    static SHELL_ARGS args = {};
+    args.startup.mod = &mod;
     setenv("TRX_DIR", m_Dir, 1);
     GamePath_Init(&args);
     return true;
@@ -71,12 +76,14 @@ static bool M_MakeInstall(void)
 static void M_RemoveInstall(void)
 {
     static const char *const entries[] = {
-        "fmv/ende.avi",
-        "fmv/fr/intr_eng.avi",
-        "fmv/intr_ita.avi",
-        "fmv/intr_eng.avi",
-        "fmv/fr",
-        "fmv",
+        "games/tr1/fmv/ende.avi",
+        "games/tr1/fmv/fr/intr_eng.avi",
+        "games/tr1/fmv/intr_ita.avi",
+        "games/tr1/fmv/intr_eng.avi",
+        "games/tr1/fmv/fr",
+        "games/tr1/fmv",
+        "games/tr1",
+        "games",
         "",
     };
     for (size_t i = 0; i < sizeof(entries) / sizeof(entries[0]); i++) {
@@ -102,28 +109,28 @@ static void M_CheckResolves(
 TEST(a_languages_own_name_comes_first)
 {
     CHECK(M_MakeInstall());
-    M_CheckResolves(&m_Intro, "it", "fmv/intr_ita.avi");
+    M_CheckResolves(&m_Intro, "it", "games/tr1/fmv/intr_ita.avi");
     M_RemoveInstall();
 }
 
 TEST(the_fallback_name_is_looked_for_in_the_language_folder)
 {
     CHECK(M_MakeInstall());
-    M_CheckResolves(&m_Intro, "fr", "fmv/fr/intr_eng.avi");
+    M_CheckResolves(&m_Intro, "fr", "games/tr1/fmv/fr/intr_eng.avi");
     M_RemoveInstall();
 }
 
 TEST(no_language_plays_the_fallback_name)
 {
     CHECK(M_MakeInstall());
-    M_CheckResolves(&m_Intro, nullptr, "fmv/intr_eng.avi");
+    M_CheckResolves(&m_Intro, nullptr, "games/tr1/fmv/intr_eng.avi");
     M_RemoveInstall();
 }
 
 TEST(another_languages_name_stands_in_when_nothing_else_is_installed)
 {
     CHECK(M_MakeInstall());
-    M_CheckResolves(&m_Ending, "it", "fmv/ende.avi");
+    M_CheckResolves(&m_Ending, "it", "games/tr1/fmv/ende.avi");
     M_RemoveInstall();
 }
 

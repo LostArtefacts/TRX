@@ -1,4 +1,6 @@
 ## [Unreleased](https://github.com/LostArtefacts/TRX/compare/trx-1.13...develop) - ××××-××-××
+**Level and game data**
+- Removed support for game files in the `data`, `fmv`, `audio`, `music` and `cuts` folders at the top of the TRX folder. Each game reads its files from its own folder in `games/`
 
 ## [1.13](https://github.com/LostArtefacts/TRX/compare/trx-1.12...trx-1.13) - 2026-12-24
 Showcase: https://youtu.be/z60YBXcOTO0

@@ -63,13 +63,18 @@ static const char *M_MakeInstall(void)
     if (mkdtemp(dir) == nullptr) {
         return nullptr;
     }
-    M_MakeDir(dir, "fmv");
-    M_MakeDir(dir, "fmv/it");
-    M_MakeDir(dir, "fmv/extras");
-    M_Touch(dir, "fmv/de");
-    M_Touch(dir, "fmv/intr_fre.avi");
+    M_MakeDir(dir, "games");
+    M_MakeDir(dir, "games/tr1");
+    M_MakeDir(dir, "games/tr1/fmv");
+    M_MakeDir(dir, "games/tr1/fmv/it");
+    M_MakeDir(dir, "games/tr1/fmv/extras");
+    M_Touch(dir, "games/tr1/fmv/de");
+    M_Touch(dir, "games/tr1/fmv/intr_fre.avi");
 
-    static const SHELL_ARGS args = {};
+    static const SHELL_MOD mod = { .name = "tr1" };
+    FakePaths_SetMods(&mod, 1);
+    static SHELL_ARGS args = {};
+    args.startup.mod = &mod;
     setenv("TRX_DIR", dir, 1);
     GamePath_Init(&args);
     return dir;
@@ -78,7 +83,14 @@ static const char *M_MakeInstall(void)
 static void M_RemoveInstall(const char *const dir)
 {
     static const char *const entries[] = {
-        "fmv/intr_fre.avi", "fmv/de", "fmv/extras", "fmv/it", "fmv", "",
+        "games/tr1/fmv/intr_fre.avi",
+        "games/tr1/fmv/de",
+        "games/tr1/fmv/extras",
+        "games/tr1/fmv/it",
+        "games/tr1/fmv",
+        "games/tr1",
+        "games",
+        "",
     };
     for (size_t i = 0; i < sizeof(entries) / sizeof(entries[0]); i++) {
         char path[512];

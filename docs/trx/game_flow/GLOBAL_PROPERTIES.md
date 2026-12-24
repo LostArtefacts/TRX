@@ -17,7 +17,7 @@ remains distinct for each game.
 
 ```json5
 {
-    "main_menu_picture": "data/titleh.png",
+    "main_menu_picture": "titleh.png",
     "savegame_file_fmt": "save_tr1_%02d.dat",
     "water_color": [0.45, 1.0, 1.0],
     "fog_transparency": false,
@@ -26,8 +26,8 @@ remains distinct for each game.
     "fog_end": 30.0,
     "ambient_tracks": [57, 58, 59, 60],
     "injections": [
-        "data/global_injection1.bin",
-        "data/global_injection2.bin",
+        "global_injection1.bin",
+        "global_injection2.bin",
         // etc
     ],
     "convert_dropped_guns": false,
@@ -39,24 +39,24 @@ remains distinct for each game.
     ],
     "levels": [
         {
-            "path": "data/gym.phd",
+            "path": "gym.phd",
             // etc
         },
     ],
     "cutscenes": [
         {
-            "path": "data/cut1.phd",
+            "path": "cut1.phd",
             // etc
         },
     ],
     "demos": [
         {
-            "path": "data/gym.phd",
+            "path": "gym.phd",
             // etc
         },
     ],
     "fmvs": [
-        {"path": "data/snow.rpl"},
+        {"path": "snow.rpl"},
         // etc
     },
 }
@@ -326,14 +326,14 @@ remains distinct for each game.
     // NOTE: bad changes to this file may result in crashes.
     // Lines starting with double slashes are comments and are ignored.
 
-    "main_menu_picture": "data/images/title_eu.webp",
+    "main_menu_picture": "title_eu.webp",
     "savegame_file_fmt": "save_tr2_%02d.dat",
 
     "title": {
-        "path": "data/title.tr2",
+        "path": "title.tr2",
         "music_track": 60,
         "sequence": [
-            {"type": "display_picture", "path": "data/images/legal_eu.webp", "legal": true},
+            {"type": "display_picture", "path": "legal_eu.webp", "legal": true},
             {"type": "play_fmv", "fmv_id": 0},
             {"type": "play_fmv", "fmv_id": 1},
             {"type": "exit_to_title"},
@@ -342,34 +342,34 @@ remains distinct for each game.
 
     "sfx_path": "main.sfx",
     "injections": [
-        "data/injections/pda_model.bin",
-        "data/injections/winston_model.bin",
-        "data/injections/font.bin",
+        "pda_model.bin",
+        "winston_model.bin",
+        "font.bin",
     ],
 
     "levels": [
         {
-            "path": "data/gym.phd",
+            "path": "gym.phd",
             // etc
         },
     ],
 
     "cutscenes": [
         {
-            "path": "data/cut1.phd",
+            "path": "cut1.phd",
             // etc
         },
     ],
 
     "demos": [
         {
-            "path": "data/gym.phd",
+            "path": "gym.phd",
             // etc
         },
     ],
 
     "fmvs": [
-        {"path": "data/snow.rpl"},
+        {"path": "snow.rpl"},
         // etc
     ],
 

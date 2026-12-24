@@ -12,8 +12,22 @@
 #include <stdlib.h>
 #include <string.h>
 
+static const SHELL_MOD *m_Mods = nullptr;
+static int32_t m_ModCount = 0;
+
+void FakePaths_SetMods(const SHELL_MOD *const mods, const int32_t count)
+{
+    m_Mods = mods;
+    m_ModCount = mods != nullptr ? count : 0;
+}
+
 const SHELL_MOD *Shell_GetModByName(const char *const name)
 {
+    for (int32_t i = 0; i < m_ModCount; i++) {
+        if (strcmp(m_Mods[i].name, name) == 0) {
+            return &m_Mods[i];
+        }
+    }
     return nullptr;
 }
 

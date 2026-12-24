@@ -35,13 +35,18 @@ static const char *M_MakeInstall(void)
     if (mkdtemp(dir) == nullptr) {
         return nullptr;
     }
-    M_MakeDir(dir, "fmv");
-    M_MakeDir(dir, "fmv/it");
-    M_Touch(dir, "fmv/intro.avi");
-    M_Touch(dir, "fmv/it/intro.avi");
-    M_Touch(dir, "fmv/ending.avi");
+    M_MakeDir(dir, "games");
+    M_MakeDir(dir, "games/tr1");
+    M_MakeDir(dir, "games/tr1/fmv");
+    M_MakeDir(dir, "games/tr1/fmv/it");
+    M_Touch(dir, "games/tr1/fmv/intro.avi");
+    M_Touch(dir, "games/tr1/fmv/it/intro.avi");
+    M_Touch(dir, "games/tr1/fmv/ending.avi");
 
-    static const SHELL_ARGS args = {};
+    static const SHELL_MOD mod = { .name = "tr1" };
+    FakePaths_SetMods(&mod, 1);
+    static SHELL_ARGS args = {};
+    args.startup.mod = &mod;
     setenv("TRX_DIR", dir, 1);
     GamePath_Init(&args);
     return dir;
@@ -50,11 +55,13 @@ static const char *M_MakeInstall(void)
 static void M_RemoveInstall(const char *const dir)
 {
     static const char *const entries[] = {
-        "fmv/ending.avi",
-        "fmv/it/intro.avi",
-        "fmv/intro.avi",
-        "fmv/it",
-        "fmv",
+        "games/tr1/fmv/ending.avi",
+        "games/tr1/fmv/it/intro.avi",
+        "games/tr1/fmv/intro.avi",
+        "games/tr1/fmv/it",
+        "games/tr1/fmv",
+        "games/tr1",
+        "games",
         "",
     };
     for (size_t i = 0; i < sizeof(entries) / sizeof(entries[0]); i++) {
@@ -141,7 +148,7 @@ TEST(the_languages_copy_wins_over_the_retail_one)
     char *const path =
         LocaleChain_Resolve(&chain, GAME_DYNAMIC_PATH_FMV_FILE, "intro.rpl");
     char expected[128];
-    snprintf(expected, sizeof(expected), "%s/fmv/it/intro.avi", dir);
+    snprintf(expected, sizeof(expected), "%s/games/tr1/fmv/it/intro.avi", dir);
     CHECK_EQ_STR(path, expected);
     Memory_Free(path);
     M_RemoveInstall(dir);
@@ -155,7 +162,7 @@ TEST(what_a_language_leaves_out_comes_from_the_retail_files)
     char *const path =
         LocaleChain_Resolve(&chain, GAME_DYNAMIC_PATH_FMV_FILE, "ending.avi");
     char expected[128];
-    snprintf(expected, sizeof(expected), "%s/fmv/ending.avi", dir);
+    snprintf(expected, sizeof(expected), "%s/games/tr1/fmv/ending.avi", dir);
     CHECK_EQ_STR(path, expected);
     Memory_Free(path);
     M_RemoveInstall(dir);

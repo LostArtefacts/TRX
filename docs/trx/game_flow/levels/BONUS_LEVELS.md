@@ -29,7 +29,7 @@ game will exit to title.
         },
 
         {
-            "path": "data/level1.phd",
+            "path": "level1.phd",
             "music_track": 57,
             "sequence": [
                 {"type": "loop_game"},
@@ -39,7 +39,7 @@ game will exit to title.
         },
 
         {
-            "path": "data/level2.phd",
+            "path": "level2.phd",
             "music_track": 57,
             "sequence": [
                 {"type": "loop_game"},
@@ -49,23 +49,23 @@ game will exit to title.
         },
 
         {
-            "path": "data/level3.phd",
+            "path": "level3.phd",
             "music_track": 57,
             "sequence": [
                 {"type": "loop_game"},
                 {"type": "level_stats"},
                 {"type": "play_music", "music_track": 19},
-                {"type": "display_picture", "path": "data/end.pcx", "display_time": 7.5},
-                {"type": "display_picture", "path": "data/cred1.pcx", "display_time": 7.5},
-                {"type": "display_picture", "path": "data/cred2.pcx", "display_time": 7.5},
-                {"type": "display_picture", "path": "data/cred3.pcx", "display_time": 7.5},
-                {"type": "total_stats", "background_path": "data/install.pcx"},
+                {"type": "display_picture", "path": "end.pcx", "display_time": 7.5},
+                {"type": "display_picture", "path": "cred1.pcx", "display_time": 7.5},
+                {"type": "display_picture", "path": "cred2.pcx", "display_time": 7.5},
+                {"type": "display_picture", "path": "cred3.pcx", "display_time": 7.5},
+                {"type": "total_stats", "background_path": "install.pcx"},
                 {"type": "level_complete"},
             ],
         },
 
         {
-            "path": "data/bonus1.phd",
+            "path": "bonus1.phd",
             "type": "bonus",
             "music_track": 57,
             "sequence": [
@@ -78,14 +78,14 @@ game will exit to title.
         },
 
         {
-            "path": "data/bonus2.phd",
+            "path": "bonus2.phd",
             "type": "bonus",
             "music_track": 57,
             "sequence": [
                 {"type": "loop_game"},
                 {"type": "level_stats"},
                 {"type": "play_music", "music_track": 14},
-                {"type": "total_stats", "background_path": "data/install.pcx"},
+                {"type": "total_stats", "background_path": "install.pcx"},
                 {"type": "exit_to_title"},
             ],
         },
@@ -93,7 +93,7 @@ game will exit to title.
 
     "cutscenes": [
         {
-            "path": "data/bonuscut1.phd",
+            "path": "bonuscut1.phd",
             "music_track": 23,
             "sequence": [
                 {"type": "loop_game"},
