@@ -5,6 +5,7 @@
 #include <trx/core/strings.h>
 #include <trx/core/utils.h>
 #include <trx/core/vector.h>
+#include <trx/game/paths.h>
 #include <trx/game/shell.h>
 #include <trx/version.h>
 
@@ -17,7 +18,7 @@ VECTOR *m_History = nullptr;
 static const char *M_GetPath(void)
 {
     return String_FormatStatic(
-        "%s/TR%dX_console_history.json5", Shell_GetConfigDir(), g_TRVersion);
+        MOUNT_CFG "/TR%dX_console_history.json5", g_TRVersion);
 }
 
 static void M_LoadFromJSON(JSON_VALUE *const doc)

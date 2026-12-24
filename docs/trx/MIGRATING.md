@@ -27,6 +27,36 @@ order: 3
    files of that folder from every game of the mod and from the
    configuration directory.
 
+3. **One tree for every file**
+   A game folder in `games/` now holds its files at the same paths as the
+   engine. `cfg/` holds `base_strings*.json5`, `object_combos.json5`,
+   `object_families.json5`, `object_links.json5`, `outfits.json5`,
+   `poses.json5`, `ui.json5`, `presets/` and `shaders/`. The top of the
+   game folder holds `catalog_*.csv`, `strings*.json5`, `weapons.json5`,
+   `inv_ring.json5`, `gameflow.json5` and the sound bank. A file of a
+   game replaces the file of the same path
+   in the `cfg` folder of the TRX folder, and the log says so.
+
+   The kind `common_config` is gone with `trx.path.resolve`. Use
+   `trx.files` with the path in the tree.
+
+   Before:
+
+   ```lua
+   trx.path.resolve("common_config", "weapons.json5")
+   trx.path.resolve_all("common_config", "presets")
+   ```
+
+   After:
+
+   ```lua
+   trx.files.read("weapons.json5")
+   trx.files.list("cfg/presets")
+   ```
+
+   Music files stay in `music/` or `audio/`. TRX no longer reads
+   `cdaudio.dat` or the shaders from the top of the TRX folder.
+
 ### Version 1.12 to 1.13
 
 1. **`trx.weapons.all` lists the TR4 torch**

@@ -17,6 +17,7 @@
 #include <trx/game/gun/registry.h>
 #include <trx/game/lara.h>
 #include <trx/game/objects/common.h>
+#include <trx/game/paths.h>
 #include <trx/game/shell.h>
 
 #include <string.h>
@@ -512,13 +513,7 @@ static RESULT M_LoadFrom(const char *const source_path)
 
 static RESULT M_Load(void)
 {
-    const char *source_path = nullptr;
-    RESULT result = GamePath_Resolve(
-        GAME_DYNAMIC_PATH_COMMON_CONFIG, "outfits.json5", &source_path);
-    if (IS_OK(result)) {
-        result = M_LoadFrom(source_path);
-    }
-    return result;
+    return M_LoadFrom(MOUNT_CFG "/outfits.json5");
 }
 
 LARA_SKIN_TYPE Lara_Skin_FindOutfitByName(const char *const name)

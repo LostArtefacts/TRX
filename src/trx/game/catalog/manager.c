@@ -1,11 +1,11 @@
 #include <trx/game/catalog/manager.h>
 
 #include <trx/core/csv.h>
-#include <trx/core/filesystem.h>
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
 #include <trx/core/subsystem.h>
 #include <trx/core/utils.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
 #include <trx/game/catalog/table.h>
 #include <trx/game/items/actions/ids.h>
@@ -310,7 +310,7 @@ RESULT Catalog_Load(
 {
     char *file_data;
     size_t file_size;
-    MUST(FS_Load(csv_path, &file_data, &file_size));
+    MUST(Vfs_Load(csv_path, &file_data, &file_size));
 
     const char *pos = file_data;
     const char *end = file_data + file_size;
