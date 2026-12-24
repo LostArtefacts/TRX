@@ -95,6 +95,30 @@ order: 3
    configuration folder that holds a `gameflow.json5`. A game is read
    from `games/` only.
 
+10. **Saved games are read from the folder of the game only**
+    Each game reads its saved games from its own folder in `saves/`,
+    such as `saves/tr1`. TRX no longer reads saved games from the top of
+    the TRX folder or from the top of the `saves` folder. Move such
+    files to the folder of the game.
+
+    Before:
+
+    ```
+    save_tr1_00.dat
+    saves/save_tr1_00.dat
+    ```
+
+    After:
+
+    ```
+    saves/tr1/save_tr1_00.dat
+    ```
+
+11. **A file in the per-user folder wins**
+    When the per-user folder, such as the XDG folders on Linux, and the
+    TRX folder next to the executable hold a file at the same path, TRX
+    reads the file from the per-user folder.
+
 ### Version 1.12 to 1.13
 
 1. **`trx.weapons.all` lists the TR4 torch**

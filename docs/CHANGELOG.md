@@ -10,6 +10,7 @@
 - Changed the game to read levels, pictures, music, films and Lua scripts from any place that holds the game files, not only from folders on the disk
 - Changed the Lua API of the engine to ship as files in `lua/trx/` instead of inside the executable
 - Removed support for game files in the `data`, `fmv`, `audio`, `music` and `cuts` folders at the top of the TRX folder. Each game reads its files from its own folder in `games/`
+- Removed reading saved games from the top of the TRX folder and from the top of the `saves` folder. Each game reads its saved games from its own folder in `saves/`, such as `saves/tr1`
 
 **Lua**
 - Added `trx.path.resolve_all`, which lists the files of a folder from the mod, the games it builds on and the configuration directory together
