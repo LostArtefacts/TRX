@@ -48,7 +48,7 @@ convert between the two.
     - `trx.catalog.Context.FAMILIES`  
         The families an object can belong to.
 
-- <a id="catalog.objects" name="catalog.objects"></a>[lua]`trx.catalog.objects` - 912 names
+- <a id="catalog.objects" name="catalog.objects"></a>[lua]`trx.catalog.objects` - 913 names
 
     Every object TRX has a name for.
 
@@ -123,13 +123,14 @@ convert between the two.
     `GUN_FLASH`, `GUN_SHELL`, `HAMMER`, `HAMMERHEAD`, `HARPOON_BOLT`,
     `HARPOON_GUN_AMMO_ITEM`, `HARPOON_GUN_AMMO_OPTION`, `HARPOON_GUN_ITEM`,
     `HARPOON_GUN_OPTION`, `HEAVY_ROCKET`, `HENCHMAN_1`, `HENCHMAN_2`,
-    `HENCHMAN_JEEP`, `HOOK`, `HORUS`, `HORUS_STATUE`, `HOT_LIQUID`, `HUSKIE`,
-    `HYBRID_MUTANT`, `ICICLE`, `INV_BACKGROUND`, `JACKAL`, `JEAN_YVES`, `JEEP`,
-    `JELLY`, `KAYAK`, `KEY_HOLE_1`, `KEY_HOLE_10`, `KEY_HOLE_11`, `KEY_HOLE_12`,
-    `KEY_HOLE_2`, `KEY_HOLE_3`, `KEY_HOLE_4`, `KEY_HOLE_5`, `KEY_HOLE_6`,
-    `KEY_HOLE_7`, `KEY_HOLE_8`, `KEY_HOLE_9`, `KEY_ITEM_1`, `KEY_ITEM_10`,
-    `KEY_ITEM_11`, `KEY_ITEM_12`, `KEY_ITEM_1_COMBO_1`, `KEY_ITEM_1_COMBO_2`,
-    `KEY_ITEM_2`, `KEY_ITEM_2_COMBO_1`, `KEY_ITEM_2_COMBO_2`, `KEY_ITEM_3`,
+    `HENCHMAN_JEEP`, `HOOK`, `HORSE`, `HORUS`, `HORUS_STATUE`, `HOT_LIQUID`,
+    `HUSKIE`, `HYBRID_MUTANT`, `ICICLE`, `INV_BACKGROUND`, `JACKAL`,
+    `JEAN_YVES`, `JEEP`, `JELLY`, `KAYAK`, `KEY_HOLE_1`, `KEY_HOLE_10`,
+    `KEY_HOLE_11`, `KEY_HOLE_12`, `KEY_HOLE_2`, `KEY_HOLE_3`, `KEY_HOLE_4`,
+    `KEY_HOLE_5`, `KEY_HOLE_6`, `KEY_HOLE_7`, `KEY_HOLE_8`, `KEY_HOLE_9`,
+    `KEY_ITEM_1`, `KEY_ITEM_10`, `KEY_ITEM_11`, `KEY_ITEM_12`,
+    `KEY_ITEM_1_COMBO_1`, `KEY_ITEM_1_COMBO_2`, `KEY_ITEM_2`,
+    `KEY_ITEM_2_COMBO_1`, `KEY_ITEM_2_COMBO_2`, `KEY_ITEM_3`,
     `KEY_ITEM_3_COMBO_1`, `KEY_ITEM_3_COMBO_2`, `KEY_ITEM_4`,
     `KEY_ITEM_4_COMBO_1`, `KEY_ITEM_4_COMBO_2`, `KEY_ITEM_5`,
     `KEY_ITEM_5_COMBO_1`, `KEY_ITEM_5_COMBO_2`, `KEY_ITEM_6`,
