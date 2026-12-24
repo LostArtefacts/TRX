@@ -41,7 +41,4 @@ const SHELL_MOD *Shell_GetModByType(
 bool Shell_CanSwitchToMod(const SHELL_MOD *mod);
 bool Shell_IsCurrentMod(const char *name);
 
-const char *Shell_GetCommonStringsPath(void);
-char *Shell_GetBaseGameStringsPath(const SHELL_MOD *mod);
-char *Shell_GetGameStringsPath(const SHELL_MOD *mod);
 const char *Shell_GetGameFlowPath(const SHELL_MOD *mod);
