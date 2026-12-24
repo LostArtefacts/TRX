@@ -2625,6 +2625,9 @@
         "demigod_3": {
             "name": "Demigod 3",
         },
+        "demigod_missile": {
+            "name": "Demigod Missile",
+        },
         "desert_eagle_ammo_item": {
             "name": "Desert Eagle Clips",
         },

@@ -56,7 +56,7 @@
   "dead_soldier":             { "status": "not implemented",       "todo": "port from SAS_DRAG_BLOKE"          },
   "demigod_1":                { "status": "not implemented",       "todo": "port from DEMIGOD1"                },
   "demigod_2":                { "status": "not implemented",       "todo": "port from DEMIGOD2"                },
-  "demigod_3":                { "status": "not implemented",       "todo": "port from DEMIGOD3"                },
+  "demigod_3":                { "status": "fully implemented" },
   "door_1":                   { "status": "fully implemented" },
   "door_2":                   { "status": "fully implemented" },
   "door_3":                   { "status": "fully implemented" },

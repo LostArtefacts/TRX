@@ -54,6 +54,16 @@ static void M_SetHarpyFlameColors(SPARK *const spark)
     spark->dst_color.b = 0;
 }
 
+static void M_SetDemigodFlameColors(SPARK *const spark)
+{
+    spark->src_color.r = 0;
+    spark->src_color.b = (Random_GetControl() & 0x7F) + 32;
+    spark->src_color.g = spark->src_color.b + 64;
+    spark->dst_color.r = 0;
+    spark->dst_color.g = (Random_GetControl() & 0x7F) + 32;
+    spark->dst_color.b = spark->dst_color.g + 64;
+}
+
 static const M_ENTRY m_Entries[] = {
     {
         .object_id = O_HARPY_MISSILE,
@@ -80,6 +90,34 @@ static const M_ENTRY m_Entries[] = {
                 .color = { .r = 0x00, .g = 0x80, .b = 0x80 },
                 .life = 0x10,
                 .flags = FX_SHOCKWAVE_F_HURT_LESS,
+            },
+        },
+    },
+    {
+        .object_id = O_DEMIGOD_MISSILE,
+        .profile = {
+            .mesh_object_id = O_BUBBLE_EMITTER,
+            .mesh = 3,
+            .max_speed = 192,
+            .max_turn = 768,
+            .acceleration = 3,
+            .is_flame_throttled = true,
+            .set_flame_colors = M_SetDemigodFlameColors,
+            .wall_shockwave = {
+                .inner_radius = 0x20,
+                .outer_radius = 0xA0,
+                .speed = 64,
+                .color = { .r = 0x80, .g = 0x40, .b = 0x00 },
+                .life = 0x10,
+                .flags = FX_SHOCKWAVE_F_NONE,
+            },
+            .hit_shockwave = {
+                .inner_radius = 0x20,
+                .outer_radius = 0xA0,
+                .speed = 64,
+                .color = { .r = 0x80, .g = 0x40, .b = 0x00 },
+                .life = 0x10,
+                .flags = FX_SHOCKWAVE_F_HURT,
             },
         },
     },
@@ -275,3 +313,4 @@ void EnemyMissile_Trigger(
 }
 
 REGISTER_OBJECT(O_HARPY_MISSILE, M_Setup)
+REGISTER_OBJECT(O_DEMIGOD_MISSILE, M_Setup)

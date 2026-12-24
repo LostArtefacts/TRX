@@ -274,6 +274,7 @@ X_OBJ_NAME_DEFINE(O_SOLDIER_1,            "Soldier 1")
 X_OBJ_NAME_DEFINE(O_BIG_SCORPION,         "Big Scorpion")
 X_OBJ_NAME_DEFINE(O_HARPY,                "Harpy")
 X_OBJ_NAME_DEFINE(O_HARPY_MISSILE,        "Harpy Missile")
+X_OBJ_NAME_DEFINE(O_DEMIGOD_MISSILE,      "Demigod Missile")
 
 // Traps
 X_OBJ_NAME_DEFINE(O_BLADE,                    "Wall-mounted Blade")

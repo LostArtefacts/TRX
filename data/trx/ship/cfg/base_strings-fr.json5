@@ -2603,6 +2603,9 @@
         "demigod_3": {
             "name": "\\{review}Demi-dieu 3",
         },
+        "demigod_missile": {
+            "name": "\\{review}Projectile de demi-dieu",
+        },
         "desert_eagle_ammo_item": {
             "name": "\\{review}Chargeurs pour Desert Eagle",
         },

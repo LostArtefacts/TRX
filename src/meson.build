@@ -659,6 +659,7 @@ common_sources = [
   'trx/game/objects/creatures/cultist_1.c',
   'trx/game/objects/creatures/cultist_2.c',
   'trx/game/objects/creatures/cultist_3.c',
+  'trx/game/objects/creatures/demigod.c',
   'trx/game/objects/creatures/diver.c',
   'trx/game/objects/creatures/dog.c',
   'trx/game/objects/creatures/dragon.c',

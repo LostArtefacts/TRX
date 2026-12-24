@@ -2603,6 +2603,9 @@
         "demigod_3": {
             "name": "\\{review}Półbóg 3",
         },
+        "demigod_missile": {
+            "name": "\\{review}Pocisk półboga",
+        },
         "desert_eagle_ammo_item": {
             "name": "Amunicja do Desert Eagle",
         },

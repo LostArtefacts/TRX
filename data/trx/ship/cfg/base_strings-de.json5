@@ -2603,6 +2603,9 @@
         "demigod_3": {
             "name": "\\{review}Halbgott 3",
         },
+        "demigod_missile": {
+            "name": "\\{review}Halbgott-Geschoss",
+        },
         "desert_eagle_ammo_item": {
             "name": "\\{review}Magazine der Desert Eagle",
         },

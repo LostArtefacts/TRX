@@ -2603,6 +2603,9 @@
         "demigod_3": {
             "name": "\\{review}Полубог 3",
         },
+        "demigod_missile": {
+            "name": "\\{review}Снаряд полубога",
+        },
         "desert_eagle_ammo_item": {
             "name": "\\{review}Магазины Дезерт Игл",
         },
