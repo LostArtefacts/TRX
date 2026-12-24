@@ -28,7 +28,7 @@
   "bat":                      { "status": "fully implemented" },
   "big_beetle":               { "status": "not implemented",       "todo": "port from BIG_BEETLE"              },
   "big_scorpion":             { "status": "fully implemented" },
-  "bird_blade":               { "status": "not implemented",       "todo": "port from BIRD_BLADE"              },
+  "bird_blade":               { "status": "fully implemented" },
   "blade_ring":               { "status": "fully implemented" },
   "boar":                     { "status": "fully implemented" },
   "bouncing_boulder":         { "status": "fully implemented" },

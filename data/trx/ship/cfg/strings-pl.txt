@@ -1376,6 +1376,7 @@ objects/big_pod/name = Duży kokon
 objects/big_scorpion/name = \{review}Duży skorpion
 objects/big_spider/name = Gigantyczny pająk
 objects/binoculars_item/name = \{review}Lornetka
+objects/bird_blade/name = \{review}Ptasie ostrze
 objects/bird_guardian/name = Ptak-potwór
 objects/bird_tweeter_1/name = Kapiąca woda
 objects/bird_tweeter_2/name = Śpiewające ptaki

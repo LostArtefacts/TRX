@@ -1376,6 +1376,7 @@ objects/big_pod/name = Big Pod
 objects/big_scorpion/name = \{review}Großer Skorpion
 objects/big_spider/name = Riesen-Spider
 objects/binoculars_item/name = \{review}Fernglas
+objects/bird_blade/name = \{review}Vogelklinge
 objects/bird_guardian/name = Vogel-Monster
 objects/bird_tweeter_1/name = Dripping Water
 objects/bird_tweeter_2/name = Singing Birds

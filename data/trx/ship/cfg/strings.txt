@@ -1383,6 +1383,7 @@ objects/big_scorpion/name = Big Scorpion
 objects/big_spider/name = Giant Spider
 objects/binoculars_item/name = Binoculars
 objects/binoculars_option = $objects/binoculars_item
+objects/bird_blade/name = Bird Blade
 objects/bird_guardian/name = Bird Monster
 objects/bird_tweeter_1/name = Dripping Water
 objects/bird_tweeter_2/name = Singing Birds

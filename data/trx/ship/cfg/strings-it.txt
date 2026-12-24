@@ -1380,6 +1380,7 @@ objects/big_pod/name = Guscio Grande
 objects/big_scorpion/name = \{review}Scorpione gigante
 objects/big_spider/name = Ragno Gigante
 objects/binoculars_item/name = Binocolo
+objects/bird_blade/name = \{review}Lama uccello
 objects/bird_guardian/name = Uccello Guardiano
 objects/bird_tweeter_1/name = Gocce d'Acqua
 objects/bird_tweeter_2/name = Uccelli Canterini

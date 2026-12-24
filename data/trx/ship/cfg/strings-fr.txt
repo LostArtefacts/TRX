@@ -1376,6 +1376,7 @@ objects/big_pod/name = Gros gousse
 objects/big_scorpion/name = \{review}Grand scorpion
 objects/big_spider/name = \{review}Géante araignée
 objects/binoculars_item/name = \{review}Jumelles
+objects/bird_blade/name = \{review}Lame oiseau
 objects/bird_guardian/name = \{review}Monstre oiseau
 objects/bird_tweeter_1/name = \{review}Eau qui goutte
 objects/bird_tweeter_2/name = \{review}Oiseaux chantants
