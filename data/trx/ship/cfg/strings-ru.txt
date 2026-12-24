@@ -1642,6 +1642,7 @@ objects/lion/name = Лев
 objects/lioness/name = Львица|Лев
 objects/lizard/name = \{review}Ящерица
 objects/load_option/name = \{review}Загрузить
+objects/locust_emitter/name = \{review}Источник саранчи
 objects/m16_ammo_item/name = \{review}Магазины для M16
 objects/m16_flash/name = \{review}Вспышка M16
 objects/m16_item/name = \{review}M16

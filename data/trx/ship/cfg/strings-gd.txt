@@ -1642,6 +1642,7 @@ objects/lion/name = Leòmhann
 objects/lioness/name = Leòmhann-Boireann|Leòmhann
 objects/lizard/name = Laghairt
 objects/load_option/name = Luchdaich
+objects/locust_emitter/name = \{review}Sgaoilear lòcastan
 objects/m16_ammo_item/name = Lòin M16
 objects/m16_flash/name = Lasadh M16
 objects/m16_item/name = M16
