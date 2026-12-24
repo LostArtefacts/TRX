@@ -47,6 +47,13 @@ repos:
     language: python
     files: \.(c|h|cpp|hpp|cc|cxx)$
 
+  - id: lint-vfs-only
+    name: Game code reaches files through the VFS
+    entry: tools/lint/checks/vfs_only
+    language: python
+    files: ^src/trx/.*\.c$
+    exclude: ^src/trx/core/
+
   - id: lint-meson-sort
     name: meson.build source list is ordered
     entry: tools/lint/checks/meson_sort
