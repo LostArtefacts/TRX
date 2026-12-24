@@ -77,6 +77,9 @@ require("tr4.inv_setup").apply({
     draws_at_pivot = true,
   },
   pickup_item_2 = { scale = 336, offset_y = 8 },
+  clockwork_beetle = { scale = 700, offset_y = 14, rot_y = 90 },
+  clockwork_beetle_combo_1 = { scale = 700, offset_y = 18, rot_y = 90 },
+  clockwork_beetle_combo_2 = { scale = 700, offset_y = 14, rot_y = 90 },
 })
 
 cutscenes.register(DEMIGOD_CUTSCENE, {
