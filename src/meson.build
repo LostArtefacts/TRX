@@ -342,6 +342,8 @@ common_sources = [
   'trx/core/vector.c',
   'trx/core/vfs.c',
   'trx/core/vfs/dir.c',
+  'trx/core/vfs/file.c',
+  'trx/core/vfs/memory.c',
   'trx/game/anims/commands.c',
   'trx/game/anims/common.c',
   'trx/game/anims/frames.c',
