@@ -16,8 +16,9 @@
 // O_FLAME_EMITTER_TR4_WALL (Core FLAME_EMITTER2):
 //   OCB 0/1/123 : wall flame, size from the OCB, fade from an item flag (fire
 //                 ported; the fade animation is not).
-//   OCB 2       : a flame that drifts and douses itself underwater (not
-//                 ported).
+//   OCB 2       : a fuse flame that drifts away from the wall along the
+//                 floor. Once it enters an underwater room (the oily water),
+//                 it flashes the screen orange and removes itself.
 //   OCB <  0    : a flip-map trigger, not a flame at all (not ported).
 //
 // O_FLAME_EMITTER_TR4_SPREAD (Core FLAME_EMITTER3):
@@ -42,8 +43,10 @@
 #include <trx/game/lara.h>
 #include <trx/game/objects.h>
 #include <trx/game/output.h>
+#include <trx/game/output/flash.h>
 #include <trx/game/output/lights.h>
 #include <trx/game/random.h>
+#include <trx/game/rooms.h>
 #include <trx/game/sound.h>
 #include <trx/game/sparks.h>
 
@@ -51,6 +54,9 @@
 #define M_IGNITE_DISTANCE_SQR 0x40000
 #define M_SPREAD_BURN_DISTANCE_SQR 202500
 #define M_SPREAD_BURN_DAMAGE 5
+#define M_FUSE_SPEED_SHIFT 11
+#define M_FUSE_FLAME_LIFT 32
+#define M_FUSE_FLASH_COLOR ((RGB_888) { .r = 255, .g = 128, .b = 0 })
 #define M_JET_PULSE_FRAMES_BASE 90
 #define M_JET_PULSE_FRAMES_RANGE 0x3F
 #define M_JET_FIRE_MAX 256
@@ -285,6 +291,35 @@ static void M_InitialiseWall(const int16_t item_num)
     }
 }
 
+static bool M_DriftFuse(const int16_t item_num, ITEM *const item)
+{
+    item->pos.x += Math_Sin(item->rot.y + DEG_180) >> M_FUSE_SPEED_SHIFT;
+    item->pos.z += Math_Cos(item->rot.y + DEG_180) >> M_FUSE_SPEED_SHIFT;
+
+    int16_t room_num = item->room_num;
+    const SECTOR *const sector = Room_GetSector(item->pos, &room_num);
+    if (Room_Get(room_num)->flags.underwater) {
+        Output_Flash_Trigger(M_FUSE_FLASH_COLOR);
+        Item_Destroy(item_num);
+        return false;
+    }
+
+    if (item->room_num != room_num) {
+        Item_UpdateRoom(item_num, room_num);
+    }
+    item->pos.y = Room_GetHeight(sector, item->pos);
+    if (((int32_t)Output_GetTimeInGame() & 1) != 0) {
+        Sparks_TriggerFireFlame(
+            (XYZ_32) {
+                .x = item->pos.x,
+                .y = item->pos.y - M_FUSE_FLAME_LIFT,
+                .z = item->pos.z,
+            },
+            -1, 1);
+    }
+    return true;
+}
+
 static void M_ControlWall(const int16_t item_num)
 {
     ITEM *const item = Item_Get(item_num);
@@ -304,12 +339,13 @@ static void M_ControlWall(const int16_t item_num)
         // TODO: the original fades the fire via an item flag driven by
         // triggers.
         FX_Fire_Add(item->pos, size, item->room_num, 0);
-    } else {
-        // TODO: drifting flame that douses itself underwater, not ported.
     }
 
     if (ocb == 0 || ocb == 2) {
         M_Light(item->pos, 10);
+    }
+    if (ocb == 2 && !M_DriftFuse(item_num, item)) {
+        return;
     }
     Sound_Effect(SFX_LOOP_FOR_SMALL_FIRES, &item->pos, SPM_NORMAL);
 }
@@ -514,6 +550,7 @@ static void M_SetupWall(OBJECT *const obj)
     obj->collision_func = Gun_Torch_FireCollision;
     obj->draw_func = nullptr;
     obj->save_flags = true;
+    obj->save_position = true;
 }
 
 static void M_SetupSpread(OBJECT *const obj)
