@@ -30,43 +30,47 @@
    to ["Manually copying original game files"](#manually-copying-original-game-files)
    section in this document.
 
-## Split installs and custom paths
+## Packages and custom paths
 
-By default, TRX expects a bundled layout where the executable sits next to
-the `cfg/` and `games/` directories. If you want to keep the executable in a
-different location, such as `/usr/local/bin`, you can override the runtime
-paths with environment variables:
+TRX looks at the directory of the executable. If that directory holds `cfg/`
+and TRX can create a file in it, the install is portable: every folder stays
+in that directory. This is the layout of the zip file.
 
-- `TRX_DIR`  
-  Defaults to the directory that contains the executable. The directories below
-  default to locations inside it. Set this variable to move the installation
-  tree, including `modules/` and `scripts/`.
-- `TRX_CONFIG_DIR`  
-  Defaults to `<trx_dir>/cfg`.
-- `TRX_CACHE_DIR`  
-  Defaults to `<trx_dir>/cache`.
-- `TRX_GAMES_DIR`  
-  Defaults to `<trx_dir>/games`.
-- `TRX_SCREENSHOTS_DIR`  
-  Defaults to `<trx_dir>/screenshots`.
-- `TRX_SAVES_DIR`  
-  Defaults to `<trx_dir>/saves`.
+Any other install is a package. TRX still reads the shipped files from the
+directory of the executable. The files of the player go to these places on
+Linux, with the default of each XDG variable used when it is not set or not an
+absolute path. The variable in the last column moves the folder:
 
-For example, a wrapper script can keep the binary in one location while
-pointing TRX at a separate game-data directory:
+| What                | Default on Linux                 | Variable              |
+|---------------------|----------------------------------|-----------------------|
+| Shipped files       | the directory of the executable  | `TRX_DIR`             |
+| Games of the player | `$XDG_DATA_HOME/trx/games`       | `TRX_GAMES_DIR`       |
+| Saved games         | `$XDG_DATA_HOME/trx/saves`       | `TRX_SAVES_DIR`       |
+| Screenshots         | `$XDG_DATA_HOME/trx/screenshots` | `TRX_SCREENSHOTS_DIR` |
+| Configuration       | `$XDG_CONFIG_HOME/trx`           | `TRX_CONFIG_DIR`      |
+| Cache               | `$XDG_CACHE_HOME/trx`            | `TRX_CACHE_DIR`       |
+| `TRX.log`           | `$XDG_STATE_HOME/trx`            | `TRX_LOG_DIR`         |
+
+On other systems these files go to the per-user directory of the system.
+
+When the per-user directory and the TRX directory hold a file at the same
+path, TRX reads the file from the per-user directory.
+
+The configuration directory holds the settings. A file in it, such as
+`ui.json5`, replaces the shipped file of the same name in `cfg/`.
+
+### Packaging
+
+A package sets these variables in a wrapper script to put each directory in
+its place. For example:
 
 ```sh
 #!/bin/sh
-export TRX_DIR="/usr/local/share/TRX"
-export TRX_GAMES_DIR="$HOME/Work/TRX/games"
-export TRX_CONFIG_DIR="$HOME/Work/TRX/cfg"
-export TRX_SAVES_DIR="$HOME/Work/TRX/saves"
-export TRX_SCREENSHOTS_DIR="$HOME/Work/TRX/screenshots"
-exec /usr/local/bin/TRX.bin "$@"
+TRX_DIR=/usr/share/trx exec /usr/lib/trx/TRX "$@"
 ```
 
-This is especially useful for package managers and ports that install the
-binary outside the main TRX data tree.
+TRX cannot write to `/usr/share/trx`, so the install is not portable, and the
+other directories go to the per-user directories.
 
 ## Verifying the installation
 

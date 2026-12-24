@@ -1,6 +1,8 @@
 ## [Unreleased](https://github.com/LostArtefacts/TRX/compare/trx-1.13...develop) - ××××-××-××
 **Level and game data**
+- Added the `TRX_LOG_DIR` environment variable, which sets the folder of the log file
 - Changed config presets of a mod to add to the presets of the game, instead of replacing them
+- Changed the install to keep the files of the player in the XDG folders on Linux when the TRX folder cannot be written to; a file there replaces the one in the TRX folder
 - Removed support for game files in the `data`, `fmv`, `audio`, `music` and `cuts` folders at the top of the TRX folder. Each game reads its files from its own folder in `games/`
 
 **Lua**

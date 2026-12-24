@@ -6,6 +6,7 @@
 #include <trx/core/strings.h>
 #include <trx/core/utils.h>
 #include <trx/core/vector.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
 #include <trx/game/level/format/format.h>
 #include <trx/game/paths.h>
@@ -14,6 +15,8 @@
 
 #include <stdio.h>
 #include <string.h>
+
+static const char *m_LevelFolders[] = { "levels", "cuts" };
 
 static void M_FreeArgVector(VECTOR *const args)
 {
@@ -77,6 +80,28 @@ static void M_ShowHelp(void)
         puts("   --demo-pc/-demo_pc: launch the TR1 PC demo.");
     }
     puts("These options are deprecated; please use --mod instead.");
+}
+
+// Returns the disk path of the level file that path names: path itself when it
+// is absolute, then path below the current directory, then the file that the
+// game tree finds at path. Returns nullptr when none of them is a file. The
+// caller frees the result.
+static char *M_ResolveLevelArg(const char *const path)
+{
+    if (FS_IsAbsolute(path)) {
+        return FS_Exists(path) ? Memory_DupStr(path) : nullptr;
+    }
+
+    char *const cwd = FS_GetCurrentDirectory();
+    if (cwd != nullptr) {
+        char *const cwd_path = String_Format("%s/%s", cwd, path);
+        Memory_Free(cwd);
+        if (FS_Exists(cwd_path)) {
+            return cwd_path;
+        }
+        Memory_Free(cwd_path);
+    }
+    return Vfs_Locate(path);
 }
 
 static int32_t M_GuessEngineVersionFromLevelPath(const char *const path)
@@ -208,13 +233,16 @@ RESULT Shell_ParseArgs(VECTOR *const args, SHELL_ARGS **const out_args)
                 char **const level_arg = Vector_Get(args, i + 1);
                 ASSERT(level_arg != nullptr);
 
-                const char *const resolved_level_path =
-                    GamePath_PeekResolveUserPath(
-                        GAME_DYNAMIC_PATH_LEVEL_FILE, next_arg);
-                result->startup.level_request.path =
-                    resolved_level_path != nullptr
-                    ? Memory_DupStr(resolved_level_path)
-                    : nullptr;
+                char *resolved_level_path = M_ResolveLevelArg(next_arg);
+                for (size_t folder = 0; resolved_level_path == nullptr
+                     && folder < ARRAY_SIZE(m_LevelFolders);
+                     folder++) {
+                    char *named = String_Format(
+                        "%s/%s", m_LevelFolders[folder], next_arg);
+                    resolved_level_path = M_ResolveLevelArg(named);
+                    Memory_FreePointer(&named);
+                }
+                result->startup.level_request.path = resolved_level_path;
                 if (result->startup.level_request.path != nullptr) {
                     Memory_Free(*level_arg);
                     *level_arg = (char *)result->startup.level_request.path;
