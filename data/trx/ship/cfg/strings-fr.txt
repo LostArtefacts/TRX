@@ -1398,6 +1398,7 @@ objects/bubble_emitter/name = \{review}Émetteur de bulles
 objects/bull_guardian/name = \{review}Gardien taurin
 objects/burning_floor/name = \{review}Sol enflammé
 objects/burning_torch_item/name = \{review}Torche enflammée
+objects/cairo_dragon/name = \{review}Dragon du Caire
 objects/camera_target/name = \{review}Cible de caméra
 objects/carcass/name = \{review}Carcasse
 objects/catwalk_blade/name = \{review}Lame de passerelle

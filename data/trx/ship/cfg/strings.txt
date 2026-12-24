@@ -1405,6 +1405,7 @@ objects/bubble_emitter/name = Bubble Emitter
 objects/bull_guardian/name = Bull Guardian
 objects/burning_floor/name = Burning Floor
 objects/burning_torch_item/name = Burning Torch|Torch
+objects/cairo_dragon/name = Cairo Dragon
 objects/camera_target/name = Camera Target
 objects/carcass/name = Carcass
 objects/catwalk_blade/name = Catwalk Blade

@@ -1398,6 +1398,7 @@ objects/bubble_emitter/name = Источник пузырей
 objects/bull_guardian/name = \{review}Страж-бык
 objects/burning_floor/name = \{review}Горящий пол
 objects/burning_torch_item/name = \{review}Горящий факел
+objects/cairo_dragon/name = \{review}Каирский дракон
 objects/camera_target/name = Цель камеры
 objects/carcass/name = \{review}Туша
 objects/catwalk_blade/name = \{review}Клинок перехода

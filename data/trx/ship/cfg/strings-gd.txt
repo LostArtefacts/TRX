@@ -1398,6 +1398,7 @@ objects/bubble_emitter/name = Sgaoiladair Builgean
 objects/bull_guardian/name = Neach-dìon Tarbh
 objects/burning_floor/name = \{review}Ùrlar a' losgadh
 objects/burning_torch_item/name = \{review}Leus a' losgadh
+objects/cairo_dragon/name = \{review}Dràgon Chàiro
 objects/camera_target/name = Targaid Camara
 objects/carcass/name = Closach
 objects/catwalk_blade/name = Iarann Dhrochaid-coise

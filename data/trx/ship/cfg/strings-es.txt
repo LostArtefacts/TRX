@@ -1401,6 +1401,7 @@ objects/bubble_emitter/name = Emisor de burbujas
 objects/bull_guardian/name = \{review}Guardián taurino
 objects/burning_floor/name = \{review}Suelo en llamas
 objects/burning_torch_item/name = \{review}Antorcha encendida
+objects/cairo_dragon/name = \{review}Dragón de El Cairo
 objects/camera_target/name = Objetivo de la cámara
 objects/carcass/name = Cadáver
 objects/catwalk_blade/name = \{review}Hoja de la pasarela

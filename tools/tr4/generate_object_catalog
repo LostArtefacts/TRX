@@ -392,6 +392,7 @@ ALIAS_MAP: dict[str, str] = {
     "HORSEMAN": "O_HORSEMAN",
     "HARPY": "O_HARPY",
     "LITTLE_BEETLE": "O_SMALL_BEETLE",
+    "MUTANT": "O_CAIRO_DRAGON",
     "FISH": "O_LOCUST_EMITTER",
     "AHMET_MIP": "O_LOCUST_GFX",
     "FIREROPE": "O_FIRE_ROPE",

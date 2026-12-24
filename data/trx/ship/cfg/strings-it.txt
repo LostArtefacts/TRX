@@ -1402,6 +1402,7 @@ objects/bubble_emitter/name = Emettitore di Bolle
 objects/bull_guardian/name = \{review}Guardiano taurino
 objects/burning_floor/name = \{review}Pavimento in fiamme
 objects/burning_torch_item/name = \{review}Torcia Accesa
+objects/cairo_dragon/name = \{review}Drago del Cairo
 objects/camera_target/name = Obiettivo Telecamera
 objects/carcass/name = Carcassa
 objects/catwalk_blade/name = \{review}Lama della passerella

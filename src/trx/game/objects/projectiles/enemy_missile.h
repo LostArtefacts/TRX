@@ -17,3 +17,10 @@ typedef enum {
 void EnemyMissile_Trigger(
     OBJECT_ID object_id, XYZ_32 pos, int16_t yaw, int16_t pitch,
     int16_t room_num, ENEMY_MISSILE_MODE mode);
+
+// Triggers a missile as EnemyMissile_Trigger does, with a delay. A larger delay
+// makes the missile fly straight for longer before it homes in on Lara, for
+// profiles that set straight flight.
+void EnemyMissile_TriggerDelayed(
+    OBJECT_ID object_id, XYZ_32 pos, int16_t yaw, int16_t pitch,
+    int16_t room_num, ENEMY_MISSILE_MODE mode, int32_t delay);

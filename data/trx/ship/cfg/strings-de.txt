@@ -1398,6 +1398,7 @@ objects/bubble_emitter/name = Blasenerzeuger
 objects/bull_guardian/name = \{review}Stierwächter
 objects/burning_floor/name = \{review}Brennender Boden
 objects/burning_torch_item/name = \{review}Brennende Fackel
+objects/cairo_dragon/name = \{review}Kairo-Drache
 objects/camera_target/name = Kamera-Ziel
 objects/carcass/name = \{review}Kadaver
 objects/catwalk_blade/name = \{review}Laufstegklinge

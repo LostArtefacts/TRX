@@ -1402,6 +1402,7 @@ objects/bubble_emitter/name = \{review}Джерело бульбашок
 objects/bull_guardian/name = \{review}Вартовий-бик
 objects/burning_floor/name = \{review}Палаюча підлога
 objects/burning_torch_item/name = \{review}Палаючий смолоскип
+objects/cairo_dragon/name = \{review}Каїрський дракон
 objects/camera_target/name = \{review}Ціль камери
 objects/carcass/name = \{review}Туша
 objects/catwalk_blade/name = \{review}Лезо переходу
