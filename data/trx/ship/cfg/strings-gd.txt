@@ -1875,6 +1875,7 @@ objects/smoke_emitter_black/name = Sgaoileadair Smùid (Dubh)
 objects/smoke_emitter_white/name = Sgaoileadair Smùid (Geal)
 objects/snow_sprite/name = Rotal Cairt-shneachda
 objects/soldier_1/name = \{review}Saighdear 1
+objects/soldier_2/name = \{review}Saighdear 2
 objects/sophia/name = Sophia
 objects/sound_option/name = Fuaim
 objects/sphere_of_doom_1/name = Spreadhadh Dràgon 1

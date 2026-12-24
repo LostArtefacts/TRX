@@ -2008,6 +2008,7 @@ objects/smoke_emitter_black/name = Smoke Emitter (Black)
 objects/smoke_emitter_white/name = Smoke Emitter (White)
 objects/snow_sprite/name = Snowmobile Wake
 objects/soldier_1/name = Soldier 1
+objects/soldier_2/name = Soldier 2
 objects/sophia/name = Sophia
 objects/sound_option/name = Sound
 objects/sphere_of_doom_1/name = Dragon Explosion 1

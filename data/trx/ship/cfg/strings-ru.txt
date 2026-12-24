@@ -1875,6 +1875,7 @@ objects/smoke_emitter_black/name = \{review}Дымовой излучатель 
 objects/smoke_emitter_white/name = \{review}Дымовой излучатель (белый)
 objects/snow_sprite/name = \{review}След снегохода
 objects/soldier_1/name = \{review}Солдат 1
+objects/soldier_2/name = \{review}Солдат 2
 objects/sophia/name = \{review}София
 objects/sound_option/name = Звук
 objects/sphere_of_doom_1/name = \{review}Взрыв дракона 1
