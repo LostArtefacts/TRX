@@ -21,6 +21,7 @@
 #include <trx/game/output.h>
 #include <trx/game/output/overlay.h>
 #include <trx/game/pathing.h>
+#include <trx/game/paths.h>
 #include <trx/game/savegame.h>
 #include <trx/game/sound.h>
 #include <trx/game/sparks.h>
@@ -86,6 +87,7 @@ RESULT Level_Initialise(
     // Before the incoming level takes over as the current one, so a script
     // hearing the unload still finds the level it was written for.
     Level_Unload();
+    GamePath_Refresh();
 
     Game_SetIsLevelComplete(false);
     if (level->type != GFL_TITLE && level->type != GFL_DEMO) {

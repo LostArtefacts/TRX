@@ -17,15 +17,19 @@ static char m_Dir[64];
 static LOCALE_PATH_ENTRY m_IntroEntries[] = {
     { .lang = nullptr,
       .name_count = 1,
-      .names = (char *[]) { "intr_eng.avi" } },
-    { .lang = "it", .name_count = 1, .names = (char *[]) { "intr_ita.avi" } },
+      .names = (char *[]) { "fmv/intr_eng.avi" } },
+    { .lang = "it",
+      .name_count = 1,
+      .names = (char *[]) { "fmv/intr_ita.avi" } },
 };
 static const LOCALE_PATH m_Intro = { .entry_count = 2,
                                      .entries = m_IntroEntries };
 
 static LOCALE_PATH_ENTRY m_EndingEntries[] = {
-    { .lang = nullptr, .name_count = 1, .names = (char *[]) { "ending.avi" } },
-    { .lang = "de", .name_count = 1, .names = (char *[]) { "ende.avi" } },
+    { .lang = nullptr,
+      .name_count = 1,
+      .names = (char *[]) { "fmv/ending.avi" } },
+    { .lang = "de", .name_count = 1, .names = (char *[]) { "fmv/ende.avi" } },
 };
 static const LOCALE_PATH m_Ending = {
     .entry_count = 2,
@@ -55,6 +59,7 @@ static bool M_MakeInstall(void)
     if (mkdtemp(m_Dir) == nullptr) {
         return false;
     }
+    M_MakeDir("cfg");
     M_MakeDir("games");
     M_MakeDir("games/tr1");
     M_MakeDir("games/tr1/fmv");
@@ -84,6 +89,7 @@ static void M_RemoveInstall(void)
         "games/tr1/fmv",
         "games/tr1",
         "games",
+        "cfg",
         "",
     };
     for (size_t i = 0; i < sizeof(entries) / sizeof(entries[0]); i++) {
@@ -99,38 +105,36 @@ static void M_CheckResolves(
 {
     const LOCALE_CHAIN chain = LocaleChain_FromCode(code);
     char *const resolved =
-        LocalePath_Resolve(path, &chain, GAME_DYNAMIC_PATH_FMV_FILE);
-    char expected[128];
-    snprintf(expected, sizeof(expected), "%s/%s", m_Dir, expected_rel);
-    CHECK_EQ_STR(resolved, expected);
+        LocalePath_Resolve(path, &chain, g_GamePathFmvExtensions);
+    CHECK_EQ_STR(resolved, expected_rel);
     Memory_Free(resolved);
 }
 
 TEST(a_languages_own_name_comes_first)
 {
     CHECK(M_MakeInstall());
-    M_CheckResolves(&m_Intro, "it", "games/tr1/fmv/intr_ita.avi");
+    M_CheckResolves(&m_Intro, "it", "fmv/intr_ita.avi");
     M_RemoveInstall();
 }
 
 TEST(the_fallback_name_is_looked_for_in_the_language_folder)
 {
     CHECK(M_MakeInstall());
-    M_CheckResolves(&m_Intro, "fr", "games/tr1/fmv/fr/intr_eng.avi");
+    M_CheckResolves(&m_Intro, "fr", "fmv/fr/intr_eng.avi");
     M_RemoveInstall();
 }
 
 TEST(no_language_plays_the_fallback_name)
 {
     CHECK(M_MakeInstall());
-    M_CheckResolves(&m_Intro, nullptr, "games/tr1/fmv/intr_eng.avi");
+    M_CheckResolves(&m_Intro, nullptr, "fmv/intr_eng.avi");
     M_RemoveInstall();
 }
 
 TEST(another_languages_name_stands_in_when_nothing_else_is_installed)
 {
     CHECK(M_MakeInstall());
-    M_CheckResolves(&m_Ending, "it", "games/tr1/fmv/ende.avi");
+    M_CheckResolves(&m_Ending, "it", "fmv/ende.avi");
     M_RemoveInstall();
 }
 

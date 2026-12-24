@@ -35,6 +35,7 @@ static const char *M_MakeInstall(void)
     if (mkdtemp(dir) == nullptr) {
         return nullptr;
     }
+    M_MakeDir(dir, "cfg");
     M_MakeDir(dir, "games");
     M_MakeDir(dir, "games/tr1");
     M_MakeDir(dir, "games/tr1/fmv");
@@ -62,6 +63,7 @@ static void M_RemoveInstall(const char *const dir)
         "games/tr1/fmv",
         "games/tr1",
         "games",
+        "cfg",
         "",
     };
     for (size_t i = 0; i < sizeof(entries) / sizeof(entries[0]); i++) {
@@ -146,10 +148,8 @@ TEST(the_languages_copy_wins_over_the_retail_one)
     CHECK_NOT_NULL(dir);
     const LOCALE_CHAIN chain = LocaleChain_FromCode("it");
     char *const path =
-        LocaleChain_Resolve(&chain, GAME_DYNAMIC_PATH_FMV_FILE, "intro.rpl");
-    char expected[128];
-    snprintf(expected, sizeof(expected), "%s/games/tr1/fmv/it/intro.avi", dir);
-    CHECK_EQ_STR(path, expected);
+        LocaleChain_Resolve(&chain, g_GamePathFmvExtensions, "fmv/intro.rpl");
+    CHECK_EQ_STR(path, "fmv/it/intro.avi");
     Memory_Free(path);
     M_RemoveInstall(dir);
 }
@@ -160,10 +160,8 @@ TEST(what_a_language_leaves_out_comes_from_the_retail_files)
     CHECK_NOT_NULL(dir);
     const LOCALE_CHAIN chain = LocaleChain_FromCode("it");
     char *const path =
-        LocaleChain_Resolve(&chain, GAME_DYNAMIC_PATH_FMV_FILE, "ending.avi");
-    char expected[128];
-    snprintf(expected, sizeof(expected), "%s/games/tr1/fmv/ending.avi", dir);
-    CHECK_EQ_STR(path, expected);
+        LocaleChain_Resolve(&chain, g_GamePathFmvExtensions, "fmv/ending.avi");
+    CHECK_EQ_STR(path, "fmv/ending.avi");
     Memory_Free(path);
     M_RemoveInstall(dir);
 }

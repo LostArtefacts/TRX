@@ -35,13 +35,14 @@ const char *Locale_GetLanguageName(const char *code);
 char *Locale_Find(
     LOCALE_ROLE role, const char *path, LOCALE_FIND_FUNC func, void *user_data);
 
-// Resolves rel as GamePath_PeekResolve does, along the chain of the role. The
-// caller frees the result.
-char *Locale_Resolve(LOCALE_ROLE role, GAME_DYNAMIC_PATH path, const char *rel);
+// Finds rel in the game tree as Vfs_FindExt does, along the chain of the
+// role. The caller frees the result.
+char *Locale_Resolve(
+    LOCALE_ROLE role, const char *const *extensions, const char *rel);
 
 // LocalePath_Resolve along the chain of the role. The caller frees the result.
 char *Locale_ResolvePath(
-    LOCALE_ROLE role, GAME_DYNAMIC_PATH kind, const LOCALE_PATH *path);
+    LOCALE_ROLE role, const char *const *extensions, const LOCALE_PATH *path);
 
 // The listener is told when the language of a role changes. The event's data
 // is the LOCALE_ROLE, cast to a pointer.

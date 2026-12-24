@@ -2717,6 +2717,7 @@ unit_tests += {
   'engine': [
     'core/file.c',
     'core/filesystem.c',
+    'core/hash.c',
     'core/memory.c',
     'core/result.c',
     'core/strings/case_funcs.c',
@@ -2742,6 +2743,7 @@ unit_tests += {
   'engine': [
     'core/file.c',
     'core/filesystem.c',
+    'core/hash.c',
     'core/memory.c',
     'core/result.c',
     'core/strings/case_funcs.c',
@@ -2764,6 +2766,7 @@ unit_tests += {
     'core/event_manager.c',
     'core/file.c',
     'core/filesystem.c',
+    'core/hash.c',
     'core/memory.c',
     'core/result.c',
     'core/strings/case_funcs.c',

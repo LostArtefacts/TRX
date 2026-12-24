@@ -3,10 +3,11 @@
 #include <trx/av/audio.h>
 #include <trx/av/video.h>
 #include <trx/config.h>
-#include <trx/core/filesystem.h>
+#include <trx/core/file.h>
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
 #include <trx/game/clock.h>
 #include <trx/game/console.h>
@@ -81,15 +82,11 @@ static int32_t M_OpenAudioStream(const char *const file_name)
     for (const char *const *ext = m_FallbackExts; *ext != nullptr; ext++) {
         char *const candidate =
             String_Format("%.*s%s", (int)base_len, file_name, *ext);
-        if (FS_Exists(candidate)) {
-            const bool opened =
-                IGNORE(Audio_Stream_CreateFromFile(candidate, &audio_id));
-            Memory_Free(candidate);
-            if (opened) {
-                return audio_id;
-            }
-        } else {
-            Memory_Free(candidate);
+        const bool opened = Vfs_Exists(candidate)
+            && IGNORE(Audio_Stream_CreateFromFile(candidate, &audio_id));
+        Memory_Free(candidate);
+        if (opened) {
+            return audio_id;
         }
     }
     return AUDIO_NO_SOUND;

@@ -1,9 +1,10 @@
 #include <trx/av/image.h>
 
+#include <trx/av/file_io.h>
 #include <trx/core/file.h>
-#include <trx/core/filesystem.h>
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
 
 #include <errno.h>
@@ -57,7 +58,7 @@ static void M_Free(IMAGE_READER_CONTEXT *const ctx)
     }
 
     if (ctx->format_ctx != nullptr) {
-        avformat_close_input(&ctx->format_ctx);
+        AvFile_CloseInput(&ctx->format_ctx);
     }
 }
 
@@ -71,7 +72,7 @@ static RESULT M_Init(const char *const path, IMAGE_READER_CONTEXT *const ctx)
     ctx->packet = nullptr;
 
     int32_t error_code = 0;
-    error_code = avformat_open_input(&ctx->format_ctx, path, nullptr, nullptr);
+    error_code = AvFile_OpenInput(&ctx->format_ctx, path);
 
     if (error_code != 0) {
         goto finish;
@@ -161,7 +162,6 @@ finish:
         M_Free(ctx);
         return FAIL("%s: %s", path, av_err2str(error_code));
     }
-
     return OK;
 }
 
@@ -386,8 +386,7 @@ RESULT Image_SaveToFile(const IMAGE *const image, const char *const path)
         goto cleanup;
     }
 
-    MUST(FS_EnsureParentDirectories(path));
-    result = File_OpenPath(path, FILE_OPEN_WRITE, &fp);
+    result = Vfs_OpenWritable(path, FILE_OPEN_WRITE, &fp);
     if (!IS_OK(result)) {
         goto cleanup;
     }

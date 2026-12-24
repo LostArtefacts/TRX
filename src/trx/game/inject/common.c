@@ -8,11 +8,11 @@
 #include <trx/core/subsystem.h>
 #include <trx/core/thread_pool.h>
 #include <trx/core/vector.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
 #include <trx/game/catalog/manager.h>
 #include <trx/game/items.h>
 #include <trx/game/level.h>
-#include <trx/game/paths.h>
 #include <trx/game/rooms.h>
 #include <trx/game/savegame.h>
 #include <trx/version.h>
@@ -565,8 +565,7 @@ static void M_LoadFromFile(
 
     TRX_FILE *file = nullptr;
     if (!SHOULD(
-            File_OpenPathInMemory(file_name, &file),
-            "the injection is left out")) {
+            Vfs_OpenInMemory(file_name, &file), "the injection is left out")) {
         return;
     }
 
@@ -687,18 +686,23 @@ void Inject_AddDeclaredInjection(const char *const name, const char *const dir)
 {
     char *own = nullptr;
     if (dir != nullptr && strpbrk(name, "/\\") == nullptr) {
-        char *beside = String_Format("%s/%s", dir, name);
-        own = GamePath_ResolveCase(beside);
-        Memory_FreePointer(&beside);
+        own = String_Format("%s/%s", dir, name);
+        if (!Vfs_Exists(own)) {
+            Memory_FreePointer(&own);
+        }
+    }
+    if (own == nullptr && Vfs_Exists(name)) {
+        own = Memory_DupStr(name);
     }
     if (own == nullptr) {
-        const char *const path =
-            GamePath_TryResolve(GAME_DYNAMIC_PATH_INJECTION_FILE, name);
-        if (path == nullptr) {
-            LOG_WARNING("no injection named '%s' was found", name);
-            return;
+        own = String_Format("injections/%s", name);
+        if (!Vfs_Exists(own)) {
+            Memory_FreePointer(&own);
         }
-        own = Memory_DupStr(path);
+    }
+    if (own == nullptr) {
+        LOG_WARNING("no injection named '%s' was found", name);
+        return;
     }
     if (m_DeclaredPaths == nullptr) {
         m_DeclaredPaths = Vector_Create(sizeof(char *));

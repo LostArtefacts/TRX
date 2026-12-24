@@ -8,6 +8,7 @@
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
 #include <trx/core/subsystem.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
 #include <trx/game/creature.h>
 #include <trx/game/game_buf.h>
@@ -21,6 +22,7 @@
 #include <trx/game/lua.h>
 #include <trx/game/objects.h>
 #include <trx/game/objects/property.h>
+#include <trx/game/paths.h>
 #include <trx/game/rooms.h>
 #include <trx/game/rules.h>
 #include <trx/game/stats.h>
@@ -337,7 +339,7 @@ void Stats_CalculateMaxStats(void)
         }
 
         TRX_FILE *file = nullptr;
-        if (!SHOULD(File_OpenPathInMemory(level->path, &file))) {
+        if (!SHOULD(Vfs_OpenInMemory(level->path, &file))) {
             continue;
         }
         File_SetSoftFailure(file, true);

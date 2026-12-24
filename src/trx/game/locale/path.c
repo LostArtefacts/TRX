@@ -6,11 +6,11 @@
 
 static char *M_ResolveEntry(
     const LOCALE_PATH_ENTRY *const entry, const LOCALE_CHAIN *const chain,
-    const GAME_DYNAMIC_PATH kind)
+    const char *const *const extensions)
 {
     for (int32_t i = 0; i < entry->name_count; i++) {
         char *const resolved =
-            LocaleChain_Resolve(chain, kind, entry->names[i]);
+            LocaleChain_Resolve(chain, extensions, entry->names[i]);
         if (resolved != nullptr) {
             return resolved;
         }
@@ -20,7 +20,7 @@ static char *M_ResolveEntry(
 
 char *LocalePath_Resolve(
     const LOCALE_PATH *const path, const LOCALE_CHAIN *const chain,
-    const GAME_DYNAMIC_PATH kind)
+    const char *const *const extensions)
 {
     for (int32_t i = 0; i < chain->count; i++) {
         for (int32_t j = 0; j < path->entry_count; j++) {
@@ -29,7 +29,7 @@ char *LocalePath_Resolve(
                 || !String_Equivalent(entry->lang, chain->codes[i])) {
                 continue;
             }
-            char *const resolved = M_ResolveEntry(entry, chain, kind);
+            char *const resolved = M_ResolveEntry(entry, chain, extensions);
             if (resolved != nullptr) {
                 return resolved;
             }
@@ -40,7 +40,8 @@ char *LocalePath_Resolve(
         if (path->entries[i].lang != nullptr) {
             continue;
         }
-        char *const resolved = M_ResolveEntry(&path->entries[i], chain, kind);
+        char *const resolved =
+            M_ResolveEntry(&path->entries[i], chain, extensions);
         if (resolved != nullptr) {
             return resolved;
         }
@@ -48,7 +49,8 @@ char *LocalePath_Resolve(
 
     const LOCALE_CHAIN none = {};
     for (int32_t i = 0; i < path->entry_count; i++) {
-        char *const resolved = M_ResolveEntry(&path->entries[i], &none, kind);
+        char *const resolved =
+            M_ResolveEntry(&path->entries[i], &none, extensions);
         if (resolved != nullptr) {
             return resolved;
         }

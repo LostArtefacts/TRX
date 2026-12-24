@@ -1,5 +1,6 @@
 #pragma once
 
+#include <trx/core/file.h>
 #include <trx/core/result.h>
 
 #include <stddef.h>
@@ -10,8 +11,9 @@
 typedef struct AUDIO_DECODER AUDIO_DECODER;
 
 // Opens audio for decoding, reporting the error that ffmpeg gives. Caller
-// frees it with AudioDecoder_Free().
-RESULT AudioDecoder_CreateFromPath(
+// frees it with AudioDecoder_Free(). A decoder created from a file reads the
+// game file at path, which Vfs_Open opens.
+RESULT AudioDecoder_CreateFromFile(
     const char *path, int32_t channels, AUDIO_DECODER **out_decoder);
 RESULT AudioDecoder_CreateFromMemory(
     const uint8_t *data, size_t size, int32_t channels,

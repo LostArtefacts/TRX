@@ -9,7 +9,8 @@
 // failing those the names any other language gives it. Returns nullptr where
 // none is installed. The caller frees the result.
 char *LocalePath_Resolve(
-    const LOCALE_PATH *path, const LOCALE_CHAIN *chain, GAME_DYNAMIC_PATH kind);
+    const LOCALE_PATH *path, const LOCALE_CHAIN *chain,
+    const char *const *extensions);
 
 // Frees the names a localized path holds, leaving it empty.
 void LocalePath_Free(LOCALE_PATH *path);

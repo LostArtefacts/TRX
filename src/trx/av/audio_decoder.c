@@ -1,6 +1,7 @@
 #include <trx/av/audio_decoder.h>
 
 #include <trx/av/audio_internal.h>
+#include <trx/av/file_io.h>
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
@@ -409,7 +410,7 @@ static AUDIO_DECODER *M_Create(const int32_t channels)
     return decoder;
 }
 
-RESULT AudioDecoder_CreateFromPath(
+RESULT AudioDecoder_CreateFromFile(
     const char *const path, const int32_t channels,
     AUDIO_DECODER **const out_decoder)
 {
@@ -417,8 +418,7 @@ RESULT AudioDecoder_CreateFromPath(
     *out_decoder = nullptr;
 
     AUDIO_DECODER *decoder = M_Create(channels);
-    const int32_t error_code =
-        avformat_open_input(&decoder->format_ctx, path, nullptr, nullptr);
+    const int32_t error_code = AvFile_OpenInput(&decoder->format_ctx, path);
     if (error_code != 0) {
         AudioDecoder_Free(&decoder);
         return FAIL("%s: %s", path, av_err2str(error_code));
@@ -507,7 +507,11 @@ void AudioDecoder_Free(AUDIO_DECODER **const decoder_ref)
         avcodec_free_context(&decoder->codec_ctx);
     }
     if (decoder->format_ctx != nullptr) {
-        avformat_close_input(&decoder->format_ctx);
+        if (decoder->avio_ctx == nullptr) {
+            AvFile_CloseInput(&decoder->format_ctx);
+        } else {
+            avformat_close_input(&decoder->format_ctx);
+        }
     }
     if (decoder->avio_ctx != nullptr) {
         av_freep(&decoder->avio_ctx->buffer);
