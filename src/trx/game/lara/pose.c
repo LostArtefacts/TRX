@@ -13,6 +13,7 @@
 #include <trx/game/interpolation.h>
 #include <trx/game/lara/hair.h>
 #include <trx/game/objects.h>
+#include <trx/game/paths.h>
 #include <trx/game/shell.h>
 
 #define M_NO_POSE (-1)
@@ -82,11 +83,7 @@ static RESULT M_LoadPoses(void)
     m_Poses = Vector_Create(sizeof(LARA_POSE));
     ASSERT(m_Poses != nullptr);
 
-    const char *const poses_path =
-        GamePath_TryResolve(GAME_DYNAMIC_PATH_COMMON_CONFIG, "poses.json5");
-    if (poses_path == nullptr) {
-        return OK;
-    }
+    const char *const poses_path = MOUNT_CFG "/poses.json5";
     JSON_VALUE *doc = nullptr;
     SHOULD(JSONFile_Read(poses_path, &doc), "Lara keeps her default poses");
     if (doc == nullptr) {

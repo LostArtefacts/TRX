@@ -7,6 +7,7 @@
 #include <trx/core/vector.h>
 #include <trx/core/strings.h>
 #include <trx/core/filesystem.h>
+#include <trx/core/vfs.h>
 #include <trx/core/shell.h>
 #include <trx/game/clock/timer.h>
 #include <trx/game/catalog/manager.h>
@@ -35,53 +36,41 @@
 #include <string.h>
 #include <sys/stat.h>
 
-typedef struct M_RESOLVED_PATH {
-    char *value;
-    struct M_RESOLVED_PATH *next;
-} M_RESOLVED_PATH;
-
 INPUT_STATE g_Input = {};
 INPUT_STATE g_InputDB = {};
 
-static M_RESOLVED_PATH *m_ResolvedPaths = nullptr;
-
-char *GamePath_ExpandVars(const char *const path)
+// Reads tree paths from the ship folder of the repository.
+static char *M_ShipPath(const char *const path)
 {
-    const char *const opening = strchr(path, '%');
-    const char *const closing =
-        opening != nullptr ? strchr(opening + 1, '%') : nullptr;
-    if (closing == nullptr) {
-        return Memory_DupStr(path);
-    }
-    return String_Format("%s%s", TEST_SHIP_CFG_DIR, closing + 1);
+    return String_Format("%s/../%s", TEST_SHIP_CFG_DIR, path);
 }
 
-RESULT GamePath_Resolve(
-    const GAME_DYNAMIC_PATH path, const char *const rel,
-    const char **const out_path)
+VFS *Vfs_GetGameTree(void)
 {
-    char *const resolved = String_Format("%s/%s", TEST_SHIP_CFG_DIR, rel);
-    for (const M_RESOLVED_PATH *entry = m_ResolvedPaths; entry != nullptr;
-         entry = entry->next) {
-        if (strcmp(entry->value, resolved) == 0) {
-            Memory_Free(resolved);
-            *out_path = entry->value;
-            return OK;
-        }
-    }
-
-    M_RESOLVED_PATH *const entry = Memory_Alloc(sizeof(M_RESOLVED_PATH));
-    entry->value = resolved;
-    entry->next = m_ResolvedPaths;
-    m_ResolvedPaths = entry;
-    *out_path = entry->value;
-    return OK;
+    return nullptr;
 }
 
-RESULT FS_Load(
-    const char *const path, char **const output_data, size_t *const output_size)
+bool Vfs_ExistsFrom(const VFS *const vfs, const char *const path)
 {
-    FILE *const fp = fopen(path, "rb");
+    char *const disk_path = M_ShipPath(path);
+    struct stat info;
+    const bool result = stat(disk_path, &info) == 0;
+    Memory_Free(disk_path);
+    return result;
+}
+
+bool Vfs_Exists(const char *const path)
+{
+    return Vfs_ExistsFrom(nullptr, path);
+}
+
+RESULT Vfs_LoadFrom(
+    VFS *const vfs, const char *const path, char **const output_data,
+    size_t *const output_size)
+{
+    char *const disk_path = M_ShipPath(path);
+    FILE *const fp = fopen(disk_path, "rb");
+    Memory_Free(disk_path);
     if (fp == nullptr) {
         return FAIL("%s: the file could not be opened", path);
     }
@@ -97,6 +86,19 @@ RESULT FS_Load(
         *output_size = read_size;
     }
     return OK;
+}
+
+RESULT Vfs_Load(
+    const char *const path, char **const output_data, size_t *const output_size)
+{
+    return Vfs_LoadFrom(nullptr, path, output_data, output_size);
+}
+
+RESULT Vfs_OpenWritable(
+    const char *const path, const FILE_OPEN_MODE mode,
+    TRX_FILE **const out_file)
+{
+    return FAIL("%s: the test tree is read-only", path);
 }
 
 bool FS_Exists(const char *const path)

@@ -1,12 +1,13 @@
 #include <trx/game/level/cache.h>
 
 #include <trx/core/file.h>
-#include <trx/core/filesystem.h>
 #include <trx/core/hash.h>
 #include <trx/core/json/util/file.h>
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
+#include <trx/core/vfs.h>
 #include <trx/game/inject.h>
+#include <trx/game/paths.h>
 #include <trx/game/shell.h>
 
 #include <inttypes.h>
@@ -49,19 +50,33 @@ static __attribute__((destructor)) void M_Shutdown(void)
     M_ClearLevelHashMap();
 }
 
-static void M_GetFileMeta(
-    const char *const path, uint64_t *const out_size, uint64_t *const out_mtime)
+// Fills the size of the file at path and a stamp that changes when its
+// content changes, both zero for a missing file. The stamp is the
+// modification time of a file on disk, and a hash of the content for a file
+// that its source keeps off disk.
+static void M_GetMeta(
+    const char *const path, uint64_t *const out_size, uint64_t *const out_stamp)
 {
-    uint64_t size = 0;
-    uint64_t mtime = 0;
-    FS_GetMeta(path, &size, &mtime);
+    *out_size = 0;
+    *out_stamp = 0;
+    VFS_META meta;
+    if (!IGNORE(Vfs_GetMeta(path, &meta))) {
+        return;
+    }
+    *out_size = meta.size;
+    *out_stamp = meta.mtime;
+    if (meta.mtime != 0) {
+        return;
+    }
 
-    if (out_size != nullptr) {
-        *out_size = size;
+    TRX_FILE *file = nullptr;
+    if (!IGNORE(Vfs_OpenInMemory(path, &file))) {
+        return;
     }
-    if (out_mtime != nullptr) {
-        *out_mtime = mtime;
-    }
+    size_t size = 0;
+    const char *const data = File_PeekBytes(file, &size);
+    *out_stamp = Hash_FNV1a64_Update(Hash_FNV1a64_Init(), data, size);
+    File_Close(file);
 }
 
 static uint64_t M_ComputeLevelHash(const GF_LEVEL *const level)
@@ -78,7 +93,7 @@ static uint64_t M_ComputeLevelHash(const GF_LEVEL *const level)
     if (level->path != nullptr) {
         uint64_t file_size = 0;
         uint64_t file_mtime = 0;
-        M_GetFileMeta(level->path, &file_size, &file_mtime);
+        M_GetMeta(level->path, &file_size, &file_mtime);
         checksum = Hash_FNV1a64_UpdateU64(checksum, file_size);
         checksum = Hash_FNV1a64_UpdateU64(checksum, file_mtime);
     }
@@ -89,7 +104,7 @@ static uint64_t M_ComputeLevelHash(const GF_LEVEL *const level)
         uint64_t file_mtime = 0;
         checksum = Hash_FNV1a64_UpdateString(checksum, path);
         if (path != nullptr) {
-            M_GetFileMeta(path, &file_size, &file_mtime);
+            M_GetMeta(path, &file_size, &file_mtime);
             checksum = Hash_FNV1a64_UpdateU64(checksum, file_size);
             checksum = Hash_FNV1a64_UpdateU64(checksum, file_mtime);
         }
@@ -131,7 +146,7 @@ static const char *M_GetPath(const char *const filename)
     }
 
     return String_FormatStatic(
-        "%s/%s/%s", Shell_GetCacheDir(), args->startup.mod->name, filename);
+        MOUNT_CACHE "/%s/%s", args->startup.mod->name, filename);
 }
 
 void LevelCache_Reset(void)
@@ -206,7 +221,7 @@ TRX_FILE *LevelCache_OpenBinaryRead(
     }
 
     TRX_FILE *file = nullptr;
-    if (!IGNORE(File_OpenPath(path, FILE_OPEN_READ, &file))) {
+    if (!IGNORE(Vfs_Open(path, &file))) {
         return nullptr;
     }
 
@@ -228,10 +243,8 @@ TRX_FILE *LevelCache_OpenBinaryWrite(
         return nullptr;
     }
 
-    SHOULD(FS_EnsureParentDirectories(path));
-
     TRX_FILE *file = nullptr;
-    if (!SHOULD(File_OpenPath(path, FILE_OPEN_WRITE, &file))) {
+    if (!SHOULD(Vfs_OpenWritable(path, FILE_OPEN_WRITE, &file))) {
         return nullptr;
     }
 
@@ -284,8 +297,6 @@ RESULT LevelCache_WriteJSON(
     FAIL_IF(
         path == nullptr || root_obj == nullptr,
         "%s: there is nothing to write to the level cache", filename);
-
-    MUST(FS_EnsureParentDirectories(path));
 
     JSON_ObjectAppendString(
         root_obj, "checksum", String_FormatStatic("%016" PRIx64, checksum));

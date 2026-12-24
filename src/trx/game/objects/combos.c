@@ -66,10 +66,7 @@ static RESULT M_LoadFrom(const char *const path)
 
 static RESULT M_Load(void)
 {
-    const char *path = nullptr;
-    MUST(GamePath_Resolve(
-        GAME_DYNAMIC_PATH_COMMON_CONFIG, "object_combos.json5", &path));
-    return M_LoadFrom(path);
+    return M_LoadFrom(MOUNT_CFG "/object_combos.json5");
 }
 
 static void M_Shutdown(void)
