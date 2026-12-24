@@ -2,11 +2,11 @@
 
 local ring = require("common.ui.ring")
 
-local found = trx.path.resolve("common_config", "inv_ring.json5")
-if found == nil then
+local specs = trx.json.read_file("inv_ring.json5")
+if specs == nil then
   error("inv_ring.json5 is missing; the game directory is incomplete")
 end
 
-for _, spec in ipairs(trx.json.read_file(found)) do
+for _, spec in ipairs(specs) do
   ring.declare_item(spec)
 end

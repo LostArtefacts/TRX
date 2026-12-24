@@ -969,6 +969,12 @@ unit_tests += {
 }
 
 unit_tests += {
+  'name': 'lua/trx/files',
+  'bundles': [b_lua_surface],
+  'src': ['fakes/files.c', 'fakes/path.c'],
+}
+
+unit_tests += {
   'name': 'lua/trx/path',
   'bundles': [b_lua_surface],
   'src': ['fakes/path.c'],
@@ -979,7 +985,7 @@ unit_tests += {
 unit_tests += {
   'name': 'lua/trx/json',
   'bundles': [b_lua_surface],
-  'src': ['fakes/path.c'],
+  'src': ['fakes/files.c', 'fakes/path.c'],
   'engine': [
     'core/json/base.c',
     'core/json/parse.c',
@@ -2214,7 +2220,7 @@ unit_tests += {
     b_matrix,
     b_screen_module,
   ],
-  'src': ['fakes/path.c'],
+  'src': ['fakes/files.c', 'fakes/path.c'],
   'engine': ['game/lua/capi/json.c', 'gl/enum.c'],
   'stubs': false,
 }
@@ -2303,7 +2309,7 @@ unit_tests += {
     b_matrix,
     b_screen_module,
   ],
-  'src': ['fakes/path.c'],
+  'src': ['fakes/files.c', 'fakes/path.c'],
   'engine': ['game/lua/capi/json.c'],
   'stubs': false,
 }
@@ -2317,7 +2323,7 @@ unit_tests += {
     b_matrix,
     b_screen_module,
   ],
-  'src': ['fakes/path.c'],
+  'src': ['fakes/files.c', 'fakes/path.c'],
   'engine': ['game/lua/capi/json.c'],
   'stubs': false,
 }
