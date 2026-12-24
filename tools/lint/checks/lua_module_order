@@ -23,7 +23,7 @@ def modules_of(text):
 
 
 def check():
-    api_dir = SRC_DIR / "lua/trx"
+    api_dir = SRC_DIR.parent / "data/trx/ship/lua/trx"
     seen: dict[int, tuple[Path, str]] = {}
     for path in sorted(api_dir.glob("*.lua")):
         text = path.read_text(encoding="utf-8")

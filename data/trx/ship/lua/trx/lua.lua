@@ -39,7 +39,7 @@ end
 ---reports as a `"runtime"` failure.
 ---
 ---```lua
----trx.lua.eval_file("data/ship/scripts/extra.lua")
+---trx.lua.eval_file("data/ship/lua/startup/extra.lua")
 ---```
 ---@param path string Path of the file.
 ---@return trx.lua.Error?

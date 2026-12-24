@@ -47,12 +47,12 @@ adding to it, so anything worth keeping goes in a module both require.
 
 ### Scripts in a directory of their own
 
-A script that belongs to no single game goes in the `scripts/` directory beside
-the engine. It runs when a game starts. A script made of several files goes in
+A script that belongs to no single game goes in the `lua/startup/` directory
+beside the engine. It runs when a game starts. A script made of several files goes in
 its own directory, with `init.lua` as its entry point:
 
 ```text
-scripts/my_scripts/init.lua
+lua/startup/my_scripts/init.lua
 ```
 
 The engine runs each `init.lua` it finds. A script takes effect when it is
@@ -60,7 +60,7 @@ present. A directory without one does nothing. The scripts that ship with the
 engine run first, so a directory script can use what they have declared.
 
 The engine looks for a file beside the script first. For example,
-`trx.inject.declare` naming `my.bin` finds `scripts/my_scripts/my.bin` before
+`trx.inject.declare` naming `my.bin` finds `lua/startup/my_scripts/my.bin` before
 the game's own injections. The script does not need to name its directory.
 
 ### Sharing code between scripts
@@ -73,14 +73,15 @@ file it means:
 local mine = require("tr1.my_module")            -- games/tr1/modules/my_module.lua
 local nested = require("tr1.my_group.my_module") -- games/tr1/modules/my_group/my_module.lua
 local other = require("tr1-ub.my_module")        -- any installed game, by its directory name
-local pooled = require("common.my_module")       -- modules/my_module.lua, beside the engine
+local pooled = require("common.my_module")       -- lua/common/my_module.lua, beside the engine
 local own = require(".my_module")                -- the directory it runs from
 ```
 
-A module lives in `modules/`, alongside the `scripts/` the engine runs, and a
-name reaches `modules/` alone: there is no name for a level script or for
-`_game.lua`. `common` is the pool every game can reach, in `modules/` next to
-the executable; create the directory if it is not there. A game's own directory
+A game's module lives in the `modules/` directory of the game, and a name
+reaches `modules/` alone: there is no name for a level script or for
+`_game.lua`. `common` is the pool every game can reach, in `lua/common/` next to
+the executable; create the directory if it is not there. A game can replace a
+module of the pool with a file of the same name in its own `lua/common/`. A game's own directory
 is named the way it appears in `games/`, so a script says which game it is
 reaching into and gets the same file whichever game is running. `trx` is
 reserved for the engine's own modules, which are the global `trx` table rather
@@ -94,7 +95,7 @@ A required script runs once, and every later call is handed what the first one
 returned:
 
 ```lua
--- modules/my_module.lua
+-- games/tr1/modules/my_module.lua
 local M = {}
 function M.greet() trx.log.info("hello from my_module") end
 return M

@@ -16,8 +16,8 @@ ALLOWANCE = {
     "data/trx/ship/games/tr4/scripts/ang_race.lua": 3,
     "data/trx/ship/games/tr4/scripts/angkor1.lua": 2,
     "data/trx/ship/games/tr4/scripts/title.lua": 1,
-    "src/lua/trx/ui/regions.lua": 1,
-    "src/lua/trx/zones.lua": 7,
+    "data/trx/ship/lua/trx/ui/regions.lua": 1,
+    "data/trx/ship/lua/trx/zones.lua": 7,
     "src/lua/commands/winston.lua": 2,
 }
 

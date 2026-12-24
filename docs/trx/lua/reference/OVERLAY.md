@@ -7,7 +7,7 @@ order: 41
   GENERATED FILE - do not edit.
   Regenerate with: tools/lint/gen/lua_docs
   The public API is declared next to its implementation, in
-  src/lua/trx/overlay.lua. Edit it there.
+  data/trx/ship/lua/trx/overlay.lua. Edit it there.
 -->
 
 ## <a id="overlay" name="overlay"></a>Overlay module
