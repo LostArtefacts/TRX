@@ -2423,6 +2423,9 @@
             "name": "Binoculars",
         },
         "binoculars_option": "$objects/binoculars_item",
+        "bird_blade": {
+            "name": "Bird Blade",
+        },
         "bird_guardian": {
             "name": "Bird Monster",
         },

@@ -2420,6 +2420,9 @@
         "binoculars_item": {
             "name": "Бінокль",
         },
+        "bird_blade": {
+            "name": "\\{review}Пташине лезо",
+        },
         "bird_guardian": {
             "name": "\\{review}Птах-монстр",
         },

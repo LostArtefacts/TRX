@@ -2408,6 +2408,9 @@
         "binoculars_item": {
             "name": "\\{review}Lornetka",
         },
+        "bird_blade": {
+            "name": "\\{review}Ptasie ostrze",
+        },
         "bird_guardian": {
             "name": "Ptak-potwór",
         },

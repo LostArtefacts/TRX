@@ -849,6 +849,7 @@ common_sources = [
   'trx/game/objects/projectiles/willard_plasma_ball.c',
   'trx/game/objects/property.c',
   'trx/game/objects/setup.c',
+  'trx/game/objects/traps/bird_blade.c',
   'trx/game/objects/traps/blade.c',
   'trx/game/objects/traps/blade_ring.c',
   'trx/game/objects/traps/bouncing_boulder.c',

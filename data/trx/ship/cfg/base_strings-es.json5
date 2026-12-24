@@ -2420,6 +2420,9 @@
         "binoculars_item": {
             "name": "Prismáticos",
         },
+        "bird_blade": {
+            "name": "\\{review}Hoja de pájaro",
+        },
         "bird_guardian": {
             "name": "Monstruo pájaro",
         },
