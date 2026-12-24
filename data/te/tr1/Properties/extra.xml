@@ -265,6 +265,14 @@
     <moveable id="-1">
         <property category="TRX" defaultValue="50" description="Damage dealt while Lara is touching the hook." displayName="Damage" internalName="damage" minValue="0" type="Int" />
     </moveable>
+    <!--placeholder for O_HORSEMAN-->
+    <moveable id="-1">
+        <property category="TRX" defaultValue="25" description="Maximum hit points." displayName="Max Hit Points" internalName="max_hit_points" minValue="0" type="Int" />
+        <property category="TRX" defaultValue="250" description="Damage dealt by the axe." displayName="Axe Damage" internalName="axe_damage" minValue="0" type="Int" />
+        <property category="TRX" defaultValue="150" description="Damage dealt by the shield bash." displayName="Shield Damage" internalName="shield_damage" minValue="0" type="Int" />
+        <property category="TRX" defaultValue="100" description="Damage dealt by the kick on foot." displayName="Kick Damage" internalName="kick_damage" minValue="0" type="Int" />
+        <property category="TRX" defaultValue="150" description="Damage dealt by the horse." displayName="Horse Damage" internalName="horse_damage" minValue="0" type="Int" />
+    </moveable>
     <!--placeholder for O_HUSKIE..O_PATROL_DOG-->
     <moveable id="-1">
         <property category="TRX" defaultValue="16" description="Maximum hit points." displayName="Max Hit Points" internalName="max_hit_points" minValue="0" type="Int" />

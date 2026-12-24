@@ -668,6 +668,7 @@ common_sources = [
   'trx/game/objects/creatures/gunman.c',
   'trx/game/objects/creatures/hammerhead.c',
   'trx/game/objects/creatures/henchman.c',
+  'trx/game/objects/creatures/horseman.c',
   'trx/game/objects/creatures/horus.c',
   'trx/game/objects/creatures/hybrid_mutant.c',
   'trx/game/objects/creatures/jelly.c',

@@ -2909,6 +2909,9 @@
         "horse": {
             "name": "\\{review}Koń",
         },
+        "horseman": {
+            "name": "\\{review}Jeździec",
+        },
         "horus": {
             "name": "\\{review}Horus",
         },

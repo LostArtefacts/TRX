@@ -97,7 +97,7 @@
   "henchman_1":               { "status": "fully implemented" },
   "henchman_2":               { "status": "fully implemented" },
   "horse":                    { "status": "fully implemented" },
-  "horseman":                 { "status": "not implemented",       "todo": "port from HORSEMAN"                },
+  "horseman":                 { "status": "fully implemented" },
   "horus":                    { "status": "not implemented",       "todo": "port from SETHA"                   },
   "horus_statue":             { "status": "fully implemented" },
   "jackal":                   { "status": "fully implemented" },

@@ -2945,6 +2945,9 @@
         "horse": {
             "name": "Horse",
         },
+        "horseman": {
+            "name": "Horseman",
+        },
         "horus": {
             "name": "Horus",
         },
