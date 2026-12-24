@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from harness import LintWarning, file_check
+
+# Game code reads and writes files through the VFS mounts, so that every file
+# comes from the game tree. The functions below reach the disk directly. The
+# path helpers of core/filesystem.h, such as FS_GetBaseName, only work on
+# text and stay allowed, and so do the files opened from memory.
+BANNED_RE = re.compile(
+    r"\b("
+    r"FS_(?:Load|Exists|DirExists|OpenDirectory|ReadDirectory|CloseDirectory"
+    r"|CreateDirectory|Delete|DeleteDirectory|EnsureParentDirectories"
+    r"|GetCurrentDirectory|GetMeta|Move)"
+    r"|File_OpenPath\w*"
+    r"|fopen|freopen|opendir"
+    r")\s*\("
+)
+
+# The files that own the disk side of the tree, or that take disk paths from
+# the command line before any tree exists.
+ALLOWED = {
+    # Finds the install roots and mounts the tree.
+    "src/trx/game/paths.c",
+    # Scans the mods folder and mounts each mod.
+    "src/trx/game/mods.c",
+    # Removes obsolete files of earlier installs.
+    "src/trx/game/shell/tombstones.c",
+    # Reads the level that the command line names.
+    "src/trx/game/shell/args.c",
+    # Makes the folder of the log file.
+    "src/trx/game/shell/main.c",
+    # Writes and reads the recordings that the command line names.
+    "src/trx/game/replay/test_recorder.c",
+    "src/trx/game/replay/test_replay.c",
+}
+
+
+def check(path, text):
+    if path.as_posix() in ALLOWED:
+        return
+    for line_num, line in enumerate(text.splitlines(), start=1):
+        code = line.split("//", 1)[0]
+        for match in BANNED_RE.finditer(code):
+            yield LintWarning(
+                path,
+                f"{match.group(1)} reaches the disk directly: "
+                "go through the VFS (core/vfs.h)",
+                line=line_num,
+            )
+
+
+file_check(check)
