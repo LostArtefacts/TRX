@@ -9,6 +9,9 @@
 **TR4**
 - Fixed the Sun Goddess disappearing from view during the flyby after Lara places it in Sacred Lake (TRX2212)
 
+**Saves and settings**
+- Fixed loading a save into a level whose items changed, which gave an item the saved state of another object (TRX2230)
+
 ## [1.13](https://github.com/LostArtefacts/TRX/compare/trx-1.12...trx-1.13) - 2026-12-24
 Showcase: https://youtu.be/z60YBXcOTO0
 **Lara's movement**
