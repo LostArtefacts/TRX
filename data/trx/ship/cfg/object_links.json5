@@ -187,6 +187,7 @@
     ],
     "key_to_vehicle": [
         ["puzzle_option_1", "jeep"],
+        ["puzzle_option_1", "motorbike"],
     ],
     "receptacle_to_done": [
         ["puzzle_hole_1", "puzzle_done_1"],
