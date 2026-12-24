@@ -13,6 +13,9 @@ void Output_Lights_ObserveLevelLoad(void);
 void Output_Lights_ObserveRoomFlip(const ROOM *room);
 
 void Output_CalculateLight(XYZ_32 pos, int16_t room_num);
+// Returns how bright the light calculated last shows an item, per channel,
+// where 1.0 is neutral and 2.0 the brightest.
+RGB_F Output_GetLightLevel(void);
 void Output_CalculateStaticLight(int16_t adder);
 void Output_CalculateStaticLightRGB15(int16_t rgb15);
 void Output_CalculateStaticLightRGB_F(RGB_F rgb);

@@ -52,6 +52,7 @@ typedef struct {
         const ITEM *item, GAME_VECTOR sample_pos);
     void (*calculate_actor_lighting_at)(
         const ITEM *item, GAME_VECTOR sample_pos); // nullable
+    RGB_F (*get_light_level)(void); // nullable
     void (*calculate_static_light)(int16_t adder);
     void (*calculate_static_light_rgb15)(int16_t rgb15); // nullable
     void (*calculate_static_light_rgb_f)(RGB_F rgb); // nullable
