@@ -13,6 +13,7 @@
 - Fixed some animating objects being visible before they are triggered (TRX2226)
 - Fixed cogs not hurting Lara while they turn, and Lara walking through a cog that is still (TRX2199)
 - Fixed the fuse flames in the Palaces levels not moving toward the oily water (TRX2210)
+- Fixed Lara's reflection disappearing from the mirror while she uses the binoculars (TRX2211)
 
 **Saves and settings**
 - Fixed loading a save into a level whose items changed, which gave an item the saved state of another object (TRX2230)
