@@ -32,9 +32,26 @@ RESULT File_OpenPath(
 // will not read. Only such a handle supports views and peeking.
 RESULT File_OpenPathInMemory(const char *path, TRX_FILE **out_file);
 
+// Reads all of file, from its start, into a handle in memory that keeps the
+// path of file, and closes file. Reports a file that will not read, and then
+// closes it too. Only a handle in memory supports views and peeking.
+RESULT File_IntoMemory(TRX_FILE *file, TRX_FILE **out_file);
+
+// Opens size bytes of a file on disk from offset on, as a file of their own
+// that is named name in messages and in File_GetPath. Reports a file that
+// will not open and a range that reaches past its end.
+RESULT File_OpenPathRange(
+    const char *path, size_t offset, size_t size, const char *name,
+    TRX_FILE **out_file);
+
 // Open a buffer that is already in memory. The handle keeps its own copy of
 // the data.
 TRX_FILE *File_OpenBuffer(const char *data, size_t size);
+
+// Opens a buffer that is already in memory, named name in messages and in
+// File_GetPath. The handle takes the data, which Memory_Alloc made, and frees
+// it when it closes.
+TRX_FILE *File_OpenOwnedBuffer(char *data, size_t size, const char *name);
 
 // Open a view onto part of another handle. The bytes are not copied, so the
 // parent handle must outlive the view.
