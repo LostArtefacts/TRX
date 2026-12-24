@@ -111,7 +111,8 @@ static int16_t M_FindCrowbarReceptacle(void)
 
 static bool M_StartsOnVehicle(void)
 {
-    static const OBJECT_ID vehicle_ids[] = { O_BOAT, O_RIB, O_JEEP };
+    static const OBJECT_ID vehicle_ids[] = { O_BOAT, O_RIB, O_JEEP,
+                                             O_MOTORBIKE };
     const ITEM *const lara_item = Lara_GetItem();
     for (size_t i = 0; i < ARRAY_SIZE(vehicle_ids); i++) {
         if (Item_FindTypeAtPos(
