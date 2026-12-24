@@ -48,7 +48,7 @@ convert between the two.
     - `trx.catalog.Context.FAMILIES`  
         The families an object can belong to.
 
-- <a id="catalog.objects" name="catalog.objects"></a>[lua]`trx.catalog.objects` - 912 names
+- <a id="catalog.objects" name="catalog.objects"></a>[lua]`trx.catalog.objects` - 913 names
 
     Every object TRX has a name for.
 
@@ -257,7 +257,7 @@ convert between the two.
     `SKIDOO_ARMED`, `SKIDOO_DRIVER`, `SKIDOO_FAST`, `SKIDOO_TRACK`, `SKYBOX`,
     `SLIDING_PILLAR`, `SMALL_BEETLE`, `SMALL_MEDIPACK_ITEM`,
     `SMALL_MEDIPACK_OPTION`, `SMALL_SCORPION`, `SMASHABLE_1`, `SMASHABLE_2`,
-    `SMASHABLE_3`, `SMASHABLE_4`, `SMASHABLE_SWITCH_2`,
+    `SMASHABLE_3`, `SMASHABLE_4`, `SMASHABLE_SWITCH_1`, `SMASHABLE_SWITCH_2`,
     `SMASHABLE_VEHICLE_WALL`, `SMOKE_EMITTER_BLACK`, `SMOKE_EMITTER_WHITE`,
     `SNOWFLAKE`, `SNOW_SPRITE`, `SOLDIER_1`, `SOPHIA`, `SOPHIA_LASER_BOLT`,
     `SOPHIA_PLASMA_BALL`, `SOUND_OPTION`, `SPARKS_GFX`, `SPHERE_OF_DOOM_1`,

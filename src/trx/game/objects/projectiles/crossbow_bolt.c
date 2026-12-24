@@ -13,6 +13,7 @@
 #include <trx/game/inventory.h>
 #include <trx/game/items.h>
 #include <trx/game/objects/common.h>
+#include <trx/game/objects/general/smashable_switch.h>
 #include <trx/game/objects/projectiles/blast.h>
 #include <trx/game/random.h>
 #include <trx/game/rooms.h>
@@ -94,7 +95,7 @@ static void M_HitItems(
     };
     for (int32_t i = 0; i < collided->item_count; i++) {
         ITEM *const target = collided->items[i];
-        if (target->object_id == O_SMASHABLE_SWITCH_2) {
+        if (SmashableSwitch_Is(target->object_id)) {
             Gun_SmashItem(Item_GetIndex(target));
             continue;
         }
