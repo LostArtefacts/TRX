@@ -1,12 +1,13 @@
 #include <trx/config.h>
 #include <trx/core/benchmark.h>
 #include <trx/core/file.h>
-#include <trx/core/filesystem.h>
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
 #include <trx/game/game.h>
 #include <trx/game/game_flow.h>
+#include <trx/game/paths.h>
 #include <trx/game/savegame.h>
 #include <trx/game/savegame/file.h>
 #include <trx/game/shell.h>
@@ -24,13 +25,12 @@ static SAVEGAME_SLOT_REF m_BoundSlot = { .index = -1 };
 
 static const char *M_GetSaveWriteDir(void)
 {
-    const char *const saves_dir = GamePath_Get(GAME_PATH_SAVES_DIR);
     const SHELL_ARGS *const args = Shell_GetArgs();
     if (args != nullptr && args->startup.mod != nullptr
         && args->startup.mod->name != nullptr) {
-        return String_FormatStatic("%s/%s", saves_dir, args->startup.mod->name);
+        return String_FormatStatic(MOUNT_SAVES "/%s", args->startup.mod->name);
     }
-    return saves_dir;
+    return MOUNT_SAVES;
 }
 
 static char *M_GetSaveWritePath(const char *const file_name)
@@ -122,7 +122,7 @@ static bool M_FillSlot(const SAVEGAME_SLOT_REF slot, const char *const path)
     }
     bool result = false;
     TRX_FILE *fp = nullptr;
-    if (SHOULD(File_OpenPath(path, FILE_OPEN_READ, &fp))) {
+    if (SHOULD(Vfs_Open(path, &fp))) {
         SAVEGAME_INFO tmp_savegame_info;
         if (SHOULD(SG_File_FillInfo(fp, &tmp_savegame_info))) {
             M_ClearSlot(savegame_info);
@@ -138,19 +138,17 @@ static bool M_FillSlot(const SAVEGAME_SLOT_REF slot, const char *const path)
 
 static void M_ScanSavedGamesDir(const char *const dir_path)
 {
-    void *const dir_handle = FS_OpenDirectory(dir_path);
-    if (dir_handle == nullptr) {
+    VECTOR *const entries = Vfs_List(dir_path);
+    if (entries == nullptr) {
         return;
     }
 
-    while (true) {
-        const char *const file_name = FS_ReadDirectory(dir_handle);
-        if (file_name == nullptr) {
-            break;
-        }
-        if (strcmp(file_name, ".") == 0 || strcmp(file_name, "..") == 0) {
+    for (int32_t i = 0; i < entries->count; i++) {
+        const VFS_ENTRY *const entry = Vector_Get(entries, i);
+        if (entry->is_dir) {
             continue;
         }
+        const char *const file_name = entry->name;
 
         char *file_name_ci = String_ToUpper(file_name);
         for (SAVEGAME_SLOT_POOL pool = 0; pool < SAVEGAME_SLOT_POOL_NUMBER_OF;
@@ -176,7 +174,7 @@ static void M_ScanSavedGamesDir(const char *const dir_path)
         Memory_FreePointer(&file_name_ci);
     }
 
-    FS_CloseDirectory(dir_handle);
+    Vfs_FreeListing(entries);
 }
 
 static bool M_IsQuickSlotSortedBefore(
@@ -433,11 +431,6 @@ void SG_Manager_ScanSavedGames(void)
     int32_t newest_quick_counter = -1;
     int32_t newest_quick_slot = -1;
 
-    // Scan low-priority locations first; the write directory is authoritative.
-    M_ScanSavedGamesDir(".");
-    M_ScanSavedGamesDir(GamePath_Get(GAME_PATH_LEGACY_SAVES_DIR));
-    M_ScanSavedGamesDir(GamePath_Get(GAME_PATH_SAVES_DIR));
-
     {
         // M_GetSaveWriteDir may use static formatting storage, so copy it
         // before scanning because nested formatting calls during scan can
@@ -489,9 +482,8 @@ bool SG_Manager_WriteSlot(const SAVEGAME_SLOT_REF slot)
     const char *const save_pattern = M_GetSaveFilePatternForPool(slot.pool);
     char *file_name = String_Format(save_pattern, slot.index);
     char *full_path = M_GetSaveWritePath(file_name);
-    SHOULD(FS_EnsureParentDirectories(full_path));
     TRX_FILE *fp = nullptr;
-    if (SHOULD(File_OpenPath(full_path, FILE_OPEN_WRITE, &fp))) {
+    if (SHOULD(Vfs_OpenWritable(full_path, FILE_OPEN_WRITE, &fp))) {
         savegame_info->is_quick = slot.pool == SAVEGAME_SLOT_POOL_QUICK;
         const RESULT written = SG_File_SaveToFile(fp, savegame_info);
         File_Close(fp);
@@ -531,7 +523,7 @@ bool SG_Manager_Delete(const SAVEGAME_SLOT_REF slot)
         return false;
     }
 
-    if (!SHOULD(FS_Delete(savegame_info->full_path))) {
+    if (!SHOULD(Vfs_Delete(savegame_info->full_path))) {
         return false;
     }
 
