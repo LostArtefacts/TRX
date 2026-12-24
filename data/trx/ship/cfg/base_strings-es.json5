@@ -3390,6 +3390,9 @@
         "pistols_item": {
             "name": "Pistolas",
         },
+        "planet_effect": {
+            "name": "\\{review}Efecto de planeta",
+        },
         "player_1": {
             "name": "Actor de escena cinematográfica 1",
         },
