@@ -141,3 +141,22 @@ under the game's own directories, and nowhere else.
     trx.log.info("weapons come from " .. tostring(weapons))
   end
   ```
+
+- <a id="path.resolve_all" name="path.resolve_all"></a>[lua]`trx.path.resolve_all(kind, folder)`  
+  Lists every file that [`trx.path.resolve`](#path.resolve) finds in a folder, in name order.
+  The folder is merged over every directory the search reads, so a mod adds
+  files to it rather than replacing it. Where several directories hold a file
+  of the same name, the list holds the one [`trx.path.resolve`](#path.resolve) returns.
+
+  Parameters:
+  - <a id="path.resolve_all.kind" name="path.resolve_all.kind"></a>**`kind`** (string). Which kind of file, such as `common_config`.
+  - <a id="path.resolve_all.folder" name="path.resolve_all.folder"></a>**`folder`** (string). The folder to list, such as `presets`.
+
+  Returns: a list of [trx.path.Path](#path.Path). The files, as paths.
+
+  Example:
+  ```lua
+  for _, file in ipairs(trx.path.resolve_all("common_config", "presets")) do
+    trx.log.info(file.name)
+  end
+  ```

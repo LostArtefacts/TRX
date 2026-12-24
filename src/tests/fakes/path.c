@@ -251,6 +251,48 @@ static int M_L_Resolve(lua_State *const L)
         L, 1, String_FormatStatic("there is no kind of path '%s'", kind));
 }
 
+// The files the store holds right under the folder in the mod, in name order.
+// The fake has the one layer, so there is nothing to merge.
+static int M_L_ResolveAll(lua_State *const L)
+{
+    const char *const kind = luaL_checkstring(L, 1);
+    const char *const dir = luaL_checkstring(L, 2);
+    bool known = false;
+    for (const char *const *it = m_Kinds; *it != nullptr; it++) {
+        known = known || strcmp(*it, kind) == 0;
+    }
+    if (!known) {
+        return luaL_argerror(
+            L, 1, String_FormatStatic("there is no kind of path '%s'", kind));
+    }
+    char *const folder = String_Format("/fake/games_dir/mod/%s/", dir);
+    const size_t len = strlen(folder);
+    VECTOR *const paths = Vector_Create(sizeof(char *));
+    for (int32_t i = 0; m_Files != nullptr && i < m_Files->count; i++) {
+        const M_FILE *const held = Vector_Get(m_Files, i);
+        if (strncmp(held->path, folder, len) == 0
+            && strchr(held->path + len, '/') == nullptr) {
+            char *const path = Memory_DupStr(held->path);
+            Vector_Add(paths, &path);
+        }
+    }
+    Memory_Free(folder);
+    if (paths->count > 1) {
+        qsort(
+            Vector_GetData(paths), paths->count, paths->item_size,
+            M_CompareNames);
+    }
+    lua_createtable(L, paths->count, 0);
+    for (int32_t i = 0; i < paths->count; i++) {
+        char *const path = *(char **)Vector_Get(paths, i);
+        lua_pushstring(L, path);
+        lua_rawseti(L, -2, i + 1);
+        Memory_Free(path);
+    }
+    Vector_Free(paths);
+    return 1;
+}
+
 // A token only ever opens a path here, which is how a script writes one.
 static int M_L_Expand(lua_State *const L)
 {
@@ -317,13 +359,21 @@ static int M_L_Stem(lua_State *const L)
 }
 
 static const luaL_Reg m_Module[] = {
-    { "root", M_L_Root },          { "roots", M_L_Roots },
-    { "kinds", M_L_Kinds },        { "resolve", M_L_Resolve },
-    { "expand", M_L_Expand },      { "exists", M_L_Exists },
-    { "list", M_L_List },          { "is_reachable", M_L_IsReachable },
-    { "read_text", M_L_ReadText }, { "write_text", M_L_WriteText },
-    { "parent", M_L_Parent },      { "name", M_L_Name },
-    { "stem", M_L_Stem },          { nullptr, nullptr },
+    { "root", M_L_Root },
+    { "roots", M_L_Roots },
+    { "kinds", M_L_Kinds },
+    { "resolve", M_L_Resolve },
+    { "resolve_all", M_L_ResolveAll },
+    { "expand", M_L_Expand },
+    { "exists", M_L_Exists },
+    { "list", M_L_List },
+    { "is_reachable", M_L_IsReachable },
+    { "read_text", M_L_ReadText },
+    { "write_text", M_L_WriteText },
+    { "parent", M_L_Parent },
+    { "name", M_L_Name },
+    { "stem", M_L_Stem },
+    { nullptr, nullptr },
 };
 
 static void M_Create(lua_State *const L)

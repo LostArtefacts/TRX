@@ -437,6 +437,7 @@ trxc = {}
 ---@field parent fun(raw: string): string
 ---@field read_text fun(raw: string): string?
 ---@field resolve fun(kind: string, rel: string): string?
+---@field resolve_all fun(kind: string, dir: string): string[]
 ---@field root fun(name: string): string?
 ---@field roots fun(): string[]
 ---@field stem fun(raw: string): string
