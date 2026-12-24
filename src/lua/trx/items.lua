@@ -291,6 +291,7 @@ end
 ---@field is_simulated boolean Whether the item's control routine runs each frame. Call `trx.items.Item:activate` to start it.
 ---@field is_in_play boolean Whether the item is live: simulated, visible and not finished - the state a targetable enemy is in. A read-only composite of the axes.
 ---@field was_hit boolean Whether the item was hit during the current frame.
+---@field include_in_kill_stats boolean Whether Lara's kill of this item counts in the kill statistics. The level total is fixed when the level loads, so set this to `false` on a spawned enemy to keep the count within the total.
 ---@field mesh_bits integer Bitmask of which of the item's meshes are drawn.
 ---@field touch_bits integer Bitmask of which of the item's meshes Lara is touching.
 ---@field anim_state trx.items.AnimState The state the item is in.
@@ -332,6 +333,7 @@ local Item = h.handle("items.Item", "ITEM", {
     is_simulated = "is_simulated",
     is_in_play = "is_in_play",
     was_hit = "hit_status",
+    include_in_kill_stats = "include_in_kill_stats",
     mesh_bits = "mesh_bits",
     touch_bits = "touch_bits",
     anim_state = "current_anim_state",
@@ -357,6 +359,7 @@ local Item = h.handle("items.Item", "ITEM", {
     "gravity",
     "collidable",
     "is_one_shot",
+    "include_in_kill_stats",
     "mesh_bits",
     "anim_state",
     "goal_anim_state",
