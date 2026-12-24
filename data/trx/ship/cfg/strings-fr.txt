@@ -1870,6 +1870,7 @@ objects/smashable_2/name = \{review}Fenêtre Brisable 2
 objects/smashable_3/name = \{review}Fenêtre Brisable 3
 objects/smashable_4/name = \{review}Fenêtre Brisable 4
 objects/smashable_switch_2/name = \{review}Interrupteur Brisable 2|Interrupteur à Tirer 2|Interrupteur
+objects/smashable_vehicle_floor/name = \{review}Sol destructible par un véhicule
 objects/smashable_vehicle_wall/name = \{review}Mur destructible par un véhicule
 objects/smoke_emitter_black/name = \{review}Émetteur de fumée (noir)
 objects/smoke_emitter_white/name = \{review}Émetteur de fumée (blanc)

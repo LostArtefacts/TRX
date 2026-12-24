@@ -70,6 +70,7 @@
 - Added an option to bring back the TR3 and TR4 glitch where Lara, while stuck in a wall, triggers the last floor tile that something else checked, such as the rocket that ends Thames Wharf or the camera after the binoculars (Gameplay → Mods → Remote triggers) (TRX2283)
 
 **TR4**
+- Added the smashable vehicle floor, which a motorbike breaks when it rides over it (TRX2244)
 - Added the motorbike, which Lara can ride, with its headlight, brake light and booster (TRX2244)
 - Added a `remove_duplicates` property to pickups, which removes the other items of the same object from the level once Lara takes one (TRX2203)
 - Added the Alexandria movie, which plays as in the original game and leaves Lara where it ends (TRX2152)

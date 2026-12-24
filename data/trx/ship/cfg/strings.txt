@@ -2003,6 +2003,7 @@ objects/smashable_2/name = Smashable 2|Breakable Window 2
 objects/smashable_3/name = Smashable 3|Breakable Window 3
 objects/smashable_4/name = Smashable 4|Breakable Window 4
 objects/smashable_switch_2/name = Smashable Switch 2|Shootable Switch 2|Switch
+objects/smashable_vehicle_floor/name = Smashable Vehicle Floor
 objects/smashable_vehicle_wall/name = Smashable Vehicle Wall
 objects/smoke_emitter_black/name = Smoke Emitter (Black)
 objects/smoke_emitter_white/name = Smoke Emitter (White)
