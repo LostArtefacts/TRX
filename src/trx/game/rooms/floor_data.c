@@ -196,8 +196,10 @@ static bool M_TestSectorTrigger(
             Lara_TouchDeathSector(Level_GetDeathTile());
         }
 
-        const LADDER_DIRECTION direction = 1 << Math_GetDirection(item->rot.y);
+        const LADDER_DIRECTION direction = 1
+            << Math_GetDirection(lara_item->rot.y);
         lara_info->climb_status = (sector->ladder & direction) == direction;
+        lara_info->on_beetle_floor = sector->is_beetle_entry_point;
     }
 
     const TRIGGER *const trigger = sector->trigger;
