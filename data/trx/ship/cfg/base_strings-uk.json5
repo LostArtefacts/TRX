@@ -2924,6 +2924,9 @@
         "horse": {
             "name": "\\{review}Кінь",
         },
+        "horseman": {
+            "name": "\\{review}Вершник",
+        },
         "horus": {
             "name": "\\{review}Гор",
         },
