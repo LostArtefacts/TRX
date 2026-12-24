@@ -77,6 +77,19 @@ Other things:
     When expressions become extraordinarily complex, consider refactoring them
     into smaller conditions or functions.
 
+## Matching existing code
+
+New code follows the shape that modules of the same kind already share:
+
+- Before writing a helper, look for one in the shared modules. Use it when it
+  does the job.
+- Give related constants one enum when sibling modules do so, not a separate
+  define each.
+- Write a constant in the units the engine uses, not as the raw number it
+  comes to.
+- When modules of the same kind disagree, follow the form that most of them
+  use, not the form of the nearest file.
+
 ## Naming numbers
 
 A number that stands for something takes a suffix saying what kind it is.
