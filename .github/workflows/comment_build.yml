@@ -13,9 +13,7 @@ permissions:
   pull-requests: write
 jobs:
   pr_comment:
-    if: >-
-      (github.event.workflow_run.event == 'pull_request' || github.event.workflow_run.event == 'pull_request_target')
-      && github.event.workflow_run.conclusion == 'success'
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
@@ -26,32 +24,10 @@ jobs:
           script: |
             // Function Definitions
 
-            // A `pull_request_target` run has the default branch tip as its
-            // head SHA, so the build names the pull request commit in its run
-            // name instead.
-            function builtSha() {
-              const run = context.payload.workflow_run;
-              if (run.event !== 'pull_request_target') {
-                return run.head_sha;
-              }
-              const match = /^Test build of #\d+ at ([0-9a-f]{40})$/.exec(run.display_title);
-              if (!match) {
-                throw new NoMatchingPRError(`Unexpected run name: ${run.display_title}`);
-              }
-              return match[1];
-            }
-
             class NoMatchingPRError extends Error {
               constructor(message) {
                 super(message);
                 this.name = "NoMatchingPRError";
-              }
-            }
-
-            class NoArtifactsError extends Error {
-              constructor(message) {
-                super(message);
-                this.name = "NoArtifactsError";
               }
             }
 
@@ -91,7 +67,7 @@ jobs:
                 run_id: context.payload.workflow_run.id,
               });
               if (!(artifactsResponse.data && artifactsResponse.data.artifacts && artifactsResponse.data.artifacts.length)) {
-                throw new NoArtifactsError("No artifacts found for the workflow run");
+                throw new Error("No artifacts found for the workflow run");
               }
               return artifactsResponse.data.artifacts;
             }
@@ -162,7 +138,7 @@ jobs:
 
             // Fetch PR details
             try {
-              sha = builtSha();
+              sha = context.payload.workflow_run.head_sha;
               ({ prNumber, prRef, prRepoId } = await fetchPRDetails(sha));
               core.info(`Found PR: #${prNumber}, Ref: ${prRef}, Repo ID: ${prRepoId}`);
             } catch (error) {
@@ -175,12 +151,6 @@ jobs:
               allArtifacts = await fetchAllArtifacts();
               core.info(`Artifacts fetched successfully`);
             } catch (error) {
-              // A `pull_request_target` run builds nothing when its gate
-              // leaves the pull request to `pull_request`.
-              if (error instanceof NoArtifactsError && context.payload.workflow_run.event === 'pull_request_target') {
-                core.info('The run built nothing; no comment to post');
-                return;
-              }
               handleError(error, 'fetch artifacts', prNumber);
             }
 
