@@ -631,7 +631,7 @@ void FX_Debris_ShatterItem(
         .mesh = shatter_item->mesh,
         .pos = shatter_item->pos,
         .yaw = shatter_item->yaw,
-        .shade = 0,
+        .shade = shatter_item->shade,
         .flags = shatter_item->flags,
         .face_count = face_count,
         .room_num = room_num,

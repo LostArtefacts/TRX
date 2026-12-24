@@ -10,6 +10,8 @@ typedef struct {
     int32_t bit;
     int16_t yaw;
     int16_t flags;
+    // Colors the pieces. A negative value also stops them puffing smoke.
+    int16_t shade;
     // Throws the pieces in random directions and spins them from the start,
     // rather than out from the centre of the mesh.
     bool scatter;
