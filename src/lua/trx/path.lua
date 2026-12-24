@@ -208,6 +208,27 @@ function M.resolve(kind, name)
   return found ~= nil and make(found) or nil
 end
 
+---Lists every file that `trx.path.resolve` finds in a folder, in name order.
+---The folder is merged over every directory the search reads, so a mod adds
+---files to it rather than replacing it. Where several directories hold a file
+---of the same name, the list holds the one `trx.path.resolve` returns.
+---
+---```lua
+---for _, file in ipairs(trx.path.resolve_all("common_config", "presets")) do
+---  trx.log.info(file.name)
+---end
+---```
+---@param kind string Which kind of file, such as `common_config`. <!--noref: common_config-->
+---@param folder string The folder to list, such as `presets`. <!--noref: presets-->
+---@return trx.path.Path[] # The files, as paths.
+function M.resolve_all(kind, folder)
+  local result = {}
+  for i, found in ipairs(raw.resolve_all(kind, folder)) do
+    result[i] = make(found)
+  end
+  return result
+end
+
 local roots = {}
 for _, name in ipairs(raw.roots()) do
   roots[name] = {

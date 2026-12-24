@@ -165,6 +165,37 @@ static const char *M_CheckReachable(lua_State *const L, const int arg)
     return raw;
 }
 
+// trxc.path.resolve_all(kind: string, dir: string): string[]
+static int M_L_ResolveAll(lua_State *const L)
+{
+    const char *const name = luaL_checkstring(L, 1);
+    const char *const dir = luaL_checkstring(L, 2);
+    const int32_t kind = ENUM_MAP_GET(GAME_DYNAMIC_PATH, name, -1);
+    if (kind < 0) {
+        return luaL_argerror(
+            L, 1, String_FormatStatic("there is no kind of path '%s'", name));
+    }
+    if (FS_IsAbsolute(dir) || M_HasParentSegment(dir)) {
+        return luaL_argerror(
+            L, 2, String_FormatStatic("'%s' is not a folder of the game", dir));
+    }
+    VECTOR *const paths = GamePath_ResolveAll((GAME_DYNAMIC_PATH)kind, dir);
+    if (paths == nullptr) {
+        return luaL_argerror(
+            L, 1,
+            String_FormatStatic("files of kind '%s' cannot be listed", name));
+    }
+    lua_createtable(L, paths->count, 0);
+    for (int32_t i = 0; i < paths->count; i++) {
+        char *const path = *(char **)Vector_Get(paths, i);
+        lua_pushstring(L, path);
+        lua_rawseti(L, -2, i + 1);
+        Memory_Free(path);
+    }
+    Vector_Free(paths);
+    return 1;
+}
+
 // trxc.path.exists(raw: string): boolean
 static int M_L_Exists(lua_State *const L)
 {
@@ -291,6 +322,7 @@ static const luaL_Reg m_Module[] = {
     { "roots", M_L_Roots },
     { "kinds", M_L_Kinds },
     { "resolve", M_L_Resolve },
+    { "resolve_all", M_L_ResolveAll },
     { "expand", M_L_Expand },
     { "exists", M_L_Exists },
     { "list", M_L_List },

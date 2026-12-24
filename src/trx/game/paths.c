@@ -77,6 +77,11 @@ typedef struct {
 typedef bool (*M_RESOLVE_ATTEMPT_CALLBACK)(
     const char *attempt_path, void *user_data);
 
+typedef struct {
+    char *name;
+    char *disk;
+} M_RESOLVED_FILE;
+
 static const char *m_FMVExtensions[] = {
     ".mp4", ".mkv", ".mpeg", ".avi", ".webm",
     ".ogv", ".rpl", ".fmv",  ".bik", nullptr,
@@ -89,21 +94,21 @@ static const char *m_ImageExtensions[] = {
 static const M_DYNAMIC_PATH_POLICY m_PathPolicies[GAME_DYNAMIC_PATH_NUMBER_OF] = {
     [GAME_DYNAMIC_PATH_COMMON_CONFIG] = {
         .patterns = {
-            "%mod_dir%/%rel%",
-            "%base_mod_dir%/%rel%",
-            "%config_dir%/%rel%",
+            "game/%rel%",
+            "config/%rel%",
             nullptr,
         },
         .check_exists = true,
+        .is_virtual = true,
     },
     [GAME_DYNAMIC_PATH_CATALOG] = {
         .patterns = {
-            "%mod_dir%/%rel%",
-            "%base_mod_dir%/%rel%",
-            "%config_dir%/%rel%",
+            "game/%rel%",
+            "config/%rel%",
             nullptr,
         },
         .check_exists = true,
+        .is_virtual = true,
     },
     [GAME_DYNAMIC_PATH_GAMEFLOW_FILE] = {
         .patterns = {
@@ -142,12 +147,12 @@ static const M_DYNAMIC_PATH_POLICY m_PathPolicies[GAME_DYNAMIC_PATH_NUMBER_OF] =
     },
     [GAME_DYNAMIC_PATH_INJECTION_FILE] = {
         .patterns = {
-            "%mod_dir%/injections/%rel%",
-            "%base_mod_dir%/injections/%rel%",
-            "%trx_dir%/%rel%",
+            "game/injections/%rel%",
+            "trx/%rel%",
             nullptr,
         },
         .check_exists = true,
+        .is_virtual = true,
     },
     [GAME_DYNAMIC_PATH_LEVEL_SCRIPT_FILE] = {
         .patterns = {
@@ -158,11 +163,11 @@ static const M_DYNAMIC_PATH_POLICY m_PathPolicies[GAME_DYNAMIC_PATH_NUMBER_OF] =
     },
     [GAME_DYNAMIC_PATH_GAME_SCRIPT_FILE] = {
         .patterns = {
-            "%mod_dir%/scripts/%rel%",
-            "%base_mod_dir%/scripts/%rel%",
+            "game/scripts/%rel%",
             nullptr,
         },
         .check_exists = true,
+        .is_virtual = true,
     },
     [GAME_DYNAMIC_PATH_GAME_MODULE_FILE] = {
         .patterns = {
@@ -197,12 +202,12 @@ static const M_DYNAMIC_PATH_POLICY m_PathPolicies[GAME_DYNAMIC_PATH_NUMBER_OF] =
     },
     [GAME_DYNAMIC_PATH_SFX_FILE] = {
         .patterns = {
-            "%mod_dir%/%rel%",
-            "%base_mod_dir%/%rel%",
-            "%trx_dir%/%rel%",
+            "game/%rel%",
+            "trx/%rel%",
             nullptr,
         },
         .check_exists = true,
+        .is_virtual = true,
     },
     [GAME_DYNAMIC_PATH_CDAUDIO_FILE] = {
         .patterns = {
@@ -227,13 +232,13 @@ static const M_DYNAMIC_PATH_POLICY m_PathPolicies[GAME_DYNAMIC_PATH_NUMBER_OF] =
     },
     [GAME_DYNAMIC_PATH_SHADER_FILE] = {
         .patterns = {
-            "%mod_dir%/shaders/%rel%",
-            "%base_mod_dir%/shaders/%rel%",
-            "%trx_dir%/shaders/%rel%",
-            "%config_dir%/shaders/%rel%",
+            "game/shaders/%rel%",
+            "trx/shaders/%rel%",
+            "config/shaders/%rel%",
             nullptr,
         },
         .check_exists = true,
+        .is_virtual = true,
     },
     [GAME_DYNAMIC_PATH_SCREENSHOT_WRITE_FILE] = {
         .patterns = {
@@ -1024,6 +1029,45 @@ static const char *M_PeekResolvedUserPathCandidate(
     return resolved;
 }
 
+static int M_CompareResolvedFiles(const void *const a, const void *const b)
+{
+    return strcmp(
+        ((const M_RESOLVED_FILE *)a)->name, ((const M_RESOLVED_FILE *)b)->name);
+}
+
+static bool M_HasResolvedFile(const VECTOR *const files, const char *const name)
+{
+    for (int32_t i = 0; i < files->count; i++) {
+        const M_RESOLVED_FILE *const file = Vector_Get(files, i);
+        if (strcmp(file->name, name) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static void M_ResolveFolder(VECTOR *const files, const char *const folder)
+{
+    VECTOR *const entries = Vfs_List(m_Vfs, folder);
+    for (int32_t i = 0; entries != nullptr && i < entries->count; i++) {
+        const VFS_ENTRY *const entry = Vector_Get(entries, i);
+        if (entry->is_dir || M_HasResolvedFile(files, entry->name)) {
+            continue;
+        }
+        char *const path = String_Format("%s/%s", folder, entry->name);
+        char *const disk = Vfs_Locate(m_Vfs, path);
+        Memory_Free(path);
+        if (disk != nullptr) {
+            const M_RESOLVED_FILE file = {
+                .name = Memory_DupStr(entry->name),
+                .disk = disk,
+            };
+            Vector_Add(files, &file);
+        }
+    }
+    Vfs_FreeListing(entries);
+}
+
 char *GamePath_ExpandVars(const char *const in)
 {
     if (in == nullptr) {
@@ -1267,6 +1311,43 @@ VECTOR *GamePath_GetSearchDirs(const GAME_DYNAMIC_PATH path)
         }
     }
     return dirs;
+}
+
+VECTOR *GamePath_ResolveAll(const GAME_DYNAMIC_PATH path, const char *const dir)
+{
+    ASSERT(path >= 0 && path < GAME_DYNAMIC_PATH_NUMBER_OF);
+    if (!m_Context.inited) {
+        GamePath_Init(m_Context.args);
+    }
+
+    const M_DYNAMIC_PATH_POLICY *const policy = &m_PathPolicies[path];
+    if (!policy->is_virtual) {
+        return nullptr;
+    }
+    VECTOR *const files = Vector_Create(sizeof(M_RESOLVED_FILE));
+    for (size_t i = 0; i < ARRAY_SIZE(policy->patterns); i++) {
+        const char *const pattern = policy->patterns[i];
+        if (pattern == nullptr) {
+            break;
+        }
+        char *const folder = M_ExpandDynamicPattern(pattern, dir);
+        if (strchr(folder, '%') == nullptr) {
+            M_ResolveFolder(files, folder);
+        }
+        Memory_Free(folder);
+    }
+    qsort(
+        Vector_GetData(files), (size_t)files->count, sizeof(M_RESOLVED_FILE),
+        M_CompareResolvedFiles);
+
+    VECTOR *const result = Vector_Create(sizeof(char *));
+    for (int32_t i = 0; i < files->count; i++) {
+        M_RESOLVED_FILE *const file = Vector_Get(files, i);
+        Memory_FreePointer(&file->name);
+        Vector_Add(result, &file->disk);
+    }
+    Vector_Free(files);
+    return result;
 }
 
 char *GamePath_GuessExtension(const char *const path, const char **extensions)

@@ -16,6 +16,12 @@ order: 3
    `%levels_dir%`, `%images_dir%`, `%injections_dir%` and `%scripts_dir%`
    are removed.
 
+2. **`trx.path.resolve` finds files only**
+   `trx.path.resolve` no longer returns a folder. To read the files of a
+   folder, such as `presets`, use `trx.path.resolve_all`. It lists the
+   files of that folder from every game of the mod and from the
+   configuration directory.
+
 ### Version 1.12 to 1.13
 
 1. **`trx.weapons.all` lists the TR4 torch**

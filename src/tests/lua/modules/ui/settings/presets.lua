@@ -62,4 +62,21 @@ test("a game with no presets directory offers none", function()
   assert(#presets.load() == 0)
 end)
 
+test("the presets come from the json5 files of the presets folder", function()
+  local dir = trx.path.games_dir / "mod" / "presets"
+  local text =
+    '{ "name_gs": "%s", "config": { "ui.enable_wraparound": true } }'
+  for _, name in ipairs({ "b", "a" }) do
+    local file = dir / (name .. ".json5")
+    file:write_text(text:format(name))
+  end
+  local notes = dir / "notes.txt"
+  notes:write_text("not a preset")
+  local loaded = presets.load()
+  assert(#loaded == 2)
+  local names = { loaded[1].name_gs, loaded[2].name_gs }
+  table.sort(names)
+  assert(names[1] == "a" and names[2] == "b")
+end)
+
 return h.report()

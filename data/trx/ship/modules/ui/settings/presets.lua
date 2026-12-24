@@ -61,16 +61,12 @@ function M.title(preset)
 end
 
 -- Every preset the game offers, sorted by title. The presets come from the
--- first of the mod's own directory, the directory of the game it sits on, and
--- the configuration directory that has any.
+-- presets folders of the mod, the games it sits on and the configuration
+-- directory together, and a mod's preset replaces one of the same file name.
 ---@return common.ui.settings.Preset[]
 function M.load()
-  local dir = trx.path.resolve("common_config", "presets")
   local result = {}
-  if dir == nil then
-    return result
-  end
-  for _, file in ipairs(dir:list()) do
+  for _, file in ipairs(trx.path.resolve_all("common_config", "presets")) do
     if file.name:match("%.json5$") then
       result[#result + 1] = read(file)
     end

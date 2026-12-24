@@ -109,6 +109,13 @@ bool GamePath_Exists(GAME_DYNAMIC_PATH path, const char *rel);
 // a vector of owning strings. The caller frees each string and the vector.
 VECTOR *GamePath_GetSearchDirs(GAME_DYNAMIC_PATH path);
 
+// Returns the disk path of every file in the folder dir that a resolve of path
+// finds, sorted by name, with each name once. The folder is merged over every
+// place the resolve searches, and a name in several of them takes the file the
+// resolve returns. Returns nullptr for a kind that the VFS does not read. The
+// caller frees each string and the vector.
+VECTOR *GamePath_ResolveAll(GAME_DYNAMIC_PATH path, const char *dir);
+
 // Guess file extension (e.g. ".mp4" vs ".rpl") with case-aware resolver cache.
 // Returns an owning canonical path or nullptr if no candidate exists; caller
 // must free.
