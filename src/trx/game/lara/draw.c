@@ -250,11 +250,19 @@ static void M_DrawEquipmentMesh(
     Output_Water_PopLaraMesh();
 }
 
+// Returns whether the mesh bits hide a mesh of Lara. Her reflection ignores
+// them, as in the original game.
+static bool M_IsMeshHidden(const ITEM *const item, const int32_t mesh_num)
+{
+    return m_IsLara && !Output_IsMirrored()
+        && !Item_IsMeshVisible(item, mesh_num);
+}
+
 static void M_DrawLaraMesh(
     const ITEM *const item, const LARA_MESH mesh_num, const CLIP clip,
     const bool interpolated)
 {
-    if (m_IsLara && !Item_IsMeshVisible(item, mesh_num)) {
+    if (M_IsMeshHidden(item, mesh_num)) {
         return;
     }
 
@@ -338,7 +346,7 @@ static inline void M_DrawEquipment(
         return;
     }
 
-    if (!Item_IsMeshVisible(Lara_GetItem(), mesh)) {
+    if (M_IsMeshHidden(Lara_GetItem(), mesh)) {
         return;
     }
 
@@ -617,7 +625,8 @@ bool Lara_Draw(const ITEM *const item)
         M_UpdateLookAlpha(item);
     }
     if (m_IsLara
-        && (!item->is_visible || item->trigger.spent || item->mesh_bits == 0)) {
+        && (!item->is_visible || item->trigger.spent
+            || (item->mesh_bits == 0 && !Output_IsMirrored()))) {
         return false;
     }
 

@@ -345,8 +345,9 @@ void Lara_Joints_Draw(
     }
 
     const ITEM *const lara_item = Lara_GetItem();
-    if (!Item_IsMeshVisible(lara_item, joint->parent_mesh)
-        || !Item_IsMeshVisible(lara_item, joint->child_mesh)) {
+    if (!Output_IsMirrored()
+        && (!Item_IsMeshVisible(lara_item, joint->parent_mesh)
+            || !Item_IsMeshVisible(lara_item, joint->child_mesh))) {
         return;
     }
 
