@@ -7,6 +7,15 @@ order: 3
 
 ## TRX
 
+### Version 1.13 to 1.14
+
+1. **Game files are read only from the game folders**
+   TRX no longer reads game files from the `data`, `fmv`, `audio`, `music`
+   and `cuts` folders at the top of the TRX folder. Put these files in the
+   folder of the game in `games/`. The path tokens `%base_dir%`,
+   `%levels_dir%`, `%images_dir%`, `%injections_dir%` and `%scripts_dir%`
+   are removed.
+
 ### Version 1.12 to 1.13
 
 1. **`trx.weapons.all` lists the TR4 torch**

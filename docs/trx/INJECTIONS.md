@@ -40,16 +40,16 @@ Relevant keys (names may differ slightly per gameflow version):
 {
   // global
   "injections": [
-    "data/injections/lara_extra.bin",
-    "data/injections/font.bin"
+    "lara_extra.bin",
+    "font.bin"
   ],
 
   "levels": [
     {
-      "path": "data/levels/MY_LEVEL.TR2",
+      "path": "MY_LEVEL.TR2",
       "inherit_injections": true,
       "injections": [
-        "data/injections/pda_model.bin"
+        "pda_model.bin"
       ]
     }
   ]
