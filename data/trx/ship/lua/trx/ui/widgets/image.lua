@@ -21,7 +21,7 @@ local new_widget = base.new_widget
 ---move when the image is missing; a size left out is then 0.
 ---
 ---```lua
----local logo = trx.ui.widgets.Image({ path = "logo.webp", w = 512 })
+---local logo = trx.ui.widgets.Image({ path = "images/logo.webp", w = 512 })
 ---```
 ---@param settings trx.ui.widgets.Image.settings The image settings.
 ---@return trx.ui.Widget # The image.

@@ -460,7 +460,7 @@ primitive.backdrop = raw.draw_backdrop
 ---interface is black. The game's scene behind the canvas is drawn over.
 ---
 ---```lua
----trx.ui.primitive.background("india.webp", true, 0.5)
+---trx.ui.primitive.background("images/india.webp", true, 0.5)
 ---```
 ---@param path? string The image file, named from the images directory, or as a screen reports it.
 ---@param mono? boolean Whether to draw it without its colour.
