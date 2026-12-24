@@ -1440,6 +1440,7 @@ objects/damocles_sword/name = Claidheamh Damocles
 objects/dart/name = Dàrt
 objects/dart_effect/name = Buaidh Dàrt
 objects/dart_emitter/name = Sgaoiladair Dàrt
+objects/dead_soldier/name = \{review}Saighdear marbh|Saighdear leòinte
 objects/demigod_3/name = \{review}Leth-dhia 3
 objects/desert_eagle_ammo_item/name = Lòin an Desert Eagle
 objects/desert_eagle_item/name = Desert Eagle

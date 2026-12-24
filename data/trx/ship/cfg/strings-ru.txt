@@ -1440,6 +1440,7 @@ objects/damocles_sword/name = Дамоклов меч
 objects/dart/name = Дротик
 objects/dart_effect/name = Эффект дротика
 objects/dart_emitter/name = Дротикомёт
+objects/dead_soldier/name = \{review}Мёртвый солдат|Раненый солдат
 objects/demigod_3/name = \{review}Полубог 3
 objects/desert_eagle_ammo_item/name = \{review}Магазины Дезерт Игл
 objects/desert_eagle_item/name = \{review}Дезерт Игл

@@ -1440,6 +1440,7 @@ objects/damocles_sword/name = Schwert des Damokles
 objects/dart/name = Pfeil
 objects/dart_effect/name = Pfeil-Effekt
 objects/dart_emitter/name = Pfeilerzeuger
+objects/dead_soldier/name = \{review}Toter Soldat|Verwundeter Soldat
 objects/demigod_3/name = \{review}Halbgott 3
 objects/desert_eagle_ammo_item/name = \{review}Magazine der Desert Eagle
 objects/desert_eagle_item/name = \{review}Desert Eagle

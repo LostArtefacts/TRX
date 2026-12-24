@@ -1440,6 +1440,7 @@ objects/damocles_sword/name = Miecz Damoklesa
 objects/dart/name = Strzała
 objects/dart_effect/name = Efekt strzały
 objects/dart_emitter/name = Wyzwalacz strzał
+objects/dead_soldier/name = \{review}Martwy żołnierz|Ranny żołnierz
 objects/demigod_3/name = \{review}Półbóg 3
 objects/desert_eagle_ammo_item/name = Amunicja do Desert Eagle
 objects/desert_eagle_item/name = Desert Eagle
