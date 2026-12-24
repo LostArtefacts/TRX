@@ -314,6 +314,10 @@
     <moveable id="-1">
         <property category="TRX" defaultValue="20" description="Damage dealt while Lara is struck by the killer statue." displayName="Damage" internalName="damage" minValue="0" type="Int" />
     </moveable>
+    <!--placeholder for O_LARA_DOUBLE-->
+    <moveable id="-1">
+        <property category="TRX" defaultValue="1000" description="Maximum hit points." displayName="Max Hit Points" internalName="max_hit_points" minValue="0" type="Int" />
+    </moveable>
     <!--placeholder for O_LIFT-->
     <moveable id="-1">
         <property category="TRX" defaultValue="3" description="The time to wait before the lift begins moving, in seconds." displayName="Wait Time" internalName="wait_time" minValue="1" type="Int" />

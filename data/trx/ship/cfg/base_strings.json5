@@ -3165,6 +3165,9 @@
         "lara_desert_eagle": {
             "name": "Desert Eagle Animation",
         },
+        "lara_double": {
+            "name": "Lara Double",
+        },
         "lara_extra": {
             "name": "Lara's Extra Animation",
         },

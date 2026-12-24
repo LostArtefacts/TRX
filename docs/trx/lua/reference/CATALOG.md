@@ -48,7 +48,7 @@ convert between the two.
     - `trx.catalog.Context.FAMILIES`  
         The families an object can belong to.
 
-- <a id="catalog.objects" name="catalog.objects"></a>[lua]`trx.catalog.objects` - 914 names
+- <a id="catalog.objects" name="catalog.objects"></a>[lua]`trx.catalog.objects` - 915 names
 
     Every object TRX has a name for.
 
@@ -148,7 +148,7 @@ convert between the two.
     `KEY_OPTION_8_COMBO_2`, `KEY_OPTION_9`, `KICK_DOOR_1`, `KICK_DOOR_2`,
     `KILLER_STATUE`, `KILL_ALL_TRIGGERED`, `LARA`, `LARA_ALARM`, `LARA_AUTOS`,
     `LARA_BOAT`, `LARA_CROSSBOW`, `LARA_CROSSBOW_LASER`, `LARA_DESERT_EAGLE`,
-    `LARA_EXTRA`, `LARA_FLARE`, `LARA_GRENADE_GUN`, `LARA_HAIR`,
+    `LARA_DOUBLE`, `LARA_EXTRA`, `LARA_FLARE`, `LARA_GRENADE_GUN`, `LARA_HAIR`,
     `LARA_HARPOON_GUN`, `LARA_JEEP`, `LARA_KAYAK`, `LARA_M16`, `LARA_MAGNUMS`,
     `LARA_MINE_CART`, `LARA_MOUNTED_GUN`, `LARA_MP5`, `LARA_PISTOLS`,
     `LARA_QUAD_BIKE`, `LARA_REVOLVER`, `LARA_REVOLVER_LASER`, `LARA_RIB`,

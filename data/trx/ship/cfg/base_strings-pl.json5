@@ -3101,6 +3101,9 @@
         "lara_desert_eagle": {
             "name": "Animacja Desert Eagle",
         },
+        "lara_double": {
+            "name": "\\{review}Sobowtór Lary",
+        },
         "lara_extra": {
             "name": "Dodatkowa animacja Lary",
         },

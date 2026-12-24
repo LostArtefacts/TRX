@@ -115,7 +115,7 @@
   "kick_door_1":              { "status": "fully implemented" },
   "knight_templar":           { "status": "not implemented",       "todo": "port from KNIGHTS_TEMPLAR"         },
   "lara":                     { "status": "partially implemented", "todo": "check 100% parity", "levels": { "0-5": "fully implemented" } },
-  "lara_double":              { "status": "not implemented",       "todo": "port from LARA_DOUBLE"             },
+  "lara_double":              { "status": "fully implemented" },
   "lara_start_pos":           { "status": "fully implemented" },
   "large_medipack_item":      { "status": "fully implemented" },
   "lasersight_item":          { "status": "partially implemented", "todo": "check 100% parity"                 },

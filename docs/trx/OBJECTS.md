@@ -501,6 +501,14 @@ This page lists documented moveable object properties.
 </tbody>
 </table>
 
+#### lara_double
+<table width="100%">
+<thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>max_hit_points</code></td><td colspan="3" align="center">1000</td><td>Maximum hit points.</td></tr>
+</tbody>
+</table>
+
 #### larson
 <table width="100%">
 <thead><tr><th>Property</th><th align="center">TR1 (27)</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>

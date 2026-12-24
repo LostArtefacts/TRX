@@ -3101,6 +3101,9 @@
         "lara_desert_eagle": {
             "name": "\\{review}Animation der Desert Eagle",
         },
+        "lara_double": {
+            "name": "\\{review}Lara-Doppelgängerin",
+        },
         "lara_extra": {
             "name": "Laras Extra Animation",
         },

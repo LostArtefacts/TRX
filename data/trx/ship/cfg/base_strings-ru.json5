@@ -3101,6 +3101,9 @@
         "lara_desert_eagle": {
             "name": "\\{review}Анимация Дезерт Игл",
         },
+        "lara_double": {
+            "name": "\\{review}Двойник Лары",
+        },
         "lara_extra": {
             "name": "Дополнительная анимация Лары",
         },

@@ -3080,6 +3080,9 @@
         "lara_desert_eagle": {
             "name": "Animación de Desert Eagle",
         },
+        "lara_double": {
+            "name": "\\{review}Doble de Lara",
+        },
         "lara_extra": {
             "name": "Animación extra de Lara",
         },
