@@ -1376,6 +1376,7 @@ objects/big_pod/name = Spàlag Mhòr
 objects/big_scorpion/name = \{review}Sgairp mhòr
 objects/big_spider/name = Damhan-allaidh Fuamhaireil
 objects/binoculars_item/name = Prosbaig
+objects/bird_blade/name = \{review}Lann eòin
 objects/bird_guardian/name = Eun-uilebheisteach
 objects/bird_tweeter_1/name = Sileadair Uisge
 objects/bird_tweeter_2/name = Eòin a' Seinn

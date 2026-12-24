@@ -1376,6 +1376,7 @@ objects/big_pod/name = Большое гнездо
 objects/big_scorpion/name = \{review}Большой скорпион
 objects/big_spider/name = \{review}Гигантский паук
 objects/binoculars_item/name = \{review}Бинокль
+objects/bird_blade/name = \{review}Птичье лезвие
 objects/bird_guardian/name = \{review}Птице-монстр
 objects/bird_tweeter_1/name = \{review}Капающая вода
 objects/bird_tweeter_2/name = \{review}Поющие птицы
