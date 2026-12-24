@@ -1,10 +1,8 @@
 #include <trx/core/json/util/read_io.h>
 #include <trx/core/json/util/write_io.h>
-#include <trx/game/fx/debris.h>
 #include <trx/game/lara.h>
 #include <trx/game/random.h>
 #include <trx/game/rooms.h>
-#include <trx/game/sound.h>
 #include <trx/game/spawn.h>
 
 // clang-format off
@@ -14,7 +12,6 @@
 #define M_HIT_POINTS    1000
 #define M_DAMAGE        200
 #define M_PROBE_DIST    (WALL_L * 3 / 5) // = 614
-#define M_SHATTER_FACES (-64)
 #define M_ALERT_DIST    SQUARE(WALL_L) // = 1048576
 #define M_RUN_DIST      SQUARE(WALL_L * 2) // = 4194304
 #define M_COLLIDE_DIST  50
@@ -103,48 +100,6 @@ static ITEM_HIT_EFFECT M_GetHitEffect(const ITEM *const item)
     return ITEM_HIT_RICOCHET;
 }
 
-static void M_TestShatters(const ITEM *const item)
-{
-    if (item->current_anim_state != M_STATE_RUN) {
-        return;
-    }
-
-    const XYZ_32 probe_pos =
-        XYZ_32_OffsetYaw(item->pos, item->rot.y, M_PROBE_DIST);
-    int16_t room_num = item->room_num;
-    const SECTOR *const sector = Room_GetSector(probe_pos, &room_num);
-    if (!sector->stopper) {
-        return;
-    }
-
-    const XZ_32 sector_pos = {
-        .x = ROUND_TO_SECTOR(probe_pos.x),
-        .z = ROUND_TO_SECTOR(probe_pos.z),
-    };
-    const ROOM *const room = Room_Get(item->room_num);
-    for (int32_t i = 0; i < room->num_static_meshes; i++) {
-        STATIC_MESH *const mesh = &room->static_meshes[i];
-        if (Room_IsStaticShattered(mesh)) {
-            continue;
-        }
-
-        const STATIC_OBJECT_3D *const obj =
-            Object_Get3DStatic(mesh->static_num);
-        if (!obj->shatter.by_impact) {
-            continue;
-        }
-
-        if (ROUND_TO_SECTOR(mesh->pos.x) != sector_pos.x
-            || ROUND_TO_SECTOR(mesh->pos.z) != sector_pos.z) {
-            continue;
-        }
-
-        FX_Debris_ShatterStatic(mesh, M_SHATTER_FACES, item->room_num, 0);
-        Sound_Effect(SFX_HIT_ROCK, &item->pos, SPM_NORMAL);
-        Room_ShatterStatic(mesh);
-    }
-}
-
 static void M_Control(const int16_t item_num)
 {
     if (!Creature_Activate(item_num)) {
@@ -153,7 +108,10 @@ static void M_Control(const int16_t item_num)
 
     ITEM *const item = Item_Get(item_num);
     M_PRIV *const p = item->priv;
-    M_TestShatters(item);
+    if (item->current_anim_state == M_STATE_RUN) {
+        Creature_ShatterStatics(
+            item, XYZ_32_OffsetYaw(item->pos, item->rot.y, M_PROBE_DIST));
+    }
 
     CREATURE *const creature = item->creature_data;
     ITEM *const lara_item = Lara_GetItem();

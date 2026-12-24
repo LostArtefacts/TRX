@@ -6,6 +6,7 @@
 #include <trx/game/camera/vars.h>
 #include <trx/game/collision/los.h>
 #include <trx/game/creature.h>
+#include <trx/game/fx/debris.h>
 #include <trx/game/items/carrier.h>
 #include <trx/game/items/const.h>
 #include <trx/game/lara.h>
@@ -20,6 +21,7 @@
 #include <trx/game/random.h>
 #include <trx/game/rooms.h>
 #include <trx/game/rooms/geometry.h>
+#include <trx/game/sound.h>
 #include <trx/game/spawn.h>
 #include <trx/version.h>
 
@@ -27,6 +29,7 @@
 
 // clang-format off
 #define M_FLOAT_SPEED      32
+#define M_SHATTER_FACES    (-64)
 #define M_ROOM_PROBE       32
 #define M_MAX_DISTANCE     (g_TRVersion < 3 ? WALL_L * 30 : STEP_L * 125) // = 30720 (TR1/2), 32000 (TR3+)
 #define M_ATTACK_RANGE     SQUARE(WALL_L * 3) // = 0x900000 = 9437184
@@ -888,6 +891,42 @@ void Creature_Joint(
 
     creature->joint_rotation[joint] += change;
     CLAMP(creature->joint_rotation[joint], -M_JOINT_ARC, M_JOINT_ARC);
+}
+
+void Creature_ShatterStatics(const ITEM *const item, const XYZ_32 pos)
+{
+    int16_t room_num = item->room_num;
+    const SECTOR *const sector = Room_GetSector(pos, &room_num);
+    if (!sector->stopper) {
+        return;
+    }
+
+    const XZ_32 sector_pos = {
+        .x = ROUND_TO_SECTOR(pos.x),
+        .z = ROUND_TO_SECTOR(pos.z),
+    };
+    const ROOM *const room = Room_Get(item->room_num);
+    for (int32_t i = 0; i < room->num_static_meshes; i++) {
+        STATIC_MESH *const mesh = &room->static_meshes[i];
+        if (Room_IsStaticShattered(mesh)) {
+            continue;
+        }
+
+        const STATIC_OBJECT_3D *const obj =
+            Object_Get3DStatic(mesh->static_num);
+        if (!obj->shatter.by_impact) {
+            continue;
+        }
+
+        if (ROUND_TO_SECTOR(mesh->pos.x) != sector_pos.x
+            || ROUND_TO_SECTOR(mesh->pos.z) != sector_pos.z) {
+            continue;
+        }
+
+        FX_Debris_ShatterStatic(mesh, M_SHATTER_FACES, item->room_num, 0);
+        Sound_Effect(SFX_HIT_ROCK, &item->pos, SPM_NORMAL);
+        Room_ShatterStatic(mesh);
+    }
 }
 
 void Creature_Float(const int16_t item_num)
