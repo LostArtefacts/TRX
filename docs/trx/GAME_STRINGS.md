@@ -53,6 +53,10 @@ mods to selectively override base text. The default load order is:
    - `tr1-demo-pc/strings.json5` for the PC TR1 demo
    - `tr*-level/strings.json5` for the -l/--level command line switch
 
+A mod that builds on a game that itself builds on another game reads the
+`strings.json5` of every game in the chain, the lowest game first.
+A language that only one game has is read from that game alone.
+
 For example, if the same key exists in both `base_strings.json5` and
 `tr1/strings.json5`, the value `tr1/strings.json5` will take precedence.
 
