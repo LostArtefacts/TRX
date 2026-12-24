@@ -27,6 +27,7 @@
 #define M_AI_OBJECT_NO_ROOM 255
 
 #define M_TR4_OCB_RESPAWN 0x80
+#define M_TR4_OCB_REMOVE_DUPLICATES 0x100
 
 // A creature walks to a quarter of a sector in front of the marker it targets,
 // unless the marker asks otherwise. The original offsets the copy it makes of
@@ -265,6 +266,15 @@ static void M_PrepareTR4Items(LEVEL_CONTEXT *const ctx)
             && (tr4_item->ocb & M_TR4_OCB_RESPAWN) != 0) {
             ObjectProperty_SetItemValueRaw(
                 item, "respawn",
+                (TRX_VALUE) {
+                    .type = TVT_BOOL,
+                    .as_bool = true,
+                });
+        }
+        if (ObjectFamily_Has(item->object_id, OBJ_FAMILY_PICKUP)
+            && (tr4_item->ocb & M_TR4_OCB_REMOVE_DUPLICATES) != 0) {
+            ObjectProperty_SetItemValueRaw(
+                item, "remove_duplicates",
                 (TRX_VALUE) {
                     .type = TVT_BOOL,
                     .as_bool = true,

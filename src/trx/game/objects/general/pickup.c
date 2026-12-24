@@ -55,6 +55,7 @@ typedef struct {
     bool snap_to_sector;
     bool keep_simulated;
     bool respawn;
+    bool remove_duplicates;
     bool was_collected;
     int16_t rotation;
     RGB_888 glow_color;
@@ -454,6 +455,17 @@ static void M_DoTorchPickup(const int16_t item_num)
     Lara_GetLaraInfo()->interact_target.is_moving = false;
 }
 
+static void M_RemoveDuplicates(const ITEM *const item)
+{
+    for (int16_t i = 0; i < Item_GetLevelCount(); i++) {
+        const ITEM *const other = Item_Get(i);
+        if (other != item && other->object_id == item->object_id
+            && !other->is_destroyed) {
+            Item_Destroy(i);
+        }
+    }
+}
+
 static void M_DoPickup(const int16_t item_num)
 {
     ITEM *const item = Item_Get(item_num);
@@ -481,6 +493,10 @@ static void M_DoPickup(const int16_t item_num)
     p->was_collected = true;
     // Notify Lua pickup listeners
     LUA_FireEventInt32(LUA_EVENT_PICKUP, item_num);
+
+    if (p->remove_duplicates) {
+        M_RemoveDuplicates(item);
+    }
 
     Item_SetVisible(item, false);
     if (!p->respawn) {
@@ -521,6 +537,10 @@ static void M_CollectAllAtPos(
         const M_PRIV *const p = check_item->priv;
         if (p->pickup_mode == mode) {
             M_DoPickup(pickup_num);
+            // A pickup can remove other items, so the saved next item may
+            // be gone; the walk starts again from the first item instead.
+            pickup_num = Room_Get(room_num)->item_num;
+            continue;
         }
 
     loop_end:
@@ -1067,6 +1087,10 @@ void Pickup_Setup(OBJECT *const obj)
             "Put the item back in its place each time Lara has none of it. "
             "For ammo, this means no rounds of its kind left. TR4 levels set "
             "this with OCB 128."),
+        OBJECT_PROPERTY(
+            M_PRIV, remove_duplicates, false,
+            "Remove every other item of the same object from the level once "
+            "Lara picks this one up. TR4 levels set this with OCB 256."),
         OBJECT_PROPERTY_CHECKED(
             M_PRIV, rotation, 0, M_CheckRotation,
             "How much to rotate the item by each frame while it's active, in "
