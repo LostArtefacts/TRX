@@ -82,4 +82,8 @@ typedef struct FS_DIR FS_DIR;
 //     }
 FS_DIR *FS_OpenDirectory(const char *path);
 const char *FS_ReadDirectory(FS_DIR *dir);
+// As FS_ReadDirectory, and sets *out_is_dir to whether the entry is a
+// directory. The type comes from the listing where the platform reports it,
+// and from one status check of the entry otherwise.
+const char *FS_ReadDirectoryEntry(FS_DIR *dir, bool *out_is_dir);
 void FS_CloseDirectory(FS_DIR *dir);
