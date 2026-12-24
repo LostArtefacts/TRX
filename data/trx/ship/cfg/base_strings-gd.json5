@@ -3972,6 +3972,9 @@
         "swinging_axe": {
             "name": "Tuagh",
         },
+        "swinging_chain": {
+            "name": "\\{review}Slabhraidh luasganach",
+        },
         "switch_type_airlock": {
             "name": "Suids Stopadh-adhair",
         },

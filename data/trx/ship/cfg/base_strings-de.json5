@@ -3972,6 +3972,9 @@
         "swinging_axe": {
             "name": "\\{review}Schwingende Axt",
         },
+        "swinging_chain": {
+            "name": "\\{review}Schwingende Kette",
+        },
         "switch_type_airlock": {
             "name": "Luftschleusenschalter",
         },

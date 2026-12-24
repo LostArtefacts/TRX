@@ -3972,6 +3972,9 @@
         "swinging_axe": {
             "name": "\\{review}Pаскачивающийся топор",
         },
+        "swinging_chain": {
+            "name": "\\{review}Качающаяся цепь",
+        },
         "switch_type_airlock": {
             "name": "\\{review}Переключатель воздушного шлюза",
         },
