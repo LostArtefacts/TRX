@@ -1665,6 +1665,7 @@ objects/lara_boat/name = Boat Animation
 objects/lara_crossbow/name = Crossbow Animation
 objects/lara_crossbow_laser/name = Crossbow Animation (Laser Sight)
 objects/lara_desert_eagle/name = Desert Eagle Animation
+objects/lara_double/name = Lara Double
 objects/lara_extra/name = Lara's Extra Animation
 objects/lara_flare/name = Flare Animation
 objects/lara_grenade_gun/name = Grenade Launcher Animation

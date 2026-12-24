@@ -1609,6 +1609,7 @@ objects/lara_boat/name = \{review}Анимация лодки
 objects/lara_crossbow/name = \{review}Анимация арбалета
 objects/lara_crossbow_laser/name = \{review}Анимация арбалета (лазерный прицел)
 objects/lara_desert_eagle/name = \{review}Анимация Дезерт Игл
+objects/lara_double/name = \{review}Двойник Лары
 objects/lara_extra/name = Дополнительная анимация Лары
 objects/lara_flare/name = \{review}Анимация фальшфейера
 objects/lara_grenade_gun/name = \{review}Анимация гранатомёта

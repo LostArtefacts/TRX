@@ -1613,6 +1613,7 @@ objects/lara_boat/name = \{review}Анімація човна
 objects/lara_crossbow/name = \{review}Анімація арбалета
 objects/lara_crossbow_laser/name = \{review}Анімація арбалета (лазерний приціл)
 objects/lara_desert_eagle/name = \{review}Анімація Desert Eagle
+objects/lara_double/name = \{review}Двійник Лари
 objects/lara_extra/name = \{review}Додаткова анімація Лари
 objects/lara_flare/name = \{review}Анімація фальшфеєра
 objects/lara_grenade_gun/name = \{review}Анімація гранатомета

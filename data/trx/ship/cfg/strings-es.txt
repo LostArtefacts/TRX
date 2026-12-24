@@ -1602,6 +1602,7 @@ objects/lara_autos/name = Animación de pistolas automáticas
 objects/lara_boat/name = Animación de lancha
 objects/lara_crossbow/name = Animación de ballesta
 objects/lara_desert_eagle/name = Animación de Desert Eagle
+objects/lara_double/name = \{review}Doble de Lara
 objects/lara_extra/name = Animación extra de Lara
 objects/lara_flare/name = Animación de bengala
 objects/lara_grenade_gun/name = Animación de lanzagranadas

@@ -1613,6 +1613,7 @@ objects/lara_boat/name = Animazione Barca
 objects/lara_crossbow/name = Animazione Balestra
 objects/lara_crossbow_laser/name = Animazione Balestra (Mirino Laser)
 objects/lara_desert_eagle/name = Animazione Desert Eagle
+objects/lara_double/name = \{review}Sosia di Lara
 objects/lara_extra/name = Animazione Aggiuntiva di Lara
 objects/lara_flare/name = Animazione Razzo di Segnalazione
 objects/lara_grenade_gun/name = Animazione Lanciagranate
