@@ -3837,6 +3837,9 @@
         "skateboard": {
             "name": "Deskorolka",
         },
+        "skeleton": {
+            "name": "\\{review}Szkielet",
+        },
         "skidoo_armed": {
             "name": "Czarny skuter śnieżny",
         },
