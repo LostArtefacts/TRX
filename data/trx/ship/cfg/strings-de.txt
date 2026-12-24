@@ -1609,6 +1609,7 @@ objects/lara_boat/name = Boots-Animation
 objects/lara_crossbow/name = \{review}Armbrust-Animation
 objects/lara_crossbow_laser/name = \{review}Armbrust-Animation (Laservisier)
 objects/lara_desert_eagle/name = \{review}Animation der Desert Eagle
+objects/lara_double/name = \{review}Lara-Doppelgängerin
 objects/lara_extra/name = Laras Extra Animation
 objects/lara_flare/name = Fackel-Animation
 objects/lara_grenade_gun/name = Grantenwerfer-Animation

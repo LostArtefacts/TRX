@@ -1609,6 +1609,7 @@ objects/lara_boat/name = Animacja łodzi
 objects/lara_crossbow/name = \{review}Animacja kuszy
 objects/lara_crossbow_laser/name = \{review}Animacja kuszy (celownik laserowy)
 objects/lara_desert_eagle/name = Animacja Desert Eagle
+objects/lara_double/name = \{review}Sobowtór Lary
 objects/lara_extra/name = Dodatkowa animacja Lary
 objects/lara_flare/name = Animacja flary
 objects/lara_grenade_gun/name = Animacja wyrzutni granatów

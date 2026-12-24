@@ -151,6 +151,7 @@ static void M_CheckTriggers(
             case O_BIG_EEL:
             case O_ORCA:
             case O_DOLPHIN:
+            case O_LARA_DOUBLE:
                 break;
 
             case O_SCION_ITEM_3:

@@ -1609,6 +1609,7 @@ objects/lara_boat/name = Beòthalachd Bàta
 objects/lara_crossbow/name = Beothachadh Cros-bhogha
 objects/lara_crossbow_laser/name = Beothachadh Cros-bhogha (sealladair laser)
 objects/lara_desert_eagle/name = Beòthalachd an Desert Eagle
+objects/lara_double/name = \{review}Dùbladh Lara
 objects/lara_extra/name = Beòthalachd Eile Lara
 objects/lara_flare/name = Beòthalachd Lòchran
 objects/lara_grenade_gun/name = Beòthalachd Lannsair Grenèad

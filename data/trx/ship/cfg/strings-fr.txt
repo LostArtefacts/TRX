@@ -1609,6 +1609,7 @@ objects/lara_boat/name = \{review}Animation du bateau
 objects/lara_crossbow/name = \{review}Animation d'Arbalète
 objects/lara_crossbow_laser/name = \{review}Animation d'Arbalète (viseur laser)
 objects/lara_desert_eagle/name = \{review}Animation du Desert Eagle
+objects/lara_double/name = \{review}Sosie de Lara
 objects/lara_extra/name = \{review}Animation supplémentaire de Lara
 objects/lara_flare/name = \{review}Animation de la torche
 objects/lara_grenade_gun/name = \{review}Animation du lance-grenades
