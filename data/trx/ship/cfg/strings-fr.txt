@@ -1370,6 +1370,7 @@ objects/bat_emitter/name = \{review}Émetteur de chauve-souris
 objects/beacon_light/name = \{review}Lumière Balise
 objects/bear/name = Ours
 objects/bell/name = \{review}Cloche
+objects/big_beetle/name = \{review}Grand scarabée
 objects/big_bowl/name = \{review}Bol de Lave
 objects/big_eel/name = \{review}Grande anguille
 objects/big_pod/name = Gros gousse
