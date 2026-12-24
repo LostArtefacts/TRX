@@ -11,8 +11,9 @@
 //
 // Registering a type creates its metatable with EMPTY public tables: no field,
 // method or computed member is reachable until a script exposes it (see
-// h.handle in src/lua/trx/internal/helpers.lua). Exposing is what populates the
-// metatable, so the public API is coined in Lua, while dispatch stays in C
+// h.handle in data/trx/ship/lua/trx/internal/helpers.lua). Exposing is what
+// populates the metatable, so the public API is coined in Lua, while dispatch
+// stays in C
 // - routing field reads through Lua costs ~1.5x on the hottest path scripts
 // have.
 

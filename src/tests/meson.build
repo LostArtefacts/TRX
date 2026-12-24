@@ -63,7 +63,7 @@ test_stubs = 'harness/stubs.c'
 # are two levels up from this project.
 repo_root = meson.current_source_dir() / '../..'
 
-# trx.internal.signatures is generated from the annotations in src/lua/trx, so the
+# trx.internal.signatures is generated from the annotations in data/trx/ship/lua/trx, so the
 # harness reads it from here rather than from the tree.
 lua_signatures = custom_target(
   'lua_signatures',
@@ -72,7 +72,7 @@ lua_signatures = custom_target(
     find_program('python3'),
     repo_root / 'tools/gen_lua_signatures.py',
     '--module-root',
-    repo_root / 'src/lua/trx',
+    repo_root / 'data/trx/ship/lua/trx',
     '--output',
     '@OUTPUT@',
   ],
@@ -82,7 +82,7 @@ lua_signatures = custom_target(
 
 # The public Lua surface, driven the way a level script drives it. Everything
 # below the assertions is real - the FIELD_DESC tables, the struct and enum
-# bridges, the trxc modules, and src/lua/trx/*.lua read from the tree - and only
+# bridges, the trxc modules, and data/trx/ship/lua/trx/*.lua read from the tree - and only
 # the engine underneath is faked. The modules are read from disk rather than from
 # the embedded copy, so the tests need to know where the tree is.
 b_lua_surface = {
@@ -323,7 +323,7 @@ b_screen_module = {
 
 # One stanza per test. `name` is the test source, minus its .c, and mirrors what
 # the test exercises: src/tests/trx/core/vector.c tests src/trx/core/vector.c,
-# and src/tests/lua/trx/music.c stands trx.music up out of src/lua/trx/music.lua.
+# and src/tests/lua/trx/music.c stands trx.music up out of data/trx/ship/lua/trx/music.lua.
 # The same name with dots for slashes is what `meson test` calls it.
 #
 # The rest says what the test needs on top of the harness:
@@ -3145,7 +3145,7 @@ foreach spec : resolved
   endforeach
 endforeach
 
-# src/lua/trx/api.lua under a plain interpreter, with the C bridge stubbed in
+# data/trx/ship/lua/trx/api.lua under a plain interpreter, with the C bridge stubbed in
 # Lua. It is the one suite with no runner to build.
 lua_exe = find_program('lua', 'lua5.4', 'lua5.5', required: false)
 if lua_exe.found()
@@ -3161,7 +3161,7 @@ endif
 # engine code, so they mirror nothing under trx/.
 python_exe = find_program('python3', required: false)
 if python_exe.found()
-  foreach name : ['lua_sources', 'update_lua_docs', 'lua_annot', 'game_strings', 'cfuncs', 'cdecls', 'cforwards', 'object_taxonomy']
+  foreach name : ['lua_sources', 'update_lua_docs', 'lua_annot', 'game_strings', 'cfuncs', 'cdecls', 'cforwards', 'object_taxonomy', 'tombstones']
     test(
       'tools.' + name,
       python_exe,

@@ -1,4 +1,4 @@
-"""Read the trx.* API surface from the ---@ annotations in src/lua/trx.
+"""Read the trx.* API surface from the ---@ annotations in data/trx/ship/lua/trx.
 
 A module built with helpers.lua declares what each member is and does in
 annotations next to its code. This parses the subset of the EmmyLua annotation
@@ -1106,6 +1106,6 @@ def signatures_module(root: Path) -> str:
     """The source of trx.internal.signatures, for the modules under `root`."""
     surface = parse_files(annotated_modules(root))
     return (
-        "-- Generated from the annotations in src/lua/trx. Do not edit.\n"
+        "-- Generated from the annotations in data/trx/ship/lua/trx. Do not edit.\n"
         f"return {to_lua(signatures(surface))}\n"
     )

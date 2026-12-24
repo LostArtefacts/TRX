@@ -7,7 +7,7 @@ order: 27
   GENERATED FILE - do not edit.
   Regenerate with: tools/lint/gen/lua_docs
   The public API is declared next to its implementation, in
-  src/lua/trx/config.lua. Edit it there.
+  data/trx/ship/lua/trx/config.lua. Edit it there.
 -->
 
 ## <a id="config" name="config"></a>Config module

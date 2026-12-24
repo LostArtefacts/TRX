@@ -7,7 +7,7 @@ order: 39
   GENERATED FILE - do not edit.
   Regenerate with: tools/lint/gen/lua_docs
   The public API is declared next to its implementation, in
-  src/lua/trx/waypoints.lua. Edit it there.
+  data/trx/ship/lua/trx/waypoints.lua. Edit it there.
 -->
 
 ## <a id="waypoints" name="waypoints"></a>Waypoints module

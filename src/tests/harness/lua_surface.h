@@ -13,7 +13,7 @@
 #include <lualib.h>
 
 typedef struct {
-    // src/lua/trx/<module>.lua - the declaration under test.
+    // data/trx/ship/lua/trx/<module>.lua - the declaration under test.
     const char *module;
     // Modules loaded before it, for what require() does not say: a declaration
     // that reaches into another module - trx.camera.room hands back a
@@ -25,7 +25,7 @@ typedef struct {
     // src/lua/commands/<script>.lua, run once the modules are up, the way the
     // engine runs it after sealing. Optional.
     const char *script;
-    // Mod module path under data/trx/ship/modules. Optional.
+    // Mod module path under data/trx/ship/lua/common. Optional.
     const char *mod_script;
     // Seal the surface and take trxc off the globals, as the engine does once
     // the modules have declared.

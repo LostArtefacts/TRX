@@ -7,7 +7,7 @@ order: 37
   GENERATED FILE - do not edit.
   Regenerate with: tools/lint/gen/lua_docs
   The public API is declared next to its implementation, in
-  src/lua/trx/lua.lua. Edit it there.
+  data/trx/ship/lua/trx/lua.lua. Edit it there.
 -->
 
 ## <a id="lua" name="lua"></a>Lua module
@@ -51,5 +51,5 @@ the same state as every other script.
 
   Example:
   ```lua
-  trx.lua.eval_file("data/ship/scripts/extra.lua")
+  trx.lua.eval_file("data/ship/lua/startup/extra.lua")
   ```

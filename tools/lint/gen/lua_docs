@@ -2,7 +2,7 @@
 """Regenerate the Lua API reference from the engine itself.
 
 The public API is declared next to its implementation, as annotations in
-src/lua/trx/*.lua. This tool reads them through tools/shared/luaannot.py.
+data/trx/ship/lua/trx/*.lua. This tool reads them through tools/shared/luaannot.py.
 
 The names in each catalog come from the .def file the engine builds it from.
 Nothing here needs a built engine, so the pre-commit hook regenerates every
@@ -34,11 +34,11 @@ from shared.luaannot import (  # noqa: E402
     parse_files,
 )
 
-API_SOURCES = ROOT / "src/lua/trx"
+API_SOURCES = ROOT / "data/trx/ship/lua/trx"
 
 
 def surface() -> dict:
-    """The API the annotations in src/lua/trx describe."""
+    """The API the annotations in data/trx/ship/lua/trx describe."""
     found = parse_files(annotated_modules(API_SOURCES))
     catalog_names(found, ROOT)
     finish(found)
@@ -274,7 +274,7 @@ def unknown(path: str) -> str:
     """A name that lands nowhere, and the declaration it was read from."""
     return (
         f"error: `trx.{path}`{where()} names nothing the API declares.\n"
-        f"  fix the reference in src/lua/trx/, or declare what it names"
+        f"  fix the reference in data/trx/ship/lua/trx/, or declare what it names"
     )
 
 
@@ -811,7 +811,7 @@ def render_page(module: dict, api: dict) -> str:
         "  GENERATED FILE - do not edit.",
         "  Regenerate with: tools/lint/gen/lua_docs",
         "  The public API is declared next to its implementation, in",
-        f"  src/lua/trx/{name}.lua. Edit it there.",
+        f"  data/trx/ship/lua/trx/{name}.lua. Edit it there.",
         "-->",
         "",
         f"## {anchor(name)}{title} module",
@@ -1313,7 +1313,7 @@ def main() -> int:
         print("error: declared with no description:", file=sys.stderr)
         for path in blank:
             print(f"  {path}", file=sys.stderr)
-        print("document it in src/lua/trx/, next to the declaration", file=sys.stderr)
+        print("document it in data/trx/ship/lua/trx/, next to the declaration", file=sys.stderr)
         return 1
 
     loose = unreferenced(api)

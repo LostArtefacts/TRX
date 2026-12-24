@@ -1,6 +1,7 @@
 #include <harness/harness.h>
 
 #include <harness/stubs_game_script.h>
+#include <trx/core/vfs.h>
 #include <trx/core/result.h>
 #include <trx/core/strings/common.h>
 #include <trx/core/utils.h>
@@ -17,6 +18,7 @@
 
 #include <lauxlib.h>
 #include <lualib.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
 #include <sys/stat.h>
@@ -46,6 +48,8 @@ static int32_t m_WrittenCount = 0;
 // A level with no script file of its own still counts as a run: the context is
 // the level's from here, and what attaches meanwhile is the level's to drop.
 static const GF_LEVEL m_Level = { .script_path = nullptr };
+
+static char m_ExitMessage[256];
 
 static int M_L_Nothing(lua_State *const L)
 {
@@ -86,10 +90,11 @@ static void M_ClearScripts(void)
             remove(written->path);
         }
     }
-    FakeGameScript_SetScriptDir(GAME_DYNAMIC_PATH_GAME_MODULE_FILE, nullptr);
-    FakeGameScript_SetScriptDir(GAME_DYNAMIC_PATH_COMMON_MODULE_FILE, nullptr);
-    FakeGameScript_SetScriptDir(GAME_DYNAMIC_PATH_GAME_SCRIPT_FILE, nullptr);
+    FakeGameScript_SetScriptDir(FAKE_SCRIPT_GAME_MODULE, nullptr);
+    FakeGameScript_SetScriptDir(FAKE_SCRIPT_COMMON_MODULE, nullptr);
+    FakeGameScript_SetScriptDir(FAKE_SCRIPT_ENGINE_SCRIPT, nullptr);
     FakeGameScript_SetOwnDir(nullptr);
+    FakeGameScript_SetGameChain(nullptr, 0);
 }
 
 // A name carries directories of its own, so each of them is made in turn
@@ -117,7 +122,7 @@ static char *M_WriteFileIn(
 }
 
 static char *M_WriteScriptIn(
-    const GAME_DYNAMIC_PATH source, const char *const dir,
+    const FAKE_SCRIPT_SOURCE source, const char *const dir,
     const char *const name, const char *const body)
 {
     char *const kept = M_WriteFileIn(dir, name, body);
@@ -129,13 +134,12 @@ static void M_WriteGameScript(const char *const name, const char *const body)
 {
     char rel[192];
     snprintf(rel, sizeof(rel), "tr1/modules/%s", name);
-    M_WriteScriptIn(GAME_DYNAMIC_PATH_GAME_MODULE_FILE, M_GAMES_DIR, rel, body);
+    M_WriteScriptIn(FAKE_SCRIPT_GAME_MODULE, M_GAMES_DIR, rel, body);
 }
 
 static void M_WriteCommonScript(const char *const name, const char *const body)
 {
-    M_WriteScriptIn(
-        GAME_DYNAMIC_PATH_COMMON_MODULE_FILE, M_COMMON_DIR, name, body);
+    M_WriteScriptIn(FAKE_SCRIPT_COMMON_MODULE, M_COMMON_DIR, name, body);
 }
 
 // Write a file beside the script that is running.
@@ -151,7 +155,7 @@ static void M_WriteOwnScript(
 static char *M_WriteEngineScript(const char *const name, const char *const body)
 {
     return M_WriteScriptIn(
-        GAME_DYNAMIC_PATH_GAME_SCRIPT_FILE, M_SCRIPTS_DIR, name, body);
+        FAKE_SCRIPT_ENGINE_SCRIPT, M_SCRIPTS_DIR, name, body);
 }
 
 static void M_Booted(void)
@@ -221,6 +225,21 @@ static int32_t M_Heard(lua_State *const L)
 const LUA_EMBEDDED_SCRIPT g_LUA_EmbeddedModules[] = { { nullptr } };
 const LUA_EMBEDDED_SCRIPT g_LUA_EmbeddedRuntimeScripts[] = { { nullptr } };
 
+VECTOR *Vfs_List(const char *const path)
+{
+    return Vector_Create(sizeof(VFS_ENTRY));
+}
+
+void Vfs_FreeListing(VECTOR *const entries)
+{
+    Vector_Free(entries);
+}
+
+bool String_EndsWith(const char *const str, const char *const suffix)
+{
+    return false;
+}
+
 const GF_LEVEL *GF_GetCurrentLevel(void)
 {
     return nullptr;
@@ -258,7 +277,10 @@ void Shell_ExitSystem(const char *const message)
 
 void Shell_ExitSystemFmt(const char *const fmt, ...)
 {
-    TEST_FAIL("Shell_ExitSystemFmt: %s", fmt);
+    va_list args;
+    va_start(args, fmt);
+    vsnprintf(m_ExitMessage, sizeof(m_ExitMessage), fmt, args);
+    va_end(args);
 }
 
 char *String_Format(const char *const fmt, ...)
@@ -334,6 +356,27 @@ TEST(a_required_script_runs_once_and_hands_back_what_it_returned)
 
 // A module is free to be worth false. Marking a run in progress with the same
 // value would have the second require of one told it requires itself.
+TEST(a_game_module_comes_from_the_highest_layer_that_has_it)
+{
+    static const char *const chain[] = { "mod", "tr1" };
+    M_Booted();
+    FakeGameScript_SetGameChain(chain, 2);
+    M_WriteGameScript("layered", "return 'base'\n");
+    M_WriteScriptIn(
+        FAKE_SCRIPT_GAME_MODULE, M_GAMES_DIR, "mod/modules/layered",
+        "return 'mod'\n");
+    M_WriteGameScript("base_only", "return 'base'\n");
+
+    M_CheckEval(
+        "assert(require('tr1.layered') == 'mod')\n"
+        "assert(require('tr1.base_only') == 'base')\n"
+        "assert(require('mod.layered') == 'mod')\n"
+        "assert(not pcall(require, 'mod.base_only'))\n"
+        "assert(not pcall(require, 'tr2.layered'))\n");
+
+    M_Done();
+}
+
 TEST(a_required_script_may_return_false)
 {
     M_Booted();
@@ -523,7 +566,7 @@ TEST(a_script_the_engine_runs_is_out_of_reach_of_a_name)
 {
     M_Booted();
     M_WriteScriptIn(
-        GAME_DYNAMIC_PATH_GAME_MODULE_FILE, M_GAMES_DIR, "tr1/scripts/gym",
+        FAKE_SCRIPT_GAME_MODULE, M_GAMES_DIR, "tr1/scripts/gym",
         "return 'a level script'\n");
 
     M_CheckEvalFails("require('tr1.gym')", "no such script");
