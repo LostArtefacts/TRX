@@ -3198,6 +3198,9 @@
         "load_option": {
             "name": "\\{review}Laden",
         },
+        "locust_emitter": {
+            "name": "\\{review}Heuschreckenquelle",
+        },
         "m16_ammo_item": {
             "name": "M16-Munition",
         },

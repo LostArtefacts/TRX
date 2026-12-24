@@ -3198,6 +3198,9 @@
         "load_option": {
             "name": "\\{review}Wczytaj",
         },
+        "locust_emitter": {
+            "name": "\\{review}Emiter szarańczy",
+        },
         "m16_ammo_item": {
             "name": "Magazynki do M16",
         },

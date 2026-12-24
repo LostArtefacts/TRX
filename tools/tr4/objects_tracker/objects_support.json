@@ -121,7 +121,7 @@
   "lasersight_item":          { "status": "partially implemented", "todo": "check 100% parity"                 },
   "lens_flare":               { "status": "fully implemented" },
   "lightning_conductor":      { "status": "fully implemented" },
-  "locust_emitter":           { "status": "not implemented",       "todo": "port from FISH"                    },
+  "locust_emitter":           { "status": "fully implemented" },
   "mapper":                   { "status": "fully implemented" },
   "mine":                     { "status": "partially implemented", "todo": "check 100% parity"                 },
   "motorbike":                { "status": "not implemented",       "todo": "port from MOTORBIKE"               },
