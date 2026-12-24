@@ -3,8 +3,11 @@
 #include <trx/core/filesystem.h>
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
+#include <trx/core/strings.h>
 #include <trx/core/vector.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
+#include <trx/game/paths.h>
 #include <trx/game/shell.h>
 #include <trx/gl/track.h>
 #include <trx/gl/utils.h>
@@ -34,7 +37,8 @@ static const char *M_LoadFileCached(const char *const path)
     }
 
     char *content = nullptr;
-    if (!SHOULD(FS_Load(path, &content, nullptr))) {
+    size_t size = 0;
+    if (!SHOULD(Vfs_Load(path, &content, &size))) {
         return nullptr;
     }
     M_SHADER_FILE_CACHE_ENTRY entry = {
@@ -216,10 +220,8 @@ RESULT TRX_GL_Program_AttachShader(
     ASSERT(program != nullptr);
     ASSERT(path != nullptr);
 
-    const char *resolved_path = nullptr;
-    MUST(GamePath_Resolve(GAME_DYNAMIC_PATH_SHADER_FILE, path, &resolved_path));
     Memory_FreePointer(&program->path);
-    program->path = Memory_DupStr(resolved_path);
+    program->path = String_Format(MOUNT_CFG "/shaders/%s", path);
 
     GLuint shader_id = glCreateShader(type);
     TRX_GL_CheckError();
