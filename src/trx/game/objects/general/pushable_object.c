@@ -1,3 +1,5 @@
+#include <trx/game/objects/general/pushable_object.h>
+
 #include <trx/config.h>
 #include <trx/core/json/util/read_io.h>
 #include <trx/core/json/util/write_io.h>
@@ -21,6 +23,7 @@ typedef struct {
     XZ_32 move_origin;
     int16_t interaction_rot;
     bool playing_move_sfx;
+    bool is_locked;
 } M_PRIV;
 
 static const OBJECT_BOUNDS m_Bounds = {
@@ -41,6 +44,7 @@ static RESULT M_LoadPriv(ITEM *const item, JSON_READ_IO *const io)
     M_PRIV *const p = item->priv;
     MUST(JSON_READ_OPT(io, "interaction_rot", &p->interaction_rot));
     MUST(JSON_READ_OPT(io, "playing_move_sfx", &p->playing_move_sfx));
+    MUST(JSON_READ_OPT(io, "is_locked", &p->is_locked));
 
     MUST(JSON_PUSH(io, "origin"));
     MUST(JSON_READ_OPT(io, "x", &p->origin.x));
@@ -60,6 +64,7 @@ static void M_SavePriv(const ITEM *const item, JSON_WRITE_IO *const io)
     const M_PRIV *const p = item->priv;
     JSONW_WRITE(io, "interaction_rot", p->interaction_rot);
     JSONW_WRITE(io, "playing_move_sfx", p->playing_move_sfx);
+    JSONW_WRITE(io, "is_locked", p->is_locked);
 
     JSONW_PUSH_OBJECT(io);
     JSONW_WRITE(io, "x", p->origin.x);
@@ -327,7 +332,8 @@ static void M_Collision(
     }
 
     LARA_INFO *const lara = Lara_GetLaraInfo();
-    if (Lara_Interact_CanControl(LARA_INTERACT_PUSHABLE, item_num)) {
+    if (Lara_Interact_CanControl(LARA_INTERACT_PUSHABLE, item_num)
+        && (!p->is_locked || Lara_Interact_HasActiveTarget(item_num))) {
         room_num = lara_item->room_num;
         Room_GetSector(
             (XYZ_32) { item->pos.x, item->pos.y - STEP_L, item->pos.z },
@@ -549,6 +555,12 @@ static void M_Setup(OBJECT *const obj)
 
     obj->save_flags = true;
     obj->save_position = true;
+}
+
+void PushableObject_Lock(ITEM *const item)
+{
+    M_PRIV *const p = item->priv;
+    p->is_locked = true;
 }
 
 REGISTER_OBJECT(O_PUSHABLE_OBJECT_1, M_Setup)
