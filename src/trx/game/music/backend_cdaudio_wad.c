@@ -2,12 +2,13 @@
 
 #include <trx/av/audio.h>
 #include <trx/core/file.h>
-#include <trx/core/filesystem.h>
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
 #include <trx/core/utils.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
+#include <trx/game/paths.h>
 
 #include <stdio.h>
 #include <string.h>
@@ -68,7 +69,7 @@ static bool M_LoadTrackAsWaveFile(
     }
 
     TRX_FILE *fp = nullptr;
-    if (!IGNORE(File_OpenPath(data->path, FILE_OPEN_READ, &fp))) {
+    if (!IGNORE(Vfs_Open(data->path, &fp))) {
         return false;
     }
 
@@ -151,7 +152,7 @@ static bool M_Init(MUSIC_BACKEND *const backend)
     ASSERT(data != nullptr);
 
     TRX_FILE *fp = nullptr;
-    if (!IGNORE(File_OpenPath(data->path, FILE_OPEN_READ, &fp))) {
+    if (!IGNORE(Vfs_Open(data->path, &fp))) {
         return false;
     }
 

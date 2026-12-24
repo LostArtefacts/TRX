@@ -20,7 +20,7 @@
 
     "levels": [
         {
-            "path": "%direct_level%",
+            "path": "direct.tr4",
             "music_track": -1,
             "lara_outfit": "tr4_classic",
             "sequence": [

@@ -587,6 +587,127 @@ TEST(an_extension_lookup_tries_each_extension_in_turn)
     Vfs_Destroy(vfs);
 }
 
+static VFS *M_MountPrefixed(void)
+{
+    static const VFS_MEMORY_FILE files[] = {
+        { "levels/gym.phd", "level", 5 },
+        { "cuts/gym.phd", "cut", 3 },
+        { "cuts/cut1.phd", "cut", 3 },
+        { "images/title.webp", "image", 5 },
+    };
+    VFS *const vfs = Vfs_Create();
+    Vfs_MountSource(
+        vfs, "",
+        Vfs_CreateMemorySource(files, sizeof(files) / sizeof(files[0])), 0);
+    return vfs;
+}
+
+static void M_CheckPrefixed(
+    const VFS *const vfs, const char *const path,
+    const char *const *const prefixes, const char *const *const extensions,
+    const char *const expected)
+{
+    char *const found = Vfs_FindPrefixedFrom(vfs, path, prefixes, extensions);
+    if (expected == nullptr) {
+        CHECK(found == nullptr);
+    } else {
+        CHECK_EQ_STR(found, expected);
+    }
+    Memory_Free(found);
+}
+
+TEST(a_prefixed_lookup_prefers_the_path_as_given)
+{
+    const char *const prefixes[] = { "levels/", "cuts/", nullptr };
+    VFS *const vfs = M_MountPrefixed();
+    M_CheckPrefixed(vfs, "cuts/gym.phd", prefixes, nullptr, "cuts/gym.phd");
+    M_CheckPrefixed(vfs, "levels/gym.phd", prefixes, nullptr, "levels/gym.phd");
+    Vfs_Destroy(vfs);
+}
+
+TEST(a_prefixed_lookup_takes_the_first_prefix_that_matches)
+{
+    const char *const levels_first[] = { "levels/", "cuts/", nullptr };
+    const char *const cuts_first[] = { "cuts/", "levels/", nullptr };
+    VFS *const vfs = M_MountPrefixed();
+    M_CheckPrefixed(vfs, "gym.phd", levels_first, nullptr, "levels/gym.phd");
+    M_CheckPrefixed(vfs, "gym.phd", cuts_first, nullptr, "cuts/gym.phd");
+    M_CheckPrefixed(vfs, "cut1.phd", levels_first, nullptr, "cuts/cut1.phd");
+    Vfs_Destroy(vfs);
+}
+
+TEST(a_prefixed_lookup_tries_the_extensions_with_each_prefix)
+{
+    const char *const prefixes[] = { "images/", nullptr };
+    const char *const extensions[] = { ".png", ".webp", nullptr };
+    VFS *const vfs = M_MountPrefixed();
+    M_CheckPrefixed(
+        vfs, "title.pcx", prefixes, extensions, "images/title.webp");
+    Vfs_Destroy(vfs);
+}
+
+TEST(a_prefixed_lookup_returns_nothing_on_a_miss)
+{
+    const char *const prefixes[] = { "levels/", "cuts/", nullptr };
+    VFS *const vfs = M_MountPrefixed();
+    M_CheckPrefixed(vfs, "none.phd", prefixes, nullptr, nullptr);
+    M_CheckPrefixed(vfs, "title.webp", prefixes, nullptr, nullptr);
+    M_CheckPrefixed(vfs, "gym.phd", nullptr, nullptr, nullptr);
+    Vfs_Destroy(vfs);
+}
+
+TEST(a_prefixed_lookup_ignores_case_on_a_disk_folder)
+{
+    const char *const dirs[] = {
+        M_ROOT,
+        M_ROOT "/prefixed",
+        M_ROOT "/prefixed/levels",
+        M_ROOT "/prefixed/images",
+    };
+    const char *const files[] = {
+        M_ROOT "/prefixed/levels/gym.phd",
+        M_ROOT "/prefixed/images/title.webp",
+    };
+    for (size_t i = 0; i < sizeof(dirs) / sizeof(dirs[0]); i++) {
+        CHECK(IGNORE(FS_CreateDirectory(dirs[i])));
+    }
+    for (size_t i = 0; i < sizeof(files) / sizeof(files[0]); i++) {
+        FILE *const fp = fopen(files[i], "wb");
+        CHECK_NOT_NULL(fp);
+        fclose(fp);
+    }
+
+    const char *const level_prefixes[] = { "levels/", "cuts/", nullptr };
+    const char *const image_prefixes[] = { "images/", nullptr };
+    const char *const extensions[] = { ".png", ".webp", nullptr };
+    VFS *const vfs = Vfs_Create();
+    CHECK(IGNORE(Vfs_MountDir(vfs, "", M_ROOT "/prefixed", 0)));
+
+    char *const level =
+        Vfs_FindPrefixedFrom(vfs, "GYM.PHD", level_prefixes, nullptr);
+    CHECK_NOT_NULL(level);
+    char *const level_disk = Vfs_LocateFrom(vfs, level);
+    CHECK_EQ_STR(level_disk, M_ROOT "/prefixed/levels/gym.phd");
+
+    char *const image =
+        Vfs_FindPrefixedFrom(vfs, "Title.png", image_prefixes, extensions);
+    CHECK_NOT_NULL(image);
+    char *const image_disk = Vfs_LocateFrom(vfs, image);
+    CHECK_EQ_STR(image_disk, M_ROOT "/prefixed/images/title.webp");
+
+    Memory_Free(level);
+    Memory_Free(level_disk);
+    Memory_Free(image);
+    Memory_Free(image_disk);
+    Vfs_Destroy(vfs);
+    for (size_t i = 0; i < sizeof(files) / sizeof(files[0]); i++) {
+        remove(files[i]);
+    }
+    for (size_t i = sizeof(dirs) / sizeof(dirs[0]); i > 0; i--) {
+        rmdir(dirs[i - 1]);
+    }
+}
+
 TEST(only_a_path_below_a_writable_mount_is_writable)
 {
     VFS *const vfs = M_MountWritable();

@@ -439,12 +439,13 @@ RESULT Audio_Stream_SetPaused(const int32_t sound_id, const bool is_paused)
 }
 
 RESULT Audio_Stream_CreateFromFile(
-    const char *const file_path, int32_t *const out_sound_id)
+    const char *const path, int32_t *const out_sound_id)
 {
     *out_sound_id = AUDIO_NO_SOUND;
-    FAIL_IF(g_AudioDeviceID == 0, "the audio device is not open");
-
-    ASSERT(file_path != nullptr);
+    ASSERT(path != nullptr);
+    if (g_AudioDeviceID == 0) {
+        return FAIL("the audio device is not open");
+    }
 
     RESULT result = OK;
     bool have_slot = false;
@@ -456,12 +457,12 @@ RESULT Audio_Stream_CreateFromFile(
         }
         have_slot = true;
         AUDIO_DECODER *decoder = nullptr;
-        result = AudioDecoder_CreateFromPath(
-            file_path, AUDIO_WORKING_CHANNELS, &decoder);
+        result =
+            AudioDecoder_CreateFromFile(path, AUDIO_WORKING_CHANNELS, &decoder);
         if (IS_OK(result) && M_Initialise(sound_id, decoder, nullptr)) {
             *out_sound_id = sound_id;
         } else if (IS_OK(result)) {
-            result = FAIL("%s: the stream could not be set up", file_path);
+            result = FAIL("%s: the stream could not be set up", path);
         }
         break;
     }
@@ -469,8 +470,7 @@ RESULT Audio_Stream_CreateFromFile(
 
     if (!have_slot) {
         result = FAIL(
-            "%s: all %d streams are in use", file_path,
-            AUDIO_MAX_ACTIVE_STREAMS);
+            "%s: all %d streams are in use", path, AUDIO_MAX_ACTIVE_STREAMS);
     }
     return result;
 }

@@ -2,7 +2,9 @@
 **Level and game data**
 - Added the `TRX_LOG_DIR` environment variable, which sets the folder of the log file
 - Changed config presets of a mod to add to the presets of the game, instead of replacing them
+- Changed the game flow to also accept the path of a file in the game folder, such as `levels/gym.phd`, and removed the path tokens
 - Changed the install to keep the files of the player in the XDG folders on Linux when the TRX folder cannot be written to; a file there replaces the one in the TRX folder
+- Changed the game to read levels, pictures, music, films and Lua scripts from any place that holds the game files, not only from folders on the disk
 - Removed support for game files in the `data`, `fmv`, `audio`, `music` and `cuts` folders at the top of the TRX folder. Each game reads its files from its own folder in `games/`
 - Fixed wrong sounds and effects in some animations when a mod edits objects that a level does not have (TRX2147)
 - Fixed wrong sprites when a mod edits a sprite that a level does not have (TRX2147)
@@ -18,6 +20,7 @@
 - Added `trx.game.Level.hub_title`, which names the hub that a level starts (TRX2269)
 - Added a `hub_title` field to the level entries of the game strings, which names the hub that the level starts (TRX2269)
 - Changed `trx.lara.head_rot` and `trx.lara.torso_rot` to be writable (TRX2152)
+- Changed `game.Level.script_path` and `Track:path()` to return a path in the game folder, such as `scripts/gym.lua`, instead of a path on the disk
 
 **TR3**
 - Fixed Lara slowly sinking while she stands on a flat swamp floor (TRX2275)

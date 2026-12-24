@@ -33,7 +33,7 @@
 
     "levels": [
         {
-            "path": "%direct_level%",
+            "path": "direct.phd",
             "music_track": 0,
             "lara_outfit": "tr1_classic",
             "sequence": [
