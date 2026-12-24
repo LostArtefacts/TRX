@@ -245,7 +245,7 @@ static void M_Control(const int16_t item_num)
             Item_SwitchToAnim(item, M_ANIM_DEATH, 0);
             item->current_anim_state = M_STATE_DEATH;
         } else if (
-            TribeBoss_IsLizardActive() && Item_GetRelativeFrame(item) == 50) {
+            TribeBoss_IsLizardActive() && Item_TestFrameEqual(item, 50)) {
             Creature_Die(
                 item_num,
                 (CREATURE_DIE_ARGS) {
@@ -432,8 +432,7 @@ static void M_Control(const int16_t item_num)
                 item->rot.y += M_RUN_TURN;
             }
 
-            if (Item_GetRelativeFrame(item) >= 7
-                && Item_GetRelativeFrame(item) <= 28) {
+            if (Item_TestFrameRange(item, 7, 28)) {
                 if (creature->flags < 24) {
                     creature->flags += 2;
                 }

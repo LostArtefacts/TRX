@@ -393,32 +393,32 @@ static void M_Control(const int16_t item_num)
 static bool M_IsPickupEraseFrame(const ITEM *const lara_item)
 {
     const LARA_ANIMATION_ID anim = LA_U(Item_GetRelativeAnim(lara_item));
-    const int16_t frame = Item_GetRelativeFrame(lara_item);
     switch (anim) {
     case LA_PICKUP:
-        return frame == M_LF_PICKUP_ERASE;
+        return Item_TestFrameEqual(lara_item, M_LF_PICKUP_ERASE);
     case LA_FAST_PICKUP:
-        return frame == M_LF_FAST_PICKUP_ERASE;
+        return Item_TestFrameEqual(lara_item, M_LF_FAST_PICKUP_ERASE);
     case LA_CROUCH_PICKUP:
-        return frame == M_LF_PICKUP_CROUCH_1 || frame == M_LF_PICKUP_CROUCH_2;
+        return Item_TestFrameEqual(lara_item, M_LF_PICKUP_CROUCH_1)
+            || Item_TestFrameEqual(lara_item, M_LF_PICKUP_CROUCH_2);
     case LA_CRAWL_PICKUP:
-        return frame == M_LF_PICKUP_CRAWL;
+        return Item_TestFrameEqual(lara_item, M_LF_PICKUP_CRAWL);
     case LA_UNDERWATER_PICKUP:
-        return frame == M_LF_PICKUP_UW;
+        return Item_TestFrameEqual(lara_item, M_LF_PICKUP_UW);
     case LA_FLARE_PICKUP:
-        return frame == M_LF_PICKUP_FLARE;
+        return Item_TestFrameEqual(lara_item, M_LF_PICKUP_FLARE);
     case LA_CROUCH_PICKUP_FLARE:
-        return frame == M_LF_PICKUP_CROUCH_FLARE;
+        return Item_TestFrameEqual(lara_item, M_LF_PICKUP_CROUCH_FLARE);
     case LA_UNDERWATER_FLARE_PICKUP:
-        return frame == M_LF_PICKUP_FLARE_UW;
+        return Item_TestFrameEqual(lara_item, M_LF_PICKUP_FLARE_UW);
     case LA_PLINTH_LOW_PICKUP:
-        return frame == M_LF_PICKUP_PLINTH_LOW;
+        return Item_TestFrameEqual(lara_item, M_LF_PICKUP_PLINTH_LOW);
     case LA_PLINTH_HIGH_PICKUP:
-        return frame == M_LF_PICKUP_PLINTH_HIGH;
+        return Item_TestFrameEqual(lara_item, M_LF_PICKUP_PLINTH_HIGH);
     case LA_HOLE_GRAB:
-        return frame == M_LF_PICKUP_HIDDEN;
+        return Item_TestFrameEqual(lara_item, M_LF_PICKUP_HIDDEN);
     case LA_CROWBAR_USE_ON_WALL:
-        return frame == M_LF_PICKUP_CROWBAR;
+        return Item_TestFrameEqual(lara_item, M_LF_PICKUP_CROWBAR);
     default:
         return false;
     }

@@ -54,7 +54,7 @@ static bool M_CanCollectPickups(
     const LARA_INFO *const lara = Lara_GetLaraInfo();
     return lara->interact_target.item_num == item_num
         && Item_TestAnimEqual(lara_item, LA(LA_PICKUP_SARCOPHAGUS))
-        && Item_GetRelativeFrame(lara_item) == M_PICKUP_FRAME;
+        && Item_TestFrameEqual(lara_item, M_PICKUP_FRAME);
 }
 
 static void M_CollectPickups(ITEM *const item)

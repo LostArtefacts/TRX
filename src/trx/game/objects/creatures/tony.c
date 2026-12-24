@@ -426,7 +426,7 @@ static void M_Control(const int16_t item_num)
             torso_y = info.angle;
             torso_x = info.x_angle;
             tony->maximum_turn = 182;
-            if (Item_GetRelativeFrame(item) == 28) {
+            if (Item_TestFrameEqual(item, 28)) {
                 TonyBoss_TriggerFireBall(
                     item, 2, nullptr, item->room_num, item->rot.y, 0);
             }
@@ -436,7 +436,7 @@ static void M_Control(const int16_t item_num)
             torso_y = info.angle;
             torso_x = info.x_angle;
             tony->maximum_turn = 0;
-            if (Item_GetRelativeFrame(item) == 40) {
+            if (Item_TestFrameEqual(item, 40)) {
                 TonyBoss_TriggerFireBall(
                     item, 0, nullptr, item->room_num, 0, 0);
                 TonyBoss_TriggerFireBall(
@@ -446,7 +446,7 @@ static void M_Control(const int16_t item_num)
 
         case M_STATE_BIG_ROOM:
             tony->maximum_turn = 0;
-            if (Item_GetRelativeFrame(item) == 56) {
+            if (Item_TestFrameEqual(item, 56)) {
                 p->phase = M_PHASE_PHASE2;
                 p->explode_count = 1;
             }

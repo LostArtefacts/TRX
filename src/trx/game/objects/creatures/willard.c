@@ -766,7 +766,7 @@ static void M_Control(const int16_t item_num)
             creature->maximum_turn = 0;
             creature->flags = 0;
 
-            if (Item_GetRelativeFrame(item) == M_TURN_180_FRAME) {
+            if (Item_TestFrameEqual(item, M_TURN_180_FRAME)) {
                 item->rot.y += DEG_180;
                 p->direction = -p->direction;
             }
@@ -777,7 +777,7 @@ static void M_Control(const int16_t item_num)
             creature->target.z = lara_item->pos.z;
             creature->maximum_turn = M_ATTACK_TURN;
 
-            if (Item_GetRelativeFrame(item) == M_SHOOT_FRAME
+            if (Item_TestFrameEqual(item, M_SHOOT_FRAME)
                 && lara_item->hit_points > 0) {
                 pos.x = -M_PLASMA_X;
                 pos.y = M_PLASMA_Y;

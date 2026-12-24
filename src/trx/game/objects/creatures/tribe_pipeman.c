@@ -277,7 +277,7 @@ static void M_Control(const int16_t item_num)
                 item->rot.y += M_WAIT_TURN;
             }
 
-            if (Item_GetRelativeFrame(item) == 15) {
+            if (Item_TestFrameEqual(item, 15)) {
                 M_SpawnDart(item);
                 item->goal_anim_state = M_STATE_WAIT_1;
             }
