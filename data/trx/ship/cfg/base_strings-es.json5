@@ -3195,6 +3195,9 @@
         "load_option": {
             "name": "Cargar",
         },
+        "locust_emitter": {
+            "name": "\\{review}Emisor de langostas",
+        },
         "m16_ammo_item": {
             "name": "Cargadores de M16",
         },

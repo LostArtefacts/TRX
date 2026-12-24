@@ -3234,6 +3234,9 @@
         "load_option": {
             "name": "\\{review}Завантажити",
         },
+        "locust_emitter": {
+            "name": "\\{review}Джерело сарани",
+        },
         "m16_ammo_item": {
             "name": "Магазини на M16",
         },

@@ -3234,6 +3234,9 @@
         "load_option": {
             "name": "Carica",
         },
+        "locust_emitter": {
+            "name": "\\{review}Emettitore di locuste",
+        },
         "m16_ammo_item": {
             "name": "Caricatori per M16",
         },

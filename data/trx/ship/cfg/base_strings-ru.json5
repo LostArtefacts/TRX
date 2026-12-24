@@ -3207,6 +3207,9 @@
         "load_option": {
             "name": "\\{review}Загрузить",
         },
+        "locust_emitter": {
+            "name": "\\{review}Источник саранчи",
+        },
         "m16_ammo_item": {
             "name": "\\{review}Магазины для M16",
         },

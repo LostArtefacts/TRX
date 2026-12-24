@@ -3207,6 +3207,9 @@
         "load_option": {
             "name": "Luchdaich",
         },
+        "locust_emitter": {
+            "name": "\\{review}Sgaoilear lòcastan",
+        },
         "m16_ammo_item": {
             "name": "Lòin M16",
         },
