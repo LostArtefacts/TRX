@@ -69,7 +69,6 @@
 - Added Swinging Chain control (TRX2198)
 - Added Skeleton control (TRX2192)
 - Added Horse control (TRX2194)
-- Added Horse control (TRX2194)
 - Added Horseman control (TRX2193)
 - Changed the statistics screen to show the totals of the whole hub, not only of the level Lara is in: in the inventory ring and the pause menu, and when a level ends with the move to the next hub (TRX2269)
 - Changed Lara's bullets to hit an enemy standing between her and the enemy she targets, as in the original game (TRX1865)

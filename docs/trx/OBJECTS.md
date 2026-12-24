@@ -449,6 +449,18 @@ This page lists documented moveable object properties.
 </tbody>
 </table>
 
+#### horseman
+<table width="100%">
+<thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>max_hit_points</code></td><td colspan="3" align="center">25</td><td>Maximum hit points.</td></tr>
+<tr><td><code>axe_damage</code></td><td colspan="3" align="center">250</td><td>Damage dealt by the axe.</td></tr>
+<tr><td><code>shield_damage</code></td><td colspan="3" align="center">150</td><td>Damage dealt by the shield bash.</td></tr>
+<tr><td><code>kick_damage</code></td><td colspan="3" align="center">100</td><td>Damage dealt by the kick on foot.</td></tr>
+<tr><td><code>horse_damage</code></td><td colspan="3" align="center">150</td><td>Damage dealt by the horse.</td></tr>
+</tbody>
+</table>
+
 #### huskie
 <table width="100%">
 <thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3 (41)</th><th>Description</th></tr></thead>

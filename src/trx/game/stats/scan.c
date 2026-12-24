@@ -162,6 +162,11 @@ static void M_CheckTriggers(
                 if (Creature_IsHostile(item) || Creature_IsAlly(item)
                     || Creature_IsAllyTargetingEnemy(item)) {
                     M_IncludeKillableItem(stats, item_num);
+                    if (item->object_id == O_HORSEMAN) {
+                        // He falls off the horse and gets up again, so he
+                        // counts twice.
+                        stats->max_kill_non_ally_count++;
+                    }
                 }
                 break;
             }
