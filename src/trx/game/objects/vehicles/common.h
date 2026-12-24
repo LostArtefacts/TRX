@@ -13,3 +13,14 @@ void Vehicle_PlayTrackPool(
 void Vehicle_PlayOneShotTrackPool(const ITEM *item, const char *key_prefix);
 void Vehicle_TestTriggers(const ITEM *lara_item, const ITEM *vehicle_item);
 void Vehicle_HandleEvent(ITEM *item, OBJECT_EVENT event, const void *data);
+
+// Returns the floor height below the point of the vehicle at the given
+// offsets, and puts that point in pos, kept between the ceiling and the floor.
+// Returns NO_HEIGHT where the point is inside the ceiling.
+int32_t Vehicle_TestHeight(
+    const ITEM *item, int32_t z_off, int32_t x_off, XYZ_32 *pos);
+// Blows the vehicle that Lara rides apart, and leaves her off it.
+void Vehicle_Explode(ITEM *item);
+// Smashes the static objects that a vehicle of the given height drives into,
+// if the objects can be smashed by an impact.
+void Vehicle_CollideStatics(const ITEM *vehicle, int32_t height);
