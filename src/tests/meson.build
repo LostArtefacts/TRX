@@ -2710,7 +2710,10 @@ unit_tests += {
 # which one a variable of its own moves.
 unit_tests += {
   'name': 'trx/game/paths',
-  'src': ['harness/stubs_paths.c', 'harness/stubs_result.c'],
+  'src': [
+    'harness/stubs_paths.c',
+    'harness/stubs_result.c',
+  ],
   'engine': [
     'core/file.c',
     'core/filesystem.c',
@@ -2722,6 +2725,7 @@ unit_tests += {
     'core/vfs.c',
     'core/vfs/dir.c',
     'core/vfs/file.c',
+    'core/vfs/memory.c',
     'game/paths.c',
   ],
   'deps': [dep_pcre2],
@@ -2783,6 +2787,7 @@ unit_tests += {
   'engine': [
     'core/file.c',
     'core/filesystem.c',
+    'core/hash.c',
     'core/memory.c',
     'core/result.c',
     'core/strings/case_funcs.c',
