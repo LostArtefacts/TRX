@@ -1441,6 +1441,7 @@ objects/dart/name = Дротик
 objects/dart_effect/name = Эффект дротика
 objects/dart_emitter/name = Дротикомёт
 objects/demigod_3/name = \{review}Полубог 3
+objects/demigod_missile/name = \{review}Снаряд полубога
 objects/desert_eagle_ammo_item/name = \{review}Магазины Дезерт Игл
 objects/desert_eagle_item/name = \{review}Дезерт Игл
 objects/detonator_box/name = \{review}Коробка детонатора
