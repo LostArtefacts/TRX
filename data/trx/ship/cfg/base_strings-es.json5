@@ -2891,6 +2891,12 @@
         "harpoon_gun_item": {
             "name": "Lanzaarpones",
         },
+        "harpy": {
+            "name": "\\{review}Arpía",
+        },
+        "harpy_missile": {
+            "name": "\\{review}Proyectil de arpía",
+        },
         "hook": {
             "name": "Gancho",
         },

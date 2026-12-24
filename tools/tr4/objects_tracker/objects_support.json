@@ -93,7 +93,7 @@
   "guide":                    { "status": "fully implemented" },
   "hammer":                   { "status": "partially implemented", "todo": "start the obelisks (OCB 2)"        },
   "hammerhead":               { "status": "fully implemented" },
-  "harpy":                    { "status": "not implemented",       "todo": "port from HARPY"                   },
+  "harpy":                    { "status": "fully implemented" },
   "henchman_1":               { "status": "fully implemented" },
   "henchman_2":               { "status": "fully implemented" },
   "horse":                    { "status": "not implemented",       "todo": "port from HORSE"                   },
