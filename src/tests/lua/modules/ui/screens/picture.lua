@@ -22,6 +22,7 @@ local LEVEL_FADE_IN = 16
 require("common.ui.fade").setup()
 require("common.ui.level_start").setup()
 require("common.ui.screens.picture").setup()
+fake.add_file("picture.webp")
 
 local function ticks(count)
   for _ = 1, count do

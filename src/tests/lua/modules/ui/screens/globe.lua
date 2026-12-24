@@ -11,6 +11,7 @@ local Arrow = trx.overlay.Arrow
 local CHOICE_NONE = 0
 
 require("common.ui.screens.globe").setup()
+fake.add_file("india.webp")
 
 -- A tick, with the game's own clock moving on with it, which the screen's
 -- fades are timed by.

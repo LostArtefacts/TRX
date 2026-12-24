@@ -2,6 +2,7 @@
 #include <trx/core/enum_map.h>
 #include <trx/core/memory.h>
 #include <trx/core/utils.h>
+#include <trx/core/vfs.h>
 #include <trx/game/anims/types.h>
 #include <trx/game/interpolation.h>
 #include <trx/game/lua/events/ui.h>
@@ -570,14 +571,29 @@ static int M_L_UIDrawBackdrop(lua_State *const L)
     return 0;
 }
 
+// Replaces the image name in argument slot idx with its tree path and
+// returns the path, or returns nullptr if no image has that name. The path
+// stays in the argument slot, so the positions of the other arguments do
+// not change.
+static const char *M_ResolveImageArg(lua_State *const L, const int idx)
+{
+    char *const path =
+        Vfs_FindExt(luaL_checkstring(L, idx), g_GamePathImageExtensions);
+    if (path == nullptr) {
+        return nullptr;
+    }
+    lua_pushstring(L, path);
+    Memory_Free(path);
+    lua_replace(L, idx);
+    return lua_tostring(L, idx);
+}
+
 // trxc.ui.draw_background(path?: string, mono?: boolean, dim?: number): boolean
 static int M_L_UIDrawBackground(lua_State *const L)
 {
     M_CheckPainting(L);
-    const char *const name = luaL_optstring(L, 1, nullptr);
-    const char *const path = name != nullptr
-        ? GamePath_PeekResolve(GAME_DYNAMIC_PATH_IMAGE_FILE, name)
-        : nullptr;
+    const char *const path =
+        lua_isnoneornil(L, 1) ? nullptr : M_ResolveImageArg(L, 1);
     float dim = (float)luaL_optnumber(L, 3, 0.0);
     CLAMP(dim, 0.0f, 1.0f);
     UI_ScheduleDrawBackground(path, lua_toboolean(L, 2), dim);
@@ -898,8 +914,7 @@ static int M_L_UIGradientQuad(lua_State *const L)
 static int M_L_UIImage(lua_State *const L)
 {
     M_CheckPainting(L);
-    const char *const path = GamePath_PeekResolve(
-        GAME_DYNAMIC_PATH_IMAGE_FILE, luaL_checkstring(L, 1));
+    const char *const path = M_ResolveImageArg(L, 1);
     if (path == nullptr) {
         lua_pushboolean(L, false);
         return 1;
@@ -920,8 +935,7 @@ static int M_L_UIImage(lua_State *const L)
 // trxc.ui.image_size(path: string): integer?, integer?
 static int M_L_UIImageSize(lua_State *const L)
 {
-    const char *const path = GamePath_PeekResolve(
-        GAME_DYNAMIC_PATH_IMAGE_FILE, luaL_checkstring(L, 1));
+    const char *const path = M_ResolveImageArg(L, 1);
     if (path == nullptr) {
         return 0;
     }

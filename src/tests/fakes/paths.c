@@ -11,3 +11,5 @@ const char *GamePath_TryResolve(
 {
     return rel;
 }
+const char *g_GamePathFmvExtensions[] = { nullptr };
+const char *g_GamePathImageExtensions[] = { nullptr };
