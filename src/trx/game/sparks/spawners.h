@@ -30,6 +30,9 @@ void Sparks_TriggerExplosionSmoke(XYZ_32 pos, bool uw, int16_t room_num);
 // Releases a puff of the bright smoke that a TR4 flash grenade gives off, or
 // a burst of bubbles under water.
 void Sparks_TriggerFlashSmoke(XYZ_32 pos, int16_t room_num);
+// Releases a ring of smoke puffs that spread out from a point, as a TR4 demigod
+// does when its hammer hits the floor.
+void Sparks_TriggerHammerSmoke(XYZ_32 pos, int32_t count, int16_t room_num);
 void Sparks_TriggerExplosionSmokeEnd(XYZ_32 pos, bool uw, int16_t room_num);
 
 void Sparks_TriggerFireFlame(XYZ_32 pos, int32_t body_part, int32_t type);

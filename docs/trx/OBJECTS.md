@@ -335,6 +335,15 @@ This page lists documented moveable object properties.
 </tbody>
 </table>
 
+#### demigod_1
+<table width="100%">
+<thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>max_hit_points</code></td><td colspan="3" align="center">200</td><td>Maximum hit points.</td></tr>
+<tr><td><code>follows_waypoints</code></td><td colspan="3" align="center">false</td><td>Whether the demigod walks the waypoints while Lara is in another zone.</td></tr>
+</tbody>
+</table>
+
 #### demigod_3
 <table width="100%">
 <thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>

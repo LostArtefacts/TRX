@@ -1454,6 +1454,7 @@ objects/damocles_sword/name = Damocles Sword
 objects/dart/name = Dart
 objects/dart_effect/name = Dart Effect
 objects/dart_emitter/name = Dart Emitter
+objects/demigod_1/name = Demigod 1
 objects/demigod_3/name = Demigod 3
 objects/demigod_missile/name = Demigod Missile
 objects/desert_eagle_ammo_item/name = Desert Eagle Clips
