@@ -4,10 +4,10 @@
 #include <trx/core/json/util/write_io.h>
 #include <trx/core/math.h>
 #include <trx/core/utils.h>
+#include <trx/game/camera.h>
 #include <trx/game/fx/common.h>
 #include <trx/game/fx/water.h>
 #include <trx/game/interpolation.h>
-#include <trx/game/lara.h>
 #include <trx/game/output/const.h>
 #include <trx/game/output/sources/poly_fx.h>
 #include <trx/game/output/state.h>
@@ -73,7 +73,6 @@ static void M_Reset(void)
 
 static void M_Control(void)
 {
-    const ITEM *const lara_item = Lara_GetItem();
     for (int32_t i = 0; i < M_MAX_BUBBLES; i++) {
         M_BUBBLE *const bubble = &m_Bubbles[i];
         if (bubble->size == 0) {
@@ -87,15 +86,14 @@ static void M_Control(void)
         bubble->pos.y -= bubble->speed >> 8;
         bubble->pos.z += Math_Cos(bubble->pad << 8) >> W2V_SHIFT;
 
-        if (lara_item != nullptr) {
-            const int32_t dx = bubble->pos.x - lara_item->pos.x;
-            const int32_t dy = bubble->pos.y - lara_item->pos.y;
-            const int32_t dz = bubble->pos.z - lara_item->pos.z;
-            if (ABS(dx) > M_DRAW_RANGE || ABS(dy) > M_DRAW_RANGE
-                || ABS(dz) > M_DRAW_RANGE) {
-                bubble->size = 0;
-                continue;
-            }
+        // The original measures the range from the camera.
+        const int32_t dx = bubble->pos.x - g_Camera.pos.x;
+        const int32_t dy = bubble->pos.y - g_Camera.pos.y;
+        const int32_t dz = bubble->pos.z - g_Camera.pos.z;
+        if (ABS(dx) > M_DRAW_RANGE || ABS(dy) > M_DRAW_RANGE
+            || ABS(dz) > M_DRAW_RANGE) {
+            bubble->size = 0;
+            continue;
         }
 
         int16_t room_num = bubble->room_num;
