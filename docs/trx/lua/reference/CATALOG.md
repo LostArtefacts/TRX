@@ -292,7 +292,7 @@ convert between the two.
 
     </details>
 
-- <a id="catalog.samples" name="catalog.samples"></a>[lua]`trx.catalog.samples` - 239 names
+- <a id="catalog.samples" name="catalog.samples"></a>[lua]`trx.catalog.samples` - 240 names
 
     Every sound sample TRX has a name for.
 
@@ -360,9 +360,9 @@ convert between the two.
     `TRAPDOOR_OPEN`, `TRIBOSS_TAKE_HIT`, `TRIBOSS_TURN_CHAIR`, `UNDERWATER`,
     `UNDERWATER_FAN_OFF`, `UNDERWATER_FAN_ON`, `UPV_HARPOON`, `UPV_LOOP`,
     `UPV_START`, `UPV_STOP`, `VEHICLE_HIT_OBJECT`, `WARRIOR_HOVER`,
-    `WATERFALL_2`, `WATERFALL_BIG`, `WATERFALL_LOOP`, `WINSTON_CUPS`,
-    `WINSTON_GRUNT_1`, `WINSTON_GRUNT_2`, `WINSTON_GRUNT_3`, `WOLF_HURT`,
-    `WRAITH_WHISPERS`, `ZIPLINE_GO`, `ZIPLINE_STOP`
+    `WATERFALL_2`, `WATERFALL_BIG`, `WATERFALL_LOOP`, `WATER_FLUSHES`,
+    `WINSTON_CUPS`, `WINSTON_GRUNT_1`, `WINSTON_GRUNT_2`, `WINSTON_GRUNT_3`,
+    `WOLF_HURT`, `WRAITH_WHISPERS`, `ZIPLINE_GO`, `ZIPLINE_STOP`
 
     </details>
 
