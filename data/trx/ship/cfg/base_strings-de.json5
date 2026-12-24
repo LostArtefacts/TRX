@@ -2510,6 +2510,15 @@
         "clock_chimes": {
             "name": "Bartoli Hideout clock",
         },
+        "clockwork_beetle": {
+            "name": "\\{review}Uhrwerkkäfer",
+        },
+        "clockwork_beetle_combo_1": {
+            "name": "\\{review}Aufziehschlüssel",
+        },
+        "clockwork_beetle_combo_2": {
+            "name": "\\{review}Mechanischer Skarabäus",
+        },
         "cobra": {
             "name": "\\{review}Schlange",
         },

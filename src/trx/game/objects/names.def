@@ -42,6 +42,11 @@ X_OBJ_NAME_DEFINE(O_BINOCULARS_ITEM,        "Binoculars")
 X_OBJ_NAME_DEFINE(O_CROWBAR_ITEM,           "Crowbar")
 X_OBJ_NAME_DEFINE(O_WATERSKIN_1_EMPTY,      "Small Waterskin")
 X_OBJ_NAME_DEFINE(O_WATERSKIN_2_EMPTY,      "Large Waterskin")
+X_OBJ_NAME_DEFINE(O_CLOCKWORK_BEETLE,       "Clockwork Beetle")
+X_OBJ_NAME_DEFINE(
+    O_CLOCKWORK_BEETLE_COMBO_1, "Winding Key")
+X_OBJ_NAME_DEFINE(
+    O_CLOCKWORK_BEETLE_COMBO_2, "Mechanical Scarab")
 // Slot-numbered pickups: names and inventory ring aliases
 #define X_PICKUP_KEY(n)                                                        \
     X_OBJ_NAME_DEFINE(O_KEY_ITEM_##n, "Key " #n)

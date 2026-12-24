@@ -154,6 +154,9 @@ void SG_Resume_ResetAllEntries(void)
     LARA_INFO *const lara = Lara_GetLaraInfo();
     memset(lara->wet, 0, sizeof(lara->wet));
 
+    // The beetle's uses last as long as the playthrough too.
+    lara->beetle_uses = LARA_BEETLE_USES;
+
     // The rules last as long as the playthrough too; a load restores the saved
     // ones over these once the file is read.
     Rules_Reset();

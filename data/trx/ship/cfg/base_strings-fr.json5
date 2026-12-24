@@ -2510,6 +2510,15 @@
         "clock_chimes": {
             "name": "\\{review}Horloge de la cachette de Bartoli",
         },
+        "clockwork_beetle": {
+            "name": "\\{review}Scarabée à ressort",
+        },
+        "clockwork_beetle_combo_1": {
+            "name": "\\{review}Clé de remontage",
+        },
+        "clockwork_beetle_combo_2": {
+            "name": "\\{review}Scarabée mécanique",
+        },
         "cobra": {
             "name": "\\{review}Serpent",
         },

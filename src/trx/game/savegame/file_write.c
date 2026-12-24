@@ -818,6 +818,7 @@ void SG_File_DumpLara(JSON_WRITE_IO *const io)
     M_WriteRopeState(io);
 
     JSONW_WRITE(io, "blind_timer", lara->blind_timer);
+    JSONW_WRITE(io, "beetle_uses", lara->beetle_uses);
 
     JSONW_POP_AND_SET(io, "lara");
 }

@@ -20,6 +20,7 @@
 #include <trx/game/lara/pose.h>
 #include <trx/game/matrix.h>
 #include <trx/game/objects.h>
+#include <trx/game/objects/general/clockwork_beetle.h>
 #include <trx/game/objects/general/door.h>
 #include <trx/game/objects/general/pickup.h>
 #include <trx/game/objects/general/switch.h>
@@ -240,6 +241,7 @@ void Lara_Initialise(const GF_LEVEL *const level)
     lara_info->smoke_count_r = 0;
     lara_info->mesh_pos_matrices_valid = false;
     lara_info->blind_timer = 0;
+    lara_info->on_beetle_floor = false;
 
     // Wetness carries from level to level within a playthrough, but the gym
     // and the demos start one of their own.
@@ -403,6 +405,14 @@ void Lara_UseItem(const OBJECT_ID obj_id)
         lara_info->interact_target.move_count = 0;
         break;
     }
+
+    case O_CLOCKWORK_BEETLE:
+    case O_CLOCKWORK_BEETLE_OPTION:
+        if (!IGNORE(ClockworkBeetle_Place())) {
+            Sound_Effect(SFX_LARA_NO, nullptr, SPM_NORMAL);
+            return;
+        }
+        break;
 
     case O_QUEST_OPTION_1:
     case O_QUEST_OPTION_2:
@@ -898,7 +908,8 @@ bool Lara_MovePositionEx(
     };
 
     if ((ref_item->object_id == O_FLARE_ITEM
-         || ref_item->object_id == O_BURNING_TORCH_ITEM)
+         || ref_item->object_id == O_BURNING_TORCH_ITEM
+         || ref_item->object_id == O_CLOCKWORK_BEETLE)
         && (lara_on_land || g_Config.gameplay.fix_lara_pickup_embed)) {
         int16_t room_num = lara_item->room_num;
         const SECTOR *const sector = Room_GetSector(new_pos, &room_num);

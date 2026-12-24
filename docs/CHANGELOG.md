@@ -6,6 +6,9 @@
 **Lua**
 - Added `trx.path.resolve_all`, which lists the files of a folder from the mod, the games it builds on and the configuration directory together
 
+**TR4**
+- Added the clockwork beetle (TRX2201)
+
 ## [1.13](https://github.com/LostArtefacts/TRX/compare/trx-1.12...trx-1.13) - 2026-12-24
 Showcase: https://youtu.be/z60YBXcOTO0
 **Lara's movement**

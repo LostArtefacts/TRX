@@ -2519,6 +2519,15 @@
         "clock_chimes": {
             "name": "Reloj del refugio de Bartoli",
         },
+        "clockwork_beetle": {
+            "name": "\\{review}Escarabajo de cuerda",
+        },
+        "clockwork_beetle_combo_1": {
+            "name": "\\{review}Llave de cuerda",
+        },
+        "clockwork_beetle_combo_2": {
+            "name": "\\{review}Escarabajo mecánico",
+        },
         "cobra": {
             "name": "Serpiente|Cobra",
         },

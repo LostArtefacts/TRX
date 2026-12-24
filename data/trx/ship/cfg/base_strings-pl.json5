@@ -2510,6 +2510,15 @@
         "clock_chimes": {
             "name": "Zegar kryjówki Bartoliego",
         },
+        "clockwork_beetle": {
+            "name": "\\{review}Nakręcany żuk",
+        },
+        "clockwork_beetle_combo_1": {
+            "name": "\\{review}Kluczyk do nakręcania",
+        },
+        "clockwork_beetle_combo_2": {
+            "name": "\\{review}Mechaniczny skarabeusz",
+        },
         "cobra": {
             "name": "Wąż",
         },

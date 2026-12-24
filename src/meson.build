@@ -761,6 +761,7 @@ common_sources = [
   'trx/game/objects/general/carcass.c',
   'trx/game/objects/general/climbing_pole.c',
   'trx/game/objects/general/clock_chimes.c',
+  'trx/game/objects/general/clockwork_beetle.c',
   'trx/game/objects/general/cog.c',
   'trx/game/objects/general/cog_switch.c',
   'trx/game/objects/general/combat_end.c',

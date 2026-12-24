@@ -15,6 +15,7 @@
 #include <trx/game/lua.h>
 #include <trx/game/objects/families.h>
 #include <trx/game/objects/general/burning_torch.h>
+#include <trx/game/objects/general/clockwork_beetle.h>
 #include <trx/game/objects/general/flare_item.h>
 #include <trx/game/objects/links.h>
 #include <trx/game/output.h>
@@ -429,12 +430,14 @@ static bool M_IsPickupEraseFrame(const ITEM *const lara_item)
 static bool M_IsHeldItem(const ITEM *const item)
 {
     return item->object_id == O_FLARE_ITEM
-        || item->object_id == O_BURNING_TORCH_ITEM;
+        || item->object_id == O_BURNING_TORCH_ITEM
+        || item->object_id == O_CLOCKWORK_BEETLE;
 }
 
 static PICKUP_MODE M_GetPickupMode(const ITEM *const item)
 {
-    if (item->object_id == O_FLARE_ITEM) {
+    if (item->object_id == O_FLARE_ITEM
+        || item->object_id == O_CLOCKWORK_BEETLE) {
         return PICKUP_MODE_NORMAL;
     }
     if (item->object_id == O_BURNING_TORCH_ITEM) {
@@ -454,6 +457,16 @@ static void M_DoTorchPickup(const int16_t item_num)
     Lara_GetLaraInfo()->interact_target.is_moving = false;
 }
 
+static void M_DoBeetlePickup(const int16_t item_num)
+{
+    ITEM *const item = Item_Get(item_num);
+    UI_ShowPickup(item->object_id);
+    Inv_AddItem(item->object_id);
+    Item_SetVisible(item, false);
+    Item_Destroy(item_num);
+    Lara_GetLaraInfo()->interact_target.is_moving = false;
+}
+
 static void M_DoPickup(const int16_t item_num)
 {
     ITEM *const item = Item_Get(item_num);
@@ -462,6 +475,10 @@ static void M_DoPickup(const int16_t item_num)
     }
     if (item->object_id == O_BURNING_TORCH_ITEM) {
         M_DoTorchPickup(item_num);
+        return;
+    }
+    if (item->object_id == O_CLOCKWORK_BEETLE) {
+        M_DoBeetlePickup(item_num);
         return;
     }
 
@@ -542,6 +559,8 @@ static void M_Collect(const ITEM *const item, const bool controlled)
         M_DoFlarePickup(item_num);
     } else if (item->object_id == O_BURNING_TORCH_ITEM) {
         M_DoTorchPickup(item_num);
+    } else if (item->object_id == O_CLOCKWORK_BEETLE) {
+        M_DoBeetlePickup(item_num);
     } else if (M_UseMultiplePickups(item) && controlled) {
         const M_PRIV *const p = item->priv;
         M_CollectAllAtPos(item->pos, item->room_num, p->pickup_mode);
@@ -1012,6 +1031,9 @@ static bool M_CanCollide(const int16_t item_num)
     if (item->object_id == O_BURNING_TORCH_ITEM) {
         return true;
     }
+    if (item->object_id == O_CLOCKWORK_BEETLE) {
+        return ClockworkBeetle_CanPickUp(item);
+    }
 
     const M_PRIV *const p = item->priv;
     return p->pickup_mode != PICKUP_MODE_SARCOPHAGUS;
@@ -1179,9 +1201,11 @@ void Pickup_Collect(const GAME_VECTOR pos, const PICKUP_MODE mode)
     M_CollectAllAtPos(pos.pos, pos.room_num, mode);
 }
 
-// O_FLARE_ITEM registers its own specialized setup.
+// O_FLARE_ITEM and the held items register their own specialized setups.
 #define X_PICKUP(item, option) REGISTER_OBJECT(item, Pickup_Setup)
 #define X_PICKUP_SUPPLY_VARIANT(item, option)
+#define X_PICKUP_HELD(item, option)
 #include <trx/game/objects/pickups.def>
+#undef X_PICKUP_HELD
 #undef X_PICKUP_SUPPLY_VARIANT
 #undef X_PICKUP

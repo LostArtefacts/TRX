@@ -1868,10 +1868,45 @@
         "base_rot_y": -32768,
     },
 
-    // The original game also poses the burning torch and the clockwork beetle.
-    // Object slots 247 to 250 carry no TRX equivalent yet, so the catalog
-    // omits them and the ring has nowhere to hold these entries. Restore them
-    // once the catalog names those objects, and check the ids below against it.
+    {
+        "object_id": "clockwork_beetle_option",
+        "frames_total": 1,
+        "anim_direction": 1,
+        "anim_speed": 1,
+        "scale": 1.14,
+        "meshes_sel": -1,
+        "meshes_drawn": -1,
+        "inv_pos": 182,
+        "base_rot_y": -16384,
+    },
+
+    {
+        "object_id": "clockwork_beetle_option_combo_1",
+        "frames_total": 1,
+        "anim_direction": 1,
+        "anim_speed": 1,
+        "scale": 1.14,
+        "meshes_sel": -1,
+        "meshes_drawn": -1,
+        "inv_pos": 183,
+        "base_rot_y": -16384,
+    },
+
+    {
+        "object_id": "clockwork_beetle_option_combo_2",
+        "frames_total": 1,
+        "anim_direction": 1,
+        "anim_speed": 1,
+        "scale": 1.14,
+        "meshes_sel": -1,
+        "meshes_drawn": -1,
+        "inv_pos": 184,
+        "base_rot_y": -16384,
+    },
+
+    // The original game also poses the burning torch. The catalog names no
+    // option object for it yet, so the ring has nowhere to hold this entry.
+    // Restore it once the catalog names one, and check the id below against it.
     //
     // {
     //     "object_id": "burning_torch_option",
@@ -1883,38 +1918,5 @@
     //     "meshes_drawn": -1,
     //     "base_rot_x": 16384,
     //     "base_rot_y": -32768,
-    // },
-    //
-    // {
-    //     "object_id": "clockwork_beetle_option",
-    //     "frames_total": 1,
-    //     "anim_direction": 1,
-    //     "anim_speed": 1,
-    //     "scale": 1.14,
-    //     "meshes_sel": -1,
-    //     "meshes_drawn": -1,
-    //     "base_rot_y": -16384,
-    // },
-    //
-    // {
-    //     "object_id": "clockwork_beetle_option_combo_1",
-    //     "frames_total": 1,
-    //     "anim_direction": 1,
-    //     "anim_speed": 1,
-    //     "scale": 1.14,
-    //     "meshes_sel": -1,
-    //     "meshes_drawn": -1,
-    //     "base_rot_y": -16384,
-    // },
-    //
-    // {
-    //     "object_id": "clockwork_beetle_option_combo_2",
-    //     "frames_total": 1,
-    //     "anim_direction": 1,
-    //     "anim_speed": 1,
-    //     "scale": 1.14,
-    //     "meshes_sel": -1,
-    //     "meshes_drawn": -1,
-    //     "base_rot_y": -16384,
     // },
 ]

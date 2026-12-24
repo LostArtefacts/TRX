@@ -2522,6 +2522,15 @@
         "clock_chimes": {
             "name": "Orologio Covo di Bartoli",
         },
+        "clockwork_beetle": {
+            "name": "\\{review}Scarabeo a orologeria",
+        },
+        "clockwork_beetle_combo_1": {
+            "name": "\\{review}Chiave di carica",
+        },
+        "clockwork_beetle_combo_2": {
+            "name": "\\{review}Scarabeo meccanico",
+        },
         "cobra": {
             "name": "Serpente",
         },

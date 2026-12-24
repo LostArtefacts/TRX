@@ -2522,6 +2522,15 @@
         "clock_chimes": {
             "name": "\\{review}Годинник у сховку Бартолі",
         },
+        "clockwork_beetle": {
+            "name": "\\{review}Заводний жук",
+        },
+        "clockwork_beetle_combo_1": {
+            "name": "\\{review}Заводний ключ",
+        },
+        "clockwork_beetle_combo_2": {
+            "name": "\\{review}Механічний скарабей",
+        },
         "cobra": {
             "name": "\\{review}Змія|Кобра",
         },
