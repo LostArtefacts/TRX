@@ -685,8 +685,13 @@ ITEM *Gun_FindCreatureOnLine(const GAME_VECTOR start, GAME_VECTOR *const end)
     int32_t best_dist = INT32_MAX;
     for (int16_t item_num = 0; item_num < Item_GetTotalCount(); item_num++) {
         ITEM *const item = Item_Get(item_num);
-        if (item->is_finished || item->hit_points <= 0 || !Item_IsInPlay(item)
-            || !ObjectFamily_Has(item->object_id, OBJ_FAMILY_CREATURE)) {
+        const bool is_creature = item->hit_points > 0
+            && ObjectFamily_Has(item->object_id, OBJ_FAMILY_CREATURE);
+        const bool is_shot_blocker =
+            ObjectFamily_Has(item->object_id, OBJ_FAMILY_SHOT_BLOCKER);
+        if (item->is_finished || !item->is_visible
+            || (is_creature && !Item_IsInPlay(item))
+            || (!is_creature && !is_shot_blocker)) {
             continue;
         }
         GAME_VECTOR hit = *end;

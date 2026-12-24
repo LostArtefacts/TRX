@@ -1021,6 +1021,9 @@
         "tropical_fish",
         "piranhas",
     ],
+    "shot_blocker": [
+        "horse",
+    ],
     "smashable": [
         "bell",
         "scion_item_3",
