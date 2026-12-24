@@ -13,11 +13,21 @@
 - Removed reading saved games from the top of the TRX folder and from the top of the `saves` folder. Each game reads its saved games from its own folder in `saves/`, such as `saves/tr1`
 
 **Lua**
-- Added `trx.path.resolve_all`, which lists the files of a folder from the mod, the games it builds on and the configuration directory together
+- Added `trx.files`, which reads the game files and lists a folder from the mod, the games it builds on and the configuration directory together, and writes files in the folders that the game writes to
 - Added `trx.items.Item.include_in_kill_stats`, for leaving a spawned enemy out of the level kill statistics (TRX2206)
 - Added `trx.events.on_fmv_end`, which happens once a movie has finished or been skipped (TRX2152)
 - Changed `trx.lara.head_rot` and `trx.lara.torso_rot` to be writable (TRX2152)
+- Changed `trx.path.config_dir`, `trx.path.cache_dir`, `trx.path.saves_dir` and `trx.path.screenshots_dir` to be `trx.path.cfg`, `trx.path.cache`, `trx.path.saves` and `trx.path.screenshots`, which name a folder in the game tree instead of a folder on the disk
+- Changed the file methods of `trx.path.Path` to be functions of `trx.files`, so that `trx.path` only works with the text of a path:
+  - `Path:read_text()` → `trx.files.read(path)`
+  - `Path:write_text(text)` → `trx.files.write(path, text)`
+  - `Path:exists()` → `trx.files.exists(path)`
+  - `Path:list()` → `trx.files.list(path)`
+  - `Path:is_reachable()` → `trx.files.is_writable(path)`
+- Changed `trx.game.screenshot()` to take a path in a folder that the game writes to, such as `screenshots/title.png`, instead of a path on the disk
 - Changed `game.Level.script_path` and `Track:path()` to return a path in the game folder, such as `scripts/gym.lua`, instead of a path on the disk
+- Removed `trx.path.resolve`, `trx.path.resolve_all` and `trx.path.kinds` in favor of `trx.files`
+- Removed `trx.path.new`, `trx.path.trx_dir`, `trx.path.games_dir`, `trx.path.legacy_saves_dir` and the `%token%` text of paths
 
 **TR4**
 - Added a `remove_duplicates` property to pickups, which removes the other items of the same object from the level once Lara takes one (TRX2203)

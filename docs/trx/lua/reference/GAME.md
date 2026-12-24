@@ -325,7 +325,9 @@ played.
 
 - <a id="game.screenshot" name="game.screenshot"></a>[lua]`trx.game.screenshot([path])`  
   Takes a screenshot. Without a path, writes one to the screenshots folder in
-  the player's configured format; with a path, writes to that file.
+  the player's configured format; with a path, writes to that file. The path
+  must lie in a folder that the game writes to, such as
+  "screenshots/title.png".
 
   Parameters:
   - <a id="game.screenshot.path" name="game.screenshot.path"></a>**`path`** (string, optional). File to write to.

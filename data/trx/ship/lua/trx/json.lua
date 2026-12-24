@@ -148,51 +148,47 @@ end
 ---@type fun(text: string): any?
 M.decode = raw.decode
 
-local function as_path(path)
-  return type(path) == "string" and trx.path.new(path) or path
-end
-
----Reads a file as JSON, which is `trx.path.Path.read_text` and
----`trx.json.decode` in one call. A file that is not there answers `nil`, and
----one that does not parse raises with the file, the line and the column.
+---Reads a file as JSON, which is `trx.files.read` and `trx.json.decode` in one
+---call. A file that is not there answers `nil`, and one that does not parse
+---raises with the file, the line and the column.
+---
+---The file is named the way `trx.files.read` takes it: as a name in the game
+---such as `weapons.json5`, <!--noref: weapons.json5--> or as a `trx.path.Path`.
 ---
 ---Every table read from a file carries where it was written, which
----`trx.json.where` reads back. A path outside the directories a script may
----reach raises rather than being read.
+---`trx.json.where` reads back.
 ---
 ---```lua
----local found = trx.path.resolve("common_config", "weapons.json5")
----local weapons = found ~= nil and trx.json.read_file(found) or {}
+---local weapons = trx.json.read_file("weapons.json5") or {}
 ---for key, spec in pairs(weapons) do
 ---  print(key, spec.damage)
 ---end
 ---```
----@param path trx.path.Path|string Which file, as a path or as the text of one. `trx.path.resolve` finds one the game ships, and `trx.path.config_dir` is for a script's own files.
+---@param path trx.path.Path|string The file, as a name in the game such as `weapons.json5`, or as a path. <!--noref: weapons.json5-->
 ---@return any? # The decoded value, or `nil` where there is no such file.
 function M.read_file(path)
-  local file = as_path(path)
-  local text = file:read_text()
+  local text = trx.files.read(path)
   if text == nil then
     return nil
   end
-  return raw.decode_from(text, tostring(file))
+  return raw.decode_from(text, tostring(path))
 end
 
 ---Writes a value as JSON and saves it to the file, which is `trx.json.encode`
----and `trx.path.Path.write_text` in one call.
+---and `trx.files.write` in one call.
 ---
 ---A value `trx.json.encode` has no JSON for raises, and nothing is written. A
----path outside the directories a script may reach raises as well, so
----`trx.path.config_dir` is where a script's own file belongs.
+---file outside the folders that the game writes to raises as well, so
+---`trx.path.cfg` is where a script's own file belongs.
 ---
 ---```lua
----local kept = trx.path.config_dir / "mymod" / "state.json"
+---local kept = trx.path.cfg / "mymod" / "state.json"
 ---trx.json.write_file(kept, { seen = { "vilcabamba" } })
 ---```
----@param path trx.path.Path|string Which file, as a path or as the text of one. `trx.path.resolve` finds one the game ships, and `trx.path.config_dir` is for a script's own files.
+---@param path trx.path.Path|string Which file. `trx.path.cfg` is for a script's own files.
 ---@param value any What to write out.
 function M.write_file(path, value)
-  as_path(path):write_text(M.encode(value))
+  trx.files.write(path, M.encode(value))
 end
 
 ---The keys of an object read as JSON, in the order they were written, which a

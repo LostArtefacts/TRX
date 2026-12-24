@@ -66,9 +66,9 @@ end
 ---@return common.ui.settings.Preset[]
 function M.load()
   local result = {}
-  for _, file in ipairs(trx.path.resolve_all("common_config", "presets")) do
-    if file.name:match("%.json5$") then
-      result[#result + 1] = read(file)
+  for _, name in ipairs(trx.files.list("cfg/presets") or {}) do
+    if name:match("%.json5$") then
+      result[#result + 1] = read("cfg/presets/" .. name)
     end
   end
   table.sort(result, function(a, b)

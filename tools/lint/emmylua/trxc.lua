@@ -14,6 +14,7 @@
 ---@field enum trxc.enum
 ---@field events trxc.events
 ---@field fade trxc.fade
+---@field files trxc.files
 ---@field fx trxc.fx
 ---@field game trxc.game
 ---@field hooks trxc.hooks
@@ -179,6 +180,13 @@ trxc = {}
 ---@field hold_screen fun(held: boolean)
 ---@field is_backdrop fun(style: string): boolean
 ---@field snapshot fun(slot: integer, opacity: number)
+
+---@class (exact) trxc.files
+---@field exists fun(path: string): boolean
+---@field is_writable fun(path: string): boolean
+---@field list fun(path: string): string[]?
+---@field read fun(path: string): string?
+---@field write fun(path: string, text: string)
 
 ---@class (exact) trxc.fx
 ---@field MAX_FOG integer
@@ -428,20 +436,9 @@ trxc = {}
 ---@field show_pickup fun(object: trx.catalog.objects)
 
 ---@class (exact) trxc.path
----@field exists fun(raw: string): boolean
----@field expand fun(text: string): string
----@field is_reachable fun(raw: string): boolean
----@field kinds fun(): string[]
----@field list fun(raw: string): string[]
 ---@field name fun(raw: string): string
 ---@field parent fun(raw: string): string
----@field read_text fun(raw: string): string?
----@field resolve fun(kind: string, rel: string): string?
----@field resolve_all fun(kind: string, dir: string): string[]
----@field root fun(name: string): string?
----@field roots fun(): string[]
 ---@field stem fun(raw: string): string
----@field write_text fun(raw: string, text: string)
 
 ---@class (exact) trxc.random
 ---@field SPAN integer
