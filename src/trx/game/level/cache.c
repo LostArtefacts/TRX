@@ -1,6 +1,7 @@
 #include <trx/game/level/cache.h>
 
 #include <trx/core/file.h>
+#include <trx/core/filesystem.h>
 #include <trx/core/hash.h>
 #include <trx/core/json/util/file.h>
 #include <trx/core/memory.h>
@@ -12,6 +13,7 @@
 
 #include <inttypes.h>
 #include <stdlib.h>
+#include <string.h>
 #include <uthash.h>
 
 #define M_CACHE_MAGIC UINT32_C(0x4C434831)
@@ -149,6 +151,18 @@ static const char *M_GetPath(const char *const filename)
         MOUNT_CACHE "/%s/%s", args->startup.mod->name, filename);
 }
 
+// Returns the file name of the level that the command line names, so that
+// two direct levels do not share one cache entry.
+static char *M_GetDirectLevelName(const GF_LEVEL *const level)
+{
+    const SHELL_ARGS *const args = Shell_GetArgs();
+    if (args == nullptr || args->startup.level_request.path == nullptr
+        || level->key == nullptr || strcmp(level->key, "direct") != 0) {
+        return nullptr;
+    }
+    return FS_GetStem(args->startup.level_request.path);
+}
+
 void LevelCache_Reset(void)
 {
     M_ClearLevelHashMap();
@@ -208,8 +222,15 @@ const char *LevelCache_GetLevelKey(const GF_LEVEL *const level)
         break;
     }
 
-    const char *const name = level->key != nullptr ? level->key : "unknown";
-    return String_FormatStatic("%c%d_%s", type_key, level->num, name);
+    char *const direct_name = M_GetDirectLevelName(level);
+    const char *name = level->key != nullptr ? level->key : "unknown";
+    if (direct_name != nullptr) {
+        name = direct_name;
+    }
+    const char *const result =
+        String_FormatStatic("%c%d_%s", type_key, level->num, name);
+    Memory_Free(direct_name);
+    return result;
 }
 
 TRX_FILE *LevelCache_OpenBinaryRead(
