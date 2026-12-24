@@ -6,6 +6,7 @@
 #include <trx/core/strings.h>
 #include <trx/core/utils.h>
 #include <trx/core/vector.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
 #include <trx/game/game_flow/reader.h>
 #include <trx/game/paths.h>
@@ -111,28 +112,15 @@ static void M_SeedKnownMods(void)
 
 static void M_ScanForCustomMods(void)
 {
-    const char *const games_dir = GamePath_Get(GAME_PATH_GAMES_DIR);
-    if (games_dir == nullptr) {
-        return;
-    }
-
-    void *const dir = FS_OpenDirectory(games_dir);
-    if (dir == nullptr) {
-        return;
-    }
-
-    const char *entry;
-    while ((entry = FS_ReadDirectory(dir)) != nullptr) {
-        if (strcmp(entry, ".") == 0 || strcmp(entry, "..") == 0) {
-            continue;
-        }
-
+    VECTOR *const games = GamePath_ListGames();
+    for (int32_t i = 0; i < games->count; i++) {
+        const char *const entry = *(char **)Vector_Get(games, i);
         if (M_FindMod(entry) != nullptr) {
             continue;
         }
 
         const char *const gameflow_path =
-            String_FormatStatic("%s/%s/gameflow.json5", games_dir, entry);
+            String_FormatStatic(MOUNT_GAMES "/%s/gameflow.json5", entry);
 
         GF_MOD_META meta = {};
         char *error = nullptr;
@@ -165,7 +153,19 @@ static void M_ScanForCustomMods(void)
         Memory_FreePointer(&meta.extends);
     }
 
-    FS_CloseDirectory(dir);
+    for (int32_t i = 0; i < games->count; i++) {
+        Memory_Free(*(char **)Vector_Get(games, i));
+    }
+    Vector_Free(games);
+}
+
+// Returns the tree path of the gameflow.json5 of the game name, or nullptr
+// when the tree does not have it. The string stays valid until the next call.
+static const char *M_GetGameflowPath(const char *const name)
+{
+    const char *const path =
+        String_FormatStatic(MOUNT_GAMES "/%s/gameflow.json5", name);
+    return Vfs_Exists(path) ? path : nullptr;
 }
 
 static void M_ReadModMetaForKnownMods(void)
@@ -176,8 +176,7 @@ static void M_ReadModMetaForKnownMods(void)
             continue;
         }
 
-        const char *const gameflow_path =
-            GamePath_PeekResolve(GAME_DYNAMIC_PATH_GAMEFLOW_FILE, mod->name);
+        const char *const gameflow_path = M_GetGameflowPath(mod->name);
         if (gameflow_path == nullptr) {
             continue;
         }
@@ -227,49 +226,6 @@ static void M_ValidateEngineVersions(void)
             mod->is_valid = false;
         }
     }
-}
-
-static RESULT M_ValidateNoMixedModLayouts(void)
-{
-    const char *const games_dir = GamePath_Get(GAME_PATH_GAMES_DIR);
-    const char *const config_dir = GamePath_Get(GAME_PATH_CONFIG_DIR);
-    if (games_dir == nullptr || config_dir == nullptr
-        || strcmp(games_dir, config_dir) == 0) {
-        return OK;
-    }
-
-    for (int32_t i = 0; i < m_Mods->count; i++) {
-        const SHELL_MOD *const mod = Vector_Get(m_Mods, i);
-        if (mod->mod_type == MOD_CUSTOM) {
-            continue;
-        }
-        const char *const legacy_gameflow =
-            String_FormatStatic("%s/%s/gameflow.json5", config_dir, mod->name);
-        if (FS_Exists(legacy_gameflow)) {
-            // The paths are long enough that the message box cannot fit them
-            // on one line, and it does not wrap.
-            return FAIL(
-                "Mixed mod layout detected.\n"
-                "\n"
-                "Legacy mod data found at:\n"
-                "    %s\n"
-                "\n"
-                "Mods are read from:\n"
-                "    %s\n"
-                "\n"
-                "Move the '%s' directory to:\n"
-                "    %s/%s/",
-                legacy_gameflow, games_dir, mod->name, games_dir, mod->name);
-        }
-    }
-    return OK;
-}
-
-static char *M_GetModStringsPath(const char *const mod_id)
-{
-    ASSERT(mod_id != nullptr);
-    return GamePath_Join(
-        GAME_PATH_GAMES_DIR, String_FormatStatic("%s/strings.json5", mod_id));
 }
 
 static void M_ClearRejections(void)
@@ -368,20 +324,17 @@ RESULT Shell_ScanAvailableMods(void)
     // Mark availability for all seeded mods.
     for (int32_t i = 0; i < m_Mods->count; i++) {
         SHELL_MOD *const mod = Vector_Get(m_Mods, i);
-        mod->is_available =
-            GamePath_Exists(GAME_DYNAMIC_PATH_GAMEFLOW_FILE, mod->name);
+        mod->is_available = M_GetGameflowPath(mod->name) != nullptr;
         mod->is_valid = mod->is_available;
     }
 
-    MUST(M_ValidateNoMixedModLayouts());
     M_ScanForCustomMods();
 
     // Mark availability for newly added custom mods.
     for (int32_t i = 0; i < m_Mods->count; i++) {
         SHELL_MOD *const mod = Vector_Get(m_Mods, i);
         if (mod->mod_type == MOD_CUSTOM) {
-            mod->is_available =
-                GamePath_Exists(GAME_DYNAMIC_PATH_GAMEFLOW_FILE, mod->name);
+            mod->is_available = M_GetGameflowPath(mod->name) != nullptr;
             mod->is_valid = mod->is_available;
         }
     }
@@ -519,25 +472,7 @@ bool Shell_IsCurrentMod(const char *const name)
     return strcmp(args->startup.mod->name, name) == 0;
 }
 
-const char *Shell_GetCommonStringsPath(void)
-{
-    return GamePath_TryResolve(
-        GAME_DYNAMIC_PATH_COMMON_CONFIG, "base_strings.json5");
-}
-
-char *Shell_GetBaseGameStringsPath(const SHELL_MOD *const mod)
-{
-    const char *const base_mod =
-        mod->base_mod != nullptr ? mod->base_mod : mod->name;
-    return M_GetModStringsPath(base_mod);
-}
-
-char *Shell_GetGameStringsPath(const SHELL_MOD *const mod)
-{
-    return M_GetModStringsPath(mod->name);
-}
-
 const char *Shell_GetGameFlowPath(const SHELL_MOD *const mod)
 {
-    return GamePath_PeekResolve(GAME_DYNAMIC_PATH_GAMEFLOW_FILE, mod->name);
+    return M_GetGameflowPath(mod->name);
 }

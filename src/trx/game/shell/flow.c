@@ -14,6 +14,7 @@
 #include <trx/game/lua.h>
 #include <trx/game/lua/startup.h>
 #include <trx/game/output.h>
+#include <trx/game/paths.h>
 #include <trx/game/replay/test_recorder.h>
 #include <trx/game/replay/test_replay.h>
 #include <trx/game/savegame.h>
@@ -145,9 +146,7 @@ static RESULT M_LoadCatalog(
     const CATALOG_CONTEXT context, const char *const filename,
     const bool allow_duplicates)
 {
-    const char *path = nullptr;
-    MUST(GamePath_Resolve(GAME_DYNAMIC_PATH_CATALOG, filename, &path));
-    return Catalog_Load(context, path, allow_duplicates);
+    return Catalog_Load(context, filename, allow_duplicates);
 }
 
 static RESULT M_InitModules(void)
@@ -274,10 +273,7 @@ static RESULT M_PrepareSystem(void)
         TestReplay_Start();
     } else {
         char *engine_config_path =
-            GamePath_ExpandVars("%config_dir%/TR%tr_version%X.json5");
-        FAIL_IF(
-            engine_config_path == nullptr,
-            "the settings file path could not be worked out");
+            String_Format(MOUNT_CFG "/TR%dX.json5", g_TRVersion);
         SHOULD(
             Config_Read(
                 engine_config_path,
@@ -360,8 +356,6 @@ int32_t Shell_Main(const SHELL_ARGS *const args)
 
     SHELL_SESSION *const s = m_Session;
     ShellSession_UseArgs(s, args);
-
-    LOG_INFO("Game directory: %s", GamePath_Get(GAME_PATH_TRX_DIR));
 
     EXIT_ON_FAIL(M_InitModules(), "TRX could not start");
     EXIT_ON_FAIL(M_PrepareSystem(), "TRX could not start");
