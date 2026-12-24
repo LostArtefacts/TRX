@@ -9,10 +9,18 @@ require("common.ngplus").initialise()
 local LOCATION_EFFECT = 30
 local LOCATION_PAD_EFFECT = 45
 
+-- Plays a sound with no position, as the original game does for the Temple of
+-- Poseidon.
+local POSEIDON_SOUND_EFFECT = 2
+
 trx.events.on_flip_effect(LOCATION_EFFECT, function(timer)
   trx.waypoints.current = timer
 end)
 
 trx.events.on_flip_effect(LOCATION_PAD_EFFECT, function(timer)
   trx.waypoints.pad = timer
+end)
+
+trx.events.on_flip_effect(POSEIDON_SOUND_EFFECT, function()
+  trx.sound.play(trx.catalog.samples.water_flushes)
 end)
