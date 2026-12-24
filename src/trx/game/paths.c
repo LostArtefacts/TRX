@@ -921,7 +921,7 @@ static bool M_ResolveAttemptVisitor(
     }
 
     char *full_path = ctx->policy->is_virtual && !FS_IsAbsolute(attempt_path)
-        ? Vfs_Locate(m_Vfs, attempt_path)
+        ? Vfs_LocateFrom(m_Vfs, attempt_path)
         : M_ResolveCasePathCached(attempt_path);
     if (full_path == nullptr) {
         return true;
@@ -1032,14 +1032,14 @@ static bool M_HasResolvedFile(const VECTOR *const files, const char *const name)
 
 static void M_ResolveFolder(VECTOR *const files, const char *const folder)
 {
-    VECTOR *const entries = Vfs_List(m_Vfs, folder);
+    VECTOR *const entries = Vfs_ListFrom(m_Vfs, folder);
     for (int32_t i = 0; entries != nullptr && i < entries->count; i++) {
         const VFS_ENTRY *const entry = Vector_Get(entries, i);
         if (entry->is_dir || M_HasResolvedFile(files, entry->name)) {
             continue;
         }
         char *const path = String_Format("%s/%s", folder, entry->name);
-        char *const disk = Vfs_Locate(m_Vfs, path);
+        char *const disk = Vfs_LocateFrom(m_Vfs, path);
         Memory_Free(path);
         if (disk != nullptr) {
             const M_RESOLVED_FILE file = {
