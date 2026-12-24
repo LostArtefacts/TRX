@@ -139,6 +139,12 @@ typedef struct {
     // certain enemies.
     uint8_t blind_timer;
 
+    // TR4: how many more times the clockwork beetle can walk a mine path.
+    uint8_t beetle_uses;
+    // TR4: whether the item that last tested triggers stands on a sector
+    // where the clockwork beetle can be set down.
+    bool on_beetle_floor;
+
     // TRR modern controls stuff
     bool crouching;
     bool sprinting;
