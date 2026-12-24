@@ -18,6 +18,10 @@
 #define MOUNT_SCREENSHOTS "screenshots"
 #define MOUNT_GAMES "games"
 
+// The folder of mods on disk, beside the games folder. Mods mount at the
+// root of the tree.
+#define MOUNT_MODS "mods"
+
 // The extensions that Vfs_FindExt tries for videos and images, in order, in
 // place of the extension of the path it is given.
 extern const char *g_GamePathFmvExtensions[];

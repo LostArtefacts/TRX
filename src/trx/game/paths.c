@@ -9,6 +9,7 @@
 #include <trx/core/vector.h>
 #include <trx/core/vfs.h>
 #include <trx/debug.h>
+#include <trx/game/mods.h>
 #include <trx/game/shell/common.h>
 #include <trx/game/shell/mod.h>
 #include <trx/version.h>
@@ -263,7 +264,8 @@ static void M_MountUserDir(const char *const mount_at, const char *const path)
     }
 }
 
-// Mounts a read-only directory at a fixed tree path, above the games.
+// Mounts a read-only directory at a fixed tree path, above the games and the
+// mods.
 static void M_MountFixedDir(const char *const mount_at, const char *const path)
 {
     M_MountDir(mount_at, path, M_FIXED_PRIORITY);
@@ -312,6 +314,32 @@ static void M_ReportReplaced(
         Memory_Free(entry);
     }
     Vector_Free(names);
+}
+
+// Mounts the mods of the ship root, then of the user data root, over the
+// games.
+static void M_MountMods(void)
+{
+    if (m_Context.args == nullptr || m_Context.args->startup.mod == nullptr) {
+        return;
+    }
+    const char *dirs[2];
+    int32_t count = 0;
+    dirs[count++] = M_JoinPath(m_Context.ship_dir, MOUNT_MODS);
+    char *const data_dir = m_Context.games_dir != nullptr
+        ? FS_GetParentDirectory(m_Context.games_dir)
+        : nullptr;
+    char *const user_mods =
+        data_dir != nullptr ? M_JoinPath(data_dir, MOUNT_MODS) : nullptr;
+    if (user_mods != nullptr && strcmp(user_mods, dirs[0]) != 0) {
+        dirs[count++] = user_mods;
+    }
+    GameMods_Mount(
+        m_Vfs, dirs, count, m_Context.args->startup.mod->engine_version,
+        m_Context.game_chain_count + 1);
+    Memory_Free((char *)dirs[0]);
+    Memory_Free(user_mods);
+    Memory_Free(data_dir);
 }
 
 // Mounts the level file that the command line names at the tree path that
@@ -374,6 +402,8 @@ static void M_MountLayers(void)
         M_MountGame(
             m_Vfs, m_Context.game_chain[i], m_Context.game_chain_count - i);
     }
+
+    M_MountMods();
 
     M_ReportReplaced(engine_cfg_dir, MOUNT_CFG);
     Memory_Free(engine_cfg_dir);

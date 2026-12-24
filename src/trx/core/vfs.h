@@ -128,6 +128,17 @@ RESULT Vfs_MountWritableDir(
 RESULT Vfs_MountFile(
     VFS *vfs, const char *tree_path, const char *path, int32_t priority);
 
+// Mounts the zip archive at path as Vfs_MountSource does. The archive root is
+// the top of the archive, or the one top-level folder that holds mod.txt when
+// the top has none; entries outside that folder are ignored. Stored and
+// deflated files are read; a deflated file is unpacked in memory when it is
+// opened, so large files such as video and music must be stored. Directory
+// entries are ignored, and a name that appears twice resolves to the later
+// one. Reports failure when path is not a readable zip archive, and for an
+// encrypted or ZIP64 archive.
+RESULT Vfs_MountZip(
+    VFS *vfs, const char *mount_at, const char *path, int32_t priority);
+
 // Returns whether a lookup of path finds a file.
 bool Vfs_ExistsFrom(const VFS *vfs, const char *path);
 
@@ -221,7 +232,8 @@ VFS *Vfs_GetGameTree(void);
 // Destroys the game tree. The next Vfs_GetGameTree creates an empty one.
 void Vfs_ClearGameTree(void);
 
-// Opens path for reading from the game tree.
+// Opens path for reading from the game tree. A file in a zip mount opens as
+// well as a file in a folder.
 RESULT Vfs_Open(const char *path, TRX_FILE **out_file);
 
 // As Vfs_Open, but reads the whole file into memory.
