@@ -190,6 +190,7 @@ end
     - <a id="items.Item.goal_anim_state" name="items.Item.goal_anim_state"></a>**`goal_anim_state`**: [trx.items.AnimState](#items.AnimState). The state the item is transitioning towards.
     - <a id="items.Item.gravity" name="items.Item.gravity"></a>**`gravity`**: boolean. Whether gravity applies to this item.
     - <a id="items.Item.hit_points" name="items.Item.hit_points"></a>**`hit_points`**: integer. Current hit points. Raising this above the maximum also raises the `max_hit_points` entry of [`properties`](#items.Item.properties).
+    - <a id="items.Item.include_in_kill_stats" name="items.Item.include_in_kill_stats"></a>**`include_in_kill_stats`**: boolean. Whether Lara's kill of this item counts in the kill statistics. The level total is fixed when the level loads, so set this to `false` on a spawned enemy to keep the count within the total.
     - <a id="items.Item.is_alive" name="items.Item.is_alive"></a>**`is_alive`**: boolean. Whether the item is a living creature with hit points remaining. *(read-only)*
     - <a id="items.Item.is_ally" name="items.Item.is_ally"></a>**`is_ally`**: boolean. Whether this item is a creature that fights on Lara's side. An ally is shown in its own colour where an enemy would be. *(read-only)*
     - <a id="items.Item.is_finished" name="items.Item.is_finished"></a>**`is_finished`**: boolean. Whether the item has finished its run - a creature that died, or a one-shot trigger that fired. It stays in the level but no longer acts.

@@ -5,6 +5,7 @@
 
 **Lua**
 - Added `trx.path.resolve_all`, which lists the files of a folder from the mod, the games it builds on and the configuration directory together
+- Added `trx.items.Item.include_in_kill_stats`, for leaving a spawned enemy out of the level kill statistics (TRX2206)
 
 **TR4**
 - Fixed the Sun Goddess disappearing from view during the flyby after Lara places it in Sacred Lake (TRX2212)
