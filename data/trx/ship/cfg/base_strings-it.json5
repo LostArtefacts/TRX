@@ -3086,6 +3086,9 @@
         "killer_statue": {
             "name": "Statua con Spada",
         },
+        "knight_templar": {
+            "name": "\\{review}Cavaliere templare",
+        },
         "lara": {
             "name": "Lara",
         },
