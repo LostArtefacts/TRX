@@ -901,6 +901,7 @@ common_sources = [
   'trx/game/objects/traps/spikes.c',
   'trx/game/objects/traps/spinning_blade.c',
   'trx/game/objects/traps/springboard.c',
+  'trx/game/objects/traps/swinging_chain.c',
   'trx/game/objects/traps/teeth_trap.c',
   'trx/game/objects/traps/thors_hammer.c',
   'trx/game/objects/traps/train.c',

@@ -3897,6 +3897,9 @@
         "swinging_axe": {
             "name": "Hacha oscilante",
         },
+        "swinging_chain": {
+            "name": "\\{review}Cadena oscilante",
+        },
         "switch_type_airlock": {
             "name": "Interruptor de esclusa de aire|Interruptor",
         },

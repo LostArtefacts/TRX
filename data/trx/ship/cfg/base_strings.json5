@@ -4110,6 +4110,9 @@
         "swinging_axe": {
             "name": "Swinging Axe",
         },
+        "swinging_chain": {
+            "name": "Swinging Chain",
+        },
         "switch_type_airlock": {
             "name": "Airlock Switch|Switch",
         },

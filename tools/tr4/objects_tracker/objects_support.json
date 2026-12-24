@@ -221,7 +221,7 @@
   "spike_ball":               { "status": "fully implemented" },
   "sprinkler":                { "status": "fully implemented" },
   "steam_emitter":            { "status": "partially implemented", "todo": "check 100% parity"                 },
-  "swinging_chain":           { "status": "not implemented",       "todo": "port from CHAIN"                   },
+  "swinging_chain":           { "status": "fully implemented" },
   "switch_type_crowbar":      { "status": "fully implemented" },
   "switch_type_floor":        { "status": "fully implemented" },
   "switch_type_generic_1":    { "status": "fully implemented" },

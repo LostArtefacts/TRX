@@ -3987,6 +3987,9 @@
         "swinging_axe": {
             "name": "\\{review}Хитна сокира",
         },
+        "swinging_chain": {
+            "name": "\\{review}Гойдний ланцюг",
+        },
         "switch_type_airlock": {
             "name": "\\{review}Перемикач шлюзу|Перемикач",
         },
