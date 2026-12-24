@@ -1,7 +1,6 @@
 trx.events.on_game_start(function()
-  -- TODO: uncomment once clockwork beetle is implemented
-  -- trx.items[63].properties.pickup_mode = trx.items.PickupMode.PLINTH_LOW
-  -- trx.items[104].properties.pickup_mode = trx.items.PickupMode.PLINTH_LOW
+  trx.items[63].properties.pickup_mode = trx.items.PickupMode.PLINTH_LOW
+  trx.items[104].properties.pickup_mode = trx.items.PickupMode.PLINTH_LOW
   trx.objects.switch_type_generic_2.properties.switch_mode =
     trx.items.SwitchMode.SHOVE
   trx.items[45].properties.pickup_mode = trx.items.PickupMode.CROWBAR
@@ -52,4 +51,7 @@ require("tr4.inv_setup").apply({
     draws_at_pivot = true,
   },
   pickup_item_2 = { scale = 336, offset_y = 8 },
+  clockwork_beetle = { scale = 700, offset_y = 14, rot_y = 90 },
+  clockwork_beetle_combo_1 = { scale = 700, offset_y = 18, rot_y = 90 },
+  clockwork_beetle_combo_2 = { scale = 700, offset_y = 14, rot_y = 90 },
 })

@@ -19,4 +19,9 @@
     ["pickup_option_2_combo_1", "pickup_option_2_combo_2", "pickup_option_2"],
     ["pickup_option_3_combo_1", "pickup_option_3_combo_2", "pickup_option_3"],
     ["pickup_option_4_combo_1", "pickup_option_4_combo_2", "pickup_option_4"],
+    [
+        "clockwork_beetle_option_combo_1",
+        "clockwork_beetle_option_combo_2",
+        "clockwork_beetle_option",
+    ],
 ]
