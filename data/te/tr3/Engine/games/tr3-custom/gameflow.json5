@@ -5,30 +5,30 @@
     "engine": 3,
     "name": "Tomb Raider III Custom Level",
 
-    "main_menu_picture": "title.webp",
+    "main_menu_picture": "images/title.webp",
     "savegame_file_fmt": "save_tr3_%02d.dat",
 
     "injections": [
-        "font.bin",
-        "globe_model.bin",
-        "lara_animations.bin",
-        "lara_extra.bin",
-        "lara_guns.bin",
-        "lara_outfits.bin",
-        "misc_sprites.bin",
-        "pda_model.bin",
-        "pickup_aid.bin",
-        "sparks_gfx.bin",
+        "injections/font.bin",
+        "injections/globe_model.bin",
+        "injections/lara_animations.bin",
+        "injections/lara_extra.bin",
+        "injections/lara_guns.bin",
+        "injections/lara_outfits.bin",
+        "injections/misc_sprites.bin",
+        "injections/pda_model.bin",
+        "injections/pickup_aid.bin",
+        "injections/sparks_gfx.bin",
     ],
 
     "enable_tr2_item_drops": true,
     "convert_dropped_guns": true,
 
     "title": {
-        "path": "title.tr2",
+        "path": "levels/title.tr2",
         "music_track": 1,
         "sequence": [
-            {"type": "display_picture", "path": "legal.webp", "legal": true},
+            {"type": "display_picture", "path": "images/legal.webp", "legal": true},
             {"type": "exit_to_title"},
         ],
         "injections": [],
@@ -37,7 +37,7 @@
     "levels": [
         // Level 1: First level
         {
-            "path": "level1.tr2",
+            "path": "levels/level1.tr2",
             "music_track": 2,
             "lara_outfit": "tr3_classic",
             "sequence": [

@@ -5,32 +5,32 @@
     "engine": 1,
     "name": "Tomb Raider I Custom Level",
 
-    "main_menu_picture": "title.webp",
+    "main_menu_picture": "images/title.webp",
     "savegame_file_fmt": "save_tr1_%02d.dat",
 
     "injections": [
-        "crystal.bin",
-        "font.bin",
-        "gun_glow.bin",
-        "lara_animations.bin",
-        "lara_extra.bin",
-        "lara_guns.bin",
-        "lara_outfits.bin",
-        "misc_sprites.bin",
-        "pda_model.bin",
-        "photo.bin",
-        "pickup_aid.bin",
-        "uzi_sfx.bin",
+        "injections/crystal.bin",
+        "injections/font.bin",
+        "injections/gun_glow.bin",
+        "injections/lara_animations.bin",
+        "injections/lara_extra.bin",
+        "injections/lara_guns.bin",
+        "injections/lara_outfits.bin",
+        "injections/misc_sprites.bin",
+        "injections/pda_model.bin",
+        "injections/photo.bin",
+        "injections/pickup_aid.bin",
+        "injections/uzi_sfx.bin",
     ],
 
     "enable_tr2_item_drops": false,
     "convert_dropped_guns": false,
 
     "title": {
-        "path": "title.phd",
+        "path": "levels/title.phd",
         "music_track": 1,
         "sequence": [
-            {"type": "display_picture", "path": "legal.webp", "legal": true, "display_time": 1, "fade_in_time": 1.0, "fade_out_time": 1.0},
+            {"type": "display_picture", "path": "images/legal.webp", "legal": true, "display_time": 1, "fade_in_time": 1.0, "fade_out_time": 1.0},
             {"type": "exit_to_title"},
         ],
         "injections": [],
@@ -39,7 +39,7 @@
     "levels": [
         // Level 1: First level
         {
-            "path": "level1.phd",
+            "path": "levels/level1.phd",
             "music_track": 2,
             "lara_outfit": "tr1_classic",
             "sequence": [

@@ -16,7 +16,7 @@ Following are each of the properties available within a level.
 
 ```json5
 {
-    "path": "example.phd",
+    "path": "levels/example.phd",
     "music_track": 57,
     "lara_outfit": "tr2_classic",
     "weather_type": "rain",
@@ -31,8 +31,8 @@ Following are each of the properties available within a level.
     "unobtainable_kills": 1,
     "inherit_injections": false,
     "injections": [
-        "level_injection1.bin",
-        "level_injection2.bin",
+        "injections/level_injection1.bin",
+        "injections/level_injection2.bin",
     ],
     "item_drops": [
         {"enemy_num": 17, "object_ids": [86]},

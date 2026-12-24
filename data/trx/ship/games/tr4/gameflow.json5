@@ -15,19 +15,19 @@
     ],
 
     "injections": [
-        "font.bin",
-        "lara_outfits.bin",
-        "lara_animations.bin",
-        "sparks_gfx.bin",
-        "shadow_sprite.bin",
-        "pickup_aid.bin",
-        "inventory_models.bin",
-        "controls_models.bin",
-        "shell_casings.bin",
+        "injections/font.bin",
+        "injections/lara_outfits.bin",
+        "injections/lara_animations.bin",
+        "injections/sparks_gfx.bin",
+        "injections/shadow_sprite.bin",
+        "injections/pickup_aid.bin",
+        "injections/inventory_models.bin",
+        "injections/controls_models.bin",
+        "injections/shell_casings.bin",
     ],
 
     "title": {
-        "path": "title.tr4",
+        "path": "levels/title.tr4",
         "music_track": 104,
         "lara_outfit": "tr4_classic",
         "sequence": [
@@ -38,14 +38,14 @@
             {"type": "exit_to_title"},
         ],
         "injections": [
-            "title_textures.bin",
+            "injections/title_textures.bin",
         ],
     },
 
     "levels": [
         // 1. Angkor Wat
         {
-            "path": "angkor1.tr4",
+            "path": "levels/angkor1.tr4",
             "music_track": 110,
             "lara_outfit": "tr4_young",
             "sequence":[
@@ -61,14 +61,14 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "angkor_fd.bin",
-                "angkor_textures.bin",
+                "injections/angkor_fd.bin",
+                "injections/angkor_textures.bin",
             ],
         },
 
         // 2. Race for the Iris
         {
-            "path": "ang_race.tr4",
+            "path": "levels/ang_race.tr4",
             "music_track": 110,
             "lara_outfit": "tr4_young",
             "sequence":[
@@ -82,15 +82,15 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "race_textures.bin",
-                "race_fd.bin",
+                "injections/race_textures.bin",
+                "injections/race_fd.bin",
             ],
             "unobtainable_kills": 3,
         },
 
         // 3. The Tomb of Seth
         {
-            "path": "settomb1.tr4",
+            "path": "levels/settomb1.tr4",
             "music_track": 107,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -103,14 +103,14 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "seth_fd.bin",
-                "seth_textures.bin",
+                "injections/seth_fd.bin",
+                "injections/seth_textures.bin",
             ],
         },
 
         // 4. Burial Chambers
         {
-            "path": "settomb2.tr4",
+            "path": "levels/settomb2.tr4",
             "music_track": 107,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -124,16 +124,16 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "burial_animating_bounds.bin",
-                "burial_fd.bin",
-                "burial_textures.bin",
+                "injections/burial_animating_bounds.bin",
+                "injections/burial_fd.bin",
+                "injections/burial_textures.bin",
             ],
             "unobtainable_kills": 7,
         },
 
         // 5. Valley of the Kings
         {
-            "path": "jeepchas.tr4",
+            "path": "levels/jeepchas.tr4",
             "music_track": 110,
             "lara_outfit": "tr4_classic",
             // OG hardcodes desert fog for this level: FogTableColor[19],
@@ -148,15 +148,15 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "guide_gun.bin",
-                "valley_fd.bin",
-                "valley_textures.bin",
+                "injections/guide_gun.bin",
+                "injections/valley_fd.bin",
+                "injections/valley_textures.bin",
             ],
         },
 
         // 6. KV5
         {
-            "path": "jeepchs2.tr4",
+            "path": "levels/jeepchs2.tr4",
             "music_track": 110,
             "lara_outfit": "tr4_classic",
             // OG hardcodes desert fog for this level: FogTableColor[19],
@@ -174,14 +174,14 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "kv5_textures.bin",
+                "injections/kv5_textures.bin",
             ],
             "unobtainable_kills": 1,
         },
 
         // 7. Temple of Karnak
         {
-            "path": "karnak1.tr4",
+            "path": "levels/karnak1.tr4",
             "music_track": 110,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -191,14 +191,14 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "karnak_fd.bin",
-                "karnak_textures.bin",
+                "injections/karnak_fd.bin",
+                "injections/karnak_textures.bin",
             ],
         },
 
         // 8. The Great Hypostyle Hall
         {
-            "path": "hall.tr4",
+            "path": "levels/hall.tr4",
             "music_track": 110,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -208,15 +208,15 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "hypostyle_jeep.bin",
-                "hypostyle_textures.bin",
+                "injections/hypostyle_jeep.bin",
+                "injections/hypostyle_textures.bin",
             ],
             "unobtainable_kills": 1,
         },
 
         // 9. Sacred Lake
         {
-            "path": "lake.tr4",
+            "path": "levels/lake.tr4",
             "music_track": 110,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -228,14 +228,14 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "lake_fd.bin",
+                "injections/lake_fd.bin",
             ],
         },
 
         // Dummy - needed until triggers can be edited to point to the correct level and/or replace any hardcoded sequence checks
         // 10. Lake 2
         {
-            "path": "lake.tr4",
+            "path": "levels/lake.tr4",
             "lara_outfit": "tr4_classic",
             "sequence":[
                 {"type": "play_fmv", "fmv_id": 9},
@@ -245,7 +245,7 @@
 
         // 11. Tomb of Semerkhet
         {
-            "path": "semer.tr4",
+            "path": "levels/semer.tr4",
             "music_track": 107,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -257,9 +257,9 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "semerkhet_bolt.bin",
-                "semerkhet_fd.bin",
-                "semerkhet_textures.bin",
+                "injections/semerkhet_bolt.bin",
+                "injections/semerkhet_fd.bin",
+                "injections/semerkhet_textures.bin",
             ],
             "unobtainable_kills": 8,
             "unobtainable_pickups": 5,
@@ -267,7 +267,7 @@
 
         // 12. Guardian of Semerkhet
         {
-            "path": "semer2.tr4",
+            "path": "levels/semer2.tr4",
             "music_track": 107,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -278,16 +278,16 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "guardian_animating_bounds.bin",
-                "guardian_fd.bin",
-                "guardian_textures.bin",
+                "injections/guardian_animating_bounds.bin",
+                "injections/guardian_fd.bin",
+                "injections/guardian_textures.bin",
             ],
             "unobtainable_pickups": 2,
         },
 
         // 13. Desert Railroad
         {
-            "path": "train.tr4",
+            "path": "levels/train.tr4",
             "music_track": 106,
             "lara_outfit": "tr4_classic",
             "train_ground": 0,
@@ -306,16 +306,16 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "henchman_jeep.bin",
-                "train_textures.bin",
-                "train_fd.bin",
+                "injections/henchman_jeep.bin",
+                "injections/train_textures.bin",
+                "injections/train_fd.bin",
             ],
             "unobtainable_kills": 4,
         },
 
         // 14. Alexandria
         {
-            "path": "alexhub.tr4",
+            "path": "levels/alexhub.tr4",
             "music_track": 110,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -333,13 +333,13 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "alexandria_textures.bin",
+                "injections/alexandria_textures.bin",
             ],
         },
 
         // 15. Coastal Ruins
         {
-            "path": "alexhub2.tr4",
+            "path": "levels/alexhub2.tr4",
             "music_track": 105,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -355,7 +355,7 @@
 
         // 16. Pharos, Temple of Isis
         {
-            "path": "palaces.tr4",
+            "path": "levels/palaces.tr4",
             "music_track": 107,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -368,7 +368,7 @@
 
         // 17. Cleopatra's Palaces
         {
-            "path": "palaces2.tr4",
+            "path": "levels/palaces2.tr4",
             "music_track": 107,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -382,7 +382,7 @@
 
         // 18. Catacombs
         {
-            "path": "csplit1.tr4",
+            "path": "levels/csplit1.tr4",
             "music_track": 108,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -394,7 +394,7 @@
 
         // 19. Temple of Poseidon
         {
-            "path": "csplit2.tr4",
+            "path": "levels/csplit2.tr4",
             "music_track": 108,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -407,7 +407,7 @@
 
         // 20. The Lost Library
         {
-            "path": "library.tr4",
+            "path": "levels/library.tr4",
             "music_track": 108,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -421,7 +421,7 @@
 
         // 21. Hall of Demetrius
         {
-            "path": "libend.tr4",
+            "path": "levels/libend.tr4",
             "music_track": 109,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -433,7 +433,7 @@
 
         // 22. City of the Dead
         {
-            "path": "bikebit.tr4",
+            "path": "levels/bikebit.tr4",
             "music_track": 102,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -446,7 +446,7 @@
 
         // 23. Trenches
         {
-            "path": "nutrench.tr4",
+            "path": "levels/nutrench.tr4",
             "music_track": 102,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -459,7 +459,7 @@
 
         // 24. Chambers of Tulun
         {
-            "path": "cortyard.tr4",
+            "path": "levels/cortyard.tr4",
             "music_track": 102,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -472,7 +472,7 @@
 
         // 25. Street Bazaar
         {
-            "path": "lowstrt.tr4",
+            "path": "levels/lowstrt.tr4",
             "music_track": 102,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -486,7 +486,7 @@
 
         // 26. Citadel Gate
         {
-            "path": "highstrt.tr4",
+            "path": "levels/highstrt.tr4",
             "music_track": 102,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -500,7 +500,7 @@
 
         // 27. Citadel
         {
-            "path": "citnew.tr4",
+            "path": "levels/citnew.tr4",
             "music_track": 102,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -514,7 +514,7 @@
 
         // 28. The Sphinx Complex
         {
-            "path": "joby1a.tr4",
+            "path": "levels/joby1a.tr4",
             "music_track": 111,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -529,7 +529,7 @@
         // Dummy
         // 29. The Valley Temple
         {
-            "path": "joby1b.tr4",
+            "path": "levels/joby1b.tr4",
             "lara_outfit": "tr4_classic",
             "sequence":[
                 {"type": "level_complete"},
@@ -538,7 +538,7 @@
 
         // 30. Underneath the Sphinx
         {
-            "path": "joby2.tr4",
+            "path": "levels/joby2.tr4",
             "music_track": 107,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -550,7 +550,7 @@
 
         // 31. Menkaure's Pyramid
         {
-            "path": "joby3a.tr4",
+            "path": "levels/joby3a.tr4",
             "music_track": 111,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -564,7 +564,7 @@
 
         // 32. Inside Menkaure's Pyramid
         {
-            "path": "joby3b.tr4",
+            "path": "levels/joby3b.tr4",
             "music_track": 107,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -578,7 +578,7 @@
 
         // 33. The Mastabas
         {
-            "path": "joby4a.tr4",
+            "path": "levels/joby4a.tr4",
             "music_track": 111,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -589,13 +589,13 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "mastabas_torch.bin",
+                "injections/mastabas_torch.bin",
             ],
         },
 
         // 34. The Great Pyramid
         {
-            "path": "joby4b.tr4",
+            "path": "levels/joby4b.tr4",
             "music_track": 107,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -609,7 +609,7 @@
 
         // 35. Khufu's Queens Pyramids
         {
-            "path": "joby4c.tr4",
+            "path": "levels/joby4c.tr4",
             "music_track": 111,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -623,7 +623,7 @@
 
         // 36. Inside the Great Pyramid
         {
-            "path": "joby5a.tr4",
+            "path": "levels/joby5a.tr4",
             "music_track": 107,
             "lara_outfit": "tr4_classic",
             "pulse_flip_group": 4,
@@ -639,7 +639,7 @@
 
         // 37. Temple of Horus
         {
-            "path": "joby5b.tr4",
+            "path": "levels/joby5b.tr4",
             "music_track": 97,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -653,7 +653,7 @@
 
         // 38. Temple of Horus
         {
-            "path": "joby5c.tr4",
+            "path": "levels/joby5c.tr4",
             "music_track": 108,
             "lara_outfit": "tr4_classic",
             "sequence":[
@@ -669,19 +669,19 @@
     "cutscenes": [],
 
     "fmvs": [
-        {"path": "fmv00.avi", "legal": true},
-        {"path": "fmv01.avi"},
-        {"path": "fmv02.avi"},
-        {"path": "fmv03.avi"},
-        {"path": "fmv04.avi"},
-        {"path": "fmv05.avi"},
-        {"path": "fmv06.avi"},
-        {"path": "fmv07.avi"},
-        {"path": "fmv08.avi"},
-        {"path": "fmv09.avi"},
-        {"path": "fmv10.avi"},
-        {"path": "fmv11.avi"},
-        {"path": "fmv12.avi"},
+        {"path": "fmv/fmv00.avi", "legal": true},
+        {"path": "fmv/fmv01.avi"},
+        {"path": "fmv/fmv02.avi"},
+        {"path": "fmv/fmv03.avi"},
+        {"path": "fmv/fmv04.avi"},
+        {"path": "fmv/fmv05.avi"},
+        {"path": "fmv/fmv06.avi"},
+        {"path": "fmv/fmv07.avi"},
+        {"path": "fmv/fmv08.avi"},
+        {"path": "fmv/fmv09.avi"},
+        {"path": "fmv/fmv10.avi"},
+        {"path": "fmv/fmv11.avi"},
+        {"path": "fmv/fmv12.avi"},
     ],
 
     "hidden_config": [

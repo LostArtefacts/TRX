@@ -27,7 +27,7 @@ the engine's overall item limit).
 
 ```json5
 {
-    "path": "example.phd",
+    "path": "levels/example.phd",
     "music_track": 57,
     "item_drops": [
         {"enemy_num": 17, "object_ids": [86]},

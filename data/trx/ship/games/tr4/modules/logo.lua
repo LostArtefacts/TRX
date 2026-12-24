@@ -17,10 +17,10 @@ local OPTION = "visuals.logo_locale"
 -- The picture each language has. They hold only what the original samples of
 -- them, so each is a little smaller than the box it is stretched over.
 local PATHS = {
-  ["en-gb"] = "logo.webp",
-  ["en-us"] = "logo-en-us.webp",
-  ["de"] = "logo-de.webp",
-  ["fr"] = "logo-fr.webp",
+  ["en-gb"] = "images/logo.webp",
+  ["en-us"] = "images/logo-en-us.webp",
+  ["de"] = "images/logo-de.webp",
+  ["fr"] = "images/logo-fr.webp",
 }
 
 -- Written out in full because the scanner that carries these into the shipped
