@@ -86,13 +86,10 @@ static const char *M_FindEntry(
     return found;
 }
 
-// Returns the disk path of the file at path, or nullptr when the disk has no
-// file there.
-static char *M_Resolve(const M_DIR_SOURCE *const dir, const char *const path)
+// Returns the disk path of the file or directory at path, or nullptr when the
+// disk has nothing there. Path "" names the root.
+static char *M_Walk(const M_DIR_SOURCE *const dir, const char *const path)
 {
-    if (path[0] == '\0') {
-        return nullptr;
-    }
     char *disk = Memory_DupStr(dir->root);
     char *walked = Memory_DupStr("");
     const char *part = path;
@@ -118,6 +115,17 @@ static char *M_Resolve(const M_DIR_SOURCE *const dir, const char *const path)
         }
     }
     Memory_FreePointer(&walked);
+    return disk;
+}
+
+// Returns the disk path of the file at path, or nullptr when the disk has no
+// file there.
+static char *M_Resolve(const M_DIR_SOURCE *const dir, const char *const path)
+{
+    if (path[0] == '\0') {
+        return nullptr;
+    }
+    char *disk = M_Walk(dir, path);
     if (disk != nullptr && FS_DirExists(disk)) {
         Memory_FreePointer(&disk);
     }
@@ -148,6 +156,34 @@ static char *M_Locate(const VFS_SOURCE *const source, const char *const path)
     return M_Resolve((const M_DIR_SOURCE *)source, path);
 }
 
+static VECTOR *M_List(const VFS_SOURCE *const source, const char *const path)
+{
+    const M_DIR_SOURCE *const dir = (const M_DIR_SOURCE *)source;
+    char *const disk = M_Walk(dir, path);
+    if (disk == nullptr || !FS_DirExists(disk)) {
+        Memory_Free(disk);
+        return nullptr;
+    }
+
+    const M_LISTING *const listing = M_GetListing(dir, path, disk);
+    VECTOR *const entries = Vector_Create(sizeof(VFS_ENTRY));
+    for (int32_t i = 0; i < listing->entries->count; i++) {
+        const M_ENTRY *const entry = Vector_Get(listing->entries, i);
+        if (M_FindEntry(listing, entry->normalized) != entry->spelled) {
+            continue;
+        }
+        char *const child = M_Join(disk, entry->spelled);
+        const VFS_ENTRY listed = {
+            .name = Memory_DupStr(entry->normalized),
+            .is_dir = FS_DirExists(child),
+        };
+        Memory_Free(child);
+        Vector_Add(entries, &listed);
+    }
+    Memory_Free(disk);
+    return entries;
+}
+
 static void M_Close(VFS_SOURCE *const source)
 {
     M_DIR_SOURCE *const dir = (M_DIR_SOURCE *)source;
@@ -170,6 +206,7 @@ static const VFS_SOURCE_FUNCS m_Funcs = {
     .contains = M_Contains,
     .open = M_Open,
     .locate = M_Locate,
+    .list = M_List,
     .close = M_Close,
 };
 

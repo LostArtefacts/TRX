@@ -14,12 +14,13 @@
 #define M_HIGH M_ROOT "/high"
 
 static const char *const m_Dirs[] = {
-    M_ROOT, M_LOW, M_LOW "/Images", M_HIGH, M_HIGH "/images",
+    M_ROOT, M_LOW, M_LOW "/Images", M_HIGH, M_HIGH "/images", M_HIGH "/Mixed",
 };
 
 static const char *const m_Files[][2] = {
     { M_LOW "/Images/Title.webp", "low" },
     { M_LOW "/shared.txt", "low" },
+    { M_LOW "/mixed", "low" },
     { M_HIGH "/images/title.webp", "high" },
 };
 
@@ -161,4 +162,83 @@ TEST(mounting_a_missing_directory_fails)
     VFS *const vfs = Vfs_Create();
     CHECK(!IGNORE(Vfs_MountDir(vfs, "", M_ROOT "/missing", 0)));
     Vfs_Destroy(vfs);
+}
+
+static void M_CheckEntry(
+    const VECTOR *const entries, const int32_t index, const char *const name,
+    const bool is_dir)
+{
+    const VFS_ENTRY *const entry = Vector_Get(entries, index);
+    CHECK_EQ_STR(entry->name, name);
+    CHECK(entry->is_dir == is_dir);
+}
+
+TEST(a_listing_merges_the_sources_by_name)
+{
+    VFS *const vfs = M_Mount(0, 1);
+    VECTOR *const entries = Vfs_List(vfs, "");
+    CHECK_NOT_NULL(entries);
+    CHECK_EQ_INT(entries->count, 3);
+    M_CheckEntry(entries, 0, "images", true);
+    M_CheckEntry(entries, 1, "mixed", true);
+    M_CheckEntry(entries, 2, "shared.txt", false);
+    Vfs_FreeListing(entries);
+    M_Unmount(vfs);
+}
+
+TEST(a_listing_takes_the_kind_from_the_higher_priority_source)
+{
+    VFS *const vfs = M_Mount(1, 0);
+    VECTOR *const entries = Vfs_List(vfs, "");
+    CHECK_NOT_NULL(entries);
+    M_CheckEntry(entries, 1, "mixed", false);
+    Vfs_FreeListing(entries);
+    M_Unmount(vfs);
+}
+
+TEST(a_listing_ignores_case_and_separator_flavour)
+{
+    VFS *const vfs = M_Mount(0, 1);
+    VECTOR *const entries = Vfs_List(vfs, "\\IMAGES\\");
+    CHECK_NOT_NULL(entries);
+    CHECK_EQ_INT(entries->count, 1);
+    M_CheckEntry(entries, 0, "title.webp", false);
+    Vfs_FreeListing(entries);
+    M_Unmount(vfs);
+}
+
+TEST(a_listing_shows_mount_points_as_directories)
+{
+    M_MakeTree();
+    VFS *const vfs = Vfs_Create();
+    CHECK(IGNORE(Vfs_MountDir(vfs, "game/high", M_HIGH, 0)));
+    CHECK(IGNORE(Vfs_MountDir(vfs, "game/low", M_LOW, 0)));
+
+    VECTOR *entries = Vfs_List(vfs, "");
+    CHECK_NOT_NULL(entries);
+    CHECK_EQ_INT(entries->count, 1);
+    M_CheckEntry(entries, 0, "game", true);
+    Vfs_FreeListing(entries);
+
+    entries = Vfs_List(vfs, "game");
+    CHECK_NOT_NULL(entries);
+    CHECK_EQ_INT(entries->count, 2);
+    M_CheckEntry(entries, 0, "high", true);
+    M_CheckEntry(entries, 1, "low", true);
+    Vfs_FreeListing(entries);
+
+    entries = Vfs_List(vfs, "game/low");
+    CHECK_NOT_NULL(entries);
+    CHECK_EQ_INT(entries->count, 3);
+    Vfs_FreeListing(entries);
+    M_Unmount(vfs);
+}
+
+TEST(listing_a_missing_directory_or_a_file_fails)
+{
+    VFS *const vfs = M_Mount(0, 1);
+    CHECK_NULL(Vfs_List(vfs, "missing"));
+    CHECK_NULL(Vfs_List(vfs, "shared.txt"));
+    CHECK_NULL(Vfs_List(vfs, "images/../images"));
+    M_Unmount(vfs);
 }

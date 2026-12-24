@@ -2,6 +2,7 @@
 
 #include <trx/core/file.h>
 #include <trx/core/result.h>
+#include <trx/core/vector.h>
 
 #include <stdint.h>
 
@@ -30,14 +31,24 @@
 typedef struct VFS VFS;
 typedef struct VFS_SOURCE VFS_SOURCE;
 
+// One entry of a directory listing. name is a single normalized path
+// component.
+typedef struct {
+    char *name;
+    bool is_dir;
+} VFS_ENTRY;
+
 // The functions a mounted source implements. Each receives a path that the
 // VFS has normalized and made relative to the mount point, so a source only
 // compares normalized paths. locate is nullptr in a source whose files have no
-// path on disk. close releases the source and everything it holds.
+// path on disk. list returns the entries of the directory at path as a vector
+// of VFS_ENTRY, which Vfs_FreeListing frees, or nullptr when the source has no
+// directory there. close releases the source and everything it holds.
 typedef struct {
     bool (*contains)(const VFS_SOURCE *source, const char *path);
     RESULT (*open)(VFS_SOURCE *source, const char *path, TRX_FILE **out_file);
     char *(*locate)(const VFS_SOURCE *source, const char *path);
+    VECTOR *(*list)(const VFS_SOURCE *source, const char *path);
     void (*close)(VFS_SOURCE *source);
 } VFS_SOURCE_FUNCS;
 
@@ -80,3 +91,13 @@ RESULT Vfs_Open(VFS *vfs, const char *path, TRX_FILE **out_file);
 // disk spells it, or nullptr when no source has it or the source that has it
 // keeps it off disk. The result must be freed.
 char *Vfs_Locate(const VFS *vfs, const char *path);
+
+// Lists the directory at path over every source that has it, as a vector of
+// VFS_ENTRY sorted by name, with each name once. An entry takes its kind from
+// the highest-priority source that has it, and a mount point below path is
+// listed as a directory. Returns nullptr when no source has a directory at
+// path. Path "" lists the root.
+VECTOR *Vfs_List(const VFS *vfs, const char *path);
+
+// Releases a listing that Vfs_List or a source's list function returned.
+void Vfs_FreeListing(VECTOR *entries);
