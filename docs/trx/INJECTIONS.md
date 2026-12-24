@@ -40,8 +40,8 @@ Relevant keys (names may differ slightly per gameflow version):
 {
   // global
   "injections": [
-    "lara_extra.bin",
-    "font.bin"
+    "injections/lara_extra.bin",
+    "injections/font.bin"
   ],
 
   "levels": [
@@ -49,7 +49,7 @@ Relevant keys (names may differ slightly per gameflow version):
       "path": "MY_LEVEL.TR2",
       "inherit_injections": true,
       "injections": [
-        "pda_model.bin"
+        "injections/pda_model.bin"
       ]
     }
   ]
