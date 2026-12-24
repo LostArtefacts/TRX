@@ -3870,6 +3870,9 @@
         "skateboard": {
             "name": "\\{review}Скейтборд",
         },
+        "skeleton": {
+            "name": "\\{review}Скелет",
+        },
         "skidoo_armed": {
             "name": "\\{review}Чорний снігохід",
         },

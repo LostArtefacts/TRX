@@ -27,6 +27,7 @@
 32, jeep
 33, lara_vehicle_anim
 34, enemy_jeep
+35, skeleton
 37, guide
 39, von_croy
 41, henchman_1
@@ -449,7 +450,6 @@
 # 25: LARA_WATER_MESH
 # 26: LARA_PETROL_MESH
 # 27: LARA_DIRT_MESH
-# 35: SKELETON
 # 36: SKELETON_MIP
 # 38: GUIDE_MIP
 # 40: VON_CROY_MIP

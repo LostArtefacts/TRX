@@ -196,6 +196,17 @@ void Output_CalculateLight(const XYZ_32 pos, const int16_t room_num)
     Output_Lights_GetModel()->calculate_light(pos, room_num);
 }
 
+RGB_F Output_GetLightLevel(void)
+{
+    const LIGHTING_MODEL *const model = Output_Lights_GetModel();
+    if (model->get_light_level != nullptr) {
+        return model->get_light_level();
+    }
+    float mul = 2.0f - (Output_GetLightAdder() / (float)SHADE_NEUTRAL);
+    CLAMP(mul, 0.0f, 2.0f);
+    return (RGB_F) { mul, mul, mul };
+}
+
 void Output_CalculateStaticLight(const int16_t adder)
 {
     Output_Lights_GetModel()->calculate_static_light(adder);

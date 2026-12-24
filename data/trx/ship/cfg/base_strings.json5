@@ -3992,6 +3992,9 @@
         "skateboard": {
             "name": "Skateboard",
         },
+        "skeleton": {
+            "name": "Skeleton",
+        },
         "skidoo_armed": {
             "name": "Black Snowmobile",
         },

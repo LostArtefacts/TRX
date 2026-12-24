@@ -33,7 +33,14 @@ static void M_DrawMesh(
     Matrix_Push();
     Matrix_TranslateAbs32(effect->interp.result.pos);
     Matrix_Rot16(effect->interp.result.rot);
-    if (obj->mesh_count != 0 && !desc->room_light) {
+    if (desc->shade_light && !desc->room_light) {
+        const float scale = 2.0f / 31.0f;
+        Output_CalculateStaticLightRGB_F((RGB_F) {
+            .r = (effect->shade & 0x1F) * scale,
+            .g = ((effect->shade >> 5) & 0x1F) * scale,
+            .b = ((effect->shade >> 10) & 0x1F) * scale,
+        });
+    } else if (obj->mesh_count != 0 && !desc->room_light) {
         Output_CalculateStaticLight(effect->shade);
     } else {
         Output_CalculateLight(effect->interp.result.pos, effect->room_num);

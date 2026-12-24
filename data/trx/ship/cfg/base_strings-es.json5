@@ -3786,6 +3786,9 @@
         "skateboard": {
             "name": "Monopatín",
         },
+        "skeleton": {
+            "name": "\\{review}Esqueleto",
+        },
         "skidoo_armed": {
             "name": "Moto de nieve negra",
         },

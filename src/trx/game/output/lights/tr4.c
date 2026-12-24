@@ -740,21 +740,15 @@ static void M_CalculateLight(const XYZ_32 pos, const int16_t room_num)
     M_SetScalarFallback(il->ambient);
 }
 
-static void M_FillInstanceLight(OUTPUT_LIGHT_INFO *const info)
+static void M_BuildStagedList(
+    const M_ITEM_LIGHT *const il, M_STAGED_LIST *const out)
 {
-    info->tr4.handle = -1;
-    if (!m_CurrentHasList || m_CurrentItemLight == nullptr) {
-        return;
-    }
-
-    const M_ITEM_LIGHT *const il = m_CurrentItemLight;
-
     // Selects a Lara mesh's ambient light from the room it sits in. The
     // original lights all of Lara from one room.
     const RGB_888 *const mesh_ambient = Output_Water_GetLaraMeshAmbient();
     const RGB_888 ambient =
         mesh_ambient != nullptr ? *mesh_ambient : il->ambient;
-    M_STAGED_LIST list = {
+    *out = (M_STAGED_LIST) {
         .ambient = { ambient.r, ambient.g, ambient.b },
         .item_pos = il->item_pos,
         .count = 0,
@@ -764,17 +758,66 @@ static void M_FillInstanceLight(OUTPUT_LIGHT_INFO *const info)
         const M_ITEM_ROOM_LIGHT *const lights = il->lights[l];
         for (int32_t i = 0; i < il->n_lights[l]; i++) {
             if (lights[i].active) {
-                M_StageLight(&lights[i], l == il->cur, &list);
+                M_StageLight(&lights[i], l == il->cur, out);
             }
         }
     }
     for (int32_t i = 0; i < 3; i++) {
-        list.ambient[i] *= m_CurrentAmbientScale;
+        out->ambient[i] *= m_CurrentAmbientScale;
     }
-    M_StageDynamicLights(&list);
+    M_StageDynamicLights(out);
+}
 
+static void M_FillInstanceLight(OUTPUT_LIGHT_INFO *const info)
+{
+    info->tr4.handle = -1;
+    if (!m_CurrentHasList || m_CurrentItemLight == nullptr) {
+        return;
+    }
+
+    M_STAGED_LIST list;
+    M_BuildStagedList(m_CurrentItemLight, &list);
     info->tr4.handle = m_StagedPool->count;
     Vector_Add(m_StagedPool, &list);
+}
+
+// Averages what the shader does per vertex: a light shines on half of the
+// faces of a body, at an average angle of a half.
+static RGB_F M_GetLightLevel(void)
+{
+    if (!m_CurrentHasList || m_CurrentItemLight == nullptr) {
+        return (RGB_F) { 1.0f, 1.0f, 1.0f };
+    }
+
+    M_STAGED_LIST list;
+    M_BuildStagedList(m_CurrentItemLight, &list);
+    float acc[3] = {
+        list.ambient[0] / 255.0f,
+        list.ambient[1] / 255.0f,
+        list.ambient[2] / 255.0f,
+    };
+    for (int32_t i = 0; i < list.count; i++) {
+        const typeof(list.lights[0]) *const light = &list.lights[i];
+        float atten = 1.0f;
+        if (light->type != M_STAGED_SUN) {
+            const float dx = light->pos.x - list.item_pos.x;
+            const float dy = light->pos.y - list.item_pos.y;
+            const float dz = light->pos.z - list.item_pos.z;
+            const float dist = sqrtf(dx * dx + dy * dy + dz * dz);
+            if (dist > light->range) {
+                continue;
+            }
+            atten = light->att1 * (1.0f - dist / light->range);
+        }
+        acc[0] += 0.5f * atten * light->r;
+        acc[1] += 0.5f * atten * light->g;
+        acc[2] += 0.5f * atten * light->b;
+    }
+    for (int32_t i = 0; i < 3; i++) {
+        CLAMPG(acc[i], 1.0f);
+    }
+    // The shader shows 0.5 as neutral.
+    return (RGB_F) { acc[0] * 2.0f, acc[1] * 2.0f, acc[2] * 2.0f };
 }
 
 static uint32_t M_HashInstanceLights(
@@ -1061,6 +1104,7 @@ const LIGHTING_MODEL g_LightingModelTR4 = {
     .calculate_light = M_CalculateLight,
     .calculate_object_lighting_at = M_CalculateObjectLightingAt,
     .calculate_actor_lighting_at = M_CalculateActorLightingAt,
+    .get_light_level = M_GetLightLevel,
     .calculate_static_light = M_CalculateStaticLight,
     .calculate_static_light_rgb15 = M_CalculateStaticLightRGB15,
     .calculate_static_light_rgb_f = M_CalculateStaticLightRGB_F,

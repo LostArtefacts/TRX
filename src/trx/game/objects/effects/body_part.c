@@ -3,6 +3,7 @@
 #include <trx/core/json/util/read_io.h>
 #include <trx/core/json/util/write_io.h>
 #include <trx/game/effects.h>
+#include <trx/game/effects/draw.h>
 #include <trx/game/fx/debris.h>
 #include <trx/game/lara.h>
 #include <trx/game/output.h>
@@ -350,8 +351,15 @@ static RESULT M_LoadPriv(EFFECT *const effect, JSON_READ_IO *const io)
     return OK;
 }
 
+static bool M_Draw(const EFFECT *const effect)
+{
+    return Effect_DrawEx(
+        effect, &(EFFECT_DRAW_DESC) { .shade_light = g_TRVersion == 4 });
+}
+
 static void M_Setup(OBJECT *const obj)
 {
+    obj->effect_draw_func = M_Draw;
     obj->effect_initialise_func = M_Initialise;
     obj->effect_priv_save_func = M_SavePriv;
     obj->effect_priv_load_func = M_LoadPriv;

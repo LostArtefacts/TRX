@@ -251,6 +251,20 @@ int32_t Item_Shatter(const int16_t item_num, const ITEM_SHATTER_ARGS args)
         }
     }
 
+    Output_CalculateObjectLighting(item, &best_frame->bounds);
+    int16_t shade = Output_GetLightAdder() - 0x300;
+    if (g_TRVersion == 4) {
+        // The parts keep the light the item had as RGB15, at half scale so
+        // that an overbright item still fits.
+        const RGB_F level = Output_GetLightLevel();
+        const float channels[3] = { level.r, level.g, level.b };
+        shade = 0;
+        for (int32_t i = 0; i < 3; i++) {
+            const int32_t value = (int32_t)(channels[i] * 0.5f * 31.0f + 0.5f);
+            shade |= MIN(MAX(value, 0), 31) << (i * 5);
+        }
+    }
+
     Matrix_PushUnit();
     Matrix_Rot16(item->rot);
 
@@ -274,7 +288,7 @@ int32_t Item_Shatter(const int16_t item_num, const ITEM_SHATTER_ARGS args)
                      item->pos.z + local.z },
             .room_num = item->room_num,
             .mesh_idx = Object_GetItemMeshIndex(item, walk.joint),
-            .shade = Output_GetLightAdder() - 0x300,
+            .shade = shade,
             .gib_flags = args.gib_flags,
             .speed = args.speed,
             .fall_speed = args.fall_speed,
