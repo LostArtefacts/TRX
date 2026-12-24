@@ -2897,6 +2897,9 @@
         "hook": {
             "name": "Gancho",
         },
+        "horse": {
+            "name": "\\{review}Caballo",
+        },
         "horus": {
             "name": "\\{review}Horus",
         },

@@ -2909,6 +2909,9 @@
         "hook": {
             "name": "Hook",
         },
+        "horse": {
+            "name": "\\{review}Pferd",
+        },
         "horus": {
             "name": "\\{review}Horus",
         },

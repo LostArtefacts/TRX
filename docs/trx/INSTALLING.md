@@ -1722,8 +1722,7 @@ If you install everything correctly, your game directory should look more or les
 │       └── zones.lua
 ├── mods
 │   └── bfg.zip
-├── TRX.exe
-└── TRX.log</code></pre>
+└── TRX.exe</code></pre>
 </details>
 
 *\* Will not be present until the game has been launched.*
@@ -3470,8 +3469,7 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │       └── zones.lua
     │   ├── mods
     │   │   └── bfg.zip
-    │   ├── icon.icns
-    │   └── TRX.log
+    │   └── icon.icns
     ├── _CodeSignature
     ├── Frameworks
     ├── Info.plist
