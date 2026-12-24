@@ -10,6 +10,7 @@
 **TR4**
 - Fixed the Sun Goddess disappearing from view during the flyby after Lara places it in Sacred Lake (TRX2212)
 - Fixed some animating objects being visible before they are triggered (TRX2226)
+- Fixed cogs not hurting Lara while they turn, and Lara walking through a cog that is still (TRX2199)
 
 **Saves and settings**
 - Fixed loading a save into a level whose items changed, which gave an item the saved state of another object (TRX2230)
