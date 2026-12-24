@@ -1,13 +1,14 @@
 #include <trx/game/screenshot.h>
 
-#include <trx/core/filesystem.h>
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
+#include <trx/core/vfs.h>
 #include <trx/game/clock.h>
 #include <trx/game/events.h>
 #include <trx/game/game.h>
 #include <trx/game/game_flow/common.h>
 #include <trx/game/output.h>
+#include <trx/game/paths.h>
 #include <trx/game/shell.h>
 
 #include <stdio.h>
@@ -62,41 +63,29 @@ static const char *M_GetScreenshotFileExt(const SCREENSHOT_FORMAT format)
     }
 }
 
+static char *M_GetScreenshotDir(void)
+{
+    const SHELL_ARGS *const args = Shell_GetArgs();
+    if (args != nullptr && args->startup.mod != nullptr
+        && args->startup.mod->name != nullptr) {
+        return String_Format(MOUNT_SCREENSHOTS "/%s", args->startup.mod->name);
+    }
+    return Memory_DupStr(MOUNT_SCREENSHOTS);
+}
+
 static char *M_GetScreenshotPath(const SCREENSHOT_FORMAT format)
 {
+    char *dir = M_GetScreenshotDir();
     char *base_name = M_GetScreenshotBaseName();
     const char *const ext = M_GetScreenshotFileExt(format);
-    char *rel_path = String_Format("%s.%s", base_name, ext);
-
-    const char *resolved =
-        GamePath_PeekResolve(GAME_DYNAMIC_PATH_SCREENSHOT_WRITE_FILE, rel_path);
-    Memory_FreePointer(&rel_path);
-    if (resolved == nullptr) {
-        Memory_FreePointer(&base_name);
-        return nullptr;
+    char *path = String_Format("%s/%s.%s", dir, base_name, ext);
+    for (int32_t i = 2; i < 100 && Vfs_Exists(path); i++) {
+        Memory_FreePointer(&path);
+        path = String_Format("%s/%s_%d.%s", dir, base_name, i, ext);
     }
-    char *full_path = Memory_DupStr(resolved);
-    SHOULD(FS_EnsureParentDirectories(full_path));
-    if (FS_Exists(full_path)) {
-        for (int i = 2; i < 100; i++) {
-            Memory_FreePointer(&full_path);
-            rel_path = String_Format("%s_%d.%s", base_name, i, ext);
-            resolved = GamePath_PeekResolve(
-                GAME_DYNAMIC_PATH_SCREENSHOT_WRITE_FILE, rel_path);
-            Memory_FreePointer(&rel_path);
-            if (resolved == nullptr) {
-                Memory_FreePointer(&base_name);
-                return nullptr;
-            }
-            full_path = Memory_DupStr(resolved);
-            if (!FS_Exists(full_path)) {
-                break;
-            }
-        }
-    }
-
     Memory_FreePointer(&base_name);
-    return full_path;
+    Memory_FreePointer(&dir);
+    return path;
 }
 
 void Screenshot_Make(const SCREENSHOT_FORMAT format)

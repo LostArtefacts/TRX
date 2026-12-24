@@ -14,6 +14,7 @@
 - Fixed wrong sprites when a mod edits a sprite that a level does not have (TRX2147)
 
 **Controls**
+- Removed reading saved games from the top of the TRX folder and from the top of the `saves` folder. Each game reads its saved games from its own folder in `saves/`, such as `saves/tr1`
 - Fixed the Share/Create and Options buttons of PlayStation controllers showing each other's names in the controls menu (#7080 / TRX1970)
 
 **Lua**
