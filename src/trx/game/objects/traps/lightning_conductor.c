@@ -38,16 +38,6 @@ typedef struct {
     int16_t targets[2];
 } M_PRIV;
 
-static int32_t M_GetOCB(const ITEM *const item)
-{
-    TRX_VALUE value = {};
-    if (!ObjectProperty_GetItemValue(item, "ocb", &value)
-        || value.type != TVT_S32) {
-        return 0;
-    }
-    return value.as_int;
-}
-
 static RESULT M_LoadPriv(ITEM *const item, JSON_READ_IO *const io)
 {
     M_PRIV *const p = item->priv;
@@ -71,7 +61,7 @@ static void M_Initialise(const int16_t item_num)
     M_PRIV *const p = item->priv;
     p->targets[0] = NO_ITEM;
     p->targets[1] = NO_ITEM;
-    if (M_GetOCB(item) != M_MODE_DESTROYING) {
+    if (Item_GetOCB(item) != M_MODE_DESTROYING) {
         return;
     }
 
@@ -225,7 +215,7 @@ static void M_Control(const int16_t item_num)
         return;
     }
 
-    const M_MODE mode = M_GetOCB(item);
+    const M_MODE mode = Item_GetOCB(item);
     const bool is_flipped = Room_GetFlipGroupStatus(M_FLIP_GROUP);
     if (mode == M_MODE_DESTROYING) {
         if (!is_flipped) {

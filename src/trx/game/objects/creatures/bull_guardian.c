@@ -51,19 +51,10 @@ static const BITE m_Bite = {
     .mesh_num = 6,
 };
 
-static int32_t M_GetOCB(const ITEM *const item)
-{
-    TRX_VALUE value;
-    if (!ObjectProperty_GetItemValue(item, "ocb", &value)) {
-        return 0;
-    }
-    return value.as_int;
-}
-
 static bool M_IsAlwaysAggressive(const ITEM *const item)
 {
     const M_PRIV *const p = item->priv;
-    return p->always_aggressive || M_GetOCB(item) != 0;
+    return p->always_aggressive || Item_GetOCB(item) != 0;
 }
 
 static RESULT M_LoadPriv(ITEM *const item, JSON_READ_IO *const io)

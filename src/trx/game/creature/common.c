@@ -14,7 +14,6 @@
 #include <trx/game/objects/creatures/skidoo_driver.h>
 #include <trx/game/objects/creatures/tribe_boss.h>
 #include <trx/game/objects/families.h>
-#include <trx/game/objects/property.h>
 #include <trx/game/output/state.h>
 #include <trx/game/pathing.h>
 #include <trx/game/random.h>
@@ -1821,9 +1820,7 @@ ITEM *Creature_FindAITargetObject(
             || Creature_IsAIObjectSpent(target)) {
             continue;
         }
-        TRX_VALUE value;
-        if (!ObjectProperty_GetItemValue(target, "ocb", &value)
-            || value.as_int != ocb) {
+        if (Item_GetOCB(target) != ocb) {
             continue;
         }
         // A marker it cannot walk to is no use to it.
@@ -1845,9 +1842,7 @@ ITEM *Creature_FindAIObjectByOCB(const int32_t ocb)
             || !Creature_IsAIObject(item->object_id)) {
             continue;
         }
-        TRX_VALUE value;
-        if (ObjectProperty_GetItemValue(item, "ocb", &value)
-            && value.as_int == ocb && !Creature_IsAIObjectSpent(item)) {
+        if (Item_GetOCB(item) == ocb && !Creature_IsAIObjectSpent(item)) {
             match = item;
         }
     }

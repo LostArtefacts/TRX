@@ -31,15 +31,6 @@ static const OBJECT_BOUNDS m_Bounds = {
 
 static const XYZ_32 m_Position = { .x = 0, .y = STEP_L, .z = 100 };
 
-static int32_t M_GetOCB(const ITEM *const item)
-{
-    TRX_VALUE value;
-    if (!ObjectProperty_GetItemValue(item, "ocb", &value)) {
-        return 0;
-    }
-    return value.as_int;
-}
-
 static RESULT M_LoadPriv(ITEM *const item, JSON_READ_IO *const io)
 {
     M_PRIV *const p = item->priv;
@@ -76,7 +67,7 @@ static void M_Control(const int16_t item_num)
     if (Item_TestAnimEqual(item, M_ANIM_DOWN) && SwitchSequence_IsOpen()
         && !p->is_entered) {
         p->is_entered = true;
-        SwitchSequence_Enter(M_GetOCB(item));
+        SwitchSequence_Enter(Item_GetOCB(item));
     } else if (SwitchSequence_IsResetting()) {
         p->is_entered = false;
         p->is_pressed = false;

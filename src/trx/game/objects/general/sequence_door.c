@@ -21,15 +21,6 @@ static M_PRIV *M_GetPriv(const ITEM *const item)
     return (M_PRIV *)((char *)item->priv + Door_GetPrivSize());
 }
 
-static int32_t M_GetOCB(const ITEM *const item)
-{
-    TRX_VALUE value;
-    if (!ObjectProperty_GetItemValue(item, "ocb", &value)) {
-        return 0;
-    }
-    return value.as_int;
-}
-
 static bool M_IsEntered(const int32_t entries[SWITCH_SEQUENCE_LENGTH])
 {
     const SWITCH_SEQUENCE_STATE *const state = SwitchSequence_GetState();
@@ -64,7 +55,7 @@ static void M_Control(const int16_t item_num)
 {
     ITEM *const item = Item_Get(item_num);
     M_PRIV *const p = M_GetPriv(item);
-    const int32_t ocb = M_GetOCB(item);
+    const int32_t ocb = Item_GetOCB(item);
 
     if (!p->is_armed) {
         if (item->current_anim_state == DOOR_STATE_CLOSED) {

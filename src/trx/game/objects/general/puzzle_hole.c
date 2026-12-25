@@ -66,19 +66,9 @@ static const OBJECT_BOUNDS m_ControlledBounds = {
     },
 };
 
-static int32_t M_GetOCB(const ITEM *const item)
-{
-    TRX_VALUE ocb = {};
-    if (!ObjectProperty_GetItemValue(item, "ocb", &ocb)
-        || ocb.type != TVT_S32) {
-        return 0;
-    }
-    return ocb.as_int;
-}
-
 static M_TYPE M_GetType(const ITEM *const item)
 {
-    const int32_t ocb = M_GetOCB(item);
+    const int32_t ocb = Item_GetOCB(item);
     if (ocb < 0) {
         return M_TYPE_ANIM;
     } else if (ocb > M_CUTSCENE_OCB) {
@@ -146,7 +136,7 @@ static bool M_IsSolidWhenDone(const ITEM *const item)
 {
     const M_PRIV *const p = item->priv;
     return p->collidable_when_done
-        && (g_TRVersion != 4 || M_GetOCB(item) != M_NO_COLLISION_OCB);
+        && (g_TRVersion != 4 || Item_GetOCB(item) != M_NO_COLLISION_OCB);
 }
 
 static bool M_CanShowInventory(const ITEM *const item)
@@ -218,7 +208,7 @@ static void M_Finish(ITEM *const receptacle_item)
 
 static void M_StartUse(ITEM *const lara_item, ITEM *const receptacle_item)
 {
-    const int32_t ocb = M_GetOCB(receptacle_item);
+    const int32_t ocb = Item_GetOCB(receptacle_item);
     switch (M_GetType(receptacle_item)) {
     case M_TYPE_ANIM: {
         const int16_t anim = -ocb;

@@ -61,21 +61,11 @@ static void M_SetupCommon(OBJECT *const obj)
     obj->save_flags = true;
 }
 
-static int32_t M_GetOCB(const ITEM *const item)
-{
-    TRX_VALUE value = {};
-    if (!ObjectProperty_GetItemValue(item, "ocb", &value)
-        || value.type != TVT_S32) {
-        return 0;
-    }
-    return value.as_int;
-}
-
 static void M_InitialisePulse(const int16_t item_num)
 {
     ITEM *const item = Item_Get(item_num);
     M_PULSE_PRIV *const p = item->priv;
-    p->ocb = M_GetOCB(item);
+    p->ocb = Item_GetOCB(item);
 }
 
 static void M_ControlPulse(const int16_t item_num)
@@ -146,7 +136,7 @@ static void M_InitialiseElectrical(const int16_t item_num)
 {
     ITEM *const item = Item_Get(item_num);
     M_ELECTRICAL_PRIV *const p = item->priv;
-    const int32_t ocb = M_GetOCB(item);
+    const int32_t ocb = Item_GetOCB(item);
     p->color = (RGB_888) {
         .r = (ocb & 0x1F) << 3,
         .g = ((ocb >> 5) & 0x1F) << 3,

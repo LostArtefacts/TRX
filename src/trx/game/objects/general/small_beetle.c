@@ -25,15 +25,6 @@ typedef struct {
     bool from_above;
 } M_PRIV;
 
-static int32_t M_GetOCB(const ITEM *const item)
-{
-    TRX_VALUE value;
-    if (!ObjectProperty_GetItemValue(item, "ocb", &value)) {
-        return 0;
-    }
-    return value.as_int;
-}
-
 static int32_t M_GetWibble(void)
 {
     return ((int32_t)Output_GetTimeInGame() * 4) & 0xFC;
@@ -70,7 +61,7 @@ static void M_Initialise(const int16_t item_num)
 {
     ITEM *const item = Item_Get(item_num);
     M_PRIV *const p = item->priv;
-    const int32_t ocb = M_GetOCB(item);
+    const int32_t ocb = Item_GetOCB(item);
     const int32_t flags = ocb / 1000;
     p->from_above = (flags & 1) != 0;
     p->slow_start = flags & 4;

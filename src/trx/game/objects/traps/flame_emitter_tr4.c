@@ -110,16 +110,6 @@ static const uint8_t m_SpreadOffsets[16][2] = {
     { 9, 55 },  { 24, 55 }, { 40, 55 }, { 55, 55 },
 };
 
-static int32_t M_GetOCB(const ITEM *const item)
-{
-    TRX_VALUE value = {};
-    if (!ObjectProperty_GetItemValue(item, "ocb", &value)
-        || value.type != TVT_S32) {
-        return 0;
-    }
-    return value.as_int;
-}
-
 static void M_BurnLaraIfNear(const ITEM *const item)
 {
     const LARA_INFO *const lara = Lara_GetLaraInfo();
@@ -148,7 +138,7 @@ static void M_Light(const XYZ_32 pos, const int32_t falloff)
 static void M_InitialiseGround(const int16_t item_num)
 {
     ITEM *const item = Item_Get(item_num);
-    const int32_t ocb = M_GetOCB(item);
+    const int32_t ocb = Item_GetOCB(item);
     if (ocb >= 0) {
         return;
     }
@@ -187,13 +177,13 @@ static void M_ShootJet(
     const int32_t spread = -256 - ((3072 * p->counter) & 0x1C00);
     Sparks_TriggerSuperJetFlame(
         item->pos, item->rot.y, y_vel == 0 ? spread : y_vel,
-        (-M_GetOCB(item) & 7) == 1, is_deadly);
+        (-Item_GetOCB(item) & 7) == 1, is_deadly);
 }
 
 static void M_ControlJet(ITEM *const item)
 {
     M_GROUND_PRIV *const p = item->priv;
-    const int32_t ocb = M_GetOCB(item);
+    const int32_t ocb = Item_GetOCB(item);
     p->counter++;
 
     int32_t light_falloff = 10;
@@ -250,7 +240,7 @@ static void M_ControlGround(const int16_t item_num)
         return;
     }
 
-    if (M_GetOCB(item) < 0) {
+    if (Item_GetOCB(item) < 0) {
         M_ControlJet(item);
         return;
     }
@@ -266,7 +256,7 @@ static void M_InitialiseWall(const int16_t item_num)
     ITEM *const item = Item_Get(item_num);
     item->pos.y -= 64;
 
-    const int32_t ocb = M_GetOCB(item);
+    const int32_t ocb = Item_GetOCB(item);
     if (ocb == 123) {
         return;
     }
@@ -327,7 +317,7 @@ static void M_ControlWall(const int16_t item_num)
         return;
     }
 
-    const int32_t ocb = M_GetOCB(item);
+    const int32_t ocb = Item_GetOCB(item);
     if (ocb < 0) {
         // TODO: flip-map trigger (not a flame), not ported.
         return;
@@ -373,7 +363,7 @@ static void M_InitialiseSpread(const int16_t item_num)
     p->arc_target_nums[0] = NO_ITEM;
     p->arc_target_nums[1] = NO_ITEM;
 
-    const int32_t ocb = M_GetOCB(item);
+    const int32_t ocb = Item_GetOCB(item);
     if (ocb < M_OCB_ARC_TARGETS) {
         return;
     }
@@ -383,7 +373,7 @@ static void M_InitialiseSpread(const int16_t item_num)
         if (other->object_id != O_ANIMATING_3) {
             continue;
         }
-        const int32_t other_ocb = M_GetOCB(other);
+        const int32_t other_ocb = Item_GetOCB(other);
         if (other_ocb == ocb) {
             p->arc_target_nums[0] = i;
         } else if (other_ocb == 0) {
@@ -446,7 +436,7 @@ static void M_ControlArcs(const ITEM *const item, const int32_t ocb)
         if ((counter & 3) == 0) {
             M_CreateArc(item->pos, dst, color, M_ARC_TARGET_SEGMENTS);
         }
-        if (ocb != M_OCB_ARC_TARGETS || M_GetOCB(target) != 0) {
+        if (ocb != M_OCB_ARC_TARGETS || Item_GetOCB(target) != 0) {
             FX_Lightning_CreateGlow(dst, color, M_ARC_GLOW);
         }
     }
@@ -480,7 +470,7 @@ static void M_ControlSpread(const int16_t item_num)
         return;
     }
 
-    const int32_t ocb = M_GetOCB(item);
+    const int32_t ocb = Item_GetOCB(item);
     if (ocb != 0) {
         M_ControlArcs(item, ocb);
         return;

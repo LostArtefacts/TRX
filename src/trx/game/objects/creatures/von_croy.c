@@ -224,15 +224,6 @@ static bool M_IsFadedOut(void)
     return !Fader_IsActive(&m_Fader) && Fader_GetCurrentValue(&m_Fader) >= 1.0f;
 }
 
-static int32_t M_GetOCB(const ITEM *const item)
-{
-    TRX_VALUE value;
-    if (!ObjectProperty_GetItemValue(item, "ocb", &value)) {
-        return 0;
-    }
-    return value.as_int;
-}
-
 static M_PRIV *M_GetPriv(const ITEM *const item)
 {
     return item->priv;
@@ -602,7 +593,7 @@ static void M_Initialise(const int16_t item_num)
     M_PRIV *const p = item->priv;
     *p = (M_PRIV) { .guides_lara = p->guides_lara };
     p->waypoint = M_WAYPOINT_UNSET;
-    p->cut_phase = (int16_t)M_GetOCB(item);
+    p->cut_phase = (int16_t)Item_GetOCB(item);
     p->cut_heard = false;
     Creature_Initialise(item_num);
     Item_SwitchToAnim(item, M_ANIM_GET_KNIFE, 0);

@@ -23,6 +23,10 @@ bool Item_IsTriggerActive(ITEM *item);
 int32_t Item_GetTriggerMask(const ITEM *item);
 void Item_SetTriggerMask(ITEM *item, int32_t mask);
 
+// Returns the item's "ocb" property, or 0 if it has none or it is not an
+// integer.
+int32_t Item_GetOCB(const ITEM *item);
+
 // Fire a trigger at the item, exactly as a floordata trigger does. The kind
 // selects the flag operation: a forward trigger ORs in the mask and, once every
 // code bit is set, starts the item running; a switch XORs it; an antitrigger

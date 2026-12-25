@@ -13,16 +13,6 @@ typedef struct {
     bool collidable;
 } M_PRIV;
 
-static int32_t M_GetOCB(const ITEM *const item)
-{
-    TRX_VALUE value = {};
-    if (!ObjectProperty_GetItemValue(item, "ocb", &value)
-        || value.type != TVT_S32) {
-        return 0;
-    }
-    return value.as_int;
-}
-
 static void M_ControlHelicopter(ITEM *const item)
 {
     XYZ_32 pos = {};
@@ -62,7 +52,7 @@ void Animating_Control(const int16_t item_num)
     ITEM *const item = Item_Get(item_num);
 
     if (!Item_IsTriggerActive(item)) {
-        if (M_GetOCB(item) == M_INVISIBLE_OCB) {
+        if (Item_GetOCB(item) == M_INVISIBLE_OCB) {
             item->is_visible = false;
         }
         return;
@@ -70,7 +60,7 @@ void Animating_Control(const int16_t item_num)
 
     item->is_visible = true;
     Item_Animate(item);
-    if (M_GetOCB(item) == M_HELICOPTER_OCB) {
+    if (Item_GetOCB(item) == M_HELICOPTER_OCB) {
         M_ControlHelicopter(item);
     }
 

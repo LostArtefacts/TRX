@@ -58,15 +58,6 @@ static void M_SavePriv(const ITEM *const item, JSON_WRITE_IO *const io)
     JSONW_WRITE(io, "pause", p->pause);
 }
 
-static int32_t M_GetOCB(const ITEM *const item)
-{
-    TRX_VALUE value;
-    if (!ObjectProperty_GetItemValue(item, "ocb", &value)) {
-        return 0;
-    }
-    return value.as_int;
-}
-
 static bool M_IsSameSquare(const ITEM *const item1, const ITEM *const item2)
 {
     return item1->pos.x == item2->pos.x && item1->pos.z == item2->pos.z;
@@ -192,7 +183,7 @@ static void M_Control(const int16_t item_num)
         return;
     }
 
-    const int32_t ocb = M_GetOCB(item);
+    const int32_t ocb = Item_GetOCB(item);
     if (ocb == M_OCB_LOOP) {
         const int16_t frame = Item_GetRelativeFrame(item);
         p->deadly_bits = frame < M_DEADLY_FRAMES ? M_LOOP_BITS : 0;

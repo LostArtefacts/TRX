@@ -61,15 +61,6 @@ typedef struct {
     int16_t timer;
 } M_PRIV;
 
-static int32_t M_GetOCB(const ITEM *const item)
-{
-    TRX_VALUE value;
-    if (!ObjectProperty_GetItemValue(item, "ocb", &value)) {
-        return 0;
-    }
-    return value.as_int;
-}
-
 static int32_t M_GetCounter(void)
 {
     return (int32_t)Output_GetTimeInGame();
@@ -101,7 +92,7 @@ static void M_Initialise(const int16_t item_num)
     Item_SwitchToAnim(item, M_ANIM_STILL, 0);
     Item_AddSimulated(item_num);
 
-    if (M_GetOCB(item) != M_OCB_LEADER) {
+    if (Item_GetOCB(item) != M_OCB_LEADER) {
         return;
     }
 
@@ -170,7 +161,7 @@ static void M_Turn(ITEM *const item)
         Item_SwitchToAnim(item, M_ANIM_STILL, 0);
     }
 
-    if (M_GetOCB(item) == M_OCB_LEADER) {
+    if (Item_GetOCB(item) == M_OCB_LEADER) {
         ITEM *const pulley = Item_Find(O_SWITCH_TYPE_PULLEY);
         if (pulley != nullptr) {
             PulleySwitch_SetLocked(pulley, !M_IsLinedUp(item));
@@ -262,7 +253,7 @@ static void M_Shoot(ITEM *const item)
         }
     }
 
-    if (p->timer < M_CHARGE_TIME || M_GetOCB(item) != M_OCB_LEADER) {
+    if (p->timer < M_CHARGE_TIME || Item_GetOCB(item) != M_OCB_LEADER) {
         return;
     }
 

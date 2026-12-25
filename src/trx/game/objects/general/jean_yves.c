@@ -12,15 +12,6 @@ typedef struct {
     int32_t stage;
 } M_PRIV;
 
-static int32_t M_GetOCB(const ITEM *const item)
-{
-    TRX_VALUE value;
-    if (!ObjectProperty_GetItemValue(item, "ocb", &value)) {
-        return 0;
-    }
-    return value.as_int;
-}
-
 static RESULT M_LoadPriv(ITEM *const item, JSON_READ_IO *const io)
 {
     M_PRIV *const p = item->priv;
@@ -38,7 +29,7 @@ static void M_Initialise(const int16_t item_num)
 {
     ITEM *const item = Item_Get(item_num);
     M_PRIV *const p = item->priv;
-    p->stage = M_GetOCB(item);
+    p->stage = Item_GetOCB(item);
     Item_SwitchToAnim(item, 0, 0);
     item->current_anim_state = 1;
     item->goal_anim_state = 1;
