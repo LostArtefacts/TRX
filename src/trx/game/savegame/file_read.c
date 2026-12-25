@@ -1523,6 +1523,12 @@ RESULT SG_File_LoadInventory(JSON_READ_IO *const io)
                 && object_id != NO_CATALOG_ID) {
                 MUST(JSON_READ(io, "qty", &qty));
                 M_SetInventoryCount(object_id, qty);
+                // Introduced in TRX 1.14
+                int32_t litres = 0;
+                if (JSON_ReadIO_HasKey(io, "litres")) {
+                    MUST(JSON_READ(io, "litres", &litres));
+                }
+                Inv_SetLitres(object_id, litres);
             }
             MUST(JSON_POP(io));
         }

@@ -12,6 +12,7 @@
 #include <trx/game/objects/families.h>
 #include <trx/game/objects/links.h>
 #include <trx/game/objects/names.h>
+#include <trx/game/objects/waterskin.h>
 
 #include <string.h>
 
@@ -502,6 +503,26 @@ void Inv_State_AddCount(
         state, object_id, Inv_State_GetCount(state, object_id) + qty);
 }
 
+int32_t Inv_State_GetLitres(
+    const INVENTORY_STATE *const state, const OBJECT_ID object_id)
+{
+    const INVENTORY_ENTRY *const entry =
+        M_FindEntry(state, M_GetEntryID(object_id));
+    return entry == nullptr ? 0 : entry->litres;
+}
+
+void Inv_State_SetLitres(
+    INVENTORY_STATE *const state, const OBJECT_ID object_id,
+    const int32_t litres)
+{
+    const OBJECT_ID entry_id = M_GetEntryID(object_id);
+    const int32_t idx = M_FindEntryIndex(state, entry_id);
+    if (idx >= 0) {
+        state->entries[idx].litres =
+            MIN(MAX(litres, 0), Waterskin_GetCapacity(entry_id));
+    }
+}
+
 INVENTORY_STATE *Inv_GetState(void)
 {
     return &m_State;
@@ -525,6 +546,7 @@ void Inv_SetState(const INVENTORY_STATE *const state)
             m_State.entries[m_State.count++] = state->entries[i];
         }
     }
+    Waterskin_RefreshModels();
     // The compass and the stopwatch are not carried so much as always to hand,
     // so they are put back regardless of what the state says.
     Inv_EnsureItem(O_STOPWATCH_OPTION);
@@ -705,6 +727,17 @@ bool Inv_HasItem(const OBJECT_ID object_id)
     return Inv_GetItemCount(object_id) > 0;
 }
 
+int32_t Inv_GetLitres(const OBJECT_ID object_id)
+{
+    return Inv_State_GetLitres(&m_State, object_id);
+}
+
+void Inv_SetLitres(const OBJECT_ID object_id, const int32_t litres)
+{
+    Inv_State_SetLitres(&m_State, object_id, litres);
+    Waterskin_RefreshModels();
+}
+
 bool Inv_IsCarried(const OBJECT_ID object_id)
 {
     return Inv_HasItem(object_id)
@@ -852,6 +885,19 @@ bool Inv_AddItem(const OBJECT_ID object_id)
         M_AddKindAmmo(
             ammo_gun_type, M_GetAmmoKindOf(entry_id, ammo_gun_type),
             Gun_GetRoundsPerBox(ammo_gun_type) * qty);
+        return true;
+    }
+
+    // Lara carries one waterskin of each size. Picking another up replaces
+    // what the first holds with what the pickup holds, and an inventory
+    // entry leaves it as it is.
+    if (Waterskin_IsOption(entry_id)) {
+        const int32_t litres = Waterskin_GetPickupLitres(object_id);
+        const bool is_carried = Inv_HasItem(entry_id);
+        M_SetCount(&m_State, entry_id, 1);
+        if (litres >= 0 || !is_carried) {
+            Inv_SetLitres(entry_id, MAX(litres, 0));
+        }
         return true;
     }
 
