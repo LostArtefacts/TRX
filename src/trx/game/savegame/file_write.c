@@ -575,6 +575,7 @@ void SG_File_DumpInventory(JSON_WRITE_IO *const io)
             io, "object_id", "object_key", CATALOG_OBJECTS,
             state->entries[i].object_id);
         JSONW_WRITE(io, "qty", state->entries[i].qty);
+        JSONW_WRITE_NZ(io, "litres", state->entries[i].litres);
         JSONW_POP_AND_APPEND(io);
     }
     JSONW_POP_AND_SET(io, "items");
