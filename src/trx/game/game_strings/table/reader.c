@@ -167,6 +167,12 @@ static RESULT M_LoadLevelsFromJSON(
             level->title = Memory_DupStr(title);
         }
 
+        const char *const hub_title =
+            JSON_ObjectGetString(jlvl_obj, "hub_title", JSON_INVALID_STRING);
+        if (hub_title != JSON_INVALID_STRING) {
+            level->hub_title = Memory_DupStr(hub_title);
+        }
+
         M_LoadTableFromJSON(jlvl_obj, &level->table);
     }
     return OK;

@@ -136,6 +136,7 @@ played.
     unrelated one.
 
     Properties:
+    - <a id="game.Level.hub_title" name="game.Level.hub_title"></a>**`hub_title`**: string. What the hub that this level starts is called, as shown to the player, or `nil` for a level that does not start a named hub. The statistics screen of a hub takes its title from the level that starts it. *(read-only)*
     - <a id="game.Level.is_completed" name="game.Level.is_completed"></a>**`is_completed`**: boolean. Whether the player has finished the level in the game being played. The statistics screen counts these to say how far into the game a level is. *(read-only)*
     - <a id="game.Level.is_remembered" name="game.Level.is_remembered"></a>**`is_remembered`**: boolean. Whether the game remembers the state Lara left the level in, which it puts back when she comes back to it, as TR4 does in its hubs. A level counts once she finishes it, and stops counting when the game flow resets the hub or a new game starts.
       On the level being played, this tells a return from a first visit. A

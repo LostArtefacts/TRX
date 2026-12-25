@@ -53,6 +53,7 @@ void GF_SetCurrentLevel(const GF_LEVEL *level);
 // to the next one does not.
 bool GF_IsLevelPlayed(const GF_LEVEL *level);
 void GF_SetLevelTitle(GF_LEVEL *level, const char *title);
+void GF_SetLevelHubTitle(GF_LEVEL *level, const char *hub_title);
 
 // Returns true if any story cutscenes or FMVs occur before gameplay in any
 // main level up to the level in the specified save slot.

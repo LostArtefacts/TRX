@@ -55,6 +55,7 @@
     "levels": [
         {
             "title": "Angkor Wat",
+            "hub_title": "Angkor Wat",
             "general": {
                 "legend": "Cambogia, 1984",
             },
@@ -111,6 +112,7 @@
         },
         {
             "title": "Valle dei Re",
+            "hub_title": "Valle dei Re",
             "objects": {
                 "puzzle_item_1": {
                     "name": "Chiave di Accensione",
@@ -127,6 +129,7 @@
         },
         {
             "title": "Tempio di Karnak",
+            "hub_title": "\\{review}Karnak",
             "objects": {
                 "key_item_2": {
                     "name": "Chiave dell'Ipostilo",
@@ -234,6 +237,7 @@
         },
         {
             "title": "Alessandria",
+            "hub_title": "Alessandria",
             "objects": {
                 "key_item_1": {
                     "name": "Gettone",
