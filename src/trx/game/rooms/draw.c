@@ -8,6 +8,7 @@
 #include <trx/game/cutseq.h>
 #include <trx/game/effects.h>
 #include <trx/game/fx.h>
+#include <trx/game/gun/laser_sight.h>
 #include <trx/game/lara.h>
 #include <trx/game/lara/mesh.h>
 #include <trx/game/lara/skin/common.h>
@@ -439,10 +440,17 @@ static void M_DrawMirroredLara(ITEM *const lara_item)
     const int16_t saved_prev_frame_num = lara_item->prev_frame_num;
     const LARA_SKIN_EQUIPMENT saved_equipment =
         *Lara_Skin_GetEquipment(LM_HAND_R);
+    LARA_INFO *const lara = Lara_GetLaraInfo();
+    const LARA_ARM saved_left_arm = lara->left_arm;
+    const LARA_ARM saved_right_arm = lara->right_arm;
     if (has_binoculars) {
         Item_SwitchToAnim(lara_item, LA(LA_BINOCULARS), 0);
         lara_item->prev_frame_num = lara_item->frame_num;
         Lara_Skin_SetExtraEquipment(LM_HAND_R, EXTRA_MESH_BINOCULARS);
+    }
+
+    if (Camera_Binoculars_IsLaserSight()) {
+        Gun_LaserSight_PoseArms();
     }
 
     OUTPUT_ITEM_BIND *const bind = Output_Bind_GetItem(lara_item);
@@ -450,6 +458,9 @@ static void M_DrawMirroredLara(ITEM *const lara_item)
     bind->shadow_drawn = false;
     Lara_Draw(lara_item);
     bind->shadow_drawn = shadow_drawn;
+
+    lara->left_arm = saved_left_arm;
+    lara->right_arm = saved_right_arm;
 
     if (has_binoculars) {
         lara_item->anim_num = saved_anim_num;
