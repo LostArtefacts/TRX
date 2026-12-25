@@ -2255,6 +2255,9 @@
         "amber_light": {
             "name": "Luz ámbar",
         },
+        "ammit": {
+            "name": "\\{review}Ammit",
+        },
         "animating_1": {
             "name": "Objeto animado 1",
         },

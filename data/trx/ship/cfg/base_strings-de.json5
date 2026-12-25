@@ -2243,6 +2243,9 @@
         "amber_light": {
             "name": "\\{review}Bernsteinfarbenes Licht",
         },
+        "ammit": {
+            "name": "\\{review}Ammit",
+        },
         "animating_1": {
             "name": "\\{review}Objekt 1 wird animiert",
         },

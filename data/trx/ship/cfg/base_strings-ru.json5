@@ -2243,6 +2243,9 @@
         "amber_light": {
             "name": "\\{review}Янтарный свет",
         },
+        "ammit": {
+            "name": "\\{review}Аммит",
+        },
         "animating_1": {
             "name": "\\{review}Анимация объекта 1",
         },
