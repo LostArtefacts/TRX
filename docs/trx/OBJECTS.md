@@ -63,6 +63,33 @@ This page lists documented moveable object properties.
 </tbody>
 </table>
 
+#### baboon_invisible
+<table width="100%">
+<thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>max_hit_points</code></td><td colspan="3" align="center">30</td><td>Maximum hit points.</td></tr>
+<tr><td><code>damage</code></td><td colspan="3" align="center">70</td><td>Damage dealt by the bite.</td></tr>
+</tbody>
+</table>
+
+#### baboon_normal
+<table width="100%">
+<thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>max_hit_points</code></td><td colspan="3" align="center">30</td><td>Maximum hit points.</td></tr>
+<tr><td><code>damage</code></td><td colspan="3" align="center">70</td><td>Damage dealt by the bite.</td></tr>
+</tbody>
+</table>
+
+#### baboon_silent
+<table width="100%">
+<thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>max_hit_points</code></td><td colspan="3" align="center">30</td><td>Maximum hit points.</td></tr>
+<tr><td><code>damage</code></td><td colspan="3" align="center">70</td><td>Damage dealt by the bite.</td></tr>
+</tbody>
+</table>
+
 #### bacon_lara
 <table width="100%">
 <thead><tr><th>Property</th><th align="center">TR1 (6)</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>

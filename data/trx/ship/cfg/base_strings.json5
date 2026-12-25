@@ -2368,6 +2368,15 @@
             "name": "Automatic Pistols",
         },
         "autos_option": "$objects/autos_item",
+        "baboon_invisible": {
+            "name": "Invisible Baboon",
+        },
+        "baboon_normal": {
+            "name": "Baboon",
+        },
+        "baboon_silent": {
+            "name": "Silent Baboon",
+        },
         "bacon_lara": {
             "name": "Bacon Lara",
         },

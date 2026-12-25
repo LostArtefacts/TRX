@@ -2366,6 +2366,15 @@
         "autos_item": {
             "name": "Pistolas automáticas",
         },
+        "baboon_invisible": {
+            "name": "\\{review}Babuino invisible",
+        },
+        "baboon_normal": {
+            "name": "\\{review}Babuino",
+        },
+        "baboon_silent": {
+            "name": "\\{review}Babuino silencioso",
+        },
         "bacon_lara": {
             "name": "Lara de carne",
         },

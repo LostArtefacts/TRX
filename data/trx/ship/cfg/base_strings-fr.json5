@@ -2354,6 +2354,15 @@
         "autos_item": {
             "name": "\\{review}Pistolets automatiques",
         },
+        "baboon_invisible": {
+            "name": "\\{review}Babouin invisible",
+        },
+        "baboon_normal": {
+            "name": "\\{review}Babouin",
+        },
+        "baboon_silent": {
+            "name": "\\{review}Babouin silencieux",
+        },
         "bacon_lara": {
             "name": "Bacon-Lara",
         },

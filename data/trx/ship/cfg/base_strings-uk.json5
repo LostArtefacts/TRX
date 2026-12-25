@@ -2366,6 +2366,15 @@
         "autos_item": {
             "name": "Автоматичні пістолети",
         },
+        "baboon_invisible": {
+            "name": "\\{review}Невидимий бабуїн",
+        },
+        "baboon_normal": {
+            "name": "\\{review}Бабуїн",
+        },
+        "baboon_silent": {
+            "name": "\\{review}Тихий бабуїн",
+        },
         "bacon_lara": {
             "name": "\\{review}Двійник Лари",
         },
