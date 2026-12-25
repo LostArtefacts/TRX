@@ -88,6 +88,22 @@ static void M_SetCount(
     };
 }
 
+// Pours as much of one waterskin into another as the other has room for.
+// Returns the waterskin that received the water, or NO_OBJECT where nothing
+// moved.
+static OBJECT_ID M_PourWaterskin(const OBJECT_ID from_id, const OBJECT_ID to_id)
+{
+    const int32_t room =
+        Waterskin_GetCapacity(to_id) - Inv_State_GetLitres(&m_State, to_id);
+    const int32_t litres = MIN(Inv_State_GetLitres(&m_State, from_id), room);
+    if (litres <= 0) {
+        return NO_OBJECT;
+    }
+    Inv_SetLitres(from_id, Inv_State_GetLitres(&m_State, from_id) - litres);
+    Inv_SetLitres(to_id, Inv_State_GetLitres(&m_State, to_id) + litres);
+    return to_id;
+}
+
 static void M_AddGun(const LARA_GUN_TYPE gun_type)
 {
     const OBJECT_ID gun_object = Gun_GetGunObject(gun_type);
@@ -619,6 +635,10 @@ OBJECT_ID Inv_Combine(const OBJECT_ID object_id, const OBJECT_ID partner_id)
 
     const OBJECT_ID entry_id = M_GetEntryID(object_id);
     const OBJECT_ID partner_entry_id = M_GetEntryID(partner_id);
+    if (Waterskin_IsOption(entry_id) && Waterskin_IsOption(partner_entry_id)) {
+        return M_PourWaterskin(entry_id, partner_entry_id);
+    }
+
     LARA_GUN_TYPE gun_type = M_GetEntryGunType(entry_id);
     OBJECT_ID attachment_id = partner_entry_id;
     if (gun_type == LGT_UNARMED) {
