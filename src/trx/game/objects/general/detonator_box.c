@@ -23,15 +23,6 @@ static const OBJECT_BOUNDS m_Bounds = {
     .ignore_rot = true,
 };
 
-static void M_ConsumeKeyItem(ITEM *const receptacle_item)
-{
-    const OBJECT_ID key_object_id =
-        Object_FindReceptacleKey(receptacle_item->object_id);
-    if (key_object_id != NO_OBJECT) {
-        Inv_RemoveItem(key_object_id);
-    }
-}
-
 static void M_Use(ITEM *const lara_item, ITEM *const receptacle_item)
 {
     receptacle_item->rot.y = lara_item->rot.y;
@@ -39,7 +30,7 @@ static void M_Use(ITEM *const lara_item, ITEM *const receptacle_item)
 
     Lara_SwitchToExtraState(LS_EXTRA_PLUNGER);
     if (Item_TestFrameEqual(lara_item, 0)) {
-        M_ConsumeKeyItem(receptacle_item);
+        Inv_RemoveReceptacleKey(receptacle_item->object_id);
     }
 
     Item_AddSimulated(Item_GetIndex(receptacle_item));
