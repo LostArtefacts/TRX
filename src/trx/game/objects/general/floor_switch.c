@@ -1,3 +1,5 @@
+#include <trx/core/json/util/read_io.h>
+#include <trx/core/json/util/write_io.h>
 #include <trx/game/inventory.h>
 #include <trx/game/items.h>
 #include <trx/game/lara.h>
@@ -10,6 +12,10 @@ typedef enum {
     M_STATE_OFF = 0,
     M_STATE_ON = 1,
 } M_STATE;
+
+typedef struct {
+    bool is_locked;
+} M_PRIV;
 
 typedef struct {
     OBJECT_BOUNDS bounds;
@@ -92,6 +98,19 @@ static const M_INTERACTION m_InteractCrowbarOn = {
     .requires_crowbar = true,
 };
 
+static RESULT M_LoadPriv(ITEM *const item, JSON_READ_IO *const io)
+{
+    M_PRIV *const p = item->priv;
+    MUST(JSON_READ_OPT(io, "is_locked", &p->is_locked));
+    return OK;
+}
+
+static void M_SavePriv(const ITEM *const item, JSON_WRITE_IO *const io)
+{
+    const M_PRIV *const p = item->priv;
+    JSONW_WRITE(io, "is_locked", p->is_locked);
+}
+
 static const M_INTERACTION *M_GetInteraction(const ITEM *const item)
 {
     const bool is_crowbar_type = item->object_id == O_SWITCH_TYPE_CROWBAR;
@@ -128,6 +147,10 @@ static bool M_Interact(ITEM *const item, ITEM *const lara_item)
 
     const int16_t item_num = Item_GetIndex(item);
     LARA_INFO *const lara = Lara_GetLaraInfo();
+    const M_PRIV *const p = item->priv;
+    if (p->is_locked && !lara->interact_target.is_moving) {
+        return false;
+    }
 
     lara_item->rot.y += interaction->lara_y_rot;
 
@@ -209,6 +232,9 @@ static void M_Setup(OBJECT *const obj)
 {
     obj->collision_func = M_Collision;
     obj->control_func = M_Control;
+    obj->priv_size = sizeof(M_PRIV);
+    obj->priv_load_func = M_LoadPriv;
+    obj->priv_save_func = M_SavePriv;
     obj->save_flags = true;
     obj->save_anim = true;
 }
@@ -223,8 +249,9 @@ int16_t Switch_FindNearbyCrowbarSwitch(void)
             continue;
         }
 
+        const M_PRIV *const p = item->priv;
         const M_INTERACTION *const interaction = M_GetInteraction(item);
-        if (interaction == nullptr) {
+        if (interaction == nullptr || p->is_locked) {
             continue;
         }
 
@@ -240,6 +267,12 @@ int16_t Switch_FindNearbyCrowbarSwitch(void)
         }
     }
     return NO_ITEM;
+}
+
+void Switch_SetLocked(ITEM *const item, const bool is_locked)
+{
+    M_PRIV *const p = item->priv;
+    p->is_locked = is_locked;
 }
 
 REGISTER_OBJECT(O_SWITCH_TYPE_FLOOR, M_Setup)
