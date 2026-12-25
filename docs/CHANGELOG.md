@@ -65,6 +65,7 @@
 - Fixed enemies that should disappear staying in Temple of Karnak, The Great Hypostyle Hall, Desert Railroad and Catacombs (TRX2248)
 - Fixed wrong textures on the last carriage of the train in Desert Railroad (OG bug) (TRX2124)
 - Fixed the wideshot shotgun shells and the super and flash grenades having the colour of the normal ammo (TRX1884)
+- Fixed the train connectors in Alexandria sitting too high and missing outer pieces at the carriage joint (OG bug) (TRX2124)
 
 **Saves and settings**
 - Fixed loading a save into a level whose items changed, which gave an item the saved state of another object (TRX2230)
