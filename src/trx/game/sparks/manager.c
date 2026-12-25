@@ -307,8 +307,6 @@ static void M_UpdateWind(void)
     m_HairWindZ = 0;
 }
 
-// Returns a copy of the spark moved across the mirror plane. Only a spark
-// that is not attached to an item or an effect has a reflection.
 static bool M_IsDarkerThan(const SPARK *const spark, const uint8_t value)
 {
     return spark->color.r < value && spark->color.g < value
@@ -348,14 +346,45 @@ static void M_UpdateAltSprite(SPARK *const spark)
     }
 }
 
+// Returns a copy of the spark moved across the mirror plane. A spark attached
+// to an item or an effect turns into a free spark at its current position.
 static SPARK M_GetReflection(const SPARK *const spark)
 {
     SPARK reflection = *spark;
-    reflection.pos = Room_ReflectInMirror(spark->pos);
-    reflection.prev_pos = Room_ReflectInMirror(spark->prev_pos);
+    const bool is_attached = (spark->flags & (SPARK_F_ITEM | SPARK_F_FX)) != 0U;
+    if (is_attached) {
+        XYZ_32 world_pos;
+        if (Sparks_GetDrawnNodePos(spark, &world_pos)) {
+            world_pos = XYZ_32_Add(world_pos, spark->pos);
+        } else {
+            world_pos = Sparks_GetWorldPos(spark);
+        }
+        reflection.pos = Room_ReflectInMirror(world_pos);
+        reflection.prev_pos = Room_ReflectInMirror(spark->prev_world_pos);
+        reflection.flags &=
+            ~(SPARK_F_ITEM | SPARK_F_FX | SPARK_F_ATTACHED_POS
+              | SPARK_F_ATTACHED_NODE);
+    } else {
+        reflection.pos = Room_ReflectInMirror(spark->pos);
+        reflection.prev_pos = Room_ReflectInMirror(spark->prev_pos);
+    }
     reflection.prev_world_pos = Room_ReflectInMirror(spark->prev_world_pos);
     reflection.vel.z = -spark->vel.z;
     return reflection;
+}
+
+// Returns whether the spark draws a second time across the mirror wall. A
+// spark that follows an item does so only while the item is in the mirror
+// room.
+static bool M_IsReflected(const SPARK *const spark)
+{
+    if ((spark->flags & SPARK_F_MIRROR) == 0U) {
+        return false;
+    }
+    if ((spark->flags & SPARK_F_ITEM) != 0U) {
+        return Room_IsMirror(Item_Get(spark->item_num)->room_num);
+    }
+    return true;
 }
 
 static void M_BurnLaraIfTouched(const SPARK *const spark)
@@ -998,7 +1027,7 @@ void Sparks_DrawAll(void)
         }
 
         OutputSource_PolyFX_StageSpark(spark);
-        if ((spark->flags & SPARK_F_MIRROR) != 0U) {
+        if (M_IsReflected(spark)) {
             const SPARK reflection = M_GetReflection(spark);
             OutputSource_PolyFX_StageSpark(&reflection);
         }
