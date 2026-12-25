@@ -414,6 +414,7 @@ test("the statistics screen reports what it shows", function()
       seen[#seen + 1] = {
         is_final = ctx.is_final,
         is_bare = ctx.is_bare,
+        resets_hub = ctx.resets_hub,
         mode = ctx.mode,
         object = ctx.object,
       }
@@ -424,10 +425,14 @@ test("the statistics screen reports what it shows", function()
   )
   fake.release(trx.ui.Screen.STATS)
   assert(
-    fake.offer(trx.ui.Screen.STATS, { level = 3, is_bare = true }) == true
+    fake.offer(
+      trx.ui.Screen.STATS,
+      { level = 3, is_bare = true, resets_hub = true }
+    ) == true
   )
   assert(seen[1].is_final == true and seen[1].is_bare == false)
   assert(seen[2].is_final == false and seen[2].is_bare == true)
+  assert(seen[1].resets_hub == false and seen[2].resets_hub == true)
   assert(seen[1].mode == nil and seen[1].object == nil)
   finish_case()
 end)

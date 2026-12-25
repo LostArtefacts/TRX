@@ -149,14 +149,14 @@ void Hub_SetNextLevelIndex(const int32_t level_idx)
     }
 }
 
+const GF_LEVEL *Hub_PeekNextLevel(void)
+{
+    return m_NextLevel > 0 ? M_GetNextLevel(m_NextLevel) : nullptr;
+}
+
 const GF_LEVEL *Hub_GetNextLevel(void)
 {
-    if (m_NextLevel <= 0) {
-        m_NextLevel = 0;
-        return nullptr;
-    }
-
-    const GF_LEVEL *const level = M_GetNextLevel(m_NextLevel);
+    const GF_LEVEL *const level = Hub_PeekNextLevel();
     m_NextLevel = 0;
     return level;
 }

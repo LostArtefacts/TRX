@@ -43,6 +43,7 @@ UI_TAKEOVER_ARGS TakeoverArgs_Read(lua_State *const L, const int idx)
     lua_pop(L, 1);
     args.is_final = M_BoolField(L, idx, "is_final");
     args.is_bare = M_BoolField(L, idx, "is_bare");
+    args.resets_hub = M_BoolField(L, idx, "resets_hub");
     lua_getfield(L, idx, "background");
     if (!lua_isnil(L, -1)) {
         snprintf(background, sizeof(background), "%s", luaL_checkstring(L, -1));

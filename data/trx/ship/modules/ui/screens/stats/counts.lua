@@ -92,6 +92,79 @@ function M.level_totals(level)
   return totals
 end
 
+-- The levels of the hub the level belongs to, or nil for a level that is the
+-- only one of its hub, such as every level of a game with no hubs. The screen
+-- lists a hub's levels as one.
+function M.hub_of(level)
+  local levels = level.hub_levels
+  if #levels < 2 then
+    return nil
+  end
+  return levels
+end
+
+-- How long the levels of a hub have been played, together, leaving out the
+-- given one. The level being played keeps counting, so a clock adds its time
+-- to this once instead of reading every level again.
+function M.hub_timer_without(levels, skipped)
+  local timer = 0
+  for _, level in ipairs(levels) do
+    local stats = level.stats
+    if
+      stats ~= nil
+      and not (level.num == skipped.num and level.type == skipped.type)
+    then
+      timer = timer + stats.timer
+    end
+  end
+  return timer
+end
+
+-- The counters of a hub's levels added up, what each holds as well as what
+-- Lara has of it. The kills to find follow the rule of the whole game's
+-- counters: the enemies of every level, and the allies too once Lara has
+-- turned on one in any of them. A level that counts nothing, such as the
+-- second Sacred Lake that only passes Lara on, adds nothing.
+function M.hub_totals(levels)
+  local totals = {
+    timer = 0,
+    deaths = 0,
+    ammo_used = 0,
+    ammo_hits = 0,
+    distance_travelled = 0,
+    medipacks_used = 0.0,
+    counts = { pickups = 0, kills = 0, secrets = 0, crystals = 0 },
+    maxes = { pickups = 0, kills = 0, secrets = 0, crystals = 0 },
+  }
+  local ally_kills = 0
+  local enemy_kills = 0
+  local hurt = false
+  for _, level in ipairs(levels) do
+    local stats = level.stats
+    if stats ~= nil then
+      totals.timer = totals.timer + stats.timer
+      totals.deaths = totals.deaths + stats.deaths
+      totals.ammo_used = totals.ammo_used + stats.ammo_used
+      totals.ammo_hits = totals.ammo_hits + stats.ammo_hits
+      totals.distance_travelled = totals.distance_travelled
+        + stats.distance_travelled
+      totals.medipacks_used = totals.medipacks_used + stats.medipacks_used
+      for _, name in ipairs(CATEGORIES) do
+        local category = stats[name]
+        if category ~= nil then
+          totals.counts[name] = totals.counts[name] + category.count
+          totals.maxes[name] = totals.maxes[name] + category.max
+        end
+      end
+      ally_kills = ally_kills + (stats.max_ally_kills or 0)
+      enemy_kills = enemy_kills + (stats.max_enemy_kills or 0)
+      hurt = hurt or stats.allies_hurt
+    end
+  end
+  totals.maxes.kills = enemy_kills + (hurt and ally_kills or 0)
+  return totals
+end
+
 -- The whole game's counters: every level, and the bonus levels too where the
 -- game ended on one.
 function M.final_totals(include_bonus)
