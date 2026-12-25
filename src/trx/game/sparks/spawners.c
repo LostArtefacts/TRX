@@ -2289,6 +2289,7 @@ void Sparks_TriggerTorchFlame(const int16_t item_num, const int32_t node)
         spark->size.height = size;
         spark->dst_size.width = size >> 3;
         spark->dst_size.height = size >> 3;
+        M_ReflectInMirror(spark, item->room_num);
         Sparks_FinishSetup(spark);
     }
     Sound_Effect(SFX_LOOP_FOR_SMALL_FIRES, &item->pos, SPM_NORMAL);
