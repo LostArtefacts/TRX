@@ -7,6 +7,9 @@
 - Added `trx.path.resolve_all`, which lists the files of a folder from the mod, the games it builds on and the configuration directory together
 - Added `trx.items.Item.include_in_kill_stats`, for leaving a spawned enemy out of the level kill statistics (TRX2206)
 
+**TR3**
+- Fixed Lara slowly sinking while she stands on a flat swamp floor (TRX2275)
+
 **TR4**
 - Added a `remove_duplicates` property to pickups, which removes the other items of the same object from the level once Lara takes one (TRX2203)
 - Fixed the Sun Goddess disappearing from view during the flyby after Lara places it in Sacred Lake (TRX2212)
