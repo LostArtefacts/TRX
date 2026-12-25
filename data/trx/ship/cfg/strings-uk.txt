@@ -1325,6 +1325,7 @@ objects/alligator/name = \{review}Алігатор
 objects/alphabet/name = \{review}Стандартний шрифт
 objects/alphabet_small/name = \{review}Малий шрифт
 objects/amber_light/name = \{review}Бурштинове світло
+objects/ammit/name = \{review}Амміт
 objects/animating_1/name = \{review}Анімований об'єкт 1
 objects/animating_2/name = \{review}Анімований об'єкт 2
 objects/animating_3/name = \{review}Анімований об'єкт 3

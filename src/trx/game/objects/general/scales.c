@@ -1,3 +1,5 @@
+#include <trx/game/objects/general/scales.h>
+
 #include <trx/core/json/util/read_io.h>
 #include <trx/core/json/util/write_io.h>
 #include <trx/game/collision/common.h>
@@ -85,6 +87,32 @@ static void M_SavePriv(const ITEM *const item, JSON_WRITE_IO *const io)
 static OBJECT_BOUNDS M_Bounds(const ITEM *const item)
 {
     return m_Bounds;
+}
+
+static void M_ResetTarget(const ITEM *const item)
+{
+    const int16_t item_num = Item_GetIndex(item);
+    int16_t room_num = item->room_num;
+    const SECTOR *const sector = Room_GetSector(item->pos, &room_num);
+    if (sector->trigger == nullptr) {
+        return;
+    }
+
+    int16_t target_num = NO_ITEM;
+    for (const TRIGGER_CMD *cmd = sector->trigger->command; cmd != nullptr;
+         cmd = cmd->next_cmd) {
+        const int16_t cmd_item_num = (int16_t)(intptr_t)cmd->parameter;
+        if (cmd->type == TO_ITEM && cmd_item_num != item_num
+            && Item_Get(cmd_item_num)->object_id != O_FLAME_EMITTER_TR4_WALL) {
+            target_num = cmd_item_num;
+        }
+    }
+
+    if (target_num != NO_ITEM) {
+        Item_Get(target_num)->trigger = (ITEM_TRIGGER_STATE) {
+            .mask = M_UNEQUAL_MASK,
+        };
+    }
 }
 
 static void M_Control(const int16_t item_num)
@@ -197,6 +225,25 @@ static void M_Setup(OBJECT *const obj)
     obj->priv_save_func = M_SavePriv;
     obj->save_flags = true;
     obj->save_anim = true;
+}
+
+bool Scales_ResetTipped(void)
+{
+    for (int32_t i = 0; i < Item_GetTotalCount(); i++) {
+        ITEM *const item = Item_Get(i);
+        if (item->object_id != O_SCALES) {
+            continue;
+        }
+
+        const M_PRIV *const p = item->priv;
+        if (p->is_unequal_triggered && Item_TestFrameEqual(item, -1)
+            && !Item_TestAnimEqual(item, 0)) {
+            M_ResetTarget(item);
+            item->goal_anim_state = M_STATE_IDLE;
+            return true;
+        }
+    }
+    return false;
 }
 
 REGISTER_OBJECT(O_SCALES, M_Setup)

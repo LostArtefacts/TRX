@@ -1325,6 +1325,7 @@ objects/alligator/name = Alligator
 objects/alphabet/name = Default font
 objects/alphabet_small/name = Small font
 objects/amber_light/name = Amber Light
+objects/ammit/name = Ammit
 objects/animating_1/name = Animating Object 1
 objects/animating_2/name = Animating Object 2
 objects/animating_3/name = Animating Object 3

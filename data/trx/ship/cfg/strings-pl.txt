@@ -1321,6 +1321,7 @@ objects/alligator/name = Aligator
 objects/alphabet/name = Domyślna czcionka
 objects/alphabet_small/name = Mała czcionka
 objects/amber_light/name = Bursztynowe światło
+objects/ammit/name = \{review}Ammit
 objects/animating_1/name = Animowany obiekt 1
 objects/animating_2/name = Animowany obiekt 2
 objects/animating_3/name = Animowany obiekt 3

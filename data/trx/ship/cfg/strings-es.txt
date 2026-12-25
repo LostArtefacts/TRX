@@ -1325,6 +1325,7 @@ objects/alligator/name = Aligátor
 objects/alphabet/name = Fuente predeterminada
 objects/alphabet_small/name = Fuente pequeña
 objects/amber_light/name = Luz ámbar
+objects/ammit/name = \{review}Ammit
 objects/animating_1/name = Objeto animado 1
 objects/animating_2/name = Objeto animado 2
 objects/animating_3/name = Objeto animado 3
