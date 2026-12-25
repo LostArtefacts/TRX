@@ -426,6 +426,7 @@
             "lara_outfit": "tr4_classic",
             "sequence":[
                 {"type": "loading_camera", "source_x": 69298, "source_y": -5624, "source_z": 48543, "target_x": 69625, "target_y": -5464, "target_z": 48804, "room": 13},
+                {"type": "reset_hub", "level_idx": 22},
                 {"type": "loop_game"},
                 {"type": "level_complete"},
             ],

@@ -14,6 +14,7 @@
 - Fixed cogs not hurting Lara while they turn, and Lara walking through a cog that is still (TRX2199)
 - Fixed the fuse flames in the Palaces levels not moving toward the oily water (TRX2210)
 - Fixed Lara's reflection disappearing from the mirror while she uses the binoculars (TRX2211)
+- Fixed Lara keeping the puzzle and key items of Alexandria when she reaches City of the Dead from the Hall of Demetrius (TRX2271)
 
 **Saves and settings**
 - Fixed loading a save into a level whose items changed, which gave an item the saved state of another object (TRX2230)
