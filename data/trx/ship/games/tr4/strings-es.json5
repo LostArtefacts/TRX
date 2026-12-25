@@ -55,6 +55,7 @@
     "levels": [
         {
             "title": "Angkor Wat",
+            "hub_title": "Camboya",
             "general": {
                 "legend": "Camboya, 1984",
             },
@@ -111,6 +112,7 @@
         },
         {
             "title": "El Valle de los Reyes",
+            "hub_title": "El Valle de los Reyes",
             "objects": {
                 "puzzle_item_1": {
                     "name": "Llave de contacto",
@@ -127,6 +129,7 @@
         },
         {
             "title": "Templo de Karnak",
+            "hub_title": "\\{review}Karnak",
             "objects": {
                 "key_item_2": {
                     "name": "Llave de la sala hipóstila",
@@ -234,6 +237,7 @@
         },
         {
             "title": "Alejandría",
+            "hub_title": "Alejandría",
             "objects": {
                 "key_item_1": {
                     "name": "Ficha",

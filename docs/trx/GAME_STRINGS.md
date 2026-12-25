@@ -196,6 +196,20 @@ The document is organized as follows:
 
   <tr valign="top">
     <td>
+      <code>hub_title</code>
+    </td>
+    <td>String</td>
+    <td>No</td>
+    <td>
+      Level entry field (<code>levels[].hub_title</code>). Names the hub that
+      the level starts: the level that a <code>reset_hub</code> event names.
+      The statistics screen of the hub shows it as its title, and shows a
+      generic title where the hub has no name.
+    </td>
+  </tr>
+
+  <tr valign="top">
+    <td>
       <code>objects</code>
     </td>
     <td>Object&nbsp;array</td>

@@ -65,6 +65,7 @@ static const FIELD_DESC m_Fields[] = {
     FIELD_RO(GF_LEVEL, type),
     FIELD_RO(GF_LEVEL, path),
     FIELD_RO(GF_LEVEL, title),
+    FIELD_RO(GF_LEVEL, hub_title),
     FIELD_RO(GF_LEVEL, script_path),
     FIELD_RO(GF_LEVEL, lara_outfit),
     FIELD_RO(GF_LEVEL, music_track),

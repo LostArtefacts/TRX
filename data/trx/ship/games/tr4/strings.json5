@@ -60,6 +60,7 @@
     "levels": [
         {
             "title": "Angkor Wat",
+            "hub_title": "Cambodia",
             "general": {
                 "legend": "Cambodia, 1984",
             },
@@ -116,6 +117,7 @@
         },
         {
             "title": "Valley of the Kings",
+            "hub_title": "Valley of the Kings",
             "objects": {
                 "puzzle_item_1": {
                     "name": "Ignition Key",
@@ -132,6 +134,7 @@
         },
         {
             "title": "Temple of Karnak",
+            "hub_title": "Karnak",
             "objects": {
                 "key_item_2": {
                     "name": "Hypostyle Key",
@@ -239,6 +242,7 @@
         },
         {
             "title": "Alexandria",
+            "hub_title": "Alexandria",
             "objects": {
                 "key_item_1": {
                     "name": "Token",

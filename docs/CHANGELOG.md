@@ -7,6 +7,8 @@
 - Added `trx.path.resolve_all`, which lists the files of a folder from the mod, the games it builds on and the configuration directory together
 - Added `trx.items.Item.include_in_kill_stats`, for leaving a spawned enemy out of the level kill statistics (TRX2206)
 - Added `trx.game.Level.hub_levels`, which lists the levels of the hub a level belongs to (TRX2269)
+- Added `trx.game.Level.hub_title`, which names the hub that a level starts (TRX2269)
+- Added a `hub_title` field to the level entries of the game strings, which names the hub that the level starts (TRX2269)
 
 **TR4**
 - Added a `remove_duplicates` property to pickups, which removes the other items of the same object from the level once Lara takes one (TRX2203)

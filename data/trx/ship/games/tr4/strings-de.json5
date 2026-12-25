@@ -55,6 +55,7 @@
     "levels": [
         {
             "title": "Angkor Wat",
+            "hub_title": "Kambodscha",
             "general": {
                 "legend": "Kambodscha, 1984",
             },
@@ -111,6 +112,7 @@
         },
         {
             "title": "Im Tal der Könige",
+            "hub_title": "Im Tal der Könige",
             "objects": {
                 "puzzle_item_1": {
                     "name": "Zündschlüssel",
@@ -127,6 +129,7 @@
         },
         {
             "title": "Der Tempel von Karnak",
+            "hub_title": "\\{review}Karnak",
             "objects": {
                 "key_item_2": {
                     "name": "Hypostelschlüssel",
@@ -234,6 +237,7 @@
         },
         {
             "title": "Alexandria",
+            "hub_title": "Alexandria",
             "objects": {
                 "key_item_1": {
                     "name": "Münze",
