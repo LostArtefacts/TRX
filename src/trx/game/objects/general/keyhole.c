@@ -93,11 +93,7 @@ static void M_Use(ITEM *const lara_item, ITEM *const receptacle_item)
 
 static void M_ConsumeKeyItem(ITEM *const receptacle_item)
 {
-    const OBJECT_ID key_object_id =
-        Object_FindReceptacleKey(receptacle_item->object_id);
-    if (key_object_id != NO_OBJECT) {
-        Inv_RemoveItem(key_object_id);
-    }
+    Inv_RemoveReceptacleKey(receptacle_item->object_id);
     LARA_INFO *const lara = Lara_GetLaraInfo();
     lara->interact_target.item_num = NO_ITEM;
 }

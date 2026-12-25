@@ -133,6 +133,9 @@ bool Inv_AddItem(OBJECT_ID obj_id);
 void Inv_EnsureItem(OBJECT_ID obj_id);
 bool Inv_AddItemNTimes(OBJECT_ID obj_id, int32_t qty);
 bool Inv_RemoveItem(OBJECT_ID obj_id);
+// Removes the key or puzzle item that fits the receptacle. Does nothing if
+// the receptacle takes no item.
+void Inv_RemoveReceptacleKey(OBJECT_ID receptacle_obj_id);
 // Removes every one of a thing at once. Rounds that do not fill a whole box
 // are left behind, because a box is the most one remove takes.
 void Inv_ClearItem(OBJECT_ID obj_id);

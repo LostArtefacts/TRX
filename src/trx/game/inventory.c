@@ -791,6 +791,15 @@ bool Inv_RemoveItem(const OBJECT_ID object_id)
     return true;
 }
 
+void Inv_RemoveReceptacleKey(const OBJECT_ID receptacle_obj_id)
+{
+    const OBJECT_ID key_obj_id =
+        ObjectLink_GetInverse(receptacle_obj_id, OBJ_LINK_KEY_TO_RECEPTACLE);
+    if (key_obj_id != NO_OBJECT) {
+        Inv_RemoveItem(key_obj_id);
+    }
+}
+
 void Inv_Clear(void)
 {
     Inv_SetState(&(INVENTORY_STATE) {});
