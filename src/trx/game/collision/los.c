@@ -1,6 +1,7 @@
 #include <trx/game/collision/los.h>
 
 #include <trx/core/utils.h>
+#include <trx/game/collision/common.h>
 #include <trx/game/items.h>
 #include <trx/game/matrix.h>
 #include <trx/game/objects.h>
@@ -474,6 +475,55 @@ static bool M_CheckBoxIntersectSegment(
     return true;
 }
 
+// Returns whether the segment passes through the bounding sphere of the last
+// mesh of the item, which is the nearest mesh sphere the segment crosses.
+static bool M_HitsLastMesh(
+    const GAME_VECTOR *const start, const GAME_VECTOR *const target,
+    const ITEM *const item)
+{
+    SPHERE spheres[34];
+    const int32_t count = Collide_GetSpheres(item, spheres, false);
+    if (count <= 0 || count > 34) {
+        return false;
+    }
+
+    const double dx = target->x - start->x;
+    const double dy = target->y - start->y;
+    const double dz = target->z - start->z;
+    const double len_sq = dx * dx + dy * dy + dz * dz;
+    if (len_sq == 0.0) {
+        return false;
+    }
+
+    int32_t best = -1;
+    double best_dist = 0.0;
+    for (int32_t i = 0; i < count; i++) {
+        if ((item->mesh_bits & (1 << i)) == 0) {
+            continue;
+        }
+        const SPHERE *const sphere = &spheres[i];
+        const double cx = sphere->pos.x - start->x;
+        const double cy = sphere->pos.y - start->y;
+        const double cz = sphere->pos.z - start->z;
+        const double t = (cx * dx + cy * dy + cz * dz) / len_sq;
+        if (t < 0.0 || t > 1.0) {
+            continue;
+        }
+        const double px = cx - t * dx;
+        const double py = cy - t * dy;
+        const double pz = cz - t * dz;
+        if (px * px + py * py + pz * pz >= (double)SQUARE(sphere->r)) {
+            continue;
+        }
+        const double dist = cx * cx + cy * cy + cz * cz;
+        if (best < 0 || dist < best_dist) {
+            best = i;
+            best_dist = dist;
+        }
+    }
+    return best == count - 1;
+}
+
 bool LOS_CheckItemIntersectSegment(
     const GAME_VECTOR *const start, GAME_VECTOR *const target,
     const ITEM *const item)
@@ -553,6 +603,10 @@ int32_t LOS_CheckSmashable(
 
         GAME_VECTOR hit_pos = target;
         if (!LOS_CheckItemIntersectSegment(&start, &hit_pos, item)) {
+            continue;
+        }
+        if (ObjectFamily_Has(item->object_id, OBJ_FAMILY_SHOT_ON_LAST_MESH)
+            && !M_HitsLastMesh(&start, &target, item)) {
             continue;
         }
 

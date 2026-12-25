@@ -1025,6 +1025,10 @@
     "shot_blocker": [
         "horse",
     ],
+    "shot_on_last_mesh": [
+        "smashable_switch_1",
+        "smashable_switch_2",
+    ],
     "smashable": [
         "bell",
         "scion_item_3",

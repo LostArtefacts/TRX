@@ -87,6 +87,7 @@
 - Changed the statistics screen to show the totals of the whole hub, not only of the level Lara is in: in the inventory ring and the pause menu, and when a level ends with the move to the next hub (TRX2269)
 - Changed Lara's bullets to hit an enemy standing between her and the enemy she targets, as in the original game (TRX1865)
 - Fixed the Sun Goddess disappearing from view during the flyby after Lara places it in Sacred Lake (TRX2212)
+- Fixed shootable switches, such as the one in The Great Hypostyle Hall, firing when Lara shoots their base instead of their top (TRX2246)
 - Fixed some animating objects being visible before they are triggered (TRX2226)
 - Fixed objects that vanish at the end of their animation, such as the falling token in Coastal Ruins, visibly sliding away at 60 FPS (TRX2281)
 - Fixed cogs not hurting Lara while they turn, and Lara walking through a cog that is still (TRX2199)
