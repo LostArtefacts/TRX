@@ -170,7 +170,7 @@ static uint8_t M_GetVertexIntensity(
     return MAX(0, MIN(255, intensity));
 }
 
-static void M_TriggerSmoke(const XYZ_32 pos)
+static void M_TriggerSmoke(const XYZ_32 pos, const int16_t room_num)
 {
     SPARK *const spark =
         Sparks_InitialiseSpriteSpark(SPARK_TYPE_EXPLOSION, SPARK_CONTEXT_SMOKE);
@@ -216,6 +216,9 @@ static void M_TriggerSmoke(const XYZ_32 pos)
     } else if (Room_Get(Lara_GetItem()->room_num)->flags.wind) {
         spark->flags |= SPARK_F_OUTSIDE;
     }
+    if (Room_IsMirror(room_num)) {
+        spark->flags |= SPARK_F_MIRROR;
+    }
 
     spark->gravity = -4 - (Random_GetControl() & 3);
     spark->max_y_vel = -4 - (Random_GetControl() & 3);
@@ -241,7 +244,7 @@ static void M_TriggerDebris(
     if ((Random_GetControl() & 3) != 0) {
         rgb = ABS(rgb);
     } else if (rgb >= 0) {
-        M_TriggerSmoke(pos->pos);
+        M_TriggerSmoke(pos->pos, pos->room_num);
     }
 
     M_DEBRIS *const debris = &m_Priv.debris[M_GetFreeDebris()];
@@ -470,9 +473,31 @@ static void M_DrawDebris(const M_DEBRIS *const debris, const double ratio)
         : Output_GetObjectTexture(debris->texture_idx)->draw_type;
     // The OG TR4 lights debris on the 128-neutral scale (CalcColorSplit).
     const uint16_t scale_flags = g_TRVersion == 4 ? VERT_OVERBRIGHT : 0;
+    const uint16_t flags = VERT_NO_LIGHTING | VERT_NO_WIBBLE | scale_flags;
     OutputSource_PolyFX_StageTriExtUV(
-        world, uvw, texture_size, nullptr, color,
-        VERT_NO_LIGHTING | VERT_NO_WIBBLE | scale_flags, draw_type);
+        world, uvw, texture_size, nullptr, color, flags, draw_type);
+
+    if (!Room_IsMirror(debris->room_num)) {
+        return;
+    }
+
+    // Swapping two corners keeps the piece facing the right way after the
+    // reflection.
+    const XYZ_32 reflected_world[3] = {
+        Room_ReflectInMirror(world[0]),
+        Room_ReflectInMirror(world[2]),
+        Room_ReflectInMirror(world[1]),
+    };
+    const OUTPUT_UVW reflected_uvw[3] = { uvw[0], uvw[2], uvw[1] };
+    const OUTPUT_TEXTURE_SIZE reflected_size[3] = {
+        texture_size[0],
+        texture_size[2],
+        texture_size[1],
+    };
+    const RGBA_8888 reflected_color[3] = { color[0], color[2], color[1] };
+    OutputSource_PolyFX_StageTriExtUV(
+        reflected_world, reflected_uvw, reflected_size, nullptr,
+        reflected_color, flags, draw_type);
 }
 
 static void M_Draw(void)
