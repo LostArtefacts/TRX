@@ -1663,6 +1663,7 @@ objects/mesh_swap_3/name = Cambio Costume 3
 objects/midas_touch/name = Mano di Mida
 objects/mine/name = Miniera Acquatica
 objects/mine_cart/name = Carrello da Miniera
+objects/mine_tr4/name = \{review}Mina (TR4)
 objects/mini_copter/name = Elicottero 2
 objects/missile_atlantean_bomb/name = Missile (Bomba atlantidea)
 objects/missile_atlantean_shard/name = Missile (Scheggia atlantidea)
