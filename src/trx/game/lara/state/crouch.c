@@ -11,6 +11,7 @@
 #include <trx/game/objects/general/flare_item.h>
 #include <trx/game/rooms.h>
 #include <trx/game/rooms/geometry.h>
+#include <trx/version.h>
 
 // clang-format off
 #define M_CAM_CRAWL_ELEVATION  (-DEG_1 * 23)      // = -4186
@@ -128,6 +129,23 @@ static bool M_CanJumpDown(const ITEM *const item, const LARA_INFO *const lara)
     return LOS_Check(&start, &target, false);
 }
 
+// TR4 turns the torso with the head while Lara crouches unarmed, as it does
+// when she stands.
+static void M_UpdateTorso(LARA_INFO *const lara)
+{
+    const bool follows_head = lara->gun_status == LGS_READY
+        || lara->gun_status == LGS_DRAW
+        || (g_TRVersion == 4 && lara->gun_status == LGS_ARMLESS);
+    if (follows_head) {
+        Lara_SmoothlyRotateMeshTo(
+            &lara->torso_rot, lara->head_rot.x, lara->head_rot.y,
+            LARA_TORSO_SMOOTHING);
+    } else if (
+        lara->gun_status == LGS_ARMLESS || lara->gun_status == LGS_UNDRAW) {
+        Lara_SmoothlyRotateMeshTo(&lara->torso_rot, 0, 0, LARA_TORSO_SMOOTHING);
+    }
+}
+
 static void M_CrouchIdle(ITEM *const item, COLL_INFO *const coll)
 {
     coll->enable_hit = 1;
@@ -153,13 +171,7 @@ static void M_CrouchIdle(ITEM *const item, COLL_INFO *const coll)
         Lara_Look_UpDown();
     }
 
-    if (lara->gun_status == LGS_ARMLESS || lara->gun_status == LGS_UNDRAW) {
-        Lara_SmoothlyRotateMeshTo(&lara->torso_rot, 0, 0, LARA_TORSO_SMOOTHING);
-    } else if (lara->gun_status == LGS_READY || lara->gun_status == LGS_DRAW) {
-        Lara_SmoothlyRotateMeshTo(
-            &lara->torso_rot, lara->head_rot.x, lara->head_rot.y,
-            LARA_TORSO_SMOOTHING);
-    }
+    M_UpdateTorso(lara);
 
     if ((g_Input.forward || g_Input.back) && crouch_active
         && lara->gun_status == LGS_ARMLESS && M_CanEnterCrawlFromCrouch(item)) {
@@ -210,13 +222,7 @@ static void M_CrouchTurn(ITEM *const item, COLL_INFO *const coll)
         return;
     }
 
-    if (lara->gun_status == LGS_ARMLESS || lara->gun_status == LGS_UNDRAW) {
-        Lara_SmoothlyRotateMeshTo(&lara->torso_rot, 0, 0, LARA_TORSO_SMOOTHING);
-    } else if (lara->gun_status == LGS_READY || lara->gun_status == LGS_DRAW) {
-        Lara_SmoothlyRotateMeshTo(
-            &lara->torso_rot, lara->head_rot.x, lara->head_rot.y,
-            LARA_TORSO_SMOOTHING);
-    }
+    M_UpdateTorso(lara);
 
     if (M_CanCrouchRoll(item, lara)) {
         item->goal_anim_state = LS(LS_CROUCH_ROLL);

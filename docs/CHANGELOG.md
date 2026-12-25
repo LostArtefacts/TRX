@@ -12,6 +12,7 @@
 - Fixed the Sun Goddess disappearing from view during the flyby after Lara places it in Sacred Lake (TRX2212)
 - Fixed some animating objects being visible before they are triggered (TRX2226)
 - Fixed cogs not hurting Lara while they turn, and Lara walking through a cog that is still (TRX2199)
+- Fixed Lara's torso staying still while she looks around crouched, which kept her from turning as far as in the original game (TRX2272)
 - Fixed the fuse flames in the Palaces levels not moving toward the oily water (TRX2210)
 - Fixed Lara's reflection disappearing from the mirror while she uses the binoculars (TRX2211)
 
