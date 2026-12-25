@@ -14,8 +14,8 @@
 //              wall. The rest of -OCB, divided by 8, lengthens each pulse.
 //
 // O_FLAME_EMITTER_TR4_WALL (Core FLAME_EMITTER2):
-//   OCB 0/1/123 : wall flame, size from the OCB, fade from an item flag (fire
-//                 ported; the fade animation is not).
+//   OCB 0/1/123 : wall flame, size from the OCB, fade from the fade of the
+//                 emitter, which the air element puzzle sets.
 //   OCB 2       : a fuse flame that drifts away from the wall along the
 //                 floor. Once it enters an underwater room (the oily water),
 //                 it flashes the screen orange and removes itself.
@@ -31,10 +31,13 @@
 // The ground and wall emitters are also torch-lighting targets: Lara lights
 // her torch from a burning one, and lights an unlit one with her burning torch.
 
+#include <trx/game/objects/traps/flame_emitter_tr4.h>
+
 #include <trx/config.h>
 #include <trx/core/json/util/read_io.h>
 #include <trx/core/json/util/write_io.h>
 #include <trx/core/math.h>
+#include <trx/debug.h>
 #include <trx/game/collision.h>
 #include <trx/game/fx/fire.h>
 #include <trx/game/fx/lightning.h>
@@ -104,6 +107,10 @@ typedef struct {
     int16_t arc_target_nums[M_ARC_TARGET_COUNT];
 } M_SPREAD_PRIV;
 
+typedef struct {
+    int32_t fade;
+} M_WALL_PRIV;
+
 static const uint8_t m_SpreadOffsets[16][2] = {
     { 9, 9 },   { 24, 9 },  { 40, 9 },  { 55, 9 },  { 9, 24 },  { 24, 24 },
     { 40, 24 }, { 55, 24 }, { 9, 40 },  { 24, 40 }, { 40, 40 }, { 55, 40 },
@@ -135,13 +142,17 @@ static void M_BurnLaraIfNear(const ITEM *const item)
     }
 }
 
-static void M_Light(const XYZ_32 pos, const int32_t falloff)
+static void M_Light(const XYZ_32 pos, const int32_t falloff, const int32_t fade)
 {
     if (!g_Config.visuals.enable_fire_lighting) {
         return;
     }
-    const uint8_t r = (Random_GetControl() & 0x3F) + 192;
-    const uint8_t g = (Random_GetControl() & 0x1F) + 96;
+    uint8_t r = (Random_GetControl() & 0x3F) + 192;
+    uint8_t g = (Random_GetControl() & 0x1F) + 96;
+    if (fade != 0) {
+        r = (r * fade) >> 8;
+        g = (g * fade) >> 8;
+    }
     Output_AddDynamicLightRGB(pos, falloff, (RGB_888) { r, g, 0 });
 }
 
@@ -239,7 +250,7 @@ static void M_ControlJet(ITEM *const item)
         }
     }
 
-    M_Light(item->pos, light_falloff);
+    M_Light(item->pos, light_falloff, 0);
     Sound_Effect(SFX_LOOP_FOR_SMALL_FIRES, &item->pos, SPM_NORMAL);
 }
 
@@ -256,7 +267,7 @@ static void M_ControlGround(const int16_t item_num)
     }
 
     FX_Fire_Add(item->pos, 2, item->room_num, 0);
-    M_Light(item->pos, 16 - (Random_GetControl() & 1));
+    M_Light(item->pos, 16 - (Random_GetControl() & 1), 0);
     Sound_Effect(SFX_LOOP_FOR_SMALL_FIRES, &item->pos, SPM_NORMAL);
     M_BurnLaraIfNear(item);
 }
@@ -327,6 +338,7 @@ static void M_ControlWall(const int16_t item_num)
         return;
     }
 
+    const M_WALL_PRIV *const p = item->priv;
     const int32_t ocb = M_GetOCB(item);
     if (ocb < 0) {
         // TODO: flip-map trigger (not a flame), not ported.
@@ -336,13 +348,11 @@ static void M_ControlWall(const int16_t item_num)
     if (ocb != 2) {
         int32_t size = ocb == 123 ? 1 : 1 - ocb;
         CLAMP(size, 0, 2);
-        // TODO: the original fades the fire via an item flag driven by
-        // triggers.
-        FX_Fire_Add(item->pos, size, item->room_num, 0);
+        FX_Fire_Add(item->pos, size, item->room_num, p->fade);
     }
 
     if (ocb == 0 || ocb == 2) {
-        M_Light(item->pos, 10);
+        M_Light(item->pos, 10, p->fade);
     }
     if (ocb == 2 && !M_DriftFuse(item_num, item)) {
         return;
@@ -543,8 +553,24 @@ static void M_SetupGround(OBJECT *const obj)
     obj->save_flags = true;
 }
 
+static RESULT M_LoadWallPriv(ITEM *const item, JSON_READ_IO *const io)
+{
+    M_WALL_PRIV *const p = item->priv;
+    SHOULD(JSON_READ(io, "fade", &p->fade));
+    return OK;
+}
+
+static void M_SaveWallPriv(const ITEM *const item, JSON_WRITE_IO *const io)
+{
+    const M_WALL_PRIV *const p = item->priv;
+    JSONW_WRITE(io, "fade", p->fade);
+}
+
 static void M_SetupWall(OBJECT *const obj)
 {
+    obj->priv_size = sizeof(M_WALL_PRIV);
+    obj->priv_load_func = M_LoadWallPriv;
+    obj->priv_save_func = M_SaveWallPriv;
     obj->initialise_func = M_InitialiseWall;
     obj->control_func = M_ControlWall;
     obj->collision_func = Gun_Torch_FireCollision;
@@ -560,6 +586,13 @@ static void M_SetupSpread(OBJECT *const obj)
     obj->draw_func = nullptr;
     obj->save_flags = true;
     obj->priv_size = sizeof(M_SPREAD_PRIV);
+}
+
+void FlameEmitterTR4_SetFade(ITEM *const item, const int32_t fade)
+{
+    ASSERT(item->object_id == O_FLAME_EMITTER_TR4_WALL);
+    M_WALL_PRIV *const p = item->priv;
+    p->fade = fade;
 }
 
 REGISTER_OBJECT(O_FLAME_EMITTER_TR4_GROUND, M_SetupGround)
