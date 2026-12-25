@@ -390,7 +390,7 @@ static bool M_Draw_I(
         Output_DrawCuboid(&bounds);
     }
 
-    m_CacheMatrices = m_IsLara;
+    m_CacheMatrices = m_IsLara && !Output_IsMirrored();
     Matrix_Push();
     M_CalculateLight(item, frame1, frame2, frac, rate);
     if (m_CacheMatrices) {
@@ -688,7 +688,7 @@ bool Lara_Draw(const ITEM *const item)
         Output_DrawCuboid(&bounds);
     }
 
-    m_CacheMatrices = m_IsLara;
+    m_CacheMatrices = m_IsLara && !Output_IsMirrored();
     Matrix_Push();
     M_CalculateLight(item, frame, frame, 0, 1);
     if (m_CacheMatrices) {
