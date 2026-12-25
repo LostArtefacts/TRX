@@ -11,6 +11,7 @@
 #include <trx/game/lara.h>
 #include <trx/game/output/sources/poly_fx.h>
 #include <trx/game/random.h>
+#include <trx/game/rooms.h>
 #include <trx/game/sound.h>
 #include <trx/game/sparks.h>
 
@@ -35,9 +36,15 @@ typedef struct {
     RGB_888 color;
     uint8_t life;
     FX_SHOCKWAVE_FLAGS flags;
+    bool is_mirrored;
 } M_SHOCKWAVE;
 
 static M_SHOCKWAVE m_Shockwaves[M_MAX_SHOCKWAVES];
+
+static bool M_IsInMirrorRoom(const XYZ_32 pos)
+{
+    return Room_IsMirror(Room_GetIndexFromPos(pos));
+}
 
 static void M_Reset(void)
 {
@@ -223,6 +230,20 @@ static void M_Draw(void)
             };
             OutputSource_PolyFX_StageSpriteQuadWorld(
                 sprite_idx, points, colors, DRAW_BLEND_ADD);
+            if (!wave->is_mirrored) {
+                continue;
+            }
+
+            // Swapping the corners in pairs keeps the sprite running from
+            // the inner edge to the outer edge after the reflection.
+            const XYZ_32 reflected[4] = {
+                Room_ReflectInMirror(points[1]),
+                Room_ReflectInMirror(points[0]),
+                Room_ReflectInMirror(points[3]),
+                Room_ReflectInMirror(points[2]),
+            };
+            OutputSource_PolyFX_StageSpriteQuadWorld(
+                sprite_idx, reflected, colors, DRAW_BLEND_ADD);
         }
     }
 }
@@ -282,6 +303,7 @@ static RESULT M_Load(JSON_READ_IO *const io)
         MUST(JSON_READ(io, "flags", &flags));
         MUST(JSON_POP(io));
         wave->flags = flags;
+        wave->is_mirrored = M_IsInMirrorRoom(wave->pos);
     }
 
     MUST(JSON_POP(io));
@@ -312,6 +334,7 @@ void FX_Shockwave_Create(const FX_SHOCKWAVE_SETUP *const setup)
         .color = setup->color,
         .life = setup->life,
         .flags = setup->flags,
+        .is_mirrored = M_IsInMirrorRoom(setup->pos),
     };
     Sound_Effect(SFX_SHOCKWAVE, &wave->pos, SPM_NORMAL);
 }
