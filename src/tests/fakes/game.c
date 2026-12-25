@@ -622,6 +622,11 @@ bool Hub_HasLevel(const GF_LEVEL *const level)
     return false;
 }
 
+bool Hub_IsLastLevel(const GF_LEVEL *const level)
+{
+    return true;
+}
+
 void Hub_StoreLevel(const GF_LEVEL *const level)
 {
 }

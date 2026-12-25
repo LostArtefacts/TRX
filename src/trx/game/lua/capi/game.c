@@ -194,6 +194,15 @@ static const GF_LEVEL *M_CheckLevel(
     return level;
 }
 
+// trxc.game.is_hub_end(num: integer): boolean
+static int M_L_GameIsHubEnd(lua_State *const L)
+{
+    const GF_LEVEL *const level =
+        M_CheckLevel(L, 1, GFLT_MAIN, "unknown level");
+    lua_pushboolean(L, Hub_IsLastLevel(level));
+    return 1;
+}
+
 // trxc.game.get_level(table_type: trx.game.LevelTable, num: integer): trx.game.Level?
 // Ordinal 0 is the gym, so the range starts there.
 static int M_L_GameGetLevel(lua_State *const L)
@@ -623,6 +632,7 @@ static const luaL_Reg m_Module[] = {
     { "get_version", M_L_GameVersion },
     { "count_levels", M_L_GameCountLevels },
     { "get_level", M_L_GameGetLevel },
+    { "is_hub_end", M_L_GameIsHubEnd },
     { "get_current_level", M_L_GameGetCurrentLevel },
     { "is_loaded", M_L_GameIsLoaded },
     { "measured_fps", M_L_GameMeasuredFPS },
