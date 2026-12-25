@@ -2483,6 +2483,9 @@
         "burning_torch_item": {
             "name": "\\{review}Antorcha encendida",
         },
+        "cairo_dragon": {
+            "name": "\\{review}Dragón de El Cairo",
+        },
         "camera_target": {
             "name": "Objetivo de la cámara",
         },
@@ -2611,6 +2614,9 @@
         },
         "demigod_3": {
             "name": "\\{review}Semidiós 3",
+        },
+        "demigod_missile": {
+            "name": "\\{review}Proyectil de semidiós",
         },
         "desert_eagle_ammo_item": {
             "name": "Cargadores de Desert Eagle",
@@ -2890,6 +2896,12 @@
         },
         "harpoon_gun_item": {
             "name": "Lanzaarpones",
+        },
+        "harpy": {
+            "name": "\\{review}Arpía",
+        },
+        "harpy_missile": {
+            "name": "\\{review}Proyectil de arpía",
         },
         "hook": {
             "name": "Gancho",
@@ -3185,6 +3197,9 @@
         },
         "load_option": {
             "name": "Cargar",
+        },
+        "locust_emitter": {
+            "name": "\\{review}Emisor de langostas",
         },
         "m16_ammo_item": {
             "name": "Cargadores de M16",

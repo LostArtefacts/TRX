@@ -2489,6 +2489,9 @@
         "burning_torch_item": {
             "name": "Burning Torch|Torch",
         },
+        "cairo_dragon": {
+            "name": "Cairo Dragon",
+        },
         "camera_target": {
             "name": "Camera Target",
         },
@@ -2624,6 +2627,9 @@
         },
         "demigod_3": {
             "name": "Demigod 3",
+        },
+        "demigod_missile": {
+            "name": "Demigod Missile",
         },
         "desert_eagle_ammo_item": {
             "name": "Desert Eagle Clips",
@@ -2930,6 +2936,12 @@
             "name": "Harpoon Gun",
         },
         "harpoon_gun_option": "$objects/harpoon_gun_item",
+        "harpy": {
+            "name": "Harpy",
+        },
+        "harpy_missile": {
+            "name": "Harpy Missile",
+        },
         "henchman_1": {
             "name": "Henchman 1",
         },
@@ -3279,6 +3291,9 @@
         },
         "load_option": {
             "name": "Load",
+        },
+        "locust_emitter": {
+            "name": "Locust Emitter",
         },
         "m16_ammo_item": {
             "name": "M16 Clips",

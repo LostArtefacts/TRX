@@ -2474,6 +2474,9 @@
         "burning_torch_item": {
             "name": "\\{review}Leus a' losgadh",
         },
+        "cairo_dragon": {
+            "name": "\\{review}Dràgon Chàiro",
+        },
         "camera_target": {
             "name": "Targaid Camara",
         },
@@ -2602,6 +2605,9 @@
         },
         "demigod_3": {
             "name": "\\{review}Leth-dhia 3",
+        },
+        "demigod_missile": {
+            "name": "\\{review}Urchair leth-dhè",
         },
         "desert_eagle_ammo_item": {
             "name": "Lòin an Desert Eagle",
@@ -2893,6 +2899,12 @@
         },
         "harpoon_gun_item": {
             "name": "Harpùn",
+        },
+        "harpy": {
+            "name": "Harpy",
+        },
+        "harpy_missile": {
+            "name": "\\{review}Harpy Missile",
         },
         "henchman_1": {
             "name": "Fear-leantainn 1",
@@ -3197,6 +3209,9 @@
         },
         "load_option": {
             "name": "Luchdaich",
+        },
+        "locust_emitter": {
+            "name": "\\{review}Sgaoilear lòcastan",
         },
         "m16_ammo_item": {
             "name": "Lòin M16",

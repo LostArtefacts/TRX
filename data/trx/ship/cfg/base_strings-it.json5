@@ -2486,6 +2486,9 @@
         "burning_torch_item": {
             "name": "\\{review}Torcia Accesa",
         },
+        "cairo_dragon": {
+            "name": "\\{review}Drago del Cairo",
+        },
         "camera_target": {
             "name": "Obiettivo Telecamera",
         },
@@ -2614,6 +2617,9 @@
         },
         "demigod_3": {
             "name": "\\{review}Semidio 3",
+        },
+        "demigod_missile": {
+            "name": "\\{review}Proiettile di semidio",
         },
         "desert_eagle_ammo_item": {
             "name": "Caricatori per Desert Eagle",
@@ -2905,6 +2911,12 @@
         },
         "harpoon_gun_item": {
             "name": "Fucile Subacqueo",
+        },
+        "harpy": {
+            "name": "\\{review}Arpia",
+        },
+        "harpy_missile": {
+            "name": "\\{review}Proiettile di arpia",
         },
         "henchman_1": {
             "name": "Tirapiedi 1",
@@ -3224,6 +3236,9 @@
         },
         "load_option": {
             "name": "Carica",
+        },
+        "locust_emitter": {
+            "name": "\\{review}Emettitore di locuste",
         },
         "m16_ammo_item": {
             "name": "Caricatori per M16",
