@@ -289,6 +289,7 @@ X_OBJ_NAME_DEFINE(O_FALLING_BLOCK_2,          "Falling Block 2|Collapsible Floor
 X_OBJ_NAME_DEFINE(O_FALLING_BLOCK_3,          "Falling Block 3|Collapsible Floor 3|Collapsible Tiles 3")
 X_OBJ_NAME_DEFINE(O_FALLING_CEILING_1,        "Falling Ceiling 1")
 X_OBJ_NAME_DEFINE(O_FALLING_CEILING_2,        "Falling Ceiling 2")
+X_OBJ_NAME_DEFINE(O_FALLING_CEILING_3,        "Falling Ceiling 3")
 X_OBJ_NAME_DEFINE(O_FIRE_HEAD,                "Fire Head")
 X_OBJ_NAME_DEFINE(O_FLAME,                    "Flame|Fire")
 X_OBJ_NAME_DEFINE(O_FLAME_EMITTER,            "Flame Emitter|Fire Emitter")

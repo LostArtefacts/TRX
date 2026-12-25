@@ -48,7 +48,7 @@ convert between the two.
     - `trx.catalog.Context.FAMILIES`  
         The families an object can belong to.
 
-- <a id="catalog.objects" name="catalog.objects"></a>[lua]`trx.catalog.objects` - 913 names
+- <a id="catalog.objects" name="catalog.objects"></a>[lua]`trx.catalog.objects` - 914 names
 
     Every object TRX has a name for.
 
@@ -105,8 +105,8 @@ convert between the two.
     `EXAMINE_ITEM_3`, `EXAMINE_OPTION_1`, `EXAMINE_OPTION_2`,
     `EXAMINE_OPTION_3`, `EXPANDING_BLOCK`, `EXPLOSION_1`, `EXPLOSION_2`,
     `FALLING_BLADE`, `FALLING_BLOCK_1`, `FALLING_BLOCK_2`, `FALLING_BLOCK_3`,
-    `FALLING_CEILING_1`, `FALLING_CEILING_2`, `FIRE_HEAD`, `FIRE_ROPE`,
-    `FISH_MUTANT`, `FLAME`, `FLAME_EMITTER`, `FLAME_EMITTER_BIG`,
+    `FALLING_CEILING_1`, `FALLING_CEILING_2`, `FALLING_CEILING_3`, `FIRE_HEAD`,
+    `FIRE_ROPE`, `FISH_MUTANT`, `FLAME`, `FLAME_EMITTER`, `FLAME_EMITTER_BIG`,
     `FLAME_EMITTER_JET`, `FLAME_EMITTER_SIDE`, `FLAME_EMITTER_SMALL`,
     `FLAME_EMITTER_TR4_GROUND`, `FLAME_EMITTER_TR4_SPREAD`,
     `FLAME_EMITTER_TR4_WALL`, `FLARES_BOX_ITEM`, `FLARES_BOX_OPTION`,

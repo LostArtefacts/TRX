@@ -2762,6 +2762,9 @@
         "falling_ceiling_2": {
             "name": "Mullach Tuiteamach 2",
         },
+        "falling_ceiling_3": {
+            "name": "\\{review}Mullach a' tuiteam 3",
+        },
         "fire_head": {
             "name": "Ceann Teine",
         },

@@ -867,6 +867,7 @@ common_sources = [
   'trx/game/objects/traps/falling_blade.c',
   'trx/game/objects/traps/falling_block.c',
   'trx/game/objects/traps/falling_ceiling.c',
+  'trx/game/objects/traps/falling_ceiling_3.c',
   'trx/game/objects/traps/fire_head.c',
   'trx/game/objects/traps/flame_emitter.c',
   'trx/game/objects/traps/flame_emitter_tr4.c',
