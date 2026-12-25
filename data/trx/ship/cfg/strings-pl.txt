@@ -1829,6 +1829,7 @@ objects/save_crystal_item/name = Kryształ do zapisu
 objects/save_crystal_option/name = \{review}Kryształ|Kryształ do zapisu
 objects/save_option/name = \{review}Zapisz
 objects/scaled_spikes/name = \{review}Przeskalowane kolce
+objects/scales/name = \{review}Waga
 objects/scion_holder/name = Piedestał na Scion
 objects/scion_item_1/name = Scion
 objects/secret_1/name = Sekret 1

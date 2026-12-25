@@ -1829,6 +1829,7 @@ objects/save_crystal_item/name = Criostal Geama Sàbhalaidh
 objects/save_crystal_option/name = Criostal|Criostal Geama Sàbhalaidh
 objects/save_option/name = Sàbhail
 objects/scaled_spikes/name = Geugan Sgèileachaidh
+objects/scales/name = \{review}Meidh
 objects/scion_holder/name = Greimiche Scion
 objects/scion_item_1/name = Scion
 objects/secret_1/name = Dìomhair 1

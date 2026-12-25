@@ -1815,6 +1815,7 @@ objects/save_crystal_item/name = Cristal de guardado
 objects/save_crystal_option/name = Cristal|Cristal de guardado
 objects/save_option/name = Guardar
 objects/scaled_spikes/name = Pinchos|Pinchos proporcionales
+objects/scales/name = \{review}Balanza
 objects/scion_holder/name = Soporte del Scion
 objects/scion_item_1/name = Scion
 objects/secret_1/name = Secreto 1

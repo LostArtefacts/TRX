@@ -1829,6 +1829,7 @@ objects/save_crystal_item/name = Кристалл сохранения
 objects/save_crystal_option/name = \{review}Кристалл|Кристалл сохранения
 objects/save_option/name = \{review}Сохранить
 objects/scaled_spikes/name = \{review}Масштабированные шипы
+objects/scales/name = \{review}Весы
 objects/scion_holder/name = Постамент Наследия
 objects/scion_item_1/name = Наследие
 objects/secret_1/name = \{review}Секрет 1

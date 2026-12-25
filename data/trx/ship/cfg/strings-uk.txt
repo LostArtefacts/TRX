@@ -1838,6 +1838,7 @@ objects/save_crystal_item/name = Кристал збереження
 objects/save_crystal_option/name = \{review}Кристал|Кристал збереження
 objects/save_option/name = \{review}Зберегти
 objects/scaled_spikes/name = \{review}Шипи|Масштабовані шипи
+objects/scales/name = \{review}Ваги
 objects/scion_holder/name = \{review}Тримач Сціона
 objects/scion_item_1/name = \{review}Сціон
 objects/secret_1/name = \{review}Секрет 1

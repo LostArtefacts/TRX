@@ -1838,6 +1838,7 @@ objects/save_crystal_item/name = Cristallo di Salvataggio
 objects/save_crystal_option/name = Cristallo|Cristallo di Salvataggio
 objects/save_option/name = Salva
 objects/scaled_spikes/name = Spuntoni|Spine Squamose
+objects/scales/name = \{review}Bilancia
 objects/scion_holder/name = Supporto Scion
 objects/scion_item_1/name = Scion
 objects/secret_1/name = Segreto 1

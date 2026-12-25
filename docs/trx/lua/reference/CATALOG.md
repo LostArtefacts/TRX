@@ -48,7 +48,7 @@ convert between the two.
     - `trx.catalog.Context.FAMILIES`  
         The families an object can belong to.
 
-- <a id="catalog.objects" name="catalog.objects"></a>[lua]`trx.catalog.objects` - 918 names
+- <a id="catalog.objects" name="catalog.objects"></a>[lua]`trx.catalog.objects` - 919 names
 
     Every object TRX has a name for.
 
@@ -245,7 +245,7 @@ convert between the two.
     `ROLLING_BALL_3`, `ROLLING_BALL_4`, `ROLLING_SPIKES`, `ROOF_BLADE`, `ROPE`,
     `ROTATING_LASER`, `RX_WORKER_1`, `RX_WORKER_2`, `RX_WORKER_3`,
     `SARCOPHAGUS`, `SAVE_CRYSTAL_ITEM`, `SAVE_CRYSTAL_OPTION`, `SAVE_OPTION`,
-    `SCALED_SPIKES`, `SCION_HOLDER`, `SCION_ITEM_1`, `SCION_ITEM_2`,
+    `SCALED_SPIKES`, `SCALES`, `SCION_HOLDER`, `SCION_ITEM_1`, `SCION_ITEM_2`,
     `SCION_ITEM_3`, `SCION_ITEM_4`, `SCION_OPTION`, `SECRET_1`,
     `SECRET_1_OPTION`, `SECRET_2`, `SECRET_2_OPTION`, `SECRET_3`,
     `SECRET_3_OPTION`, `SECURITY_GUARD`, `SECURITY_LASER_ALARM`,
@@ -294,7 +294,7 @@ convert between the two.
 
     </details>
 
-- <a id="catalog.samples" name="catalog.samples"></a>[lua]`trx.catalog.samples` - 243 names
+- <a id="catalog.samples" name="catalog.samples"></a>[lua]`trx.catalog.samples` - 244 names
 
     Every sound sample TRX has a name for.
 
@@ -344,7 +344,7 @@ convert between the two.
     `METAL_SCRAPE_LOOP_1`, `METAL_SCRAPE_LOOP_2`, `MINE_CART_CLUNK_START`,
     `MINE_CART_PULLY_LOOP`, `MINE_CART_SREECH_BRAKE`, `MINE_CART_TRACK_LOOP`,
     `MINE_EXPLOSION`, `MONK_CRUNCH`, `MP5_FIRE`, `NATLA_SPEECH`,
-    `PIERRE_SPEECH`, `PLATFORM_ALARM`, `POWERUP_FX`, `PROJECTILE_HIT`,
+    `PIERRE_SPEECH`, `PLATFORM_ALARM`, `POUR`, `POWERUP_FX`, `PROJECTILE_HIT`,
     `PULLEY_CRANE`, `PUSHABLE_MOVE`, `PUSHABLE_STOP`, `PUSHBLOCK_LAND`,
     `QUAD_FRONT_IMPACT`, `QUAD_IDLE`, `QUAD_MOVE`, `RAISINGBLOCK_FX`,
     `RAT_CHIRP`, `RIB_IDLE`, `RIB_MOVING`, `ROCKET_FIRE`, `ROCK_FALL_CRUMBLE`,
