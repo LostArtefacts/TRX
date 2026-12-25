@@ -385,6 +385,7 @@ ALIAS_MAP: dict[str, str] = {
     "CROCODILE": "O_CROCODILE_TR4",
     "SETHA": "O_HORUS",
     "DEMIGOD1": "O_DEMIGOD_1",
+    "DEMIGOD2": "O_DEMIGOD_2",
     "DEMIGOD3": "O_DEMIGOD_3",
     "TROOPS": "O_SOLDIER_1",
     "SCORPION": "O_BIG_SCORPION",

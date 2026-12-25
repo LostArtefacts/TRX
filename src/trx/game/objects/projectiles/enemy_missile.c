@@ -41,6 +41,7 @@ typedef struct {
 
 typedef struct {
     OBJECT_ID object_id;
+    bool is_scattered;
     M_PROFILE profile;
 } M_ENTRY;
 
@@ -62,6 +63,16 @@ static void M_SetDemigodFlameColors(SPARK *const spark)
     spark->dst_color.r = 0;
     spark->dst_color.g = (Random_GetControl() & 0x7F) + 32;
     spark->dst_color.b = spark->dst_color.g + 64;
+}
+
+static void M_SetDemigodBoltFlameColors(SPARK *const spark)
+{
+    spark->src_color.r = (Random_GetControl() & 0x7F) + 32;
+    spark->src_color.g = spark->src_color.r - (Random_GetControl() & 0x1F);
+    spark->src_color.b = 0;
+    spark->dst_color.r = (Random_GetControl() & 0x7F) + 32;
+    spark->dst_color.g = spark->dst_color.r - (Random_GetControl() & 0x1F);
+    spark->dst_color.b = 0;
 }
 
 static const M_ENTRY m_Entries[] = {
@@ -121,12 +132,44 @@ static const M_ENTRY m_Entries[] = {
             },
         },
     },
+    {
+        .object_id = O_DEMIGOD_MISSILE,
+        .is_scattered = true,
+        .profile = {
+            .mesh_object_id = O_BUBBLE_EMITTER,
+            .mesh = 4,
+            .max_speed = 192,
+            .max_turn = 768,
+            .acceleration = 3,
+            .is_flame_throttled = false,
+            .set_flame_colors = M_SetDemigodBoltFlameColors,
+            .wall_shockwave = {
+                .inner_radius = 0x20,
+                .outer_radius = 0xA0,
+                .speed = 64,
+                .color = { .r = 0x00, .g = 0x60, .b = 0x80 },
+                .life = 0x10,
+                .flags = FX_SHOCKWAVE_F_NONE,
+            },
+            .hit_shockwave = {
+                .inner_radius = 0x20,
+                .outer_radius = 0xA0,
+                .speed = 64,
+                .color = { .r = 0x00, .g = 0x60, .b = 0x80 },
+                .life = 0x10,
+                .flags = FX_SHOCKWAVE_F_HURT_LESS,
+            },
+        },
+    },
 };
 
-static const M_PROFILE *M_GetProfile(const OBJECT_ID object_id)
+static const M_PROFILE *M_GetProfile(
+    const OBJECT_ID object_id, const ENEMY_MISSILE_MODE mode)
 {
+    const bool is_scattered = mode == ENEMY_MISSILE_SCATTERED;
     for (size_t i = 0; i < ARRAY_SIZE(m_Entries); i++) {
-        if (m_Entries[i].object_id == object_id) {
+        if (m_Entries[i].object_id == object_id
+            && m_Entries[i].is_scattered == is_scattered) {
             return &m_Entries[i].profile;
         }
     }
@@ -219,7 +262,8 @@ static int32_t M_GetTurn(
 static void M_Control(const int16_t effect_num)
 {
     EFFECT *const effect = Effect_Get(effect_num);
-    const M_PROFILE *const profile = M_GetProfile(effect->object_id);
+    const M_PROFILE *const profile =
+        M_GetProfile(effect->object_id, effect->flag1);
     ITEM *const lara_item = Lara_GetItem();
 
     int16_t angles[2];
@@ -291,7 +335,7 @@ void EnemyMissile_Trigger(
     const OBJECT_ID object_id, const XYZ_32 pos, const int16_t yaw,
     const int16_t pitch, const int16_t room_num, const ENEMY_MISSILE_MODE mode)
 {
-    const M_PROFILE *const profile = M_GetProfile(object_id);
+    const M_PROFILE *const profile = M_GetProfile(object_id, mode);
     const int16_t effect_num = Effect_Create(object_id, room_num);
     if (effect_num == NO_EFFECT) {
         return;
@@ -303,7 +347,7 @@ void EnemyMissile_Trigger(
     effect->pos.y -= (Random_GetControl() & 0x3F) + 32;
     effect->rot.x = pitch;
     effect->rot.y = yaw;
-    if (mode == ENEMY_MISSILE_SPRAY) {
+    if (mode == ENEMY_MISSILE_SPRAY || mode == ENEMY_MISSILE_SCATTERED) {
         effect->rot.y += (Random_GetControl() & 0x7FF) - M_SPRAY_SPREAD;
     }
     effect->rot.z = 0;
