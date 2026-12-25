@@ -3852,6 +3852,9 @@
         "skybox": {
             "name": "Bogsa-na-Speuran",
         },
+        "sliding_block": {
+            "name": "\\{review}Bloc sleamhnach",
+        },
         "sliding_pillar": {
             "name": "Colbh Sleamhnachaidh",
         },

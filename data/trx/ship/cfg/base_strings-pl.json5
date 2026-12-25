@@ -3852,6 +3852,9 @@
         "skybox": {
             "name": "Niebo",
         },
+        "sliding_block": {
+            "name": "\\{review}Przesuwany blok",
+        },
         "sliding_pillar": {
             "name": "Przesuwalny filar",
         },

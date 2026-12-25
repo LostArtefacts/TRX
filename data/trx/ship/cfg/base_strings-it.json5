@@ -3879,6 +3879,9 @@
         "skybox": {
             "name": "Cielo",
         },
+        "sliding_block": {
+            "name": "\\{review}Blocco scorrevole",
+        },
         "sliding_pillar": {
             "name": "Pilastro Scorrevole",
         },

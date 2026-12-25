@@ -3852,6 +3852,9 @@
         "skybox": {
             "name": "Скайбокс",
         },
+        "sliding_block": {
+            "name": "\\{review}Скользящий блок",
+        },
         "sliding_pillar": {
             "name": "Скользящая колонна",
         },

@@ -3879,6 +3879,9 @@
         "skybox": {
             "name": "\\{review}Небо",
         },
+        "sliding_block": {
+            "name": "\\{review}Ковзний блок",
+        },
         "sliding_pillar": {
             "name": "\\{review}Ковзна колона",
         },

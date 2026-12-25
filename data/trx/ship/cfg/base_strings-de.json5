@@ -3852,6 +3852,9 @@
         "skybox": {
             "name": "Skybox",
         },
+        "sliding_block": {
+            "name": "\\{review}Gleitblock",
+        },
         "sliding_pillar": {
             "name": "Sliding Pillar",
         },

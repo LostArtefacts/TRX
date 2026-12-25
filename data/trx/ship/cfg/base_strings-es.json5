@@ -3795,6 +3795,9 @@
         "skybox": {
             "name": "Caja de cielo (Skybox)",
         },
+        "sliding_block": {
+            "name": "\\{review}Bloque deslizante",
+        },
         "sliding_pillar": {
             "name": "Pilar deslizante",
         },

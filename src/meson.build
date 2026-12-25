@@ -896,6 +896,7 @@ common_sources = [
   'trx/game/objects/traps/scaled_spikes.c',
   'trx/game/objects/traps/security_laser.c',
   'trx/game/objects/traps/sentry_gun.c',
+  'trx/game/objects/traps/sliding_block.c',
   'trx/game/objects/traps/sliding_pillar.c',
   'trx/game/objects/traps/spike_ball.c',
   'trx/game/objects/traps/spike_ceiling.c',

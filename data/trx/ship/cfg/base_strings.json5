@@ -4001,6 +4001,9 @@
         "skybox": {
             "name": "Skybox",
         },
+        "sliding_block": {
+            "name": "Sliding Block",
+        },
         "sliding_pillar": {
             "name": "Sliding Pillar",
         },

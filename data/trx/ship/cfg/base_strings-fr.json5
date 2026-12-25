@@ -3852,6 +3852,9 @@
         "skybox": {
             "name": "\\{review}Ciel",
         },
+        "sliding_block": {
+            "name": "\\{review}Bloc coulissant",
+        },
         "sliding_pillar": {
             "name": "Pilier coulissant",
         },

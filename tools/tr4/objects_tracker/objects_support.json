@@ -207,7 +207,7 @@
   "shotgun_ammo_item":        { "status": "partially implemented", "todo": "check 100% parity", "levels": { "0-5": "fully implemented" } },
   "shotgun_item":             { "status": "partially implemented", "todo": "check 100% parity", "levels": { "0-5": "fully implemented" } },
   "skeleton":                 { "status": "not implemented",       "todo": "port from SKELETON"                },
-  "sliding_block":            { "status": "not implemented",       "todo": "port from SQUISHY_BLOCK1"          },
+  "sliding_block":            { "status": "fully implemented" },
   "small_beetle":             { "status": "fully implemented" },
   "small_medipack_item":      { "status": "fully implemented" },
   "small_scorpion":           { "status": "fully implemented" },
