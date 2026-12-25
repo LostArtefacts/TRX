@@ -41,6 +41,10 @@ static void M_ApplyLevelTitles(
             GF_SetLevelTitle(
                 &level_table->levels[i], gs_level_table->entries[i].title);
         }
+        if (gs_level_table->entries[i].hub_title != nullptr) {
+            GF_SetLevelHubTitle(
+                &level_table->levels[i], gs_level_table->entries[i].hub_title);
+        }
     }
 }
 

@@ -39,6 +39,7 @@ static void M_FreeLevel(GF_LEVEL *const level)
     Memory_FreePointer(&level->path);
     Memory_FreePointer(&level->key);
     Memory_FreePointer(&level->title);
+    Memory_FreePointer(&level->hub_title);
     Memory_FreePointer(&level->script_path);
     Memory_FreePointer(&level->lara_outfit);
     M_FreeInjections(&level->injections);
@@ -396,6 +397,13 @@ bool GF_IsLevelPlayed(const GF_LEVEL *const level)
         }
     }
     return false;
+}
+
+void GF_SetLevelHubTitle(GF_LEVEL *const level, const char *const hub_title)
+{
+    Memory_FreePointer(&level->hub_title);
+    level->hub_title =
+        hub_title != nullptr ? Memory_DupStr(hub_title) : nullptr;
 }
 
 void GF_SetLevelTitle(GF_LEVEL *const level, const char *const title)
