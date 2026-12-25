@@ -388,6 +388,16 @@ void GF_SetCurrentLevel(const GF_LEVEL *const level)
     m_CurrentLevel = level;
 }
 
+bool GF_IsLevelPlayed(const GF_LEVEL *const level)
+{
+    for (int32_t i = 0; i < level->sequence.length; i++) {
+        if (level->sequence.events[i].type == GFS_LOOP_GAME) {
+            return true;
+        }
+    }
+    return false;
+}
+
 void GF_SetLevelTitle(GF_LEVEL *const level, const char *const title)
 {
     Memory_FreePointer(&level->title);
