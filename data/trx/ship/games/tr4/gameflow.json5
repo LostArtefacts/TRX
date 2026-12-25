@@ -378,6 +378,9 @@
                 {"type": "play_fmv", "fmv_id": 8}, // NB: only if next_level == 22; hardcoded
                 {"type": "level_complete"},
             ],
+            "injections": [
+                "pharos_pillar.bin",
+            ],
         },
 
         // 18. Catacombs
