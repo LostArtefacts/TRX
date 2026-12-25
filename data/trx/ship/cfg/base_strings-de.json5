@@ -3426,6 +3426,9 @@
         "plinth_blade": {
             "name": "\\{review}Sockelklinge",
         },
+        "plinth_receptacle": {
+            "name": "\\{review}Sockelaufnahme",
+        },
         "plough": {
             "name": "\\{review}Pflug",
         },

@@ -3411,6 +3411,9 @@
         "plinth_blade": {
             "name": "\\{review}Hoja del pedestal",
         },
+        "plinth_receptacle": {
+            "name": "\\{review}Receptáculo del pedestal",
+        },
         "pods": {
             "name": "Cápsula",
         },

@@ -3426,6 +3426,9 @@
         "plinth_blade": {
             "name": "Iarann bonn-Chloich",
         },
+        "plinth_receptacle": {
+            "name": "\\{review}Gabhadan an stàile",
+        },
         "plough": {
             "name": "Crann",
         },

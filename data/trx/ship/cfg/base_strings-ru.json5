@@ -3426,6 +3426,9 @@
         "plinth_blade": {
             "name": "\\{review}Клинок постамента",
         },
+        "plinth_receptacle": {
+            "name": "\\{review}Гнездо постамента",
+        },
         "plough": {
             "name": "\\{review}Плуг",
         },

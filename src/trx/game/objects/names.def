@@ -387,6 +387,7 @@ X_OBJ_NAME_DEFINE(O_SEQUENCE_SWITCH_3,      "Sequence Switch 3")
 X_OBJ_NAME_DEFINE(O_DRAWBRIDGE,             "Drawbridge")
 X_OBJ_NAME_DEFINE(O_GENERAL,                "Minisub")
 X_OBJ_NAME_DEFINE(O_HORUS_STATUE,           "Horus Statue")
+X_OBJ_NAME_DEFINE(O_PLINTH_RECEPTACLE,      "Plinth Receptacle")
 // Slot-numbered receptacles
 #define X_PICKUP_KEY(n)                                                        \
     X_OBJ_NAME_DEFINE(                                                         \
