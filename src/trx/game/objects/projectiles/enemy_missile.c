@@ -88,6 +88,16 @@ static void M_SetDemigodBoltFlameColors(SPARK *const spark)
     spark->dst_color.b = 0;
 }
 
+static void M_SetHorusFlameColors(SPARK *const spark)
+{
+    spark->src_color.r = 0;
+    spark->src_color.g = (Random_GetControl() & 0x7F) + 32;
+    spark->src_color.b = spark->src_color.g + 64;
+    spark->dst_color.r = 0;
+    spark->dst_color.b = (Random_GetControl() & 0x7F) + 32;
+    spark->dst_color.g = spark->dst_color.b + 64;
+}
+
 static const M_ENTRY m_Entries[] = {
     {
         .object_id = O_HARPY_MISSILE,
@@ -180,6 +190,71 @@ static const M_ENTRY m_Entries[] = {
                 .color = { .r = 0x00, .g = 0x60, .b = 0x80 },
                 .life = 0x10,
                 .flags = FX_SHOCKWAVE_F_HURT_LESS,
+            },
+        },
+    },
+    {
+        .object_id = O_HORUS_MISSILE,
+        .profile = {
+            .mesh_object_id = O_BUBBLE_EMITTER,
+            .mesh = 0,
+            .start_speed = 96,
+            .max_speed = 192,
+            .max_turn = 768,
+            .acceleration = 3,
+            .is_flame_throttled = true,
+            .flame_vel_shift = 4,
+            .flame_scalar = 2,
+            .is_hit_hurt_less_without_wind = true,
+            .set_flame_colors = M_SetHorusFlameColors,
+            .wall_shockwave = {
+                .inner_radius = 0x20,
+                .outer_radius = 0xA0,
+                .speed = 64,
+                .color = { .r = 0x40, .g = 0x80, .b = 0x00 },
+                .life = 0x10,
+                .flags = FX_SHOCKWAVE_F_NONE,
+            },
+            .hit_shockwave = {
+                .inner_radius = 0x18,
+                .outer_radius = 0x58,
+                .speed = 48,
+                .color = { .r = 0x40, .g = 0x80, .b = 0x00 },
+                .life = 0x10,
+                .flags = FX_SHOCKWAVE_F_HURT_LESS,
+            },
+        },
+    },
+    {
+        .object_id = O_HORUS_BIG_MISSILE,
+        .profile = {
+            .mesh_object_id = O_BUBBLE_EMITTER,
+            .mesh = 1,
+            .start_speed = 32,
+            .max_speed = 256,
+            .max_turn = 512,
+            .acceleration = 3,
+            .is_flame_throttled = false,
+            .flame_vel_shift = 5,
+            .flame_scalar = 3,
+            .is_wall_hurt_less_without_wind = true,
+            .is_incendiary = true,
+            .set_flame_colors = M_SetHorusFlameColors,
+            .wall_shockwave = {
+                .inner_radius = 0x20,
+                .outer_radius = 0xA0,
+                .speed = 64,
+                .color = { .r = 0x40, .g = 0x80, .b = 0x00 },
+                .life = 0x18,
+                .flags = FX_SHOCKWAVE_F_HURT_LESS,
+            },
+            .hit_shockwave = {
+                .inner_radius = 0x30,
+                .outer_radius = 0xF0,
+                .speed = 64,
+                .color = { .r = 0x40, .g = 0x80, .b = 0x00 },
+                .life = 0x18,
+                .flags = FX_SHOCKWAVE_F_NONE,
             },
         },
     },
@@ -396,3 +471,5 @@ void EnemyMissile_Trigger(
 
 REGISTER_OBJECT(O_HARPY_MISSILE, M_Setup)
 REGISTER_OBJECT(O_DEMIGOD_MISSILE, M_Setup)
+REGISTER_OBJECT(O_HORUS_MISSILE, M_Setup)
+REGISTER_OBJECT(O_HORUS_BIG_MISSILE, M_Setup)

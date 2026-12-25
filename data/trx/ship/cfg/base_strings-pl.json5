@@ -2924,6 +2924,12 @@
         "horus": {
             "name": "\\{review}Horus",
         },
+        "horus_big_missile": {
+            "name": "\\{review}Duży pocisk Horusa",
+        },
+        "horus_missile": {
+            "name": "\\{review}Pocisk Horusa",
+        },
         "horus_statue": {
             "name": "\\{review}Posąg Horusa",
         },

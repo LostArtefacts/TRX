@@ -272,6 +272,12 @@
         <property category="TRX" defaultValue="15" description="Damage dealt by the henchman's gunshot." displayName="Gun Damage" internalName="gun_damage" minValue="0" type="Int" />
         <property category="TRX" defaultValue="120" description="Damage dealt by the henchman's sword." displayName="Sword Damage" internalName="sword_damage" minValue="0" type="Int" />
     </moveable>
+    <!--placeholder for O_HORUS-->
+    <moveable id="-1">
+        <property category="TRX" defaultValue="500" description="Maximum hit points." displayName="Max Hit Points" internalName="max_hit_points" minValue="0" type="Int" />
+        <property category="TRX" defaultValue="200" description="Damage dealt by each hand of the claw attack." displayName="Claw Damage" internalName="claw_damage" minValue="0" type="Int" />
+        <property category="TRX" defaultValue="250" description="Damage dealt by the punch." displayName="Punch Damage" internalName="punch_damage" minValue="0" type="Int" />
+    </moveable>
     <!--placeholder for O_JACKAL-->
     <moveable id="-1">
         <property category="TRX" defaultValue="16" description="Maximum hit points." displayName="Max Hit Points" internalName="max_hit_points" minValue="0" type="Int" />

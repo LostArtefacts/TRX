@@ -2960,6 +2960,12 @@
         "horus": {
             "name": "Horus",
         },
+        "horus_big_missile": {
+            "name": "Horus Big Missile",
+        },
+        "horus_missile": {
+            "name": "Horus Missile",
+        },
         "horus_statue": {
             "name": "Horus Statue",
         },

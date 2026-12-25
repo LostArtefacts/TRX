@@ -2924,6 +2924,12 @@
         "horus": {
             "name": "\\{review}Horus",
         },
+        "horus_big_missile": {
+            "name": "\\{review}Urchair mhòr Horus",
+        },
+        "horus_missile": {
+            "name": "\\{review}Urchair Horus",
+        },
         "horus_statue": {
             "name": "\\{review}Ìomhaigh Horus",
         },

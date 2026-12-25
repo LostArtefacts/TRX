@@ -2936,6 +2936,12 @@
         "horus": {
             "name": "\\{review}Гор",
         },
+        "horus_big_missile": {
+            "name": "\\{review}Великий снаряд Гора",
+        },
+        "horus_missile": {
+            "name": "\\{review}Снаряд Гора",
+        },
         "horus_statue": {
             "name": "\\{review}Статуя Гора",
         },

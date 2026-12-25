@@ -487,6 +487,16 @@ This page lists documented moveable object properties.
 </tbody>
 </table>
 
+#### horus
+<table width="100%">
+<thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>max_hit_points</code></td><td colspan="3" align="center">500</td><td>Maximum hit points.</td></tr>
+<tr><td><code>claw_damage</code></td><td colspan="3" align="center">200</td><td>Damage dealt by each hand of the claw attack.</td></tr>
+<tr><td><code>punch_damage</code></td><td colspan="3" align="center">250</td><td>Damage dealt by the punch.</td></tr>
+</tbody>
+</table>
+
 #### huskie
 <table width="100%">
 <thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3 (41)</th><th>Description</th></tr></thead>
