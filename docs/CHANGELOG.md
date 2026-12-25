@@ -12,6 +12,7 @@
 
 **TR4**
 - Added a `remove_duplicates` property to pickups, which removes the other items of the same object from the level once Lara takes one (TRX2203)
+- Changed the statistics screen to show the totals of the whole hub, not only of the level Lara is in: in the inventory ring and the pause menu, and when a level ends with the move to the next hub (TRX2269)
 - Fixed the Sun Goddess disappearing from view during the flyby after Lara places it in Sacred Lake (TRX2212)
 - Fixed some animating objects being visible before they are triggered (TRX2226)
 - Fixed cogs not hurting Lara while they turn, and Lara walking through a cog that is still (TRX2199)
