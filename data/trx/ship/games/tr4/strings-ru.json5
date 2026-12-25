@@ -54,6 +54,7 @@
     "levels": [
         {
             "title": "\\{review}Ангкор-Ват",
+            "hub_title": "\\{review}Ангкор-Ват",
             "general": {
                 "legend": "\\{review}Камбоджа, 1984",
             },
@@ -110,6 +111,7 @@
         },
         {
             "title": "\\{review}Долина царей",
+            "hub_title": "\\{review}Долина царей",
             "objects": {
                 "puzzle_item_1": {
                     "name": "\\{review}Ключ зажигания",
@@ -126,6 +128,7 @@
         },
         {
             "title": "\\{review}Храм Карнака",
+            "hub_title": "\\{review}Карнак",
             "objects": {
                 "key_item_2": {
                     "name": "\\{review}Ключ от гипостильного зала",
@@ -233,6 +236,7 @@
         },
         {
             "title": "\\{review}Александрия",
+            "hub_title": "\\{review}Александрия",
             "objects": {
                 "key_item_1": {
                     "name": "\\{review}Жетон",

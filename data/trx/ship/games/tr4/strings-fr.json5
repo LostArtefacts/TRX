@@ -54,6 +54,7 @@
     "levels": [
         {
             "title": "\\{review}Angkor Vat",
+            "hub_title": "\\{review}Angkor Vat",
             "general": {
                 "legend": "\\{review}Cambodge, 1984",
             },
@@ -110,6 +111,7 @@
         },
         {
             "title": "\\{review}La vallée des Rois",
+            "hub_title": "\\{review}La vallée des Rois",
             "objects": {
                 "puzzle_item_1": {
                     "name": "\\{review}Clé de contact",
@@ -126,6 +128,7 @@
         },
         {
             "title": "\\{review}Le temple de Karnak",
+            "hub_title": "\\{review}Karnak",
             "objects": {
                 "key_item_2": {
                     "name": "\\{review}Clé de la salle hypostyle",
@@ -233,6 +236,7 @@
         },
         {
             "title": "\\{review}Alexandrie",
+            "hub_title": "\\{review}Alexandrie",
             "objects": {
                 "key_item_1": {
                     "name": "\\{review}Jeton",

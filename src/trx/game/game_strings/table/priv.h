@@ -17,6 +17,7 @@ typedef struct {
 
 typedef struct {
     const char *title;
+    const char *hub_title;
     GS_TABLE table;
 } GS_LEVEL;
 

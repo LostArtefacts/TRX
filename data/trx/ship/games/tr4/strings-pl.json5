@@ -54,6 +54,7 @@
     "levels": [
         {
             "title": "\\{review}Angkor Wat",
+            "hub_title": "\\{review}Angkor Wat",
             "general": {
                 "legend": "\\{review}Kambodża, 1984",
             },
@@ -110,6 +111,7 @@
         },
         {
             "title": "\\{review}Dolina Królów",
+            "hub_title": "\\{review}Dolina Królów",
             "objects": {
                 "puzzle_item_1": {
                     "name": "\\{review}Kluczyk do stacyjki",
@@ -126,6 +128,7 @@
         },
         {
             "title": "\\{review}Świątynia w Karnaku",
+            "hub_title": "\\{review}Karnak",
             "objects": {
                 "key_item_2": {
                     "name": "\\{review}Klucz do sali hypostylowej",
@@ -233,6 +236,7 @@
         },
         {
             "title": "\\{review}Aleksandria",
+            "hub_title": "\\{review}Aleksandria",
             "objects": {
                 "key_item_1": {
                     "name": "\\{review}Żeton",

@@ -308,6 +308,27 @@ function M.level_title(level)
   return found
 end
 
+local hub_titles = {}
+
+---The name the game shows for a hub, as text that follows the player's
+---language.
+---@param level trx.game.Level The level that starts the hub, the one with a `trx.game.Level.hub_title`.
+---@return trx.locale.Text # The name.
+function M.hub_title(level)
+  local key = ("%s/%d"):format(level.type, level.num)
+  local found = hub_titles[key]
+  if found == nil then
+    found = make({
+      _resolver = function()
+        return level.hub_title or ""
+      end,
+      _args = { n = 0 },
+    })
+    hub_titles[key] = found
+  end
+  return found
+end
+
 ---The signals the text speaks through, for a script that would rather hear
 ---about a change than ask after one.
 ---@class (exact) trx.locale.signals
