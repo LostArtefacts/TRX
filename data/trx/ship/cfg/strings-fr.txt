@@ -1719,6 +1719,7 @@ objects/player_8/name = \{review}Acteur de cinématique 8
 objects/player_9/name = \{review}Acteur de cinématique 9
 objects/player_10/name = \{review}Acteur de cinématique 10
 objects/plinth_blade/name = \{review}Lame de socle
+objects/plinth_receptacle/name = \{review}Réceptacle du socle
 objects/plough/name = \{review}Charrue
 objects/pods/name = Gousse
 objects/poison_dart/name = \{review}Dard empoisonné

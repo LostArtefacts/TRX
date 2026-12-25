@@ -1719,6 +1719,7 @@ objects/player_8/name = Aktor 8
 objects/player_9/name = Aktor 9
 objects/player_10/name = Aktor 10
 objects/plinth_blade/name = \{review}Ostrze cokołu
+objects/plinth_receptacle/name = \{review}Gniazdo cokołu
 objects/plough/name = \{review}Pług
 objects/pods/name = Kokon
 objects/poison_dart/name = Zatruta strzałka

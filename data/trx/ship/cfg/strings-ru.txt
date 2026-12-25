@@ -1719,6 +1719,7 @@ objects/player_8/name = \{review}Актер катсцены 8
 objects/player_9/name = \{review}Актер катсцены 9
 objects/player_10/name = \{review}Актер катсцены 10
 objects/plinth_blade/name = \{review}Клинок постамента
+objects/plinth_receptacle/name = \{review}Гнездо постамента
 objects/plough/name = \{review}Плуг
 objects/pods/name = Гнездо
 objects/poison_dart/name = \{review}Отравленный дротик

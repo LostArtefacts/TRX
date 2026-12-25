@@ -1728,6 +1728,7 @@ objects/player_8/name = Attore Intermezzo 8
 objects/player_9/name = Attore Intermezzo 9
 objects/player_10/name = Attore Intermezzo 10
 objects/plinth_blade/name = \{review}Lama del piedistallo
+objects/plinth_receptacle/name = \{review}Alloggiamento del piedistallo
 objects/plough/name = Lame Rotanti
 objects/pods/name = Guscio
 objects/poison_dart/name = Dardo Avvelenato
