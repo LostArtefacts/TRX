@@ -66,18 +66,9 @@ static const CREATURE_GUN m_Gun = {
     .muzzle = { .pos = { 0, 300, 64 }, .mesh_num = 7 },
 };
 
-static int32_t M_GetOCB(const ITEM *const item)
-{
-    TRX_VALUE value;
-    if (!ObjectProperty_GetItemValue(item, "ocb", &value)) {
-        return 0;
-    }
-    return value.as_int;
-}
-
 static XYZ_32 M_GetDropPos(const ITEM *const item)
 {
-    if (M_GetOCB(item) != M_OCB_WRESTLING) {
+    if (Item_GetOCB(item) != M_OCB_WRESTLING) {
         return item->pos;
     }
     return XYZ_32_OffsetYaw(item->pos, item->rot.y, WALL_L);
@@ -100,7 +91,7 @@ static void M_Initialise(const int16_t item_num)
 {
     Creature_Initialise(item_num);
     ITEM *const item = Item_Get(item_num);
-    if (M_GetOCB(item) == M_OCB_WRESTLING) {
+    if (Item_GetOCB(item) == M_OCB_WRESTLING) {
         Item_SwitchToAnim(item, M_ANIM_WRESTLE, 0);
         item->current_anim_state = M_STATE_WRESTLE;
         item->goal_anim_state = M_STATE_WRESTLE;

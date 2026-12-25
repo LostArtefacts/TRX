@@ -82,15 +82,6 @@ static void M_ResetGame(void)
     m_Game.board[0] = M_SIDE_LARA | M_SIDE_ENEMY;
 }
 
-static int32_t M_GetOCB(const ITEM *const item)
-{
-    TRX_VALUE value;
-    if (!ObjectProperty_GetItemValue(item, "ocb", &value)) {
-        return 0;
-    }
-    return value.as_int;
-}
-
 static int32_t M_GetSide(const int32_t piece)
 {
     return piece >= M_SIDE_PIECES ? M_SIDE_ENEMY : M_SIDE_LARA;
@@ -423,7 +414,7 @@ static void M_InitialisePiece(const int16_t item_num)
         } else if (item->object_id == O_SENET_PIECE_3) {
             m_Game.item_nums[2] = i;
         } else if (item->object_id == O_SENET_ENEMY_PIECE) {
-            const int32_t slot = M_SIDE_PIECES + M_GetOCB(item);
+            const int32_t slot = M_SIDE_PIECES + Item_GetOCB(item);
             if (slot >= M_SIDE_PIECES && slot < M_PIECES) {
                 m_Game.item_nums[slot] = i;
             }

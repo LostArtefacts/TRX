@@ -484,11 +484,10 @@ static void M_Initialise(const int16_t item_num)
     p->contact = 0;
     item->speed = M_SPEED;
 
-    TRX_VALUE ocb = {};
+    const int32_t ocb = Item_GetOCB(item);
     p->flip_group = 0;
-    if (ObjectProperty_GetItemValue(item, "ocb", &ocb) && ocb.type == TVT_S32
-        && ocb.as_int > 0 && ocb.as_int < MAX_FLIP_MAPS) {
-        p->flip_group = ocb.as_int;
+    if (ocb > 0 && ocb < MAX_FLIP_MAPS) {
+        p->flip_group = ocb;
     }
 
     M_ResetTrail(item);

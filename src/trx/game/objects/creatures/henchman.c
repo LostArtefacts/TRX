@@ -141,15 +141,6 @@ static const BITE m_Blade = {
     .mesh_num = 15,
 };
 
-static int32_t M_GetOCB(const ITEM *const item)
-{
-    TRX_VALUE value;
-    if (!ObjectProperty_GetItemValue(item, "ocb", &value)) {
-        return 0;
-    }
-    return value.as_int;
-}
-
 static RESULT M_LoadPriv(ITEM *const item, JSON_READ_IO *const io)
 {
     M_PRIV *const p = item->priv;
@@ -193,7 +184,7 @@ static void M_Initialise(const int16_t item_num)
     // handles those in Lua, but the lower digits still contain a one-shot
     // control action for Desert Railroad, so the raw OCB is retained for now.
     // TODO: revisit and split the remaining OCB encodings into properties.
-    p->ocb = M_GetOCB(item);
+    p->ocb = Item_GetOCB(item);
 
     int32_t init_mode = p->ocb % 1000;
     if (init_mode > 9 && init_mode < 20) {

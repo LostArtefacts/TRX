@@ -200,10 +200,7 @@ static void M_AssignAIBits(const LEVEL_CONTEXT *const ctx)
                 && ai_item->pos.z == item->pos.z) {
                 item->ai_bits |= ai_bit;
                 item->ai_tag = ai_item->rot.y;
-                TRX_VALUE ocb;
-                if (ObjectProperty_GetItemValue(ai_item, "ocb", &ocb)) {
-                    item->ai_ocb = ocb.as_int;
-                }
+                item->ai_ocb = (int16_t)Item_GetOCB(ai_item);
                 Item_Destroy(ai_item_num);
                 ai_item->room_num = NO_ROOM;
             }

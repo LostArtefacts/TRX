@@ -74,15 +74,6 @@ static const BITE m_Pincer = {
     .mesh_num = 23,
 };
 
-static int32_t M_GetOCB(const ITEM *const item)
-{
-    TRX_VALUE value;
-    if (!ObjectProperty_GetItemValue(item, "ocb", &value)) {
-        return 0;
-    }
-    return value.as_int;
-}
-
 static RESULT M_LoadPriv(ITEM *const item, JSON_READ_IO *const io)
 {
     M_PRIV *const p = item->priv;
@@ -101,7 +92,7 @@ static void M_Initialise(const int16_t item_num)
     Creature_Initialise(item_num);
     ITEM *const item = Item_Get(item_num);
     M_PRIV *const p = item->priv;
-    p->wrestle_round = M_GetOCB(item);
+    p->wrestle_round = Item_GetOCB(item);
     if (p->wrestle_round == M_OCB_WRESTLING) {
         Item_SwitchToAnim(item, M_ANIM_WRESTLE, 0);
         item->current_anim_state = M_STATE_WRESTLE;
@@ -193,7 +184,7 @@ static void M_RemoveWrestler(const ITEM *const item)
     while (target_num != NO_ITEM) {
         const ITEM *const target = Item_Get(target_num);
         if (target->object_id == O_SOLDIER_1
-            && M_GetOCB(target) == M_OCB_WRESTLING) {
+            && Item_GetOCB(target) == M_OCB_WRESTLING) {
             LOT_DisableBaddieAI(target_num);
             Item_Destroy(target_num);
             return;

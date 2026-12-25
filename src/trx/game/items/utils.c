@@ -390,3 +390,13 @@ void Item_SetTriggerMask(ITEM *const item, const int32_t mask)
 {
     item->trigger.mask = mask & TRIGGER_MASK_ALL;
 }
+
+int32_t Item_GetOCB(const ITEM *const item)
+{
+    TRX_VALUE value = {};
+    if (!ObjectProperty_GetItemValue(item, "ocb", &value)
+        || value.type != TVT_S32) {
+        return 0;
+    }
+    return value.as_int;
+}
