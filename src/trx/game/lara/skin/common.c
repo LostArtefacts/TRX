@@ -820,9 +820,13 @@ void Lara_Skin_ClearEquipment(const LARA_MESH mesh)
 void Lara_Skin_SetExtraEquipment(
     const LARA_MESH mesh, const LARA_SKIN_EXTRA_MESH extra_mesh)
 {
+    const LARA_SKIN_OUTFIT *const outfit = M_GetCurrentOutfit();
     const int32_t offset = Lara_Skin_GetExtraMeshOffset(extra_mesh);
-    M_SetEquipment(
-        mesh, EQUIPMENT_TYPE_EXTRA, extra_mesh, offset, M_GetCurrentOutfit());
+    const OBJECT *const extra_obj = Object_Get(outfit->extra_obj_id);
+    if (!extra_obj->loaded || offset >= extra_obj->mesh_count) {
+        return;
+    }
+    M_SetEquipment(mesh, EQUIPMENT_TYPE_EXTRA, extra_mesh, offset, outfit);
 }
 
 void Lara_Skin_SetGunEquipment(
@@ -850,6 +854,12 @@ void Lara_Skin_SetGunEquipment(
 const LARA_SKIN_EQUIPMENT *Lara_Skin_GetEquipment(const LARA_MESH mesh)
 {
     return &m_Equipment[mesh];
+}
+
+void Lara_Skin_RestoreEquipment(
+    const LARA_MESH mesh, const LARA_SKIN_EQUIPMENT *const equipment)
+{
+    m_Equipment[mesh] = *equipment;
 }
 
 SAMPLE_SLOT Lara_Skin_GetAnimSFX(const SAMPLE_SLOT sample_id)

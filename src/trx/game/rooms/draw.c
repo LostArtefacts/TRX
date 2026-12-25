@@ -4,11 +4,13 @@
 #include <trx/core/utils.h>
 #include <trx/core/vector.h>
 #include <trx/game/camera.h>
+#include <trx/game/camera/binoculars.h>
 #include <trx/game/cutseq.h>
 #include <trx/game/effects.h>
 #include <trx/game/fx.h>
 #include <trx/game/lara.h>
 #include <trx/game/lara/mesh.h>
+#include <trx/game/lara/skin/common.h>
 #include <trx/game/matrix.h>
 #include <trx/game/objects.h>
 #include <trx/game/objects/draw.h>
@@ -424,15 +426,37 @@ static bool M_IsGunShell(const EFFECT *const effect)
 
 // Draws Lara a second time, reflected in the mirror, together with the gun
 // shells she ejected. The reflection casts a shadow of its own.
-static void M_DrawMirroredLara(const ITEM *const lara_item)
+static void M_DrawMirroredLara(ITEM *const lara_item)
 {
     Output_BeginMirror(Room_GetMirrorPlane());
+
+    // The real Lara is hidden while she uses the binoculars, but her
+    // reflection holds them.
+    const bool has_binoculars =
+        Camera_Binoculars_IsActive() && !Camera_Binoculars_IsLaserSight();
+    const int16_t saved_anim_num = lara_item->anim_num;
+    const int16_t saved_frame_num = lara_item->frame_num;
+    const int16_t saved_prev_frame_num = lara_item->prev_frame_num;
+    const LARA_SKIN_EQUIPMENT saved_equipment =
+        *Lara_Skin_GetEquipment(LM_HAND_R);
+    if (has_binoculars) {
+        Item_SwitchToAnim(lara_item, LA(LA_BINOCULARS), 0);
+        lara_item->prev_frame_num = lara_item->frame_num;
+        Lara_Skin_SetExtraEquipment(LM_HAND_R, EXTRA_MESH_BINOCULARS);
+    }
 
     OUTPUT_ITEM_BIND *const bind = Output_Bind_GetItem(lara_item);
     const bool shadow_drawn = bind->shadow_drawn;
     bind->shadow_drawn = false;
     Lara_Draw(lara_item);
     bind->shadow_drawn = shadow_drawn;
+
+    if (has_binoculars) {
+        lara_item->anim_num = saved_anim_num;
+        lara_item->frame_num = saved_frame_num;
+        lara_item->prev_frame_num = saved_prev_frame_num;
+        Lara_Skin_RestoreEquipment(LM_HAND_R, &saved_equipment);
+    }
 
     int16_t effect_num = Effect_GetActiveNum();
     while (effect_num != NO_EFFECT) {
@@ -625,7 +649,7 @@ void Room_DrawAllRooms(const int16_t current_room, const int16_t target_room)
     Output_Water_SetupAboveWater(false);
     Output_TrainFloor_Draw();
 
-    const ITEM *const lara_item = Lara_GetItem();
+    ITEM *const lara_item = Lara_GetItem();
     if (!M_IsSceneryOnly() && lara_item != nullptr && Object_Get(O_LARA)->loaded
         && Lara_Mesh_IsReady()) {
         const ROOM *const lara_room = Room_Get(lara_item->room_num);

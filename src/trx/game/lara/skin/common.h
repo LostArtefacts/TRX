@@ -47,5 +47,8 @@ void Lara_Skin_SetGunEquipment(LARA_MESH mesh, LARA_GUN_TYPE gun_type);
 void Lara_Skin_SetExtraEquipment(
     LARA_MESH mesh, LARA_SKIN_EXTRA_MESH extra_mesh);
 const LARA_SKIN_EQUIPMENT *Lara_Skin_GetEquipment(LARA_MESH mesh);
+// Puts back what Lara_Skin_GetEquipment returned earlier for the mesh.
+void Lara_Skin_RestoreEquipment(
+    LARA_MESH mesh, const LARA_SKIN_EQUIPMENT *equipment);
 
 SAMPLE_SLOT Lara_Skin_GetAnimSFX(SAMPLE_SLOT sample_id);
