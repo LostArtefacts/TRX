@@ -21,6 +21,7 @@
 - Fixed Lara's reflection disappearing from the mirror while she uses the binoculars (TRX2211)
 - Fixed a missing water flush sound in Temple of Poseidon (TRX2250)
 - Fixed enemies that should disappear staying in Temple of Karnak, The Great Hypostyle Hall, Desert Railroad and Catacombs (TRX2248)
+- Fixed wrong textures on the last carriage of the train in Desert Railroad (OG bug) (TRX2124)
 
 **Saves and settings**
 - Fixed loading a save into a level whose items changed, which gave an item the saved state of another object (TRX2230)
