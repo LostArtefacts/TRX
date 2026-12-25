@@ -3261,6 +3261,9 @@
         "mine_cart": {
             "name": "Carrello da Miniera",
         },
+        "mine_tr4": {
+            "name": "\\{review}Mina (TR4)",
+        },
         "mini_copter": {
             "name": "Elicottero 2",
         },
