@@ -3714,6 +3714,9 @@
         "scaled_spikes": {
             "name": "Pinchos|Pinchos proporcionales",
         },
+        "scales": {
+            "name": "\\{review}Balanza",
+        },
         "scion_holder": {
             "name": "Soporte del Scion",
         },

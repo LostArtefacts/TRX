@@ -3783,6 +3783,9 @@
         "scaled_spikes": {
             "name": "Spuntoni|Spine Squamose",
         },
+        "scales": {
+            "name": "\\{review}Bilancia",
+        },
         "scion_holder": {
             "name": "Supporto Scion",
         },

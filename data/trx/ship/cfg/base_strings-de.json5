@@ -3756,6 +3756,9 @@
         "scaled_spikes": {
             "name": "\\{review}Skalierte Stacheln",
         },
+        "scales": {
+            "name": "\\{review}Waage",
+        },
         "scion_holder": {
             "name": "Scion-Halter",
         },

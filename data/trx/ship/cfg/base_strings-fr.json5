@@ -3756,6 +3756,9 @@
         "scaled_spikes": {
             "name": "\\{review}Pointes redimensionnées",
         },
+        "scales": {
+            "name": "\\{review}Balance",
+        },
         "scion_holder": {
             "name": "Emplacement du Scion",
         },

@@ -3897,6 +3897,9 @@
         "scaled_spikes": {
             "name": "Spikes|Scaled Spikes",
         },
+        "scales": {
+            "name": "Scales",
+        },
         "scion_holder": {
             "name": "Scion Holder",
         },

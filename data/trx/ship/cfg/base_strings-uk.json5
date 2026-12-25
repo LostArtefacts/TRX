@@ -3783,6 +3783,9 @@
         "scaled_spikes": {
             "name": "\\{review}Шипи|Масштабовані шипи",
         },
+        "scales": {
+            "name": "\\{review}Ваги",
+        },
         "scion_holder": {
             "name": "\\{review}Тримач Сціона",
         },

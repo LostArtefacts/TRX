@@ -3756,6 +3756,9 @@
         "scaled_spikes": {
             "name": "\\{review}Масштабированные шипы",
         },
+        "scales": {
+            "name": "\\{review}Весы",
+        },
         "scion_holder": {
             "name": "Постамент Наследия",
         },
