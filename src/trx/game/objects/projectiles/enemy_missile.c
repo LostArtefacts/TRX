@@ -8,6 +8,7 @@
 #include <trx/game/fx/debris.h>
 #include <trx/game/fx/shockwave.h>
 #include <trx/game/lara.h>
+#include <trx/game/lara/misc.h>
 #include <trx/game/objects.h>
 #include <trx/game/output.h>
 #include <trx/game/random.h>
@@ -26,11 +27,23 @@ typedef struct {
     // Object that holds the missile model, and the mesh to draw from it.
     OBJECT_ID mesh_object_id;
     int32_t mesh;
+    int16_t start_speed;
     int16_t max_speed;
     int16_t max_turn;
     int16_t acceleration;
     // Leaves a flame on every other tick instead of on every tick.
     bool is_flame_throttled;
+    // How far the step of the missile is shifted left to give the velocity of
+    // its flame.
+    int32_t flame_vel_shift;
+    uint8_t flame_scalar;
+    // Makes the shockwave of a wall or of Lara hurt Lara less, unless the room
+    // of the missile has wind.
+    bool is_wall_hurt_less_without_wind;
+    bool is_hit_hurt_less_without_wind;
+    // Bursts into an explosion where it hits, and sets Lara on fire with green
+    // flames.
+    bool is_incendiary;
     void (*set_flame_colors)(SPARK *spark);
     // Shockwave where the missile hits a wall or a ceiling. Its position is
     // ignored.
@@ -81,10 +94,13 @@ static const M_ENTRY m_Entries[] = {
         .profile = {
             .mesh_object_id = O_BUBBLE_EMITTER,
             .mesh = 2,
+            .start_speed = 96,
             .max_speed = 192,
             .max_turn = 768,
             .acceleration = 3,
             .is_flame_throttled = false,
+            .flame_vel_shift = 4,
+            .flame_scalar = 2,
             .set_flame_colors = M_SetHarpyFlameColors,
             .wall_shockwave = {
                 .inner_radius = 0x20,
@@ -109,10 +125,13 @@ static const M_ENTRY m_Entries[] = {
         .profile = {
             .mesh_object_id = O_BUBBLE_EMITTER,
             .mesh = 3,
+            .start_speed = 96,
             .max_speed = 192,
             .max_turn = 768,
             .acceleration = 3,
             .is_flame_throttled = true,
+            .flame_vel_shift = 4,
+            .flame_scalar = 2,
             .set_flame_colors = M_SetDemigodFlameColors,
             .wall_shockwave = {
                 .inner_radius = 0x20,
@@ -138,10 +157,13 @@ static const M_ENTRY m_Entries[] = {
         .profile = {
             .mesh_object_id = O_BUBBLE_EMITTER,
             .mesh = 4,
+            .start_speed = 96,
             .max_speed = 192,
             .max_turn = 768,
             .acceleration = 3,
             .is_flame_throttled = false,
+            .flame_vel_shift = 4,
+            .flame_scalar = 2,
             .set_flame_colors = M_SetDemigodBoltFlameColors,
             .wall_shockwave = {
                 .inner_radius = 0x20,
@@ -217,7 +239,7 @@ static void M_TriggerFlame(
     spark->gravity = 0;
     spark->max_y_vel = 0;
     spark->effect_num = effect_num;
-    spark->scalar = 2;
+    spark->scalar = profile->flame_scalar;
 
     const uint8_t size = (Random_GetControl() & 7) + 64;
     spark->size.width = size;
@@ -240,10 +262,14 @@ static void M_Shatter(const EFFECT *const effect)
 }
 
 static void M_Burst(
-    const EFFECT *const effect, const FX_SHOCKWAVE_SETUP *const shockwave)
+    const EFFECT *const effect, const FX_SHOCKWAVE_SETUP *const shockwave,
+    const bool is_hurt_less_without_wind)
 {
     FX_SHOCKWAVE_SETUP setup = *shockwave;
     setup.pos = effect->pos;
+    if (is_hurt_less_without_wind && Room_Get(effect->room_num)->flags.wind) {
+        setup.flags = FX_SHOCKWAVE_F_NONE;
+    }
     FX_Shockwave_Create(&setup);
 }
 
@@ -295,7 +321,13 @@ static void M_Control(const int16_t effect_num)
     if (effect->pos.y >= h || effect->pos.y <= c) {
         effect->pos = old_pos;
         M_Shatter(effect);
-        M_Burst(effect, &profile->wall_shockwave);
+        M_Burst(
+            effect, &profile->wall_shockwave,
+            profile->is_wall_hurt_less_without_wind);
+        if (profile->is_incendiary) {
+            Sparks_TriggerExplosionSparks(
+                effect->pos, 3, -2, 2, effect->room_num);
+        }
         Effect_Destroy(effect_num);
         return;
     }
@@ -303,7 +335,13 @@ static void M_Control(const int16_t effect_num)
     if (Lara_IsNearItem(&effect->pos, M_HIT_RANGE)) {
         lara_item->hit_status = true;
         M_Shatter(effect);
-        M_Burst(effect, &profile->hit_shockwave);
+        M_Burst(
+            effect, &profile->hit_shockwave,
+            profile->is_hit_hurt_less_without_wind);
+        if (profile->is_incendiary) {
+            Sparks_TriggerExplosionSparks(old_pos, 3, -2, 2, effect->room_num);
+            Lara_CatchFireEx(FLAME_GREEN);
+        }
         Effect_Destroy(effect_num);
         return;
     }
@@ -317,9 +355,9 @@ static void M_Control(const int16_t effect_num)
         M_TriggerFlame(
             profile, effect_num,
             (XYZ_32) {
-                .x = (old_pos.x - effect->pos.x) << 4,
-                .y = (old_pos.y - effect->pos.y) << 4,
-                .z = (old_pos.z - effect->pos.z) << 4,
+                .x = (old_pos.x - effect->pos.x) << profile->flame_vel_shift,
+                .y = (old_pos.y - effect->pos.y) << profile->flame_vel_shift,
+                .z = (old_pos.z - effect->pos.z) << profile->flame_vel_shift,
             });
     }
 }
@@ -351,7 +389,7 @@ void EnemyMissile_Trigger(
         effect->rot.y += (Random_GetControl() & 0x7FF) - M_SPRAY_SPREAD;
     }
     effect->rot.z = 0;
-    effect->speed = (Random_GetControl() & 0x1F) + 96;
+    effect->speed = (Random_GetControl() & 0x1F) + profile->start_speed;
     effect->flag1 = mode;
     effect->frame_num = mesh_obj->mesh_idx + profile->mesh;
 }
