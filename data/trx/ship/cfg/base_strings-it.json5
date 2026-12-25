@@ -2729,6 +2729,9 @@
         "electrical_light": {
             "name": "Luce Elettrica",
         },
+        "element_puzzle": {
+            "name": "\\{review}Enigma degli elementi",
+        },
         "ember": {
             "name": "Brace",
         },

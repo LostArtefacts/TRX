@@ -361,6 +361,13 @@ void Lara_UseItem(const OBJECT_ID obj_id)
         return;
     }
 
+    if (Lara_Pour_IsPourable(Inv_GetItemOption(obj_id))) {
+        if (!Lara_Pour_UseItem(Inv_GetItemOption(obj_id))) {
+            Sound_Effect(SFX_LARA_NO, nullptr, SPM_NORMAL);
+        }
+        return;
+    }
+
     switch (obj_id) {
     case O_FLARES_BOX_ITEM:
     case O_FLARES_BOX_OPTION:

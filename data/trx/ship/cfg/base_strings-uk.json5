@@ -2729,6 +2729,9 @@
         "electrical_light": {
             "name": "\\{review}Електричне світло",
         },
+        "element_puzzle": {
+            "name": "\\{review}Головоломка стихій",
+        },
         "ember": {
             "name": "\\{review}Жарина",
         },

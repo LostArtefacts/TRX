@@ -48,7 +48,7 @@ convert between the two.
     - `trx.catalog.Context.FAMILIES`  
         The families an object can belong to.
 
-- <a id="catalog.objects" name="catalog.objects"></a>[lua]`trx.catalog.objects` - 914 names
+- <a id="catalog.objects" name="catalog.objects"></a>[lua]`trx.catalog.objects` - 915 names
 
     Every object TRX has a name for.
 
@@ -100,9 +100,9 @@ convert between the two.
     `DOOR_6`, `DOOR_7`, `DOOR_8`, `DOOR_9`, `DOUBLE_DOORS`, `DRAGON_BACK`,
     `DRAGON_BONES_1`, `DRAGON_BONES_2`, `DRAGON_BONES_3`, `DRAGON_FRONT`,
     `DRAWBRIDGE`, `DUST`, `DYING_MONK`, `DYING_MUTANT`, `EAGLE`, `EARTHQUAKE`,
-    `EEL`, `ELECTRICAL_LIGHT`, `ELECTRIC_CLEANER`, `ELECTRIC_FENCE`, `EMBER`,
-    `EMBER_EMITTER`, `ENEMY_JEEP`, `EXAMINE_ITEM_1`, `EXAMINE_ITEM_2`,
-    `EXAMINE_ITEM_3`, `EXAMINE_OPTION_1`, `EXAMINE_OPTION_2`,
+    `EEL`, `ELECTRICAL_LIGHT`, `ELECTRIC_CLEANER`, `ELECTRIC_FENCE`,
+    `ELEMENT_PUZZLE`, `EMBER`, `EMBER_EMITTER`, `ENEMY_JEEP`, `EXAMINE_ITEM_1`,
+    `EXAMINE_ITEM_2`, `EXAMINE_ITEM_3`, `EXAMINE_OPTION_1`, `EXAMINE_OPTION_2`,
     `EXAMINE_OPTION_3`, `EXPANDING_BLOCK`, `EXPLOSION_1`, `EXPLOSION_2`,
     `FALLING_BLADE`, `FALLING_BLOCK_1`, `FALLING_BLOCK_2`, `FALLING_BLOCK_3`,
     `FALLING_CEILING_1`, `FALLING_CEILING_2`, `FIRE_HEAD`, `FIRE_ROPE`,

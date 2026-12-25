@@ -2717,6 +2717,9 @@
         "electrical_light": {
             "name": "Solais Dealain",
         },
+        "element_puzzle": {
+            "name": "\\{review}Tòimhseachan nan eileamaid",
+        },
         "ember": {
             "name": "Èibhleag",
         },

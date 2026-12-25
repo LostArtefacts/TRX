@@ -2741,6 +2741,9 @@
         "electrical_light": {
             "name": "Electrical Light",
         },
+        "element_puzzle": {
+            "name": "Element Puzzle",
+        },
         "ember": {
             "name": "Ember",
         },

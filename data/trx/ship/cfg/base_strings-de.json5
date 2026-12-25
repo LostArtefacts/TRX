@@ -2717,6 +2717,9 @@
         "electrical_light": {
             "name": "\\{review}Elektrisches Licht",
         },
+        "element_puzzle": {
+            "name": "\\{review}Elementrätsel",
+        },
         "ember": {
             "name": "Glut",
         },

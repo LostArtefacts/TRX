@@ -8,6 +8,7 @@
 #include <trx/game/gun/common.h>
 #include <trx/game/gun/registry.h>
 #include <trx/game/lara.h>
+#include <trx/game/lara/pour.h>
 #include <trx/game/objects/combos.h>
 #include <trx/game/objects/families.h>
 #include <trx/game/objects/links.h>
@@ -688,13 +689,15 @@ INV_ITEM_ACTIONS Inv_GetItemActions(const OBJECT_ID object_id)
         && Inv_GetCombinePartners(entry_id, &partner, 1) > 0;
     // A waterskin is used to fill and to pour, and combines with the other.
     const bool is_waterskin = Waterskin_IsOption(entry_id);
+    // A jerrycan or a bag of sand is used to pour it out.
+    const bool is_pourable = Lara_Pour_IsPourable(entry_id);
     // The binoculars are a generic entry that Lara uses by herself rather
     // than on a lock or a vehicle.
     const bool leads_nowhere = entry_id != O_BINOCULARS_OPTION
         && ObjectFamily_Has(entry_id, OBJ_FAMILY_GENERIC_INV_OPTION)
         && ObjectLink_Get(entry_id, OBJ_LINK_KEY_TO_RECEPTACLE) == NO_OBJECT
         && ObjectLink_Get(entry_id, OBJ_LINK_KEY_TO_VEHICLE) == NO_OBJECT
-        && !is_waterskin;
+        && !is_waterskin && !is_pourable;
     return (INV_ITEM_ACTIONS) {
         .can_use = !leads_nowhere && (!can_combine || is_waterskin),
         .can_examine = g_Config.gameplay.enable_item_examining

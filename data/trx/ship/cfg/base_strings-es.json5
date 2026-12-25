@@ -2726,6 +2726,9 @@
         "electrical_light": {
             "name": "Luz eléctrica",
         },
+        "element_puzzle": {
+            "name": "\\{review}Rompecabezas de elementos",
+        },
         "ember": {
             "name": "Ascua",
         },

@@ -2717,6 +2717,9 @@
         "electrical_light": {
             "name": "\\{review}Lumière électrique",
         },
+        "element_puzzle": {
+            "name": "\\{review}Énigme des éléments",
+        },
         "ember": {
             "name": "\\{review}Braise",
         },

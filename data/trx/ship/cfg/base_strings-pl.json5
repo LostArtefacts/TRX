@@ -2717,6 +2717,9 @@
         "electrical_light": {
             "name": "Światło elektryczne",
         },
+        "element_puzzle": {
+            "name": "\\{review}Zagadka żywiołów",
+        },
         "ember": {
             "name": "Żar",
         },
