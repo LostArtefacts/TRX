@@ -342,11 +342,12 @@ local SaveLoadContext = h.class("ui.SaveLoadContext", {
 
 ---The context of the statistics screen, for `trx.ui.Screen.STATS`.
 ---@class (exact) trx.ui.StatsContext: trx.ui.ScreenContext
----@trx.readonly background, is_bare, is_final, level, offers_save
+---@trx.readonly background, is_bare, is_final, level, offers_save, resets_hub
 ---@field level trx.game.Level The level whose statistics the screen shows. The totals name the level that ended the game.
 ---@field is_final boolean Whether the screen shows the totals for the whole game rather than one level.
 ---@field is_bare boolean Whether the screen is drawn bare, as plain lines of text without a frame.
 ---@field offers_save boolean Whether the screen offers a save before it ends, as `trx.savegame.set_save_offer` decides. A save made while the screen is held resumes after it.
+---@field resets_hub boolean Whether the move to the next level resets the hub, which makes this the end of the hub that the level belongs to.
 ---@field background string? The picture the screen stands on, as `trx.ui.primitive.background` takes it, or `nil` for none.
 local StatsContext = h.class("ui.StatsContext", {
   extends = "ui.ScreenContext",
@@ -355,6 +356,7 @@ local StatsContext = h.class("ui.StatsContext", {
     is_final = reported("is_final"),
     is_bare = reported("is_bare"),
     offers_save = reported("offers_save"),
+    resets_hub = reported("resets_hub"),
     background = background,
   },
 })

@@ -94,6 +94,7 @@ trx.config.declare({
 M.Mode = {
   LEVEL = "level",
   FINAL = "final",
+  HUB = "hub",
   ASSAULT = "assault",
 }
 
@@ -145,7 +146,7 @@ end
 
 local function auto_secrets_row(state)
   local totals = state.totals
-  if state.mode == Mode.FINAL or state.floor_secrets then
+  if state.mode ~= Mode.LEVEL or state.floor_secrets then
     return row(
       trx.locale.text("general/stats/secrets"),
       trx.locale.text(
@@ -354,6 +355,12 @@ end
 function M.title_of(state)
   if state.mode == Mode.LEVEL then
     return trx.locale.level_title(state.level)
+  elseif state.mode == Mode.HUB then
+    local name = state.hub[1].hub_title
+    if name ~= nil then
+      return trx.locale.hub_title(state.hub[1])
+    end
+    return trx.locale.text("general/stats/hub_statistics")
   elseif state.mode == Mode.FINAL then
     return trx.locale.text(
       state.level.type == trx.game.LevelType.BONUS

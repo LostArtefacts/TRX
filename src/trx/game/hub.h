@@ -14,6 +14,8 @@ typedef struct {
 } HUB_START_POINT;
 
 void Hub_SetNextLevelIndex(int32_t level_idx);
+// Returns the next level without consuming it, or nullptr for none.
+const GF_LEVEL *Hub_PeekNextLevel(void);
 const GF_LEVEL *Hub_GetNextLevel(void);
 // Returns the next level index without consuming it, or 0 for none.
 int32_t Hub_GetNextLevelIndex(void);
