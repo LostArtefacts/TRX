@@ -1862,6 +1862,7 @@ objects/skidoo_driver/name = \{review}Conducteur de motoneige noire
 objects/skidoo_fast/name = \{review}Motoneige rouge
 objects/skidoo_track/name = \{review}Trace de Motoneige
 objects/skybox/name = \{review}Ciel
+objects/sliding_block/name = \{review}Bloc coulissant
 objects/sliding_pillar/name = Pilier coulissant
 objects/small_beetle/name = \{review}Petit coléoptère|Scarabée
 objects/small_scorpion/name = \{review}Petit scorpion

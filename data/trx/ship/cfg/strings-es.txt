@@ -1843,6 +1843,7 @@ objects/skidoo_driver/name = Conductor de moto de nieve negra
 objects/skidoo_fast/name = Moto de nieve roja
 objects/skidoo_track/name = Pista de moto de nieve
 objects/skybox/name = Caja de cielo (Skybox)
+objects/sliding_block/name = \{review}Bloque deslizante
 objects/sliding_pillar/name = Pilar deslizante
 objects/small_beetle/name = \{review}Escarabajo pequeño|Escarabeo
 objects/small_medipack_item/name = Botiquín pequeño

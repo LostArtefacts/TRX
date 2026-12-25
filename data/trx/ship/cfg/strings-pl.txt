@@ -1862,6 +1862,7 @@ objects/skidoo_driver/name = Kierowca czarnego skutera śnieżnego
 objects/skidoo_fast/name = Czerwony skuter śnieżny
 objects/skidoo_track/name = Tor skutera śnieżnego
 objects/skybox/name = Niebo
+objects/sliding_block/name = \{review}Przesuwany blok
 objects/sliding_pillar/name = Przesuwalny filar
 objects/small_beetle/name = \{review}Mały chrząszcz|Skarabeusz
 objects/small_scorpion/name = \{review}Mały skorpion

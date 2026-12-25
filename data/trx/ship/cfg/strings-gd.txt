@@ -1862,6 +1862,7 @@ objects/skidoo_driver/name = Draibhear Cairt-shneachda Dhubh
 objects/skidoo_fast/name = Cairt-shneachda Dhearg
 objects/skidoo_track/name = Crios Cairt-shneachda
 objects/skybox/name = Bogsa-na-Speuran
+objects/sliding_block/name = \{review}Bloc sleamhnach
 objects/sliding_pillar/name = Colbh Sleamhnachaidh
 objects/small_beetle/name = \{review}Daol Bheag|Sgàrab
 objects/small_scorpion/name = Sgairp Bheag

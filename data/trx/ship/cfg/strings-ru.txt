@@ -1862,6 +1862,7 @@ objects/skidoo_driver/name = \{review}Водитель чёрного снего
 objects/skidoo_fast/name = \{review}Красный снегоход
 objects/skidoo_track/name = \{review}Гусеница снегохода
 objects/skybox/name = Скайбокс
+objects/sliding_block/name = \{review}Скользящий блок
 objects/sliding_pillar/name = Скользящая колонна
 objects/small_beetle/name = \{review}Маленький жук|Скарабей
 objects/small_scorpion/name = \{review}Маленький скорпион

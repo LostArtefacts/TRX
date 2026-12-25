@@ -1871,6 +1871,7 @@ objects/skidoo_driver/name = Pilota Motoslitta Nera
 objects/skidoo_fast/name = Motoslitta Rossa
 objects/skidoo_track/name = Tracciato Motoslitta
 objects/skybox/name = Cielo
+objects/sliding_block/name = \{review}Blocco scorrevole
 objects/sliding_pillar/name = Pilastro Scorrevole
 objects/small_beetle/name = \{review}Piccolo coleottero|Scarabeo
 objects/small_medipack_item/name = Kit Medico Piccolo

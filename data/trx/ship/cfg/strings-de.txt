@@ -1862,6 +1862,7 @@ objects/skidoo_driver/name = Fahrer schwarzes Schneemobil
 objects/skidoo_fast/name = Rotes Schneemobil
 objects/skidoo_track/name = Spur eines Schneemobils
 objects/skybox/name = Skybox
+objects/sliding_block/name = \{review}Gleitblock
 objects/sliding_pillar/name = Sliding Pillar
 objects/small_beetle/name = \{review}Kleiner Käfer|Skarabäus
 objects/small_scorpion/name = \{review}Kleiner Skorpion

@@ -1871,6 +1871,7 @@ objects/skidoo_driver/name = \{review}Водій чорного снігоход
 objects/skidoo_fast/name = \{review}Червоний снігохід
 objects/skidoo_track/name = \{review}Гусениця снігохода
 objects/skybox/name = \{review}Небо
+objects/sliding_block/name = \{review}Ковзний блок
 objects/sliding_pillar/name = \{review}Ковзна колона
 objects/small_beetle/name = \{review}Маленький жук|Скарабей
 objects/small_medipack_item/name = \{review}Мала аптечка

@@ -1993,6 +1993,7 @@ objects/skidoo_driver/name = Black Snowmobile Driver
 objects/skidoo_fast/name = Red Snowmobile
 objects/skidoo_track/name = Snowmobile Track
 objects/skybox/name = Skybox
+objects/sliding_block/name = Sliding Block
 objects/sliding_pillar/name = Sliding Pillar
 objects/small_beetle/name = Small Beetle|Scarab
 objects/small_medipack_item/name = Small Medipack
