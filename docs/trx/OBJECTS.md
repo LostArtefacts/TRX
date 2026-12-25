@@ -1382,6 +1382,14 @@ This page lists documented moveable object properties.
 </tbody>
 </table>
 
+#### moving_blade
+<table width="100%">
+<thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>damage</code></td><td colspan="3" align="center">50</td><td>Damage dealt when Lara touches the blade.</td></tr>
+</tbody>
+</table>
+
 #### pendulum_1
 <table width="100%">
 <thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2 (58)</th><th align="center">TR3 (86)</th><th>Description</th></tr></thead>

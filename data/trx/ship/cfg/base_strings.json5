@@ -3377,6 +3377,9 @@
         "moving_bar": {
             "name": "Moving Bar",
         },
+        "moving_blade": {
+            "name": "Moving Blade",
+        },
         "moving_floor": {
             "name": "Moving Floor",
         },

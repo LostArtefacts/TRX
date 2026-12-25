@@ -3291,6 +3291,9 @@
         "moving_bar": {
             "name": "Barre mobile",
         },
+        "moving_blade": {
+            "name": "\\{review}Lame mobile",
+        },
         "moving_floor": {
             "name": "\\{review}Sol mobile",
         },

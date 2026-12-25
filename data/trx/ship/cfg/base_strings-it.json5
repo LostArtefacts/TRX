@@ -3318,6 +3318,9 @@
         "moving_bar": {
             "name": "Barra Mobile",
         },
+        "moving_blade": {
+            "name": "\\{review}Lama mobile",
+        },
         "moving_floor": {
             "name": "Pavimento Mobile",
         },

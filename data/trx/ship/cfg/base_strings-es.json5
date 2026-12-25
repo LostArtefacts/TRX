@@ -3279,6 +3279,9 @@
         "moving_bar": {
             "name": "Barra móvil",
         },
+        "moving_blade": {
+            "name": "\\{review}Cuchilla móvil",
+        },
         "mp5_ammo_item": {
             "name": "Cargadores de MP5",
         },

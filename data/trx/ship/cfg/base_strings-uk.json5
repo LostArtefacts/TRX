@@ -3318,6 +3318,9 @@
         "moving_bar": {
             "name": "\\{review}Рухома планка",
         },
+        "moving_blade": {
+            "name": "\\{review}Рухоме лезо",
+        },
         "moving_floor": {
             "name": "\\{review}Рухома підлога",
         },

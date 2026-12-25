@@ -125,7 +125,7 @@
   "mapper":                   { "status": "fully implemented" },
   "mine":                     { "status": "partially implemented", "todo": "check 100% parity"                 },
   "motorbike":                { "status": "not implemented",       "todo": "port from MOTORBIKE"               },
-  "moving_blade":             { "status": "not implemented",       "todo": "port from MOVING_BLADE"            },
+  "moving_blade":             { "status": "fully implemented" },
   "moving_floor":             { "status": "fully implemented" },
   "obelisk":                  { "status": "partially implemented", "todo": "start from the hammer (OCB 2)"     },
   "pickup_item_1":            { "status": "partially implemented", "todo": "check 100% parity"                 },

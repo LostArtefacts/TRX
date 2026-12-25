@@ -3291,6 +3291,9 @@
         "moving_bar": {
             "name": "Bàr Gluasadach",
         },
+        "moving_blade": {
+            "name": "\\{review}Lann gluasadach",
+        },
         "moving_floor": {
             "name": "Làr Gluasadach",
         },

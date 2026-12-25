@@ -3291,6 +3291,9 @@
         "moving_bar": {
             "name": "Ruchomy pręt",
         },
+        "moving_blade": {
+            "name": "\\{review}Ruchome ostrze",
+        },
         "moving_floor": {
             "name": "\\{review}Ruchoma podłoga",
         },
