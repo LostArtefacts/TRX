@@ -278,16 +278,31 @@ static bool M_IsFireLit(const ITEM *const item)
     return item->is_simulated && Item_IsTriggerActiveRO(item);
 }
 
-static bool M_CanStartLighting(const ITEM *const fire_item)
+static bool M_IsTorchReady(void)
 {
     const LARA_INFO *const lara = Lara_GetLaraInfo();
     const ITEM *const lara_item = Lara_GetItem();
     return lara->gun_type == LGT_TORCH && lara->gun_status == LGS_READY
-        && lara->left_arm.lock == M_ARM_HOLD
-        && M_IsFireLit(fire_item) != lara->lit_torch && g_Input.action
+        && lara->left_arm.lock == M_ARM_HOLD && g_Input.action
         && lara_item->current_anim_state == LS(LS_STOP)
         && Item_TestAnimEqual(lara_item, LA(LA_STAND_IDLE))
         && !lara_item->gravity;
+}
+
+static bool M_CanStartLighting(const ITEM *const fire_item)
+{
+    return M_IsTorchReady()
+        && M_IsFireLit(fire_item) != Lara_GetLaraInfo()->lit_torch;
+}
+
+static void M_StartLightingAnim(
+    const int16_t item_num, ITEM *const lara_item, const int32_t anim_idx)
+{
+    Item_SwitchToAnim(lara_item, LA(m_LightAnims[anim_idx]), 0);
+    lara_item->current_anim_state = LS(LS_CONTROLLED);
+    LARA_INFO *const lara = Lara_GetLaraInfo();
+    lara->flare.control = false;
+    lara->interact_target.item_num = item_num;
 }
 
 static void M_StartLighting(const int16_t item_num, ITEM *const lara_item)
@@ -304,18 +319,12 @@ static void M_StartLighting(const int16_t item_num, ITEM *const lara_item)
         bounds.shift.max.z = 0;
     }
     if (Lara_TestPosition(item, &bounds)) {
-        if (item->object_id == O_SPRINKLER) {
-            Item_SwitchToAnim(lara_item, LA(LA_TORCH_LIGHT_4), 0);
-        } else {
-            const int32_t height = ABS(lara_item->pos.y - item->pos.y) >> 8;
-            Item_SwitchToAnim(lara_item, LA(m_LightAnims[MIN(height, 4)]), 0);
-        }
-        lara_item->current_anim_state = LS(LS_CONTROLLED);
-        LARA_INFO *const lara = Lara_GetLaraInfo();
-        lara->flare.control = false;
-        lara->left_arm.lock =
-            item->object_id == O_SPRINKLER ? M_ARM_DOUSE : M_ARM_LIGHT;
-        lara->interact_target.item_num = item_num;
+        const bool is_sprinkler = item->object_id == O_SPRINKLER;
+        const int32_t height = ABS(lara_item->pos.y - item->pos.y) >> 8;
+        M_StartLightingAnim(
+            item_num, lara_item, is_sprinkler ? 3 : MIN(height, 4));
+        Lara_GetLaraInfo()->left_arm.lock =
+            is_sprinkler ? M_ARM_DOUSE : M_ARM_LIGHT;
     }
     item->rot = old_rot;
 }
@@ -352,6 +361,31 @@ void Gun_Torch_FireCollision(
         M_StartLighting(item_num, lara_item);
     }
     M_LightFire(item_num, lara_item);
+}
+
+bool Gun_Torch_LightItem(
+    const int16_t item_num, ITEM *const lara_item,
+    const OBJECT_BOUNDS *const bounds, const int32_t first_anim_idx,
+    const int32_t frame_num)
+{
+    LARA_INFO *const lara = Lara_GetLaraInfo();
+    if (M_IsTorchReady() && lara->lit_torch) {
+        ITEM *const item = Item_Get(item_num);
+        const XYZ_16 old_rot = item->rot;
+        item->rot.y = lara_item->rot.y;
+        if (Lara_TestPosition(item, bounds)) {
+            const int32_t height = ABS(lara_item->pos.y - item->pos.y) >> 8;
+            M_StartLightingAnim(
+                item_num, lara_item, MIN(first_anim_idx + height, 4));
+            lara->left_arm.lock = M_ARM_LIGHT;
+        }
+        item->rot = old_rot;
+    }
+
+    return lara->interact_target.item_num == item_num
+        && lara_item->current_anim_state == LS(LS_CONTROLLED)
+        && Lara_HasAnimation(m_LightAnims)
+        && Item_GetRelativeFrame(lara_item) == frame_num;
 }
 
 bool Gun_Torch_GetFlamePos(XYZ_32 *const out_pos)
