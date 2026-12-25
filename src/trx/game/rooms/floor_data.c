@@ -618,3 +618,28 @@ void Room_ArmKeyTrigger(const KEY_TRIGGER_PART part)
 {
     m_ArmedKeyPart = part;
 }
+
+void Room_TriggerSectorItems(const int16_t item_num, const ITEM *const item)
+{
+    int16_t room_num = item->room_num;
+    const SECTOR *const sector = Room_GetSector(
+        (XYZ_32) { item->pos.x, MAX_HEIGHT, item->pos.z }, &room_num);
+    if (sector->trigger == nullptr) {
+        return;
+    }
+
+    const ITEM_TRIGGER item_trigger = {
+        .kind = ITEM_TRIGGER_NORMAL,
+        .mask = TRIGGER_MASK_ALL,
+    };
+    for (const TRIGGER_CMD *cmd = sector->trigger->command; cmd != nullptr;
+         cmd = cmd->next_cmd) {
+        if (cmd->type != TO_ITEM) {
+            continue;
+        }
+        const int16_t target_num = (int16_t)(intptr_t)cmd->parameter;
+        if (target_num != item_num) {
+            Item_Trigger(target_num, &item_trigger);
+        }
+    }
+}

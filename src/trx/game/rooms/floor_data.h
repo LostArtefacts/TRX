@@ -24,6 +24,10 @@ bool Room_TestTriggersEx(const ITEM *item, bool is_heavy);
 // to a heavy switch whose targets hold exactly the required mask, as 1 to 30.
 // Each such target turns on, and the mask on the trigger is ignored.
 bool Room_TestHeavyTriggers(const ITEM *item, int32_t required_mask);
+// Fires the items that the trigger on the sector of the item targets, and
+// nothing else the trigger holds, such as flip maps. The item itself is left
+// out.
+void Room_TriggerSectorItems(int16_t item_num, const ITEM *item);
 bool Room_IsAntiTrigger(TRIGGER_TYPE type);
 // Lets the next key trigger fire the given part of its commands while Lara is
 // busy with the animation that uses the receptacle. The trigger fires that part
