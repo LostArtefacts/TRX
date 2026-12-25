@@ -1494,6 +1494,7 @@ objects/falling_block_2/name = Bloque que cae 2|Suelo colapsable 2|Baldosas cola
 objects/falling_block_3/name = Bloque que cae 3|Suelo colapsable 3|Baldosas colapsables 3
 objects/falling_ceiling_1/name = Techo que cae 1
 objects/falling_ceiling_2/name = Techo que cae 2
+objects/falling_ceiling_3/name = \{review}Techo que cae 3
 objects/fire_head/name = Cabeza de fuego
 objects/fire_rope/name = \{review}Cuerda en llamas
 objects/fish_mutant/name = Pez mutante
