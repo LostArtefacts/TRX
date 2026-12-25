@@ -30,6 +30,7 @@ trx.locale.declare({
   ["general/stats/detail_fmt"] = "%d of %d",
   ["general/stats/final_statistics"] = "Final Statistics",
   ["general/stats/bonus_statistics"] = "Bonus Statistics",
+  ["general/stats/hub_statistics"] = "Hub Statistics",
   ["general/stats/assault_title"] = "BEST TIMES",
   ["general/stats/assault_no_times_set"] = "No Times Set",
   ["general/stats/assault_finish"] = "Finish",
@@ -81,6 +82,8 @@ local function count(state, live)
   if state.mode == Mode.LEVEL then
     state.totals = counts.level_totals(state.level)
     state.floor_secrets = counts.has_floor_secrets(state.level)
+  elseif state.mode == Mode.HUB then
+    state.totals = counts.hub_totals(state.hub)
   elseif state.mode == Mode.FINAL then
     state.totals =
       counts.final_totals(state.level.type == trx.game.LevelType.BONUS)
@@ -89,8 +92,11 @@ local function count(state, live)
   end
   if live then
     local stats = state.level.stats
+    local others = state.hub ~= nil
+        and counts.hub_timer_without(state.hub, state.level)
+      or 0
     state.clock = trx.signal.polled(function()
-      return stats.timer // trx.game.LOGIC_FPS
+      return (others + stats.timer) // trx.game.LOGIC_FPS
     end)
     state.time_text = state.clock:map(function(seconds)
       return counts.format_time(state, seconds * trx.game.LOGIC_FPS)
@@ -150,10 +156,21 @@ local function follow(ctx, state)
   state.stop_following = stop
 end
 
+-- Picks the level's screen, which is the hub's for a level that shares one:
+-- always from the ring, and from the end of a level only where the move to the
+-- next level resets the hub.
+local function level_mode(level, resets_hub)
+  if counts.hub_of(level) ~= nil and (resets_hub == nil or resets_hub) then
+    return Mode.HUB
+  end
+  return Mode.LEVEL
+end
+
 local function new_state(level, mode, bare, live)
   local state = {
     level = level,
     mode = mode,
+    hub = mode == Mode.HUB and counts.hub_of(level) or nil,
     bare = bare,
     look = listing.look(),
   }
@@ -278,7 +295,8 @@ end
 -- screen has faded to black.
 ---@param ctx trx.ui.StatsContext
 local function open_level_end(ctx)
-  local mode = ctx.is_final and Mode.FINAL or Mode.LEVEL
+  local mode = ctx.is_final and Mode.FINAL
+    or level_mode(ctx.level, ctx.resets_hub)
   local state = new_state(ctx.level, mode, ctx.is_bare, false)
   if mode == Mode.FINAL and #state.rows == 0 then
     return nil
@@ -387,7 +405,7 @@ local function open_ring_entry(ctx)
   local shows_stats = object ~= trx.catalog.objects.COMPASS_OPTION
     or trx.config.get("gameplay.enable_compass_stats")
 
-  local mode = Mode.LEVEL
+  local mode = level_mode(level)
   if in_gym() and trx.game.tr_version >= 2 then
     mode = Mode.ASSAULT
   end
@@ -436,8 +454,9 @@ function M.level_rows()
   if level == nil then
     return nil, nil
   end
-  local state = new_state(level, Mode.LEVEL, false, false)
-  return trx.locale.level_title(level), state.rows
+  local mode = level_mode(level)
+  local state = new_state(level, mode, false, false)
+  return listing.title_of(state), state.rows
 end
 
 function M.setup()

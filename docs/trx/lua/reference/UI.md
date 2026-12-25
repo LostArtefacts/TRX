@@ -447,6 +447,7 @@ lights its font.
     - <a id="ui.StatsContext.is_final" name="ui.StatsContext.is_final"></a>**`is_final`**: boolean. Whether the screen shows the totals for the whole game rather than one level. *(read-only)*
     - <a id="ui.StatsContext.level" name="ui.StatsContext.level"></a>**`level`**: [trx.game.Level](GAME.md#game.Level). The level whose statistics the screen shows. The totals name the level that ended the game. *(read-only)*
     - <a id="ui.StatsContext.offers_save" name="ui.StatsContext.offers_save"></a>**`offers_save`**: boolean. Whether the screen offers a save before it ends, as [`trx.savegame.set_save_offer`](SAVEGAME.md#savegame.set_save_offer) decides. A save made while the screen is held resumes after it. *(read-only)*
+    - <a id="ui.StatsContext.resets_hub" name="ui.StatsContext.resets_hub"></a>**`resets_hub`**: boolean. Whether the move to the next level resets the hub, which makes this the end of the hub that the level belongs to. *(read-only)*
 
 - <a id="ui.GlobeContext" name="ui.GlobeContext"></a>[lua]`trx.ui.GlobeContext`
 
