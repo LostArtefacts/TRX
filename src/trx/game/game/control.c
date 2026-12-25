@@ -272,6 +272,7 @@ void Game_TickPostControl(void)
     Camera_Update();
     ItemAction_RunActive();
     Sound_UpdateEffects();
+    Music_Tick();
 }
 
 void Game_TickEndFrame(void)

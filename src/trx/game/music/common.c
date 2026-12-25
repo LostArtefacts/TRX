@@ -23,6 +23,7 @@
 #include <trx/game/shell/common.h>
 #include <trx/version.h>
 
+#include <math.h>
 #include <string.h>
 
 #define M_CROSSFADE_TIME 2.0
@@ -44,6 +45,8 @@ static MUSIC_SLOT m_TrackLooped = MX_INACTIVE;
 // immediately restarting it if Lara remains on the same trigger.
 static MUSIC_SLOT m_TrackLastPlayed = MX_INACTIVE;
 static MUSIC_SLOT m_TrackLastLooped = MX_INACTIVE;
+// Logic frames the current regular track has played, counted by Music_Tick.
+static int32_t m_TrackFrames = 0;
 
 // How long each track runs, in seconds, as its file says. Zero where nothing
 // has asked yet, and a negative value where the answer was that nothing knows.
@@ -182,6 +185,16 @@ static void M_ResetStreamState(void)
     M_StreamReset(&m_FadingStream);
     for (int32_t i = 0; i < MUSIC_MAX_OVERLAY_TRACKS; i++) {
         M_StreamReset(&m_OverlayStreams[i]);
+    }
+}
+
+// Ends the current regular track and resumes the looped track, if any.
+static void M_EndCurrentTrack(void)
+{
+    M_StopMainStream();
+    m_TrackCurrent = MX_INACTIVE;
+    if (m_TrackLooped >= 0) {
+        Music_PlayBySlot(m_TrackLooped, MPM_LOOP);
     }
 }
 
@@ -354,6 +367,9 @@ static bool M_GetMainTrackState(MUSIC_STREAM_STATE *const state)
 
     if (m_TrackCurrent != MX_INACTIVE) {
         state->track_id = m_TrackCurrent;
+        if (Music_GetTrackDuration(m_TrackCurrent) > 0.0) {
+            state->timestamp = (double)m_TrackFrames / LOGIC_FPS;
+        }
         return true;
     }
     if (m_TrackLooped != MX_INACTIVE) {
@@ -441,6 +457,9 @@ static int32_t M_Play(
     // Already on the main stream, so slot 0 carries it.
     if (track_id == m_TrackCurrent) {
         M_SeekMainStream(timestamp);
+        if (timestamp > 0.0) {
+            m_TrackFrames = (int32_t)lround(timestamp * LOGIC_FPS);
+        }
         return 0;
     }
 
@@ -517,6 +536,11 @@ static int32_t M_Play(
     } else {
         m_TrackCurrent = track_id;
         m_TrackLastPlayed = track_id;
+        m_TrackFrames =
+            timestamp > 0.0 ? (int32_t)lround(timestamp * LOGIC_FPS) : 0;
+        // Reads the duration here, on the game thread, so that the first
+        // Music_Tick finds it cached.
+        Music_GetTrackDuration(track_id);
     }
     return played ? 0 : -1;
 }
@@ -652,10 +676,26 @@ void Music_StopTrackBySlot(const MUSIC_SLOT track)
         return;
     }
 
-    M_StopMainStream();
-    m_TrackCurrent = MX_INACTIVE;
-    if (m_TrackLooped >= 0) {
-        Music_PlayBySlot(m_TrackLooped, MPM_LOOP);
+    M_EndCurrentTrack();
+}
+
+void Music_Tick(void)
+{
+    if (m_TrackCurrent == MX_INACTIVE) {
+        return;
+    }
+
+    const double duration = Music_GetTrackDuration(m_TrackCurrent);
+    if (duration > 0.0) {
+        m_TrackFrames++;
+        if (m_TrackFrames >= (int32_t)lround(duration * LOGIC_FPS)) {
+            M_EndCurrentTrack();
+        }
+        return;
+    }
+
+    if (!m_MainStream.active) {
+        M_EndCurrentTrack();
     }
 }
 
@@ -799,13 +839,10 @@ void Music_StopStream(const int32_t slot)
         // Stopping the main one-shot lets the deferred ambient loop resume;
         // when the ambient loop is what plays, there is nothing to resume, so
         // it ends.
-        const bool had_current = m_TrackCurrent != MX_INACTIVE;
-        const MUSIC_SLOT looped = m_TrackLooped;
-        M_StopMainStream();
-        m_TrackCurrent = MX_INACTIVE;
-        if (had_current && looped >= 0) {
-            Music_PlayBySlot(looped, MPM_LOOP);
+        if (m_TrackCurrent != MX_INACTIVE) {
+            M_EndCurrentTrack();
         } else {
+            M_StopMainStream();
             m_TrackLooped = MX_INACTIVE;
         }
         return;
