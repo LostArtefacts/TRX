@@ -9,6 +9,7 @@
 
 **TR4**
 - Added the hidden mines of Trenches, which blow up Lara when she walks into one (TRX2253)
+- Added the Mine Detonator in Trenches, which Lara can use to blow up the hidden mines (TRX2253)
 - Added a `remove_duplicates` property to pickups, which removes the other items of the same object from the level once Lara takes one (TRX2203)
 - Fixed the Sun Goddess disappearing from view during the flyby after Lara places it in Sacred Lake (TRX2212)
 - Fixed some animating objects being visible before they are triggered (TRX2226)
