@@ -144,25 +144,16 @@ typedef struct {
     // The phase of a scene, which the original keeps in the item's
     // trigger_flags and seeds from the number the level gave it.
     int16_t cut_phase;
-    // Whether the scene's track has been heard playing. Playing a track does
-    // not make it current in the same frame, and without this the scene reads
-    // the silence before it starts as the silence after it ends.
-    bool cut_heard;
-    // How long the line he says lasts and how far into it the scene is, both
-    // in frames. A length of zero is one the audio file could not give.
-    int32_t cut_length;
-    int32_t cut_timer;
     // Which of his lectures the player has heard, one bit per waypoint.
     uint64_t cut_played;
     // Whether he waits for Lara and lectures her at his markers rather than
     // running them on his own.
     bool guides_lara;
 
-    // The speech head he wears, and how long the flyby's track has been
-    // playing, which together decide whose lips move during it.
+    // The speech head he wears, which decides whose lips move during the
+    // flyby's track.
     struct {
         int32_t talk_timer;
-        int32_t track_frames;
         OBJECT_ID swapped_head;
     } flyby;
 } M_PRIV;
@@ -356,41 +347,23 @@ static void M_GetAIEnemy(CREATURE *info, int32_t ocb)
     }
 }
 
-// The lecture lasts as long as the line he says. Its length comes from the
-// audio file rather than from the track still being the one that plays, so
-// that it takes the same number of frames however fast those frames come: a
-// replay running ahead of the sound card would otherwise hold him far longer.
-static bool M_HasSpeechEnded(M_PRIV *const p)
+// The lecture lasts as long as the line he says. The music module ends the
+// track in logic time, so that it takes the same number of frames however fast
+// those frames come.
+static bool M_HasSpeechEnded(const M_PRIV *const p)
 {
     const MUSIC_SLOT track = (MUSIC_SLOT)M_GetTrack(p->waypoint);
-    if (Music_GetCurrentPlayingTrack() == track) {
-        p->cut_heard = true;
-        IGNORE(Music_SetSpeed(Clock_GetSpeedMultiplier()));
+    if (Music_GetCurrentPlayingTrack() != track) {
+        return true;
     }
-
-    if (p->cut_length > 0) {
-        return ++p->cut_timer >= p->cut_length;
-    }
-    return p->cut_heard && Music_GetCurrentPlayingTrack() != track;
+    IGNORE(Music_SetSpeed(Clock_GetSpeedMultiplier()));
+    return false;
 }
 
-// Reports whether the flyby's track still counts as playing. Its length comes
-// from the audio file, so that it takes the same number of frames however
-// fast those frames come: the sound card only ends it in real time.
-static bool M_IsFlybyTalkPlaying(M_PRIV *const p)
+// Reports whether the flyby's track still counts as playing.
+static bool M_IsFlybyTalkPlaying(void)
 {
-    if (Music_GetCurrentPlayingTrack() != M_FLYBY_TALK_TRACK) {
-        p->flyby.track_frames = 0;
-        return false;
-    }
-
-    const double length = Music_GetTrackDuration(M_FLYBY_TALK_TRACK);
-    if (length > 0.0
-        && p->flyby.track_frames >= (int32_t)(length * LOGIC_FPS)) {
-        return false;
-    }
-    p->flyby.track_frames++;
-    return true;
+    return Music_GetCurrentPlayingTrack() == M_FLYBY_TALK_TRACK;
 }
 
 // Puts the ground he stands on back in step with where he stands. His scenes
@@ -520,9 +493,6 @@ static void M_DoCutscene(ITEM *const item, CREATURE *const info)
             p->cut_phase++;
             const MUSIC_SLOT track = (MUSIC_SLOT)M_GetTrack(p->waypoint);
             Music_PlayBySlot(track, MPM_ONCE);
-            const double length = Music_GetTrackDuration(track);
-            p->cut_length = length > 0.0 ? (int32_t)(length * LOGIC_FPS) : 0;
-            p->cut_timer = 0;
         }
 
         break;
@@ -603,7 +573,6 @@ static void M_Initialise(const int16_t item_num)
     *p = (M_PRIV) { .guides_lara = p->guides_lara };
     p->waypoint = M_WAYPOINT_UNSET;
     p->cut_phase = (int16_t)M_GetOCB(item);
-    p->cut_heard = false;
     Creature_Initialise(item_num);
     Item_SwitchToAnim(item, M_ANIM_GET_KNIFE, 0);
     item->current_anim_state = M_STATE_GET_KNIFE;
@@ -682,7 +651,7 @@ static void M_RaceControl(const int16_t item_num)
 
     angle = Creature_Turn(item, creature->maximum_turn);
 
-    const bool is_flyby_talk_playing = M_IsFlybyTalkPlaying(p);
+    const bool is_flyby_talk_playing = M_IsFlybyTalkPlaying();
     if (FlybyMode_IsActive() && is_flyby_talk_playing) {
         if (Lara_GetLaraInfo()->water_status == LWS_CHEAT) {
             lara->speed = 0;
@@ -1925,9 +1894,6 @@ static void M_HandleSave(ITEM *const item, const SAVEGAME_STAGE stage)
     Lara_SetControllable(true);
     M_SetCutPlayed(p, p->waypoint);
     p->cut_phase = 0;
-    p->cut_heard = false;
-    p->cut_length = 0;
-    p->cut_timer = 0;
     p->hold = 2;
 }
 
@@ -1939,7 +1905,6 @@ static RESULT M_LoadPriv(ITEM *const item, JSON_READ_IO *const io)
     SHOULD(JSON_READ(io, "hold", &p->hold));
     SHOULD(JSON_READ(io, "climb_done", &p->climb_done));
     SHOULD(JSON_READ(io, "cut_phase", &p->cut_phase));
-    SHOULD(JSON_READ(io, "cut_heard", &p->cut_heard));
     SHOULD(JSON_READ(io, "cut_played", &p->cut_played));
     return OK;
 }
@@ -1952,7 +1917,6 @@ static void M_SavePriv(const ITEM *const item, JSON_WRITE_IO *const io)
     JSONW_WRITE(io, "hold", p->hold);
     JSONW_WRITE(io, "climb_done", p->climb_done);
     JSONW_WRITE(io, "cut_phase", p->cut_phase);
-    JSONW_WRITE(io, "cut_heard", p->cut_heard);
     JSONW_WRITE(io, "cut_played", p->cut_played);
 }
 
