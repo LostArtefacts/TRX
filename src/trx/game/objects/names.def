@@ -275,6 +275,9 @@ X_OBJ_NAME_DEFINE(O_BIG_SCORPION,         "Big Scorpion")
 X_OBJ_NAME_DEFINE(O_SKELETON,             "Skeleton")
 X_OBJ_NAME_DEFINE(O_HORSE,                "Horse")
 X_OBJ_NAME_DEFINE(O_HORSEMAN,             "Horseman")
+X_OBJ_NAME_DEFINE(O_BABOON_NORMAL,        "Baboon")
+X_OBJ_NAME_DEFINE(O_BABOON_INVISIBLE,     "Invisible Baboon")
+X_OBJ_NAME_DEFINE(O_BABOON_SILENT,        "Silent Baboon")
 
 // Traps
 X_OBJ_NAME_DEFINE(O_BLADE,                    "Wall-mounted Blade")
