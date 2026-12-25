@@ -1479,6 +1479,7 @@ objects/eel/name = Easgann
 objects/electric_cleaner/name = Inneal-glanaidh
 objects/electric_fence/name = Feansa Dealain
 objects/electrical_light/name = Solais Dealain
+objects/element_puzzle/name = \{review}Tòimhseachan nan eileamaid
 objects/ember/name = Èibhleag
 objects/ember_emitter/name = Sgaoiladair Èibhleag
 objects/enemy_jeep/name = Nàmhaid Jeep

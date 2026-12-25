@@ -1479,6 +1479,7 @@ objects/eel/name = Aal
 objects/electric_cleaner/name = \{review}Elektrischer Reiniger
 objects/electric_fence/name = \{review}Elektrischer Zaun
 objects/electrical_light/name = \{review}Elektrisches Licht
+objects/element_puzzle/name = \{review}Elementrätsel
 objects/ember/name = Glut
 objects/ember_emitter/name = Gluterzeuger
 objects/enemy_jeep/name = \{review}Feindlicher Jeep

@@ -1479,6 +1479,7 @@ objects/eel/name = \{review}Угорь
 objects/electric_cleaner/name = \{review}Электрический очиститель
 objects/electric_fence/name = \{review}Электрический забор
 objects/electrical_light/name = \{review}Электрический свет
+objects/element_puzzle/name = \{review}Головоломка стихий
 objects/ember/name = Уголь
 objects/ember_emitter/name = Источник углей
 objects/enemy_jeep/name = \{review}Вражеский джип

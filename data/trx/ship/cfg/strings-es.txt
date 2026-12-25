@@ -1482,6 +1482,7 @@ objects/eel/name = Anguila
 objects/electric_cleaner/name = Limpiador eléctrico
 objects/electric_fence/name = Valla eléctrica
 objects/electrical_light/name = Luz eléctrica
+objects/element_puzzle/name = \{review}Rompecabezas de elementos
 objects/ember/name = Ascua
 objects/ember_emitter/name = Emisor de ascuas
 objects/examine_item_1/name = Examinar objeto 1

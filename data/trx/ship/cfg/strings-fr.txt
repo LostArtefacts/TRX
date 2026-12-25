@@ -1479,6 +1479,7 @@ objects/eel/name = \{review}Anguille
 objects/electric_cleaner/name = \{review}Nettoyeur électrique
 objects/electric_fence/name = \{review}Clôture électrique
 objects/electrical_light/name = \{review}Lumière électrique
+objects/element_puzzle/name = \{review}Énigme des éléments
 objects/ember/name = \{review}Braise
 objects/ember_emitter/name = \{review}Émetteur de braise
 objects/enemy_jeep/name = \{review}Jeep ennemi

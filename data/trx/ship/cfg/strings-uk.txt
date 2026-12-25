@@ -1483,6 +1483,7 @@ objects/eel/name = \{review}Вугор
 objects/electric_cleaner/name = \{review}Електричний прибиральник
 objects/electric_fence/name = \{review}Електричний паркан
 objects/electrical_light/name = \{review}Електричне світло
+objects/element_puzzle/name = \{review}Головоломка стихій
 objects/ember/name = \{review}Жарина
 objects/ember_emitter/name = \{review}Джерело жарин
 objects/enemy_jeep/name = \{review}Ворожий джип

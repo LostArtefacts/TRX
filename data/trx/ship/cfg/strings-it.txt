@@ -1483,6 +1483,7 @@ objects/eel/name = Anguilla
 objects/electric_cleaner/name = Pulitore Elettrico
 objects/electric_fence/name = Recinzione Elettrica
 objects/electrical_light/name = Luce Elettrica
+objects/element_puzzle/name = \{review}Enigma degli elementi
 objects/ember/name = Brace
 objects/ember_emitter/name = Emettitore di Brace
 objects/enemy_jeep/name = Jeep Nemica

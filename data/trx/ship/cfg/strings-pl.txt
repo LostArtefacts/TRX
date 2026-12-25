@@ -1479,6 +1479,7 @@ objects/eel/name = Węgorz
 objects/electric_cleaner/name = Maszyna elektryczna
 objects/electric_fence/name = Ogrodzenie elektryczne
 objects/electrical_light/name = Światło elektryczne
+objects/element_puzzle/name = \{review}Zagadka żywiołów
 objects/ember/name = Żar
 objects/ember_emitter/name = Emiter żaru
 objects/enemy_jeep/name = \{review}Wrogi jeep

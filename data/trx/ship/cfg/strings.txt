@@ -1495,6 +1495,7 @@ objects/eel/name = Eel
 objects/electric_cleaner/name = Electric Cleaner
 objects/electric_fence/name = Electric Fence
 objects/electrical_light/name = Electrical Light
+objects/element_puzzle/name = Element Puzzle
 objects/ember/name = Ember
 objects/ember_emitter/name = Ember Emitter
 objects/enemy_jeep/name = Enemy Jeep
