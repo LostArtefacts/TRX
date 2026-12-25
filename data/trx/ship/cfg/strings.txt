@@ -1741,6 +1741,7 @@ objects/movable_block_2/name = Push Block 2|Movable Block 2
 objects/movable_block_3/name = Push Block 3|Movable Block 3
 objects/movable_block_4/name = Push Block 4|Movable Block 4
 objects/moving_bar/name = Moving Bar
+objects/moving_blade/name = Moving Blade
 objects/moving_floor/name = Moving Floor
 objects/mp5_ammo_item/name = MP5 Clips
 objects/mp5_ammo_option = $objects/mp5_ammo_item

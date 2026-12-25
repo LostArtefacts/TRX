@@ -1673,6 +1673,7 @@ objects/movable_block_2/name = Blok do pchania 2
 objects/movable_block_3/name = Blok do pchania 3
 objects/movable_block_4/name = Blok do pchania 4
 objects/moving_bar/name = Ruchomy pręt
+objects/moving_blade/name = \{review}Ruchome ostrze
 objects/moving_floor/name = \{review}Ruchoma podłoga
 objects/mp5_ammo_item/name = Amunicja do MP5
 objects/mp5_item/name = MP5

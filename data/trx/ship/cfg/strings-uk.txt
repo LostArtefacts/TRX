@@ -1682,6 +1682,7 @@ objects/movable_block_2/name = \{review}Блок, що штовхається, 2
 objects/movable_block_3/name = \{review}Блок, що штовхається, 3|Рухомий блок 3
 objects/movable_block_4/name = \{review}Блок, що штовхається, 4|Рухомий блок 4
 objects/moving_bar/name = \{review}Рухома планка
+objects/moving_blade/name = \{review}Рухоме лезо
 objects/moving_floor/name = \{review}Рухома підлога
 objects/mp5_ammo_item/name = Магазини на MP5
 objects/mp5_item/name = MP5
