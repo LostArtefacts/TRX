@@ -75,6 +75,13 @@ double Music_GetTrackDuration(MUSIC_SLOT track);
 // Stops all music streams, including looped, active, and overlay tracks.
 void Music_Stop(void);
 
+// Advances the music by one logic frame. A regular track ends once it has
+// played for its duration in logic frames, or at once when its duration is
+// unknown and no stream plays it. The audio device ends it as well when it
+// finishes first, such as where logic frames do not run. Looped tracks never
+// end.
+void Music_Tick(void);
+
 // Pauses the music.
 void Music_Pause(void);
 
