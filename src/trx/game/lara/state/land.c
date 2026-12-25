@@ -5,6 +5,7 @@
 #include <trx/game/input.h>
 #include <trx/game/interpolation.h>
 #include <trx/game/lara.h>
+#include <trx/game/lara/pour.h>
 #include <trx/game/lara/util.h>
 #include <trx/game/random.h>
 #include <trx/game/rooms.h>
@@ -85,6 +86,7 @@ static void M_Default(ITEM *const item, COLL_INFO *const coll)
 static void M_Controlled(ITEM *const item, COLL_INFO *const coll)
 {
     M_Default(item, coll);
+    Lara_Pour_Update(item);
     if (!Item_TestAnimEqual(item, LA(LA_DETONATOR_USE))) {
         return;
     }
