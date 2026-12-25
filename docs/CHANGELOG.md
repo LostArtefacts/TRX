@@ -106,6 +106,7 @@
 
 **Saves and settings**
 - Added Demigod 1 control (TRX2241)
+- Added Demigod 2 control (TRX2255)
 - Fixed loading a save into a level whose items changed, which gave an item the saved state of another object (TRX2230)
 - Fixed the two skeletons in Coastal Ruins not rising when Lara returns from the Hall of Demetrius (OG bug) (TRX2285)
 - Fixed the lens flare showing through the walls of two rooms in Coastal Ruins (OG bug) (TRX2289)

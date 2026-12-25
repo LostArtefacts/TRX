@@ -10,6 +10,8 @@ typedef enum {
     ENEMY_MISSILE_AIMED,
     // Starts with a random yaw offset and homes in on Lara in pitch only.
     ENEMY_MISSILE_SPRAY,
+    // Starts with a random yaw offset and homes in on Lara in yaw and pitch.
+    ENEMY_MISSILE_SCATTERED,
 } ENEMY_MISSILE_MODE;
 
 // Launches a missile of the given effect object from the position along the

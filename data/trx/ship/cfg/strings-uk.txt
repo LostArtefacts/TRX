@@ -1445,6 +1445,7 @@ objects/dart/name = \{review}Дротик
 objects/dart_effect/name = \{review}Ефект дротика
 objects/dart_emitter/name = \{review}Дротикомет
 objects/demigod_1/name = \{review}Напівбог 1
+objects/demigod_2/name = \{review}Напівбог 2
 objects/demigod_3/name = \{review}Напівбог 3
 objects/demigod_missile/name = \{review}Снаряд напівбога
 objects/desert_eagle_ammo_item/name = Магазини на Дезерт Ігл

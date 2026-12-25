@@ -46,6 +46,11 @@ typedef enum {
     M_STATE_STOP          = 0,
     M_STATE_WALK          = 1,
     M_STATE_RUN           = 2,
+    M_STATE_BOLT_AIM      = 3,
+    M_STATE_BOLT_SHOOT    = 4,
+    M_STATE_RUN_FAST      = 5,
+    M_STATE_UNUSED_6      = 6,
+    M_STATE_UNUSED_7      = 7,
     M_STATE_DEATH         = 8,
     M_STATE_BARRAGE_START = 9,
     M_STATE_BARRAGE       = 10,
@@ -87,6 +92,11 @@ static const LARA_STATE_ID m_ClimbingStates[] = {
 static bool M_IsHammerDemigod(const ITEM *const item)
 {
     return item->object_id == O_DEMIGOD_1;
+}
+
+static bool M_IsBoltDemigod(const ITEM *const item)
+{
+    return item->object_id == O_DEMIGOD_2;
 }
 
 static bool M_IsLaraClimbing(void)
@@ -202,7 +212,10 @@ static void M_DoEffects(const ITEM *const item)
         XYZ_32 to = { .x = M_SHOT_FAR, .y = M_SHOT_HEIGHT, .z = 0 };
         Collide_GetJointAbsPosition(item, &from, M_SHOT_JOINT);
         Collide_GetJointAbsPosition(item, &to, M_SHOT_JOINT);
-        M_LaunchMissile(item, from, to, ENEMY_MISSILE_AIMED);
+        M_LaunchMissile(
+            item, from, to,
+            M_IsBoltDemigod(item) ? ENEMY_MISSILE_SCATTERED
+                                  : ENEMY_MISSILE_AIMED);
     }
 }
 
@@ -293,11 +306,14 @@ static int16_t M_ControlAlive(ITEM *const item)
                 M_CanHammer(&info) ? M_STATE_HAMMER_AIM : M_STATE_WALK;
         } else if (Creature_CanTargetEnemy(item, &info)) {
             god->flags = 1;
-            item->goal_anim_state = M_STATE_AIM;
+            item->goal_anim_state =
+                M_IsBoltDemigod(item) ? M_STATE_BOLT_AIM : M_STATE_AIM;
         } else if (
-            info.distance > M_NEAR_RANGE && info.distance < M_FAR_RANGE
-            && (Random_GetControl() & 3) == 0) {
+            !M_IsBoltDemigod(item) && info.distance > M_NEAR_RANGE
+            && info.distance < M_FAR_RANGE && (Random_GetControl() & 3) == 0) {
             item->goal_anim_state = M_STATE_BARRAGE_START;
+        } else if (M_IsBoltDemigod(item) && info.distance > M_MID_RANGE) {
+            item->goal_anim_state = M_STATE_RUN_FAST;
         } else {
             item->goal_anim_state = M_STATE_WALK;
         }
@@ -311,7 +327,8 @@ static int16_t M_ControlAlive(ITEM *const item)
                 && Creature_CanTargetEnemy(item, &info))) {
             item->goal_anim_state = M_STATE_STOP;
         } else if (info.distance > M_MID_RANGE) {
-            item->goal_anim_state = M_STATE_RUN;
+            item->goal_anim_state =
+                M_IsBoltDemigod(item) ? M_STATE_RUN_FAST : M_STATE_RUN;
         }
         break;
 
@@ -330,9 +347,19 @@ static int16_t M_ControlAlive(ITEM *const item)
         }
         break;
 
+    case M_STATE_UNUSED_6:
+        god->maximum_turn = M_TURN;
+        if (Creature_CanTargetEnemy(item, &info)) {
+            item->goal_anim_state = M_STATE_UNUSED_7;
+        }
+        break;
+
+    case M_STATE_BOLT_AIM:
     case M_STATE_AIM:
-        torso_y = torso_z;
-        torso_z = 0;
+        if (item->current_anim_state == M_STATE_AIM) {
+            torso_y = torso_z;
+            torso_z = 0;
+        }
         if (info.ahead) {
             torso_x = -info.x_angle;
         }
@@ -341,13 +368,15 @@ static int16_t M_ControlAlive(ITEM *const item)
             Creature_TurnTo(item, info.angle, M_TURN);
         }
         if (Creature_CanTargetEnemy(item, &info) || god->flags != 0) {
-            item->goal_anim_state = M_STATE_SHOOT;
+            item->goal_anim_state =
+                M_IsBoltDemigod(item) ? M_STATE_BOLT_SHOOT : M_STATE_SHOOT;
         } else {
             item->goal_anim_state = M_STATE_STOP;
         }
         god->flags = 0;
         break;
 
+    case M_STATE_BOLT_SHOOT:
     case M_STATE_SHOOT:
         M_DoEffects(item);
         break;
@@ -483,4 +512,5 @@ static void M_SetupHammer(OBJECT *const obj)
 }
 
 REGISTER_OBJECT(O_DEMIGOD_1, M_SetupHammer)
+REGISTER_OBJECT(O_DEMIGOD_2, M_Setup)
 REGISTER_OBJECT(O_DEMIGOD_3, M_Setup)

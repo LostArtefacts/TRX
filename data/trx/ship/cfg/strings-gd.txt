@@ -1441,6 +1441,7 @@ objects/dart/name = Dàrt
 objects/dart_effect/name = Buaidh Dàrt
 objects/dart_emitter/name = Sgaoiladair Dàrt
 objects/demigod_1/name = \{review}Leth-dhia 1
+objects/demigod_2/name = \{review}Leth-dhia 2
 objects/demigod_3/name = \{review}Leth-dhia 3
 objects/demigod_missile/name = \{review}Urchair leth-dhè
 objects/desert_eagle_ammo_item/name = Lòin an Desert Eagle

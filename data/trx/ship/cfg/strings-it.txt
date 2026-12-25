@@ -1445,6 +1445,7 @@ objects/dart/name = Dardo
 objects/dart_effect/name = Effetto Dardo
 objects/dart_emitter/name = Emettitore di Dardi
 objects/demigod_1/name = \{review}Semidio 1
+objects/demigod_2/name = \{review}Semidio 2
 objects/demigod_3/name = \{review}Semidio 3
 objects/demigod_missile/name = \{review}Proiettile di semidio
 objects/desert_eagle_ammo_item/name = Caricatori per Desert Eagle
