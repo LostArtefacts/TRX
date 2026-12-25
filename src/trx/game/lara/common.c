@@ -233,6 +233,8 @@ void Lara_Initialise(const GF_LEVEL *const level)
     lara_info->interact_target.is_moving = false;
     lara_info->interact_target.item_num = NO_ITEM;
     lara_info->interact_target.move_count = 0;
+    lara_info->pour.mesh = EXTRA_MESH_NONE;
+    lara_info->pour.litres = 0;
     lara_info->rope.index = NO_ROPE;
     lara_info->poison.value = 0;
     lara_info->poison.target = 0;

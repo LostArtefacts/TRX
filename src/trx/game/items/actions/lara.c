@@ -2,6 +2,7 @@
 #include <trx/game/gun/common.h>
 #include <trx/game/gun/smoke.h>
 #include <trx/game/lara.h>
+#include <trx/game/lara/pour.h>
 #include <trx/game/lara/skin/common.h>
 #include <trx/game/random.h>
 #include <trx/game/rooms.h>
@@ -145,6 +146,16 @@ static void M_SwapCrowbar(ITEM *const item)
     }
 }
 
+static void M_SwapHandToPour(ITEM *const item)
+{
+    Lara_Pour_SwapHandTo();
+}
+
+static void M_DropPour(ITEM *const item)
+{
+    Lara_Pour_Drop();
+}
+
 REGISTER_ITEM_ACTION(ITEM_ACTION_LARA_NORMAL, M_Normal)
 REGISTER_ITEM_ACTION(ITEM_ACTION_LARA_HANDS_FREE, M_HandsFree)
 REGISTER_ITEM_ACTION(ITEM_ACTION_LARA_DRAW_RIGHT_GUN, M_ToggleRightGun)
@@ -154,3 +165,5 @@ REGISTER_ITEM_ACTION(ITEM_ACTION_LARA_SHOOT_LEFT_GUN, M_ShootLeftGun)
 REGISTER_ITEM_ACTION(ITEM_ACTION_RESET_HAIR, M_ResetHair)
 REGISTER_ITEM_ACTION(ITEM_ACTION_SWAP_CROWBAR, M_SwapCrowbar)
 REGISTER_ITEM_ACTION(ITEM_ACTION_BUBBLES, M_Bubbles)
+REGISTER_ITEM_ACTION(ITEM_ACTION_LARA_SWAP_HAND_TO_POUR, M_SwapHandToPour)
+REGISTER_ITEM_ACTION(ITEM_ACTION_LARA_DROP_POUR, M_DropPour)

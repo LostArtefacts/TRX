@@ -512,6 +512,7 @@ common_sources = [
   'trx/game/lara/misc.c',
   'trx/game/lara/poison.c',
   'trx/game/lara/pose.c',
+  'trx/game/lara/pour.c',
   'trx/game/lara/rope.c',
   'trx/game/lara/skin/common.c',
   'trx/game/lara/skin/gold.c',

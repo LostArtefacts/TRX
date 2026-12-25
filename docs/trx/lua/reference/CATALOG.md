@@ -615,7 +615,7 @@ convert between the two.
 
     </details>
 
-- <a id="catalog.flip_effects" name="catalog.flip_effects"></a>[lua]`trx.catalog.flip_effects` - 74 names
+- <a id="catalog.flip_effects" name="catalog.flip_effects"></a>[lua]`trx.catalog.flip_effects` - 76 names
 
     Every item action a flip effect can trigger.
 
@@ -638,13 +638,14 @@ convert between the two.
     `GYM_HINT_2`, `GYM_HINT_3`, `GYM_HINT_4`, `GYM_HINT_5`, `GYM_HINT_6`,
     `GYM_HINT_7`, `GYM_HINT_8`, `GYM_HINT_9`, `GYM_HINT_RESET`,
     `INVISIBILITY_OFF`, `INVISIBILITY_ON`, `LARA_DRAW_LEFT_GUN`,
-    `LARA_DRAW_RIGHT_GUN`, `LARA_HANDS_FREE`, `LARA_NORMAL`,
-    `LARA_SHOOT_LEFT_GUN`, `LARA_SHOOT_RIGHT_GUN`, `LOWERING_BLOCK`, `PISTON`,
-    `POWER_UP`, `RACETRACK_FINISHED`, `RACETRACK_RESET`, `RACETRACK_START`,
-    `RAISING_BLOCK`, `RESET_HAIR`, `RUBBLE`, `SET_CHANGE`, `SHADOW_OFF`,
-    `SHADOW_ON`, `STAIRS_TO_SLOPE`, `STATUE`, `SWAP_CROWBAR`,
-    `SWAP_MESHES_WITH_MESH_SWAP_1`, `SWAP_MESHES_WITH_MESH_SWAP_2`,
-    `SWAP_MESHES_WITH_MESH_SWAP_3`, `TURN_180`, `TURN_90`
+    `LARA_DRAW_RIGHT_GUN`, `LARA_DROP_POUR`, `LARA_HANDS_FREE`, `LARA_NORMAL`,
+    `LARA_SHOOT_LEFT_GUN`, `LARA_SHOOT_RIGHT_GUN`, `LARA_SWAP_HAND_TO_POUR`,
+    `LOWERING_BLOCK`, `PISTON`, `POWER_UP`, `RACETRACK_FINISHED`,
+    `RACETRACK_RESET`, `RACETRACK_START`, `RAISING_BLOCK`, `RESET_HAIR`,
+    `RUBBLE`, `SET_CHANGE`, `SHADOW_OFF`, `SHADOW_ON`, `STAIRS_TO_SLOPE`,
+    `STATUE`, `SWAP_CROWBAR`, `SWAP_MESHES_WITH_MESH_SWAP_1`,
+    `SWAP_MESHES_WITH_MESH_SWAP_2`, `SWAP_MESHES_WITH_MESH_SWAP_3`, `TURN_180`,
+    `TURN_90`
 
     </details>
 

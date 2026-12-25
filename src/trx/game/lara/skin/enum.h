@@ -17,6 +17,10 @@ typedef enum {
 } LARA_SKIN_BRAID_MODE;
 
 typedef enum {
+    // Stands for no extra mesh. It is negative so that it never changes what
+    // a stored mesh number means, however many meshes are added after the
+    // last one.
+    EXTRA_MESH_NONE = -1,
     EXTRA_MESH_TR1_BRAID_DEFAULT_HEAD,
     EXTRA_MESH_TR1_BRAID_COMBAT_HEAD,
     EXTRA_MESH_TR1_BRAID_DEFAULT_TORSO,
