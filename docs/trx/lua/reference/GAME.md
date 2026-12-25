@@ -161,6 +161,7 @@ played.
     - <a id="game.Level.water_particles" name="game.Level.water_particles"></a>**`water_particles`**: boolean. Whether water particles are visible in the level's water. *(read-only)*
 
     Computed properties (derived, not stored on the object):
+    - <a id="game.Level.hub_levels" name="game.Level.hub_levels"></a>**`hub_levels`**: [trx.game.Level](#game.Level). The levels of the hub this level belongs to, in the order the game flow lists them. The level itself is among them, and alone in a game with no hubs.
     - <a id="game.Level.inventory" name="game.Level.inventory"></a>**`inventory`**: [trx.inventory.Inventory](INVENTORY.md#inventory.Inventory). What the level keeps for Lara's return, or `nil` for a level that keeps nothing: the title screen and the cutscenes. It is what she will arrive there with rather than what she is carrying now, which is [`trx.inventory`](INVENTORY.md#inventory) itself.
     - <a id="game.Level.stats" name="game.Level.stats"></a>**`stats`**: [trx.stats.Stats](STATS.md#stats.Stats). What the level keeps count of, or `nil` for a level that counts nothing: the title screen and the cutscenes. The level being played is also [`trx.stats`](STATS.md#stats) itself.
 

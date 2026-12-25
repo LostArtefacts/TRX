@@ -144,6 +144,7 @@ M.LevelType = h.enum("game.LevelType", "GF_LEVEL_TYPE", LevelType)
 ---    end
 ---  end)
 ---  ```
+---@field hub_levels trx.game.Level[] The levels of the hub this level belongs to, in the order the game flow lists them. The level itself is among them, and alone in a game with no hubs.
 ---@field unobtainable_pickups integer Pickups the stats screen must not hold against the player, because they cannot be got.
 ---@field unobtainable_kills integer Kills the stats screen must not hold against the player.
 ---@field unobtainable_ally_kills integer Ally kills the stats screen must not hold against the player.
@@ -174,6 +175,21 @@ local Level = h.handle("game.Level", "GF_LEVEL", {
     end,
     stats = function(level)
       return raw_stats.get(level.num)
+    end,
+    hub_levels = function(level)
+      if level.type ~= M.LevelType.NORMAL then
+        return { level }
+      end
+      local levels = M.levels
+      local first = level.num
+      while first > 1 and not raw.is_hub_end(levels[first - 1].num) do
+        first = first - 1
+      end
+      local last = level.num
+      while last < #levels and not raw.is_hub_end(levels[last].num) do
+        last = last + 1
+      end
+      return table.move(levels, first, last, 1, {})
     end,
   },
 })

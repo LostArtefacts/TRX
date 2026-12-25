@@ -111,16 +111,6 @@ static void M_StoreGameToNextLevel(
     }
 }
 
-static bool M_IsPlayed(const GF_LEVEL *const level)
-{
-    for (int32_t i = 0; i < level->sequence.length; i++) {
-        if (level->sequence.events[i].type == GFS_LOOP_GAME) {
-            return true;
-        }
-    }
-    return false;
-}
-
 // Returns whether an FMV plays between the given event and the start of play.
 // A loading picture cannot hand over to the level across an FMV.
 static bool M_IsBeforeFMV(
@@ -142,7 +132,7 @@ static bool M_IsBeforeFMV(
 // passes her on, so the events of the level before it apply.
 static const GF_LEVEL *M_GetHubOrigin(const GF_LEVEL *const level)
 {
-    if (M_IsPlayed(level)) {
+    if (GF_IsLevelPlayed(level)) {
         return level;
     }
     const RESUME_INFO *const resume = SG_Resume_GetEntry(level);
