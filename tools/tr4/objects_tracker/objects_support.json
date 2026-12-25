@@ -67,7 +67,7 @@
   "door_8":                   { "status": "fully implemented" },
   "double_doors":             { "status": "fully implemented" },
   "earthquake":               { "status": "fully implemented" },
-  "element_puzzle":           { "status": "not implemented",       "todo": "port from ELEMENT_PUZZLE"          },
+  "element_puzzle":           { "status": "fully implemented" },
   "enemy_jeep":               { "status": "fully implemented" },
   "examine_item_1":           { "status": "partially implemented", "todo": "check 100% parity"                 },
   "examine_item_2":           { "status": "partially implemented", "todo": "check 100% parity"                 },
