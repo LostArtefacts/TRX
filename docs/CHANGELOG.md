@@ -9,6 +9,9 @@
 - Added `trx.events.on_fmv_end`, which happens once a movie has finished or been skipped (TRX2152)
 - Changed `trx.lara.head_rot` and `trx.lara.torso_rot` to be writable (TRX2152)
 
+**TR3**
+- Fixed Lara slowly sinking while she stands on a flat swamp floor (TRX2275)
+
 **TR4**
 - Added a `remove_duplicates` property to pickups, which removes the other items of the same object from the level once Lara takes one (TRX2203)
 - Added the Alexandria movie, which plays as in the original game and leaves Lara where it ends (TRX2152)

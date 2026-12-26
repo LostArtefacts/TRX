@@ -387,7 +387,7 @@ static void M_WalkBack(ITEM *const item, COLL_INFO *const coll)
         return;
     }
 
-    if (coll->side_mid.floor >= 0 && room->flags.swamp) {
+    if (coll->side_mid.floor > 0 && room->flags.swamp) {
         item->pos.y += M_SWAMP_SINK_RATE;
     } else if (
         lara->water_status == LWS_WADE && coll->side_mid.floor >= 50
@@ -440,7 +440,7 @@ static void M_SideStep(ITEM *const item, COLL_INFO *const coll)
         return;
     }
 
-    if (coll->side_mid.floor >= 0 && room->flags.swamp) {
+    if (coll->side_mid.floor > 0 && room->flags.swamp) {
         item->pos.y += M_SWAMP_SINK_RATE;
     } else {
         Lara_Col_AlignToFloor(item, coll);
@@ -541,7 +541,7 @@ static void M_Stop(ITEM *const item, COLL_INFO *const coll)
     }
 
     Lara_Col_Shift(coll);
-    if (room->flags.swamp && coll->side_mid.floor >= 0) {
+    if (room->flags.swamp && coll->side_mid.floor > 0) {
         item->pos.y += M_SWAMP_SINK_RATE;
         CLAMPG(item->pos.y, item->floor);
     } else {
@@ -606,7 +606,7 @@ static void M_Turn(ITEM *const item, COLL_INFO *const coll)
         return;
     }
 
-    if (coll->side_mid.floor < 0 || !room->flags.swamp) {
+    if (coll->side_mid.floor <= 0 || !room->flags.swamp) {
         Lara_Col_AlignToFloor(item, coll);
     } else {
         item->pos.y += M_SWAMP_SINK_RATE;
@@ -822,7 +822,7 @@ static void M_Wade(ITEM *const item, COLL_INFO *const coll)
 
     if (coll->side_mid.floor >= 50 && !room->flags.swamp) {
         item->pos.y += 50;
-    } else if (coll->side_mid.floor < 0 || !room->flags.swamp) {
+    } else if (coll->side_mid.floor <= 0 || !room->flags.swamp) {
         Lara_Col_AlignToFloor(item, coll);
     } else {
         item->pos.y += M_SWAMP_SINK_RATE;
