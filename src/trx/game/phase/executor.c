@@ -71,6 +71,7 @@ static GF_COMMAND M_HandleOverride(const PHASE *const phase)
                 &fmv->localized_path);
             SHOULD(FMV_Play(path));
             Memory_FreePointer(&path);
+            LUA_FireEventInt32(LUA_EVENT_FMV_END, gf_override_cmd.param);
         }
         return (GF_COMMAND) { .action = GF_NOOP };
     }

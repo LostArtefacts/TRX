@@ -374,8 +374,8 @@ M.play_cutscene = raw.play_cutscene
 ---@type fun(demo_num?: trx.game.DemoNum): trx.game.Level?
 M.play_demo = raw.play_demo
 
----Plays a movie, and returns once it has finished. The game resumes where it
----left off.
+---Plays a movie at the end of the current frame, and the game resumes where it
+---left off. `trx.events.on_fmv_end` happens once the movie has finished.
 ---
 ---```lua
 ---trx.game.play_fmv(1)

@@ -871,6 +871,25 @@ return.
   end)
   ```
 
+- <a id="events.on_fmv_end" name="events.on_fmv_end"></a>[lua]`trx.events.on_fmv_end(callback)`  
+  Happens once a movie has finished, or has been skipped, and the game is back
+  on the screen it interrupted. It also happens when the movie does not play,
+  such as when the player turned movies off.
+
+  Parameters:
+  - <a id="events.on_fmv_end.callback" name="events.on_fmv_end.callback"></a>**`callback`** (function). What to run when it happens.
+    Called with:
+    - <a id="events.on_fmv_end.fmv_num" name="events.on_fmv_end.fmv_num"></a>**`fmv_num`** ([trx.game.FMVNum](GAME.md#game.FMVNum)). The number of the movie.
+
+  Returns: [trx.events.Listener](#events.Listener). The attached handler.
+
+  Example:
+  ```lua
+  trx.events.on_fmv_end(function(fmv_num)
+    trx.log.info("movie " .. fmv_num .. " finished")
+  end)
+  ```
+
 - <a id="events.detach" name="events.detach"></a>[lua]`trx.events.detach(listener)`  
   Removes a previously attached handler, which stops firing immediately.
   [`trx.events.Listener:detach`](#events.Listener.detach) does the same to one held in hand.
