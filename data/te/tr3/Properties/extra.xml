@@ -442,6 +442,11 @@
     <moveable id="-1">
         <property category="TRX" defaultValue="100" description="Damage dealt while Lara is touching the swinging axe." displayName="Damage" internalName="damage" minValue="0" type="Int" />
     </moveable>
+    <!--placeholder for O_SWINGING_CHAIN-->
+    <moveable id="-1">
+        <property category="TRX" defaultValue="25" description="Damage dealt when Lara is struck by the chain." displayName="Damage" internalName="damage" minValue="0" type="Int" />
+        <property category="TRX" defaultValue="75" description="Damage dealt when Lara is struck by the chain, if its OCB is not 0." displayName="Long Damage" internalName="long_damage" minValue="0" type="Int" />
+    </moveable>
     <!--placeholder for O_SWITCH_TYPE_GENERIC_1..O_SWITCH_TYPE_GENERIC_6-->
     <moveable id="-1">
         <property category="TRX" defaultValue="Normal" description="Switch animation mode." displayName="Switch Mode" entries="Normal, Hidden Reach, Hidden Pickup, Single-use Shove" internalName="switch_mode" type="Enum" />
