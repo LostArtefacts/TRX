@@ -10,6 +10,7 @@
 - Changed `trx.lara.head_rot` and `trx.lara.torso_rot` to be writable (TRX2152)
 
 **TR4**
+- Added the Big Beetle enemy (TRX2240)
 - Added a `remove_duplicates` property to pickups, which removes the other items of the same object from the level once Lara takes one (TRX2203)
 - Added the Alexandria movie, which plays as in the original game and leaves Lara where it ends (TRX2152)
 - Added the binoculars in the hands of Lara's reflection, in the Coastal Ruins mirror, while she uses them (TRX2228)

@@ -2402,6 +2402,9 @@
         "bell": {
             "name": "Campana",
         },
+        "big_beetle": {
+            "name": "\\{review}Escarabajo gigante",
+        },
         "big_bowl": {
             "name": "Cuenco de lava",
         },

@@ -2390,6 +2390,9 @@
         "bell": {
             "name": "\\{review}Колокол",
         },
+        "big_beetle": {
+            "name": "\\{review}Большой жук",
+        },
         "big_bowl": {
             "name": "\\{review}Чаша с лавой",
         },

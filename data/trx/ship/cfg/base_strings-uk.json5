@@ -2402,6 +2402,9 @@
         "bell": {
             "name": "\\{review}Дзвін",
         },
+        "big_beetle": {
+            "name": "\\{review}Великий жук",
+        },
         "big_bowl": {
             "name": "\\{review}Чаша з лавою",
         },

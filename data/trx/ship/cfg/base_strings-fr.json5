@@ -2390,6 +2390,9 @@
         "bell": {
             "name": "\\{review}Cloche",
         },
+        "big_beetle": {
+            "name": "\\{review}Grand scarabée",
+        },
         "big_bowl": {
             "name": "\\{review}Bol de Lave",
         },
