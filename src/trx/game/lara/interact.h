@@ -7,6 +7,9 @@
 
 #include <stdint.h>
 
+// Returns whether the original flare and keyhole glitches are enabled. They
+// need animated interactions.
+bool Lara_Interact_IsGlitchy(void);
 bool Lara_Interact_HasActiveTarget(int16_t item_num);
 bool Lara_Interact_HasActiveType(LARA_INTERACT_MODE mode);
 bool Lara_Interact_CanBegin(LARA_INTERACT_MODE mode);

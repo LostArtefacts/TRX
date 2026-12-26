@@ -930,7 +930,10 @@ bool Lara_MovePositionEx(
         lara_item->pos.z += velocity * dpos.z / length;
     }
 
-    if (walk_to_items && !M_IsInteractionWalk(lara_item)) {
+    const bool starts_walk = Lara_Interact_IsGlitchy()
+        ? !lara_info->interact_target.is_moving
+        : !M_IsInteractionWalk(lara_item);
+    if (walk_to_items && starts_walk) {
         if (lara_on_land) {
             const int32_t dx = lara_item->pos.x - new_pos.x;
             const int32_t dz = lara_item->pos.z - new_pos.z;
