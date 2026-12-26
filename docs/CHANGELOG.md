@@ -6,6 +6,7 @@
 **Lua**
 - Added `trx.path.resolve_all`, which lists the files of a folder from the mod, the games it builds on and the configuration directory together
 - Added `trx.items.Item.include_in_kill_stats`, for leaving a spawned enemy out of the level kill statistics (TRX2206)
+- Added `trx.events.on_fmv_end`, which happens once a movie has finished or been skipped (TRX2152)
 - Changed `trx.lara.head_rot` and `trx.lara.torso_rot` to be writable (TRX2152)
 
 **TR4**

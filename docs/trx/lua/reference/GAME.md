@@ -238,8 +238,8 @@ played.
   Returns: [trx.game.Level](#game.Level) or `nil`. The demo that started, or `nil` if the game has no demos.
 
 - <a id="game.play_fmv" name="game.play_fmv"></a>[lua]`trx.game.play_fmv(fmv_num)`  
-  Plays a movie, and returns once it has finished. The game resumes where it
-  left off.
+  Plays a movie at the end of the current frame, and the game resumes where it
+  left off. [`trx.events.on_fmv_end`](EVENTS.md#events.on_fmv_end) happens once the movie has finished.
 
   Parameters:
   - <a id="game.play_fmv.fmv_num" name="game.play_fmv.fmv_num"></a>**`fmv_num`** ([trx.game.FMVNum](#game.FMVNum)).

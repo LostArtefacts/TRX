@@ -149,6 +149,7 @@ static __attribute__((constructor)) void M_Init(void)
     ENUM_MAP(LUA_EVENT_TYPE, LUA_EVENT_HIT, "hit");
     ENUM_MAP(LUA_EVENT_TYPE, LUA_EVENT_KILL, "kill");
     ENUM_MAP(LUA_EVENT_TYPE, LUA_EVENT_FLYBY_END, "flyby_end");
+    ENUM_MAP(LUA_EVENT_TYPE, LUA_EVENT_FMV_END, "fmv_end");
     ENUM_MAP(LUA_EVENT_TYPE, LUA_EVENT_CUTSCENE_TRIGGER, "cutscene_trigger");
     ENUM_MAP(LUA_EVENT_TYPE, LUA_EVENT_CUTSCENE_START, "cutscene_start");
     ENUM_MAP(LUA_EVENT_TYPE, LUA_EVENT_CUTSCENE_FRAME, "cutscene_frame");

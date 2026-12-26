@@ -803,6 +803,21 @@ M.on_cutscene_end = cutscene_hook(types.CUTSCENE_END)
 ---@type fun(callback: fun(sequence_num: trx.camera.SequenceNum)): trx.events.Listener
 M.on_flyby_end = hook(types.FLYBY_END)
 
+---Happens once a movie has finished, or has been skipped, and the game is back
+---on the screen it interrupted. It also happens when the movie does not play,
+---such as when the player turned movies off.
+---
+---```lua
+---trx.events.on_fmv_end(function(fmv_num)
+---  trx.log.info("movie " .. fmv_num .. " finished")
+---end)
+---```
+---@param callback fun(fmv_num: trx.game.FMVNum) What to run when it happens.
+---@trx.arg callback.fmv_num The number of the movie.
+---@return trx.events.Listener # The attached handler.
+---@type fun(callback: fun(fmv_num: trx.game.FMVNum)): trx.events.Listener
+M.on_fmv_end = hook(types.FMV_END)
+
 ---Removes a previously attached handler, which stops firing immediately.
 ---`trx.events.Listener:detach` does the same to one held in hand.
 ---
