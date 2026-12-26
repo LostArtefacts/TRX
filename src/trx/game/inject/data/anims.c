@@ -124,6 +124,8 @@ static void M_CommandEdits(
         const int32_t anim_idx = File_ReadS32(injection->fp);
         const int32_t num_raw_cmds = File_ReadS32(injection->fp);
         const int32_t num_anim_cmds = File_ReadS32(injection->fp);
+        const int16_t edit_cmd_idx = cmd_idx;
+        cmd_idx += num_raw_cmds;
 
         if (ctx->mode == INJECTION_MODE_STATS) {
             continue;
@@ -139,9 +141,8 @@ static void M_CommandEdits(
         }
 
         ANIM *const anim = Object_GetAnim(obj, anim_idx);
-        anim->command_idx = cmd_idx;
+        anim->command_idx = edit_cmd_idx;
         anim->num_commands = num_anim_cmds;
-        cmd_idx += num_raw_cmds;
     }
 }
 

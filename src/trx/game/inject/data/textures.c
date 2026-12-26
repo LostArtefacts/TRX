@@ -103,11 +103,11 @@ static void M_HandleSpriteSequences(
             STATIC_OBJECT_2D *const obj = Object_Get2DStatic(obj_info.id);
             if (obj == nullptr) {
                 LOG_WARNING("Invalid static 2D %d", obj_info.id);
-                continue;
+            } else {
+                obj->frame_count = ABS(num_meshes);
+                obj->texture_idx = mesh_idx + level_info->textures.sprite_count;
+                obj->loaded = true;
             }
-            obj->frame_count = ABS(num_meshes);
-            obj->texture_idx = mesh_idx + level_info->textures.sprite_count;
-            obj->loaded = true;
         } else {
             LOG_WARNING("Invalid object type %d", obj_info.type);
         }
