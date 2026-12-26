@@ -33,6 +33,7 @@
 - Added the aiming pose of the revolver and the crossbow to Lara's reflection, in the Coastal Ruins mirror, while she uses the laser sight (TRX2270)
 - Added reflections of ricochets, explosion rings, bubbles, debris and torches, with their flames and light, to the mirrors in Sacred Lake and Coastal Ruins (TRX2189)
 - Changed the statistics screen to show the totals of the whole hub, not only of the level Lara is in: in the inventory ring and the pause menu, and when a level ends with the move to the next hub (TRX2269)
+- Changed Lara's bullets to hit an enemy standing between her and the enemy she targets, as in the original game (TRX1865)
 - Fixed the Sun Goddess disappearing from view during the flyby after Lara places it in Sacred Lake (TRX2212)
 - Fixed some animating objects being visible before they are triggered (TRX2226)
 - Fixed cogs not hurting Lara while they turn, and Lara walking through a cog that is still (TRX2199)
