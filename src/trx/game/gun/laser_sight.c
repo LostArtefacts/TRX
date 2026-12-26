@@ -6,7 +6,6 @@
 #include <trx/game/gun/registry.h>
 #include <trx/game/gun/smashing.h>
 #include <trx/game/items.h>
-#include <trx/game/objects/families.h>
 #include <trx/game/rooms.h>
 #include <trx/game/spawn.h>
 #include <trx/game/stats.h>
@@ -14,33 +13,6 @@
 // The share of the line that the dot stands back from where the line ends,
 // so that it does not sink into what it is on.
 #define M_DOT_PULL_SHIFT 5
-
-// Returns the creature nearest the start that the line meets before it ends,
-// or nullptr where it meets none, and shortens the line to where it meets
-// the creature.
-static ITEM *M_FindCreature(const GAME_VECTOR start, GAME_VECTOR *const end)
-{
-    ITEM *best = nullptr;
-    int32_t best_dist = INT32_MAX;
-    for (int16_t item_num = 0; item_num < Item_GetTotalCount(); item_num++) {
-        ITEM *const item = Item_Get(item_num);
-        if (item->is_finished || item->hit_points <= 0 || !Item_IsInPlay(item)
-            || !ObjectFamily_Has(item->object_id, OBJ_FAMILY_CREATURE)) {
-            continue;
-        }
-        GAME_VECTOR hit = *end;
-        if (!LOS_CheckItemIntersectSegment(&start, &hit, item)) {
-            continue;
-        }
-        const int32_t dist = XYZ_32_GetDistance(start.pos, hit.pos);
-        if (dist < best_dist) {
-            best_dist = dist;
-            best = item;
-            *end = hit;
-        }
-    }
-    return best;
-}
 
 static XYZ_32 M_PullBack(const XYZ_32 start, const XYZ_32 end)
 {
@@ -56,7 +28,7 @@ void Gun_LaserSight_Aim(
     const bool fire)
 {
     const bool reaches = LOS_Check(&start, &target, true);
-    ITEM *const creature = M_FindCreature(start, &target);
+    ITEM *const creature = Gun_FindCreatureOnLine(start, &target);
     Room_GetSector(target.pos, &target.room_num);
 
     const WEAPON_INFO *const weapon = Gun_Registry_Get(gun_type);
