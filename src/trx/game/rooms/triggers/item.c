@@ -36,10 +36,20 @@ static void M_Handle(
     // A heavy switch toggles by the mask the heavy object carries, not the one
     // authored on the trigger; folding it in here keeps the item code from ever
     // having to know about heavy objects.
+    int16_t mask = trigger->mask;
+    int16_t required_mask = 0;
+    if (kind == ITEM_TRIGGER_HEAVY_SWITCH) {
+        mask = (int16_t)status->heavy_mask;
+        if (status->required_mask != 0) {
+            required_mask = (int16_t)status->required_mask;
+            mask = (int16_t)(TRIGGER_MASK_ALL ^ required_mask);
+        }
+    }
+
     const ITEM_TRIGGER item_trigger = {
         .kind = kind,
-        .mask = (int16_t)(kind == ITEM_TRIGGER_HEAVY_SWITCH ? status->heavy_mask
-                                                            : trigger->mask),
+        .mask = mask,
+        .required_mask = required_mask,
         .timer = trigger->timer,
         .one_shot = trigger->one_shot,
     };

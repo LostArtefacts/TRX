@@ -3234,6 +3234,9 @@
         "mine_cart": {
             "name": "\\{review}Wagonnet de Mine",
         },
+        "mine_tr4": {
+            "name": "\\{review}Mine (TR4)",
+        },
         "mini_copter": {
             "name": "\\{review}Hélicoptère 2",
         },
@@ -3752,6 +3755,9 @@
         },
         "scaled_spikes": {
             "name": "\\{review}Pointes redimensionnées",
+        },
+        "scales": {
+            "name": "\\{review}Balance",
         },
         "scion_holder": {
             "name": "Emplacement du Scion",

@@ -185,7 +185,8 @@ static bool M_IsHeavy(const ITEM *const item)
 }
 
 static bool M_TestSectorTrigger(
-    const ITEM *const item, const SECTOR *const sector, const bool is_heavy)
+    const ITEM *const item, const SECTOR *const sector, const bool is_heavy,
+    const int32_t required_mask)
 {
     LARA_INFO *const lara_info = Lara_GetLaraInfo();
     // The non-heavy pass runs for the flyby camera as well, and a level it
@@ -212,6 +213,7 @@ static bool M_TestSectorTrigger(
     TRIGGER_STATUS status = {
         .is_heavy = is_heavy,
         .heavy_mask = trigger->mask,
+        .required_mask = required_mask,
         .camera_item = nullptr,
         .switch_off = false,
         .flip_group = -1,
@@ -226,6 +228,9 @@ static bool M_TestSectorTrigger(
         case TT_HEAVY_ANTITRIGGER:
             break;
         case TT_HEAVY_SWITCH:
+            if (required_mask != 0) {
+                break;
+            }
             const int32_t item_mask = item->trigger.mask;
             if (item_mask == 0) {
                 return false;
@@ -564,7 +569,7 @@ bool Room_TestTriggersEx(const ITEM *const item, const bool is_heavy)
     const SECTOR *sector = Room_GetSector(
         (XYZ_32) { item->pos.x, MAX_HEIGHT, item->pos.z }, &room_num);
 
-    bool result = M_TestSectorTrigger(item, sector, is_heavy);
+    bool result = M_TestSectorTrigger(item, sector, is_heavy, 0);
     if (item->object_id != O_TORSO) {
         return result;
     }
@@ -583,16 +588,24 @@ bool Room_TestTriggersEx(const ITEM *const item, const bool is_heavy)
                     item->pos.z + dz * WALL_L,
                 },
                 &room_num);
-            result |= M_TestSectorTrigger(item, sector, is_heavy);
+            result |= M_TestSectorTrigger(item, sector, is_heavy, 0);
         }
     }
 
     return result;
 }
 
+bool Room_TestHeavyTriggers(const ITEM *const item, const int32_t required_mask)
+{
+    int16_t room_num = item->room_num;
+    const SECTOR *const sector = Room_GetSector(
+        (XYZ_32) { item->pos.x, MAX_HEIGHT, item->pos.z }, &room_num);
+    return M_TestSectorTrigger(item, sector, true, required_mask);
+}
+
 bool Room_TestSectorTrigger(const ITEM *const item, const SECTOR *const sector)
 {
-    return M_TestSectorTrigger(item, sector, M_IsHeavy(item));
+    return M_TestSectorTrigger(item, sector, M_IsHeavy(item), 0);
 }
 
 bool Room_IsAntiTrigger(const TRIGGER_TYPE type)

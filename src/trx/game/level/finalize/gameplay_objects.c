@@ -17,6 +17,7 @@
 #include <trx/game/objects/general/switch_sequence.h>
 #include <trx/game/objects/links.h>
 #include <trx/game/objects/property.h>
+#include <trx/game/objects/waterskin.h>
 #include <trx/game/rooms.h>
 #include <trx/game/rope.h>
 #include <trx/version.h>
@@ -235,6 +236,7 @@ static void M_CloneTR4InvOptionObjects(void)
         option_obj->anim_count = item_obj->anim_count;
         option_obj->loaded = true;
     }
+    Waterskin_RefreshModels();
 }
 
 static void M_PrepareTR4Items(LEVEL_CONTEXT *const ctx)

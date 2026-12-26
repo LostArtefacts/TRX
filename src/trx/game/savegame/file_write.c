@@ -575,6 +575,7 @@ void SG_File_DumpInventory(JSON_WRITE_IO *const io)
             io, "object_id", "object_key", CATALOG_OBJECTS,
             state->entries[i].object_id);
         JSONW_WRITE(io, "qty", state->entries[i].qty);
+        JSONW_WRITE_NZ(io, "litres", state->entries[i].litres);
         JSONW_POP_AND_APPEND(io);
     }
     JSONW_POP_AND_SET(io, "items");
@@ -796,6 +797,13 @@ void SG_File_DumpLara(JSON_WRITE_IO *const io)
     JSONW_WRITE(io, "move_count", lara->interact_target.move_count);
     JSONW_WRITE(io, "is_moving", lara->interact_target.is_moving);
     JSONW_POP_AND_SET(io, "interact_target");
+
+    if (lara->pour.mesh != EXTRA_MESH_NONE) {
+        JSONW_PUSH_OBJECT(io);
+        JSONW_WRITE(io, "mesh", (int32_t)lara->pour.mesh);
+        JSONW_WRITE(io, "litres", lara->pour.litres);
+        JSONW_POP_AND_SET(io, "pour");
+    }
 
     JSONW_PUSH_OBJECT(io);
     JSONW_WRITE(io, "index", lara->rope.index);

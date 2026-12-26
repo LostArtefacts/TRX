@@ -3320,6 +3320,9 @@
         "mine_cart": {
             "name": "Mine Cart",
         },
+        "mine_tr4": {
+            "name": "Mine (TR4)",
+        },
         "mini_copter": {
             "name": "Helicopter 2",
         },
@@ -3893,6 +3896,9 @@
         },
         "scaled_spikes": {
             "name": "Spikes|Scaled Spikes",
+        },
+        "scales": {
+            "name": "Scales",
         },
         "scion_holder": {
             "name": "Scion Holder",
