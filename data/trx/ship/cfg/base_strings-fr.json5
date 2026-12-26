@@ -3837,6 +3837,9 @@
         "skateboard": {
             "name": "Skateboard",
         },
+        "skeleton": {
+            "name": "\\{review}Squelette",
+        },
         "skidoo_armed": {
             "name": "\\{review}Motoneige noire",
         },
