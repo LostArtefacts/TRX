@@ -48,7 +48,7 @@ convert between the two.
     - `trx.catalog.Context.FAMILIES`  
         The families an object can belong to.
 
-- <a id="catalog.objects" name="catalog.objects"></a>[lua]`trx.catalog.objects` - 912 names
+- <a id="catalog.objects" name="catalog.objects"></a>[lua]`trx.catalog.objects` - 913 names
 
     Every object TRX has a name for.
 
@@ -201,12 +201,12 @@ convert between the two.
     `PICKUP_OPTION_3`, `PICKUP_OPTION_3_COMBO_1`, `PICKUP_OPTION_3_COMBO_2`,
     `PICKUP_OPTION_4`, `PICKUP_OPTION_4_COMBO_1`, `PICKUP_OPTION_4_COMBO_2`,
     `PIERRE`, `PIRANHAS`, `PIRANHA_GFX`, `PISTOLS_AMMO_ITEM`,
-    `PISTOLS_AMMO_OPTION`, `PISTOLS_ITEM`, `PISTOLS_OPTION`, `PLAYER_1`,
-    `PLAYER_10`, `PLAYER_2`, `PLAYER_3`, `PLAYER_4`, `PLAYER_5`, `PLAYER_6`,
-    `PLAYER_7`, `PLAYER_8`, `PLAYER_9`, `PLINTH_BLADE`, `PLOUGH`, `PODS`,
-    `POISON_DART`, `POISON_DART_EMITTER`, `PORTACABIN`, `POWER_SAW`, `PRISONER`,
-    `PROPELLER_1`, `PROPELLER_2`, `PROPELLER_3`, `PULSE_LIGHT`, `PUMA`,
-    `PUNK_1`, `PUNK_2`, `PUSHABLE_OBJECT_1`, `PUSHABLE_OBJECT_2`,
+    `PISTOLS_AMMO_OPTION`, `PISTOLS_ITEM`, `PISTOLS_OPTION`, `PLANET_EFFECT`,
+    `PLAYER_1`, `PLAYER_10`, `PLAYER_2`, `PLAYER_3`, `PLAYER_4`, `PLAYER_5`,
+    `PLAYER_6`, `PLAYER_7`, `PLAYER_8`, `PLAYER_9`, `PLINTH_BLADE`, `PLOUGH`,
+    `PODS`, `POISON_DART`, `POISON_DART_EMITTER`, `PORTACABIN`, `POWER_SAW`,
+    `PRISONER`, `PROPELLER_1`, `PROPELLER_2`, `PROPELLER_3`, `PULSE_LIGHT`,
+    `PUMA`, `PUNK_1`, `PUNK_2`, `PUSHABLE_OBJECT_1`, `PUSHABLE_OBJECT_2`,
     `PUSHABLE_OBJECT_3`, `PUSHABLE_OBJECT_4`, `PUSHABLE_OBJECT_5`,
     `PUSHPULL_DOOR_1`, `PUSHPULL_DOOR_2`, `PUZZLE_DONE_1`, `PUZZLE_DONE_10`,
     `PUZZLE_DONE_11`, `PUZZLE_DONE_12`, `PUZZLE_DONE_2`, `PUZZLE_DONE_3`,

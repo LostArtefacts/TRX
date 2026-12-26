@@ -3420,6 +3420,9 @@
         "pistols_item": {
             "name": "Пістолети",
         },
+        "planet_effect": {
+            "name": "\\{review}Ефект планет",
+        },
         "player_1": {
             "name": "\\{review}Актор кат-сцени 1",
         },
