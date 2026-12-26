@@ -100,9 +100,10 @@ static BOUNDS_16 M_GetBoundingBox(
 }
 
 static bool M_DrawPose(
-    const OBJECT *const obj, const ITEM_DRAW_DESC *const desc,
-    const int16_t *const extra_rotation, const ANIM_FRAME *const frame1,
-    const ANIM_FRAME *const frame2, const int32_t frac, const int32_t rate)
+    const ITEM *const item, const OBJECT *const obj,
+    const ITEM_DRAW_DESC *const desc, const int16_t *const extra_rotation,
+    const ANIM_FRAME *const frame1, const ANIM_FRAME *const frame2,
+    const int32_t frac, const int32_t rate)
 {
     if (frame1 == nullptr) {
         return false;
@@ -131,7 +132,9 @@ static bool M_DrawPose(
             continue;
         }
         if ((desc->mesh_mask & bit) != 0) {
-            Object_DrawMesh(obj->mesh_idx + mesh_idx, clip, walk.interpolated);
+            Object_DrawMesh(
+                Object_GetItemMeshIndex(item, mesh_idx), clip,
+                walk.interpolated);
         } else if (desc->mesh_swap != nullptr) {
             Object_DrawMesh(
                 desc->mesh_swap->mesh_idx + mesh_idx, clip, walk.interpolated);
@@ -234,7 +237,7 @@ bool Item_DrawAnimatingEx(
     const int16_t *extra_rotation = item->extra_rotations;
 
     bool result = M_DrawPose(
-        obj, &meshes, extra_rotation, frames[0], frames[1], frac, rate);
+        item, obj, &meshes, extra_rotation, frames[0], frames[1], frac, rate);
     if (g_Config.debug.enable_debug_bounding_boxes) {
         const BOUNDS_32 debug_bounds = BOUNDS_32_From16(bounds);
         Output_DrawCuboid(&debug_bounds);
