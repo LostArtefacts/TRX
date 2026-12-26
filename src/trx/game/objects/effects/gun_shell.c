@@ -1,3 +1,5 @@
+#include <trx/game/objects/effects/gun_shell.h>
+
 #include <trx/core/math.h>
 #include <trx/game/const.h>
 #include <trx/game/effects.h>
@@ -8,6 +10,8 @@
 #include <trx/game/sound.h>
 #include <trx/game/sparks.h>
 #include <trx/version.h>
+
+static int32_t m_ShotgunShellMeshCount = 0;
 
 static void M_Control(const int16_t effect_num)
 {
@@ -89,5 +93,18 @@ static void M_Setup(OBJECT *const obj)
     obj->mesh_count = 0;
 }
 
+static void M_SetupShotgun(OBJECT *const obj)
+{
+    m_ShotgunShellMeshCount = obj->mesh_count;
+    M_Setup(obj);
+}
+
+int16_t GunShell_GetShotgunMeshIdx(const bool wideshot)
+{
+    const OBJECT *const obj = Object_Get(O_SHOTGUN_SHELL);
+    return wideshot && m_ShotgunShellMeshCount > 1 ? obj->mesh_idx + 1
+                                                   : obj->mesh_idx;
+}
+
 REGISTER_OBJECT(O_GUN_SHELL, M_Setup)
-REGISTER_OBJECT(O_SHOTGUN_SHELL, M_Setup)
+REGISTER_OBJECT(O_SHOTGUN_SHELL, M_SetupShotgun)
