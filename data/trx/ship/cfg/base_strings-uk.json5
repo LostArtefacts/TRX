@@ -2906,6 +2906,12 @@
         "harpoon_gun_item": {
             "name": "Гарпунна рушниця",
         },
+        "harpy": {
+            "name": "\\{review}Гарпія",
+        },
+        "harpy_missile": {
+            "name": "\\{review}Снаряд гарпії",
+        },
         "henchman_1": {
             "name": "\\{review}Поплічник 1",
         },
