@@ -464,6 +464,20 @@ static RESULT M_ReadLara(JSON_READ_IO *const io)
     MUST(JSON_READ(io, "is_moving", &lara->interact_target.is_moving));
     MUST(JSON_POP(io));
 
+    // Introduced in TRX 1.14
+    lara->pour.mesh = EXTRA_MESH_NONE;
+    lara->pour.litres = 0;
+    if (JSON_ReadIO_HasKey(io, "pour")) {
+        MUST(JSON_PUSH(io, "pour"));
+        int32_t mesh = EXTRA_MESH_NONE;
+        MUST(JSON_READ(io, "mesh", &mesh));
+        if (mesh >= 0 && mesh < NUM_EXTRA_MESHES) {
+            lara->pour.mesh = mesh;
+        }
+        MUST(JSON_READ(io, "litres", &lara->pour.litres));
+        MUST(JSON_POP(io));
+    }
+
     // Introduced with the TR4 rope; missing in older saves.
     lara->rope.index = NO_ROPE;
     if (JSON_ReadIO_HasKey(io, "rope")) {
@@ -1523,6 +1537,12 @@ RESULT SG_File_LoadInventory(JSON_READ_IO *const io)
                 && object_id != NO_CATALOG_ID) {
                 MUST(JSON_READ(io, "qty", &qty));
                 M_SetInventoryCount(object_id, qty);
+                // Introduced in TRX 1.14
+                int32_t litres = 0;
+                if (JSON_ReadIO_HasKey(io, "litres")) {
+                    MUST(JSON_READ(io, "litres", &litres));
+                }
+                Inv_SetLitres(object_id, litres);
             }
             MUST(JSON_POP(io));
         }

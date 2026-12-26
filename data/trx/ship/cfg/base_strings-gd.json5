@@ -3234,6 +3234,9 @@
         "mine_cart": {
             "name": "Cairt-mhèinne",
         },
+        "mine_tr4": {
+            "name": "\\{review}Mèinn (TR4)",
+        },
         "mini_copter": {
             "name": "Heileacoptair 2",
         },
