@@ -12,6 +12,11 @@ void Gun_AimWeapon(const WEAPON_INFO *weapon, LARA_ARM *arm);
 void Gun_TargetInfo(const WEAPON_INFO *weapon);
 void Gun_UpdateLaraMeshes(OBJECT_ID obj_id);
 
+// Returns the creature nearest the start that the line meets before it ends,
+// or nullptr where it meets none, and shortens the line to where it meets
+// the creature.
+ITEM *Gun_FindCreatureOnLine(GAME_VECTOR start, GAME_VECTOR *end);
+
 void Gun_GetNewTarget(const WEAPON_INFO *weapon);
 void Gun_ChangeTarget(const WEAPON_INFO *weapon);
 void Gun_HitTarget(
