@@ -9,6 +9,7 @@
 
 **TR4**
 - Added a `remove_duplicates` property to pickups, which removes the other items of the same object from the level once Lara takes one (TRX2203)
+- Changed Lara's bullets to hit an enemy standing between her and the enemy she targets, as in the original game (TRX1865)
 - Fixed the Sun Goddess disappearing from view during the flyby after Lara places it in Sacred Lake (TRX2212)
 - Fixed some animating objects being visible before they are triggered (TRX2226)
 - Fixed cogs not hurting Lara while they turn, and Lara walking through a cog that is still (TRX2199)
