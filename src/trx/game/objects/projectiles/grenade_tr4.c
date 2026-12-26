@@ -9,6 +9,7 @@
 #include <trx/game/inventory.h>
 #include <trx/game/items.h>
 #include <trx/game/lara.h>
+#include <trx/game/objects.h>
 #include <trx/game/objects/projectiles/blast.h>
 #include <trx/game/output/flash.h>
 #include <trx/game/random.h>
@@ -289,10 +290,36 @@ static void M_Control(const int16_t item_num)
     }
 }
 
+// The injected grenade model has one mesh per colour after the first. Levels
+// without them keep the red grenade.
+static int32_t M_GetMeshIndex(const ITEM *const item, const int32_t mesh_idx)
+{
+    const OBJECT *const obj = Object_Get(item->object_id);
+    const M_PRIV *const p = item->priv;
+    int32_t colour = 0;
+    if (p->kind == GRENADE_TR4_KIND_SUPER) {
+        colour = 1;
+    } else if (p->kind == GRENADE_TR4_KIND_FLASH) {
+        colour = 2;
+    }
+    if (mesh_idx != 0 || colour >= obj->mesh_count) {
+        return -1;
+    }
+    return obj->mesh_idx + colour;
+}
+
+static bool M_Draw(const ITEM *const item)
+{
+    return Item_DrawAnimatingEx(
+        item, &(ITEM_DRAW_DESC) { .mesh_mask = item->mesh_bits & 1 });
+}
+
 void Grenade_TR4_Setup(OBJECT *const obj)
 {
     obj->initialise_func = M_Initialise;
     obj->control_func = M_Control;
+    obj->draw_func = M_Draw;
+    obj->get_mesh_index_func = M_GetMeshIndex;
     obj->priv_size = sizeof(M_PRIV);
     obj->priv_load_func = M_LoadPriv;
     obj->priv_save_func = M_SavePriv;
