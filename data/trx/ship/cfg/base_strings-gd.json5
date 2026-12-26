@@ -3876,6 +3876,9 @@
         "smashable_switch_2": {
             "name": "\\{review}Suidse Bhristeach 2|Suidse Losgaidh 2|Suidse",
         },
+        "smashable_vehicle_floor": {
+            "name": "\\{review}Làr Bristeach",
+        },
         "smashable_vehicle_wall": {
             "name": "Balla Bhristeach",
         },

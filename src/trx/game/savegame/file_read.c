@@ -365,6 +365,8 @@ static RESULT M_ReadLara(JSON_READ_IO *const io)
     MUST(JSON_READ(io, "flare_control_left", &lara->flare.control));
     lara->lit_torch = false;
     SHOULD(JSON_READ_OPT(io, "lit_torch", &lara->lit_torch));
+    lara->has_bike_booster = false;
+    SHOULD(JSON_READ_OPT(io, "has_bike_booster", &lara->has_bike_booster));
 
     // Read before the equipment, which draws the weapon in Lara's hand by
     // whether it carries its attachment.

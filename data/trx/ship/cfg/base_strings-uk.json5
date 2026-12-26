@@ -3906,6 +3906,9 @@
         "smashable_switch_2": {
             "name": "\\{review}Руйнівний перемикач 2|Перемикач-мішень 2|Перемикач",
         },
+        "smashable_vehicle_floor": {
+            "name": "\\{review}Підлога, яку руйнує транспорт",
+        },
         "smashable_vehicle_wall": {
             "name": "\\{review}Стіна, яку руйнує транспорт",
         },

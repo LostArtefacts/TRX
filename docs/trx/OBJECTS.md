@@ -2968,6 +2968,14 @@ This page lists documented moveable object properties.
 </tbody>
 </table>
 
+#### motorbike
+<table width="100%">
+<thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>is_heavy</code></td><td colspan="3" align="center">true</td><td>Whether or not this vehicle can activate heavy triggers.</td></tr>
+</tbody>
+</table>
+
 #### moving_floor
 <table width="100%">
 <thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>

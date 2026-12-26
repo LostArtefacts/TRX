@@ -122,6 +122,10 @@ typedef struct {
     // TR4: whether the torch Lara holds is burning.
     bool lit_torch;
 
+    // TR4: whether the motorbike has the booster. Lasts for the whole
+    // playthrough.
+    bool has_bike_booster;
+
     MATRIX mesh_pos_matrices[LM_NUMBER_OF];
     bool mesh_pos_matrices_valid;
 

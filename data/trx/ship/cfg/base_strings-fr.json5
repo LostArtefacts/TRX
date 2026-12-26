@@ -3876,6 +3876,9 @@
         "smashable_switch_2": {
             "name": "\\{review}Interrupteur Brisable 2|Interrupteur à Tirer 2|Interrupteur",
         },
+        "smashable_vehicle_floor": {
+            "name": "\\{review}Sol destructible par un véhicule",
+        },
         "smashable_vehicle_wall": {
             "name": "\\{review}Mur destructible par un véhicule",
         },

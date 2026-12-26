@@ -78,6 +78,7 @@ extern bool Kayak_Control(void);
 extern bool MountedGun_Control(void);
 extern bool MineCart_Control(void);
 extern void Jeep_Control(void);
+extern void Motorbike_Control(void);
 
 static SECTOR *M_GetCurrentSector(void)
 {
@@ -757,6 +758,10 @@ static void M_HandleAboveWater(COLL_INFO *const coll)
 
         case O_JEEP:
             Jeep_Control();
+            return;
+
+        case O_MOTORBIKE:
+            Motorbike_Control();
             return;
 
         default:

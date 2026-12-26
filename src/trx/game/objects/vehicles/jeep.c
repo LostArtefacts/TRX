@@ -4,7 +4,6 @@
 #include <trx/core/json/util/read_io.h>
 #include <trx/core/json/util/write_io.h>
 #include <trx/game/camera.h>
-#include <trx/game/fx/debris.h>
 #include <trx/game/gun.h>
 #include <trx/game/input.h>
 #include <trx/game/interpolation.h>
@@ -191,29 +190,6 @@ static void M_Initialise(const int16_t item_num)
     item->extra_rotations = p->wheel_rots;
 }
 
-static int32_t M_TestHeight(
-    const ITEM *const item, const int32_t z_off, const int32_t x_off,
-    XYZ_32 *const pos)
-{
-    *pos = XYZ_32_OffsetLocalYaw(
-        item->pos, (XYZ_32) { .x = x_off, .z = z_off }, item->rot.y);
-
-    pos->y = item->pos.y + ((x_off * Math_Sin(item->rot.z)) >> W2V_SHIFT)
-        - ((z_off * Math_Sin(item->rot.x)) >> W2V_SHIFT);
-
-    int16_t room_num = item->room_num;
-    const SECTOR *const sector = Room_GetSector(*pos, &room_num);
-    const int32_t ceiling = Room_GetCeiling(sector, *pos);
-
-    if (pos->y < ceiling || ceiling == NO_HEIGHT) {
-        return NO_HEIGHT;
-    }
-
-    const int32_t height = Room_GetHeight(sector, *pos);
-    CLAMPG(pos->y, height);
-    return height;
-}
-
 static XZ_16 M_GetTilt(
     const ITEM *const item, const int32_t old_y, const M_TILT_ARGS *const args)
 {
@@ -250,11 +226,11 @@ static void M_StartMounted(ITEM *const item, ITEM *const lara_item)
     XYZ_32 fr_pos = {};
     XYZ_32 fm_pos = {};
 
-    // clang-format off
-    const int32_t fl_height = M_TestHeight(item, +M_WIDTH, -STEP_L, &fl_pos);
-    const int32_t fr_height = M_TestHeight(item, +M_WIDTH, +STEP_L, &fr_pos);
-    const int32_t fm_height = M_TestHeight(item, -M_DEPTH,       0, &fm_pos);
-    // clang-format on
+    const int32_t fl_height =
+        Vehicle_TestHeight(item, +M_WIDTH, -STEP_L, &fl_pos);
+    const int32_t fr_height =
+        Vehicle_TestHeight(item, +M_WIDTH, +STEP_L, &fr_pos);
+    const int32_t fm_height = Vehicle_TestHeight(item, -M_DEPTH, 0, &fm_pos);
 
     const XZ_16 tilt = M_GetTilt(
         item, item->pos.y,
@@ -448,27 +424,6 @@ static bool M_CanDismount(const ITEM *const item)
 static bool M_IsUsable(const int16_t item_num)
 {
     return M_GetMountType(Item_Get(item_num), Lara_GetItem()) != M_MOUNT_NONE;
-}
-
-static void M_Explode(ITEM *const item)
-{
-    if (Room_Get(item->room_num)->flags.underwater) {
-        Sparks_TriggerUnderwaterExplosion(item);
-    } else {
-        Sparks_TriggerExplosionSparks(item->pos, 3, -2, 0, item->room_num);
-        for (int32_t i = 0; i < 3; i++) {
-            Sparks_TriggerExplosionSparks(item->pos, 3, -1, 0, item->room_num);
-        }
-    }
-
-    const int16_t vehicle_item_num = Lara_Vehicle_GetIndex();
-    Item_Shatter(
-        vehicle_item_num, (ITEM_SHATTER_ARGS) { .mesh_bits = ~ITEM_MESH(0) });
-    Item_Destroy(vehicle_item_num);
-    Item_SetFinished(item, true);
-    Sound_Effect(SFX_EXPLOSION_1, nullptr, SPM_NORMAL);
-    Sound_Effect(SFX_EXPLOSION_2, nullptr, SPM_NORMAL);
-    Lara_Vehicle_SetIndex(NO_ITEM);
 }
 
 static void M_Animate(
@@ -798,7 +753,7 @@ static void M_Animate(
     if (room->flags.underwater || room->flags.swamp) {
         lara_item->goal_anim_state = M_STATE_FALL;
         Lara_Kill();
-        M_Explode(item);
+        Vehicle_Explode(item);
     }
 }
 
@@ -1107,76 +1062,6 @@ static void M_ObjectCollision(ITEM *const jeep)
     }
 }
 
-static void M_Static3DCollision(const ITEM *const jeep, const int32_t height)
-{
-    const BOUNDS_32 jeep_bounds = {
-        .min.x = jeep->pos.x - STEP_L,
-        .max.x = jeep->pos.x + STEP_L,
-        .min.y = jeep->pos.y - height,
-        .max.y = jeep->pos.y,
-        .min.z = jeep->pos.z - STEP_L,
-        .max.z = jeep->pos.z + STEP_L,
-    };
-
-    int16_t coll_rooms[M_COLL_ROOMS];
-    const int32_t room_count =
-        Room_GetAdjoiningRooms(jeep->room_num, coll_rooms, M_COLL_ROOMS);
-
-    for (int32_t i = 0; i < room_count; i++) {
-        const ROOM *const room = Room_Get(coll_rooms[i]);
-        for (int32_t j = 0; j < room->num_static_meshes; j++) {
-            STATIC_MESH *const mesh = &room->static_meshes[j];
-            if (Room_IsStaticShattered(mesh)) {
-                continue;
-            }
-            const STATIC_OBJECT_3D *const obj =
-                Object_Get3DStatic(mesh->static_num);
-            if (!obj->shatter.by_impact || !obj->collidable) {
-                continue;
-            }
-
-            BOUNDS_32 mesh_bounds = {
-                .min.y = mesh->pos.y + obj->collision_bounds.min.y,
-                .max.y = mesh->pos.y + obj->collision_bounds.max.y,
-            };
-            switch (mesh->rot.y) {
-            case -DEG_180:
-                mesh_bounds.min.x = mesh->pos.x - obj->collision_bounds.max.x;
-                mesh_bounds.max.x = mesh->pos.x - obj->collision_bounds.min.x;
-                mesh_bounds.min.z = mesh->pos.z - obj->collision_bounds.max.z;
-                mesh_bounds.max.z = mesh->pos.z - obj->collision_bounds.min.z;
-                break;
-            case -DEG_90:
-                mesh_bounds.min.x = mesh->pos.x - obj->collision_bounds.max.z;
-                mesh_bounds.max.x = mesh->pos.x - obj->collision_bounds.min.z;
-                mesh_bounds.min.z = mesh->pos.z + obj->collision_bounds.min.x;
-                mesh_bounds.max.z = mesh->pos.z + obj->collision_bounds.max.x;
-                break;
-            case DEG_90:
-                mesh_bounds.min.x = mesh->pos.x + obj->collision_bounds.min.z;
-                mesh_bounds.max.x = mesh->pos.x + obj->collision_bounds.max.z;
-                mesh_bounds.min.z = mesh->pos.z - obj->collision_bounds.max.x;
-                mesh_bounds.max.z = mesh->pos.z - obj->collision_bounds.min.x;
-                break;
-            default:
-                mesh_bounds.min.x = mesh->pos.x + obj->collision_bounds.min.x;
-                mesh_bounds.max.x = mesh->pos.x + obj->collision_bounds.max.x;
-                mesh_bounds.min.z = mesh->pos.z + obj->collision_bounds.min.z;
-                mesh_bounds.max.z = mesh->pos.z + obj->collision_bounds.max.z;
-                break;
-            }
-
-            if (!Bounds32_Intersect(&jeep_bounds, &mesh_bounds)) {
-                continue;
-            }
-
-            FX_Debris_ShatterStatic(mesh, -128, coll_rooms[i], 0);
-            Sound_Effect(SFX_HIT_ROCK, &jeep->pos, SPM_NORMAL);
-            Room_ShatterStatic(mesh);
-        }
-    }
-}
-
 static int32_t M_Dynamics(ITEM *const item)
 {
     m_DontExit = false;
@@ -1187,13 +1072,16 @@ static int32_t M_Dynamics(ITEM *const item)
     XYZ_32 br_pos_1 = {};
     XYZ_32 fm_pos_1 = {};
 
-    // clang-format off
-    const int32_t fl_height_1 = M_TestHeight(item, +M_WIDTH, -STEP_L, &fl_pos_1);
-    const int32_t fr_height_1 = M_TestHeight(item, +M_WIDTH, +STEP_L, &fr_pos_1);
-    const int32_t bl_height_1 = M_TestHeight(item, -M_DEPTH, -STEP_L, &bl_pos_1);
-    const int32_t br_height_1 = M_TestHeight(item, -M_DEPTH, +STEP_L, &br_pos_1);
-    const int32_t fm_height_1 = M_TestHeight(item, -M_DEPTH,       0, &fm_pos_1);
-    // clang-format on
+    const int32_t fl_height_1 =
+        Vehicle_TestHeight(item, +M_WIDTH, -STEP_L, &fl_pos_1);
+    const int32_t fr_height_1 =
+        Vehicle_TestHeight(item, +M_WIDTH, +STEP_L, &fr_pos_1);
+    const int32_t bl_height_1 =
+        Vehicle_TestHeight(item, -M_DEPTH, -STEP_L, &bl_pos_1);
+    const int32_t br_height_1 =
+        Vehicle_TestHeight(item, -M_DEPTH, +STEP_L, &br_pos_1);
+    const int32_t fm_height_1 =
+        Vehicle_TestHeight(item, -M_DEPTH, 0, &fm_pos_1);
 
     CLAMPG(fl_pos_1.y, fl_height_1);
     CLAMPG(fr_pos_1.y, fr_height_1);
@@ -1300,7 +1188,7 @@ static int32_t M_Dynamics(ITEM *const item)
     XYZ_32 new_pos = item->pos;
     if (!item->trigger.spent) {
         M_ObjectCollision(item);
-        M_Static3DCollision(item, STEP_L * 2);
+        Vehicle_CollideStatics(item, STEP_L * 2);
     }
 
     int32_t shift_1 = 0;
@@ -1311,13 +1199,14 @@ static int32_t M_Dynamics(ITEM *const item)
     XYZ_32 fm_pos_2 = {};
     XYZ_32 br_pos_2 = {};
 
-    const int32_t fl_height_2 = M_TestHeight(item, M_WIDTH, -STEP_L, &fl_pos_2);
+    const int32_t fl_height_2 =
+        Vehicle_TestHeight(item, M_WIDTH, -STEP_L, &fl_pos_2);
     if (fl_height_2 < fl_pos_1.y - STEP_L) {
         shift_1 = ABS(Vehicle_DoShift(item, &fl_pos_2, &fl_pos_1) << 2);
     }
 
     const int32_t bl_height_2 =
-        M_TestHeight(item, -M_DEPTH, -STEP_L, &bl_pos_2);
+        Vehicle_TestHeight(item, -M_DEPTH, -STEP_L, &bl_pos_2);
     if (bl_height_2 < bl_pos_1.y - STEP_L) {
         if (shift_1 != 0) {
             shift_1 += ABS(Vehicle_DoShift(item, &bl_pos_2, &bl_pos_1) << 2);
@@ -1326,17 +1215,20 @@ static int32_t M_Dynamics(ITEM *const item)
         }
     }
 
-    const int32_t fr_height_2 = M_TestHeight(item, M_WIDTH, STEP_L, &fr_pos_2);
+    const int32_t fr_height_2 =
+        Vehicle_TestHeight(item, M_WIDTH, STEP_L, &fr_pos_2);
     if (fr_height_2 < fr_pos_1.y - STEP_L) {
         shift_2 = -ABS(Vehicle_DoShift(item, &fr_pos_2, &fr_pos_1) << 2);
     }
 
-    const int32_t fm_height_2 = M_TestHeight(item, -M_DEPTH, 0, &fm_pos_2);
+    const int32_t fm_height_2 =
+        Vehicle_TestHeight(item, -M_DEPTH, 0, &fm_pos_2);
     if (fm_height_2 < fm_pos_1.y - STEP_L) {
         Vehicle_DoShift(item, &fm_pos_2, &fm_pos_1);
     }
 
-    const int32_t br_height_2 = M_TestHeight(item, -M_DEPTH, STEP_L, &br_pos_2);
+    const int32_t br_height_2 =
+        Vehicle_TestHeight(item, -M_DEPTH, STEP_L, &br_pos_2);
     if (br_height_2 < br_pos_1.y - STEP_L) {
         if (shift_2) {
             shift_2 -= ABS(Vehicle_DoShift(item, &br_pos_2, &br_pos_1) << 2);
@@ -1472,11 +1364,11 @@ void Jeep_Control(void)
     XYZ_32 fr_pos = {};
     XYZ_32 fm_pos = {};
 
-    // clang-format off
-    const int32_t fl_height = M_TestHeight(item, +M_WIDTH, -STEP_L, &fl_pos);
-    const int32_t fr_height = M_TestHeight(item, +M_WIDTH, +STEP_L, &fr_pos);
-    const int32_t fm_height = M_TestHeight(item, -M_DEPTH,       0, &fm_pos);
-    // clang-format on
+    const int32_t fl_height =
+        Vehicle_TestHeight(item, +M_WIDTH, -STEP_L, &fl_pos);
+    const int32_t fr_height =
+        Vehicle_TestHeight(item, +M_WIDTH, +STEP_L, &fr_pos);
+    const int32_t fm_height = Vehicle_TestHeight(item, -M_DEPTH, 0, &fm_pos);
 
     int16_t room_num = item->room_num;
     const SECTOR *const sector = Room_GetSector(item->pos, &room_num);
@@ -1566,7 +1458,7 @@ void Jeep_Control(void)
         g_Camera.target_angle = p->camera_angle;
 
         if ((p->flags & 0x40) != 0 && item->pos.y == item->floor) {
-            M_Explode(item);
+            Vehicle_Explode(item);
             if (g_Config.debug.enable_invulnerability) {
                 Lara_Vehicle_Dismount();
                 Lara_GetLaraInfo()->gun_status = LGS_ARMLESS;
