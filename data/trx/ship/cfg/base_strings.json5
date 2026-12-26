@@ -3138,6 +3138,9 @@
         "killer_statue": {
             "name": "Statue with Sword",
         },
+        "knight_templar": {
+            "name": "Knight Templar",
+        },
         "lara": {
             "name": "Lara",
         },

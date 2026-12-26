@@ -130,6 +130,10 @@ void Creature_FireFinalShot(
     ITEM *item, const CREATURE_GUN *gun, int32_t damage, SAMPLE_ID sfx,
     int16_t *head, int16_t *torso_y);
 
+// Shatters the statics that stand in the sector at the position and shatter on
+// impact, if a stopper blocks that sector.
+void Creature_ShatterStatics(const ITEM *item, XYZ_32 pos);
+
 int16_t Creature_AIGuard(CREATURE *creature);
 void Creature_GetAITarget(CREATURE *creature);
 

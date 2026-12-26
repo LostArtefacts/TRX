@@ -673,6 +673,7 @@ common_sources = [
   'trx/game/objects/creatures/horus.c',
   'trx/game/objects/creatures/hybrid_mutant.c',
   'trx/game/objects/creatures/jelly.c',
+  'trx/game/objects/creatures/knight_templar.c',
   'trx/game/objects/creatures/larson.c',
   'trx/game/objects/creatures/lion.c',
   'trx/game/objects/creatures/lizard.c',

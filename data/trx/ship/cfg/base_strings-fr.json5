@@ -3074,6 +3074,9 @@
         "killer_statue": {
             "name": "\\{review}Statue avec Épée",
         },
+        "knight_templar": {
+            "name": "\\{review}Chevalier templier",
+        },
         "lara": {
             "name": "\\{review}Lara",
         },

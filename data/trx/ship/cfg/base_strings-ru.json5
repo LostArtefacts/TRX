@@ -3074,6 +3074,9 @@
         "killer_statue": {
             "name": "\\{review}Статуя с мечом",
         },
+        "knight_templar": {
+            "name": "\\{review}Рыцарь-тамплиер",
+        },
         "lara": {
             "name": "Лара",
         },

@@ -3074,6 +3074,9 @@
         "killer_statue": {
             "name": "Posąg z mieczem",
         },
+        "knight_templar": {
+            "name": "\\{review}Templariusz",
+        },
         "lara": {
             "name": "Lara",
         },
