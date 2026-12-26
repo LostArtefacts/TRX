@@ -3891,6 +3891,9 @@
         "soldier_1": {
             "name": "\\{review}Saighdear 1",
         },
+        "soldier_2": {
+            "name": "\\{review}Saighdear 2",
+        },
         "sophia": {
             "name": "Sophia",
         },
