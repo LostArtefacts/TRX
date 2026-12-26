@@ -78,8 +78,8 @@ static const BITE m_NodeOffsets[16] = {
     { .pos = { -160, -8, 16 }, .mesh_num = 13 },
     [SPARK_NODE_LARA_TORCH] = { .pos = { -16, 40, 160 }, .mesh_num = 13 },
     [SPARK_NODE_TORCH_ITEM] = { .pos = { -16, -8, 160 }, .mesh_num = 0 },
-    { .pos = { 0, 0, 0 }, .mesh_num = 0 },
-    { .pos = { 0, 0, 0 }, .mesh_num = 0 },
+    [SPARK_NODE_HORUS_LEFT_HAND] = { .pos = { 16, 200, 32 }, .mesh_num = 17 },
+    [SPARK_NODE_HORUS_RIGHT_HAND] = { .pos = { -16, 200, 32 }, .mesh_num = 13 },
 };
 
 // Returns whether a spark that follows a node stays behind in the world, after

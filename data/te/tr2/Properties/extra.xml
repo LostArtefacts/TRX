@@ -151,6 +151,11 @@
         <property category="TRX" defaultValue="50" description="Damage dealt on hit." displayName="Damage" internalName="damage" minValue="0" type="Int" />
         <property category="TRX" defaultValue="false" description="Apply poison buildup in addition to hit damage." displayName="Poison" internalName="poison" type="Bool" />
     </moveable>
+    <!--placeholder for O_DEMIGOD_1..O_DEMIGOD_3-->
+    <moveable id="-1">
+        <property category="TRX" defaultValue="200" description="Maximum hit points." displayName="Max Hit Points" internalName="max_hit_points" minValue="0" type="Int" />
+        <property category="TRX" defaultValue="false" description="Whether the demigod walks the waypoints while Lara is in another zone." displayName="Follows Waypoints" internalName="follows_waypoints" type="Bool" />
+    </moveable>
     <!--placeholder for O_DINO_MUTANT-->
     <moveable id="-1">
         <property category="TRX" defaultValue="100" description="Maximum hit points." displayName="Max Hit Points" internalName="max_hit_points" minValue="0" type="Int" />
@@ -220,6 +225,13 @@
         <property category="TRX" defaultValue="45" description="Maximum hit points." displayName="Max Hit Points" internalName="max_hit_points" minValue="0" type="Int" />
         <property category="TRX" defaultValue="120" description="Damage dealt by bite attacks." displayName="Damage" internalName="damage" minValue="0" type="Int" />
     </moveable>
+    <!--placeholder for O_HARPY-->
+    <moveable id="-1">
+        <property category="TRX" defaultValue="60" description="Maximum hit points." displayName="Max Hit Points" internalName="max_hit_points" minValue="0" type="Int" />
+        <property category="TRX" defaultValue="10" description="Damage dealt by each claw swipe." displayName="Claw Damage" internalName="claw_damage" minValue="0" type="Int" />
+        <property category="TRX" defaultValue="100" description="Damage dealt by the tail." displayName="Tail Damage" internalName="tail_damage" minValue="0" type="Int" />
+        <property category="TRX" defaultValue="true" description="Whether or not the tail poisons Lara." displayName="Is Venomous" internalName="is_venomous" type="Bool" />
+    </moveable>
     <!--placeholder for O_HENCHMAN_1-->
     <moveable id="-1">
         <property category="TRX" defaultValue="25" description="Maximum hit points." displayName="Max Hit Points" internalName="max_hit_points" minValue="0" type="Int" />
@@ -233,6 +245,12 @@
         <property category="TRX" defaultValue="true" description="Whether the henchman will seek small medipack and uzi ammo pickups to replenish his kit." displayName="Seeks Equipment" internalName="seeks_equipment" type="Bool" />
         <property category="TRX" defaultValue="15" description="Damage dealt by the henchman's gunshot." displayName="Gun Damage" internalName="gun_damage" minValue="0" type="Int" />
         <property category="TRX" defaultValue="120" description="Damage dealt by the henchman's sword." displayName="Sword Damage" internalName="sword_damage" minValue="0" type="Int" />
+    </moveable>
+    <!--placeholder for O_HORUS-->
+    <moveable id="-1">
+        <property category="TRX" defaultValue="500" description="Maximum hit points." displayName="Max Hit Points" internalName="max_hit_points" minValue="0" type="Int" />
+        <property category="TRX" defaultValue="200" description="Damage dealt by each hand of the claw attack." displayName="Claw Damage" internalName="claw_damage" minValue="0" type="Int" />
+        <property category="TRX" defaultValue="250" description="Damage dealt by the punch." displayName="Punch Damage" internalName="punch_damage" minValue="0" type="Int" />
     </moveable>
     <!--placeholder for O_HUSKIE..O_PATROL_DOG-->
     <moveable id="-1">

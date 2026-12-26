@@ -26,6 +26,8 @@ enum {
 enum {
     SPARK_NODE_LARA_TORCH = 12,
     SPARK_NODE_TORCH_ITEM = 13,
+    SPARK_NODE_HORUS_LEFT_HAND = 14,
+    SPARK_NODE_HORUS_RIGHT_HAND = 15,
 };
 
 typedef enum {

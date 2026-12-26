@@ -2600,8 +2600,17 @@
         "dart_emitter": {
             "name": "Wyzwalacz strzał",
         },
+        "demigod_1": {
+            "name": "\\{review}Półbóg 1",
+        },
+        "demigod_2": {
+            "name": "\\{review}Półbóg 2",
+        },
         "demigod_3": {
             "name": "\\{review}Półbóg 3",
+        },
+        "demigod_missile": {
+            "name": "\\{review}Pocisk półboga",
         },
         "desert_eagle_ammo_item": {
             "name": "Amunicja do Desert Eagle",
@@ -2894,6 +2903,12 @@
         "harpoon_gun_item": {
             "name": "Wyrzutnia harpunów",
         },
+        "harpy": {
+            "name": "\\{review}Harpia",
+        },
+        "harpy_missile": {
+            "name": "\\{review}Pocisk harpii",
+        },
         "henchman_1": {
             "name": "\\{review}Poplecznik 1",
         },
@@ -2908,6 +2923,12 @@
         },
         "horus": {
             "name": "\\{review}Horus",
+        },
+        "horus_big_missile": {
+            "name": "\\{review}Duży pocisk Horusa",
+        },
+        "horus_missile": {
+            "name": "\\{review}Pocisk Horusa",
         },
         "horus_statue": {
             "name": "\\{review}Posąg Horusa",

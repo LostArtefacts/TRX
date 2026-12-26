@@ -2609,8 +2609,17 @@
         "dart_emitter": {
             "name": "Emisor de dardos",
         },
+        "demigod_1": {
+            "name": "\\{review}Semidiós 1",
+        },
+        "demigod_2": {
+            "name": "\\{review}Semidiós 2",
+        },
         "demigod_3": {
             "name": "\\{review}Semidiós 3",
+        },
+        "demigod_missile": {
+            "name": "\\{review}Proyectil de semidiós",
         },
         "desert_eagle_ammo_item": {
             "name": "Cargadores de Desert Eagle",
@@ -2891,11 +2900,23 @@
         "harpoon_gun_item": {
             "name": "Lanzaarpones",
         },
+        "harpy": {
+            "name": "\\{review}Arpía",
+        },
+        "harpy_missile": {
+            "name": "\\{review}Proyectil de arpía",
+        },
         "hook": {
             "name": "Gancho",
         },
         "horus": {
             "name": "\\{review}Horus",
+        },
+        "horus_big_missile": {
+            "name": "\\{review}Proyectil grande de Horus",
+        },
+        "horus_missile": {
+            "name": "\\{review}Proyectil de Horus",
         },
         "horus_statue": {
             "name": "\\{review}Estatua de Horus",

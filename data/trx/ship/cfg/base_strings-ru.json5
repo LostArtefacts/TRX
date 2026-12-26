@@ -2600,8 +2600,17 @@
         "dart_emitter": {
             "name": "Дротикомёт",
         },
+        "demigod_1": {
+            "name": "\\{review}Полубог 1",
+        },
+        "demigod_2": {
+            "name": "\\{review}Полубог 2",
+        },
         "demigod_3": {
             "name": "\\{review}Полубог 3",
+        },
+        "demigod_missile": {
+            "name": "\\{review}Снаряд полубога",
         },
         "desert_eagle_ammo_item": {
             "name": "\\{review}Магазины Дезерт Игл",
@@ -2894,6 +2903,12 @@
         "harpoon_gun_item": {
             "name": "\\{review}Гарпунное ружьё",
         },
+        "harpy": {
+            "name": "\\{review}Гарпия",
+        },
+        "harpy_missile": {
+            "name": "\\{review}Снаряд гарпии",
+        },
         "henchman_1": {
             "name": "\\{review}Подручный 1",
         },
@@ -2908,6 +2923,12 @@
         },
         "horus": {
             "name": "\\{review}Гор",
+        },
+        "horus_big_missile": {
+            "name": "\\{review}Большой снаряд Гора",
+        },
+        "horus_missile": {
+            "name": "\\{review}Снаряд Гора",
         },
         "horus_statue": {
             "name": "\\{review}Статуя Гора",

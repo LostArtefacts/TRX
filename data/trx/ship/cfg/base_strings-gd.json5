@@ -2600,8 +2600,17 @@
         "dart_emitter": {
             "name": "Sgaoiladair Dàrt",
         },
+        "demigod_1": {
+            "name": "\\{review}Leth-dhia 1",
+        },
+        "demigod_2": {
+            "name": "\\{review}Leth-dhia 2",
+        },
         "demigod_3": {
             "name": "\\{review}Leth-dhia 3",
+        },
+        "demigod_missile": {
+            "name": "\\{review}Urchair leth-dhè",
         },
         "desert_eagle_ammo_item": {
             "name": "Lòin an Desert Eagle",
@@ -2894,6 +2903,12 @@
         "harpoon_gun_item": {
             "name": "Harpùn",
         },
+        "harpy": {
+            "name": "Harpy",
+        },
+        "harpy_missile": {
+            "name": "\\{review}Harpy Missile",
+        },
         "henchman_1": {
             "name": "Fear-leantainn 1",
         },
@@ -2908,6 +2923,12 @@
         },
         "horus": {
             "name": "\\{review}Horus",
+        },
+        "horus_big_missile": {
+            "name": "\\{review}Urchair mhòr Horus",
+        },
+        "horus_missile": {
+            "name": "\\{review}Urchair Horus",
         },
         "horus_statue": {
             "name": "\\{review}Ìomhaigh Horus",

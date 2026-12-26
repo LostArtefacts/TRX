@@ -3,6 +3,7 @@ trx.events.on_game_start(function()
   trx.objects.switch_type_generic_1.properties.switch_mode =
     trx.items.SwitchMode.HIDDEN_PICKUP
   trx.items[3].properties.pickup_mode = trx.items.PickupMode.HIDDEN
+  trx.objects.demigod_1.properties.follows_waypoints = true
 end)
 
 require("tr4.inv_setup").apply({
