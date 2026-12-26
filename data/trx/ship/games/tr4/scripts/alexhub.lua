@@ -6,6 +6,15 @@ local cutscenes = require("tr4.cutscenes")
 local JEAN_YVES = trx.catalog.objects.jean_yves
 local ANIMATING_4 = trx.catalog.objects.animating_4
 
+-- A trigger that names this cutscene number asks for a movie instead, after
+-- which Lara stands at a fixed place.
+local FMV_CUTSCENE = 32
+local FMV_NUM = 8
+local FMV_LARA_POS = { x = 54179, y = -8192, z = 50899 }
+local FMV_LARA_ROT = -32703
+local LARA_STAND_ANIM = 11
+local LARA_STOP_STATE = 2
+
 local JEAN_YVES_CUTSCENES = {
   [17] = {
     stage = 0,
@@ -79,6 +88,24 @@ local JEAN_YVES_CUTSCENES = {
     },
   },
 }
+
+-- Stands Lara still where the movie leaves her, as the original game does.
+local function place_lara()
+  local lara = trx.lara
+  local item = lara.item
+  item.pos = FMV_LARA_POS
+  item.rot = { x = 0, y = FMV_LARA_ROT, z = 0 }
+  lara.head_rot = { x = 0, y = 0, z = 0 }
+  lara.torso_rot = { x = 0, y = 0, z = 0 }
+  item.anim_num = LARA_STAND_ANIM
+  item.frame_num = 0
+  item.anim_state = LARA_STOP_STATE
+  item.goal_anim_state = LARA_STOP_STATE
+  item.speed = 0
+  item.fall_speed = 0
+  item.gravity = false
+  trx.camera.reset()
+end
 
 trx.events.on_game_start(function()
   trx.items[38].properties.pickup_mode = trx.items.PickupMode.PLINTH_LOW
@@ -155,4 +182,18 @@ trx.events.on_cutscene_trigger(function(num)
   end
   trx.cutscenes[num].is_played = false
   return true
+end)
+
+trx.events.on_cutscene_trigger(function(num)
+  if num ~= FMV_CUTSCENE then
+    return false
+  end
+  trx.game.play_fmv(FMV_NUM)
+  return true
+end)
+
+trx.events.on_fmv_end(function(fmv_num)
+  if fmv_num == FMV_NUM then
+    place_lara()
+  end
 end)
