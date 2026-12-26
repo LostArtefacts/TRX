@@ -2600,6 +2600,9 @@
         "dart_emitter": {
             "name": "Émetteur de flèches",
         },
+        "dead_soldier": {
+            "name": "\\{review}Soldat mort|Soldat blessé",
+        },
         "demigod_3": {
             "name": "\\{review}Demi-dieu 3",
         },

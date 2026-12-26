@@ -2600,6 +2600,9 @@
         "dart_emitter": {
             "name": "Дротикомёт",
         },
+        "dead_soldier": {
+            "name": "\\{review}Мёртвый солдат|Раненый солдат",
+        },
         "demigod_3": {
             "name": "\\{review}Полубог 3",
         },

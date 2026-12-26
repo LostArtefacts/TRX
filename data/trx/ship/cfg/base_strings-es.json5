@@ -2609,6 +2609,9 @@
         "dart_emitter": {
             "name": "Emisor de dardos",
         },
+        "dead_soldier": {
+            "name": "\\{review}Soldado muerto|Soldado herido",
+        },
         "demigod_3": {
             "name": "\\{review}Semidiós 3",
         },

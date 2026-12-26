@@ -766,6 +766,7 @@ common_sources = [
   'trx/game/objects/general/combat_end.c',
   'trx/game/objects/general/copter.c',
   'trx/game/objects/general/cutscene_player.c',
+  'trx/game/objects/general/dead_soldier.c',
   'trx/game/objects/general/detonator_box.c',
   'trx/game/objects/general/ding_dong.c',
   'trx/game/objects/general/door.c',

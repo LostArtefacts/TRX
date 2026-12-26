@@ -54,7 +54,7 @@
   "crossbow_ammo_3_item":     { "status": "partially implemented", "todo": "check 100% parity", "levels": { "0-5": "fully implemented" } },
   "crossbow_item":            { "status": "partially implemented", "todo": "check 100% parity", "levels": { "0-5": "fully implemented" } },
   "crowbar_item":             { "status": "partially implemented", "todo": "check 100% parity"                 },
-  "dead_soldier":             { "status": "not implemented",       "todo": "port from SAS_DRAG_BLOKE"          },
+  "dead_soldier":             { "status": "fully implemented" },
   "demigod_1":                { "status": "not implemented",       "todo": "port from DEMIGOD1"                },
   "demigod_2":                { "status": "not implemented",       "todo": "port from DEMIGOD2"                },
   "demigod_3":                { "status": "not implemented",       "todo": "port from DEMIGOD3"                },

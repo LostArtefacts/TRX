@@ -2600,6 +2600,9 @@
         "dart_emitter": {
             "name": "Pfeilerzeuger",
         },
+        "dead_soldier": {
+            "name": "\\{review}Toter Soldat|Verwundeter Soldat",
+        },
         "demigod_3": {
             "name": "\\{review}Halbgott 3",
         },
