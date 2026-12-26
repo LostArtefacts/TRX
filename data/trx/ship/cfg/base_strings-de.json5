@@ -3291,6 +3291,9 @@
         "moving_bar": {
             "name": "Moving Bar",
         },
+        "moving_blade": {
+            "name": "\\{review}Bewegliche Klinge",
+        },
         "moving_floor": {
             "name": "\\{review}Beweglicher Boden",
         },

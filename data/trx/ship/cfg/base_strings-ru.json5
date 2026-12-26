@@ -3291,6 +3291,9 @@
         "moving_bar": {
             "name": "Движущаяся планка",
         },
+        "moving_blade": {
+            "name": "\\{review}Движущееся лезвие",
+        },
         "moving_floor": {
             "name": "\\{review}Движущийся пол",
         },
