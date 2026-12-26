@@ -171,11 +171,11 @@ M.GunState = h.enum("lara.GunState", "LARA_GUN_STATE", GunState)
 ---Lara's own state, reachable straight off `trx.lara`.
 ---@class (exact) trx.lara.Lara
 ---@trx.readonly back_gun, death_timer, dive_timer, equipped_gun, extra_anim,
----  flare_control, gun_status, head_rot, hit_direction, holsters_gun,
+---  flare_control, gun_status, hit_direction, holsters_gun,
 ---  interact_item_num, interact_move_count, is_climbing, is_crouched,
 ---  is_interact_moving, left_arm_anim_num, left_arm_frame_num, left_arm_rot,
 ---  move_angle, pose_count, requested_gun, right_arm_anim_num,
----  right_arm_frame_num, right_arm_rot, torso_rot, turn_rate, water_status
+---  right_arm_frame_num, right_arm_rot, turn_rate, water_status
 ---@field air_bar integer Air remaining underwater, out of 1800. Runs down while she is under.
 ---@field exposure_bar integer Warmth remaining in the cold, out of `trx.rules.exposure.max`. Only moves in a level whose rooms carry the `trx.rooms.Room.damaging` flag.
 ---@field poison integer How poisoned Lara is, and 0 when she is not.
@@ -255,6 +255,8 @@ local Lara = h.handle("lara.Lara", "LARA_INFO", {
     "electric",
     "is_burning",
     "sprint_timer",
+    "head_rot",
+    "torso_rot",
   },
 })
 
