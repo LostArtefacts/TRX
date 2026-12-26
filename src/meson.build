@@ -882,6 +882,7 @@ common_sources = [
   'trx/game/objects/traps/lightning_emitter.c',
   'trx/game/objects/traps/midas_touch.c',
   'trx/game/objects/traps/mine.c',
+  'trx/game/objects/traps/mine_tr4.c',
   'trx/game/objects/traps/movable_block.c',
   'trx/game/objects/traps/obelisk.c',
   'trx/game/objects/traps/pendulum.c',

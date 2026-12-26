@@ -3261,6 +3261,9 @@
         "mine_cart": {
             "name": "\\{review}Вагонетка",
         },
+        "mine_tr4": {
+            "name": "\\{review}Міна (TR4)",
+        },
         "mini_copter": {
             "name": "\\{review}Гелікоптер 2",
         },

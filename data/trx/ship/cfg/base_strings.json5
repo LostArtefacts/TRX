@@ -3320,6 +3320,9 @@
         "mine_cart": {
             "name": "Mine Cart",
         },
+        "mine_tr4": {
+            "name": "Mine (TR4)",
+        },
         "mini_copter": {
             "name": "Helicopter 2",
         },
