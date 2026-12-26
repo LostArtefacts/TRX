@@ -1451,6 +1451,10 @@
             "title": "Ceartaich tuiteam",
             "description": "Ceartaichidh seo na mearachdan a leigeas le Lara leum far dorsan-trapa cho luath 's a dh'fhosglas iad an àite tuiteam, agus a chuireas stad oirre tuiteam nuair a bheir an làr foidhpe a-mach fhad 's a tha i a' tionndadh 's a' snàigeadh.",
         },
+        "gameplay.fix_flare_keyhole_glitch": {
+            "title": "\\{review}Càraich glitches an lasair-làimhe 's an tuill-iuchrach",
+            "description": "\\{review}Càraichidh seo Lara a bhith air a glacadh nuair a thogas i lasair-làimhe ri taobh balla, i a leum rè togail, agus i a cleachdadh tuill-iuchrach is slotaichean às aonais an nì. Ma chuireas tu dheth e, till na glitches seo den TR4 thùsail. Feumaidh e eadar-obrachaidhean beòthaichte.",
+        },
         "gameplay.fix_flare_throw_priority": {
             "title": "Càraich prìomhachas tilgeadh lòchran",
             "description": "Càradh far am bi Lara a' feuchainn ri lòchran a thilgeil ann am meadhan leum, a' cur casg air grèim air iomallan.",

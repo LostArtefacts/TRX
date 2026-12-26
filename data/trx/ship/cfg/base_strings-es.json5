@@ -1451,6 +1451,10 @@
             "title": "Corregir las caídas",
             "description": "Corrige que Lara pueda saltar desde las trampillas justo al abrirse en vez de caer, y que no caiga cuando el suelo cede mientras gira agachada.",
         },
+        "gameplay.fix_flare_keyhole_glitch": {
+            "title": "\\{review}Corregir fallos de bengala y cerradura",
+            "description": "\\{review}Corrige que Lara se quede atascada al recoger una bengala pegada a una pared, que salte durante la recogida y que use cerraduras y ranuras sin el objeto. Si se desactiva, vuelven estos fallos del TR4 original. Necesita las interacciones animadas.",
+        },
         "gameplay.fix_flare_throw_priority": {
             "title": "Corregir prioridad al lanzar bengalas",
             "description": "Corrige el fallo que priorizaba la acción de lanzar una bengala gastada mientras Lara estaba en el aire, lo que podía provocar que no pudiera agarrarse a los salientes.",

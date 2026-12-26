@@ -1451,6 +1451,10 @@
             "title": "Fix falling",
             "description": "Fixes Lara being able to jump off trapdoors as soon as they open instead of falling, and fixes her not falling if the floor below her gives way while crawl-turning.",
         },
+        "gameplay.fix_flare_keyhole_glitch": {
+            "title": "Fix flare and keyhole glitches",
+            "description": "Fixes Lara getting stuck when she picks up a flare while pressed against a wall, jumping up during the pickup, and using keyholes and slots without the item. Turning this off brings back these glitches of the original TR4. It needs animated interactions.",
+        },
         "gameplay.fix_flare_throw_priority": {
             "title": "Fix flare throw priority",
             "description": "Fixes Lara prioritising throwing a spent flare while in mid-air, which can lead to being unable to grab ledges.",

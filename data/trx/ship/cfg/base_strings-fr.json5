@@ -1451,6 +1451,10 @@
             "title": "\\{review}Corriger les chutes",
             "description": "\\{review}Corrige les problèmes permettant à Lara de sauter depuis les trappes dès leur ouverture au lieu de tomber, ainsi que ceux qui l'empêchent de tomber lorsque le sol cède sous elle pendant un pivot en rampant.",
         },
+        "gameplay.fix_flare_keyhole_glitch": {
+            "title": "\\{review}Corriger les bugs de fusée et de serrure",
+            "description": "\\{review}Corrige le blocage de Lara lorsqu'elle ramasse une fusée contre un mur, son saut pendant le ramassage et l'usage de serrures et de fentes sans l'objet. Si cette option est désactivée, ces bugs du TR4 original reviennent. Elle nécessite les interactions animées.",
+        },
         "gameplay.fix_flare_throw_priority": {
             "title": "Corriger la priorité du jet des torches",
             "description": "Corrige le fait que Lara priorise le jet des torches usagées en plein vol, ce qui peut l'empêcher d'attraper les rebords.",
