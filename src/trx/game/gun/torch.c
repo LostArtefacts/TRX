@@ -243,7 +243,12 @@ static void M_Burn(void)
             .g = (Random_GetControl() & 0x1F) + 96,
             .b = 0,
         };
-        Output_AddDynamicLightRGB(pos, 12 - (Random_GetControl() & 1), color);
+        const int32_t falloff = 12 - (Random_GetControl() & 1);
+        Output_AddDynamicLightRGB(pos, falloff, color);
+        if (Room_IsMirror(Lara_GetItem()->room_num)) {
+            Output_AddDynamicLightRGB(
+                Room_ReflectInMirror(pos), falloff, color);
+        }
     }
 
     m_FlameCount++;

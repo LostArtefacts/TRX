@@ -39,6 +39,15 @@ static RGB_888 M_GetBloodShadeColor(const int32_t shade)
     return (RGB_888) { shade, 0, 0 };
 }
 
+// Makes the spark draw a second time across the mirror wall, if it starts in
+// the mirror room.
+static void M_ReflectInMirror(SPARK *const spark, const int16_t room_num)
+{
+    if (Room_IsMirror(room_num)) {
+        spark->flags |= SPARK_F_MIRROR;
+    }
+}
+
 static void M_TriggerExplosionSpark(
     const XYZ_32 pos, const int32_t extras, const int32_t dynamic,
     const int32_t uw, const int16_t room_num)
@@ -1259,9 +1268,7 @@ void Sparks_TriggerFlashSmoke(const XYZ_32 pos, const int16_t room_num)
     spark->src_size = spark->size;
     spark->dst_size.width = (uint8_t)((size + 4) << 1);
     spark->dst_size.height = spark->dst_size.width;
-    if (Room_IsMirror(room_num)) {
-        spark->flags |= SPARK_F_MIRROR;
-    }
+    M_ReflectInMirror(spark, room_num);
     Sparks_FinishSetup(spark);
 }
 
@@ -1721,6 +1728,7 @@ void Sparks_TriggerRicochetTR4(
             spark->friction = 34;
             spark->flags = SPARK_F_NONE;
             spark->max_y_vel = 0;
+            M_ReflectInMirror(spark, pos.room_num);
             Sparks_FinishSetup(spark);
         }
 
@@ -1756,6 +1764,7 @@ void Sparks_TriggerRicochetTR4(
             spark->dst_size.height = 1;
             spark->max_y_vel = 0;
             spark->gravity = 0;
+            M_ReflectInMirror(spark, pos.room_num);
             Sparks_FinishSetup(spark);
         }
     }
@@ -1811,6 +1820,7 @@ void Sparks_TriggerRicochetTR4(
         spark->size.height = spark->size.width;
         spark->src_size.height = spark->size.height;
         spark->dst_size.height = spark->dst_size.width;
+        M_ReflectInMirror(spark, pos.room_num);
         Sparks_FinishSetup(spark);
     }
 }
@@ -1928,9 +1938,7 @@ void Sparks_TriggerGunSmokeDirected(
         spark->src_size.height = spark->size.width;
         spark->dst_size.height = size;
     }
-    if (Room_IsMirror(Lara_GetItem()->room_num)) {
-        spark->flags |= SPARK_F_MIRROR;
-    }
+    M_ReflectInMirror(spark, Lara_GetItem()->room_num);
     Sparks_FinishSetup(spark);
 }
 
@@ -2281,6 +2289,7 @@ void Sparks_TriggerTorchFlame(const int16_t item_num, const int32_t node)
         spark->size.height = size;
         spark->dst_size.width = size >> 3;
         spark->dst_size.height = size >> 3;
+        M_ReflectInMirror(spark, item->room_num);
         Sparks_FinishSetup(spark);
     }
     Sound_Effect(SFX_LOOP_FOR_SMALL_FIRES, &item->pos, SPM_NORMAL);

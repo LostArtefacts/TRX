@@ -185,11 +185,18 @@ static void M_Draw(void)
             { -half, half },
         };
 
+        const uint16_t flags = VERT_NO_LIGHTING | VERT_NO_WIBBLE
+            | VERT_BILLBOARD | VERT_ABS_SPRITE;
         OutputSource_PolyFX_StageQuadExt(
-            sprite_idx, world_pos, disp, colors,
-            VERT_NO_LIGHTING | VERT_NO_WIBBLE | VERT_BILLBOARD
-                | VERT_ABS_SPRITE,
-            DRAW_BLEND_ADD);
+            sprite_idx, world_pos, disp, colors, flags, DRAW_BLEND_ADD);
+
+        if (Room_IsMirror(bubble->room_num)) {
+            const XYZ_32 reflection = Room_ReflectInMirror(center);
+            const XYZ_32 reflected_pos[4] = { reflection, reflection,
+                                              reflection, reflection };
+            OutputSource_PolyFX_StageQuadExt(
+                sprite_idx, reflected_pos, disp, colors, flags, DRAW_BLEND_ADD);
+        }
     }
 }
 

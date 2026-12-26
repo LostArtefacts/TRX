@@ -91,8 +91,12 @@ static void M_Burn(ITEM *const item)
             .g = (Random_GetControl() & 0x1F) + 96,
             .b = 0,
         };
-        Output_AddDynamicLightRGB(
-            item->pos, 12 - (Random_GetControl() & 1), color);
+        const int32_t falloff = 12 - (Random_GetControl() & 1);
+        Output_AddDynamicLightRGB(item->pos, falloff, color);
+        if (Room_IsMirror(item->room_num)) {
+            Output_AddDynamicLightRGB(
+                Room_ReflectInMirror(item->pos), falloff, color);
+        }
     }
 
     p->flame_count++;
@@ -160,6 +164,7 @@ static void M_Setup(OBJECT *const obj)
     obj->priv_save_func = M_SavePriv;
     obj->save_position = true;
     obj->save_flags = true;
+    obj->shows_in_mirror = true;
     OBJECT_PROPERTIES(
         obj,
         OBJECT_PROPERTY_CHECKED(
