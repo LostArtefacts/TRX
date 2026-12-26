@@ -2615,6 +2615,9 @@
         "demigod_3": {
             "name": "\\{review}Semidio 3",
         },
+        "demigod_missile": {
+            "name": "\\{review}Proiettile di semidio",
+        },
         "desert_eagle_ammo_item": {
             "name": "Caricatori per Desert Eagle",
         },
@@ -2905,6 +2908,12 @@
         },
         "harpoon_gun_item": {
             "name": "Fucile Subacqueo",
+        },
+        "harpy": {
+            "name": "\\{review}Arpia",
+        },
+        "harpy_missile": {
+            "name": "\\{review}Proiettile di arpia",
         },
         "henchman_1": {
             "name": "Tirapiedi 1",

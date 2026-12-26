@@ -2615,6 +2615,9 @@
         "demigod_3": {
             "name": "\\{review}Напівбог 3",
         },
+        "demigod_missile": {
+            "name": "\\{review}Снаряд напівбога",
+        },
         "desert_eagle_ammo_item": {
             "name": "Магазини на Дезерт Ігл",
         },
@@ -2905,6 +2908,12 @@
         },
         "harpoon_gun_item": {
             "name": "Гарпунна рушниця",
+        },
+        "harpy": {
+            "name": "\\{review}Гарпія",
+        },
+        "harpy_missile": {
+            "name": "\\{review}Снаряд гарпії",
         },
         "henchman_1": {
             "name": "\\{review}Поплічник 1",
