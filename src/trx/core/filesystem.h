@@ -49,12 +49,18 @@ RESULT FS_Load(const char *path, char **output_data, size_t *output_size);
 // Deletes the file at path, reporting one that will not go.
 RESULT FS_Delete(const char *path);
 
+// Moves the file at from to to, on the same drive, reporting one that will not
+// go. A file already at to may be replaced or may stop the move, by platform.
+RESULT FS_Move(const char *from, const char *to);
+
 // ============================================================================
 // Directory functions
 
 // Creates one directory path component, reporting one that cannot be made. A
 // directory that is already there is no fault.
 RESULT FS_CreateDirectory(const char *path);
+// Deletes an empty directory, reporting one that will not go.
+RESULT FS_DeleteDirectory(const char *path);
 // Recursively ensure all parent directories for `path` exist, reporting the
 // first that cannot be made.
 RESULT FS_EnsureParentDirectories(const char *path);
@@ -76,4 +82,8 @@ typedef struct FS_DIR FS_DIR;
 //     }
 FS_DIR *FS_OpenDirectory(const char *path);
 const char *FS_ReadDirectory(FS_DIR *dir);
+// As FS_ReadDirectory, and sets *out_is_dir to whether the entry is a
+// directory. The type comes from the listing where the platform reports it,
+// and from one status check of the entry otherwise.
+const char *FS_ReadDirectoryEntry(FS_DIR *dir, bool *out_is_dir);
 void FS_CloseDirectory(FS_DIR *dir);

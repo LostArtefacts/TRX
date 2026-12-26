@@ -9,6 +9,7 @@
 typedef struct {
     char *spelled;
     char *normalized;
+    bool is_dir;
 } M_ENTRY;
 
 typedef struct {
@@ -46,11 +47,13 @@ static const M_LISTING *M_GetListing(
     FS_DIR *const handle = FS_OpenDirectory(disk);
     if (handle != nullptr) {
         const char *name;
-        while ((name = FS_ReadDirectory(handle)) != nullptr) {
+        bool is_dir = false;
+        while ((name = FS_ReadDirectoryEntry(handle, &is_dir)) != nullptr) {
             if (strcmp(name, ".") == 0 || strchr(name, '\\') != nullptr) {
                 continue;
             }
-            M_ENTRY entry = { .spelled = Memory_DupStr(name) };
+            M_ENTRY entry = { .spelled = Memory_DupStr(name),
+                              .is_dir = is_dir };
             if (!IGNORE(Vfs_NormalizePath(name, &entry.normalized))) {
                 Memory_FreePointer(&entry.spelled);
                 continue;
@@ -63,45 +66,53 @@ static const M_LISTING *M_GetListing(
     return Vector_Get(dir->listings, dir->listings->count - 1);
 }
 
-// Returns the disk spelling of the entry whose normalized name is part, or
-// nullptr. A name spelled exactly as part wins over one that differs in case,
-// so that a case-sensitive disk with both resolves to the same entry each
-// time.
-static const char *M_FindEntry(
+// Returns the entry whose normalized name is part, or nullptr. A name spelled
+// exactly as part wins over one that differs in case, so that a
+// case-sensitive disk with both resolves to the same entry each time.
+static const M_ENTRY *M_FindEntry(
     const M_LISTING *const listing, const char *const part)
 {
-    const char *found = nullptr;
+    const M_ENTRY *found = nullptr;
     for (int32_t i = 0; i < listing->entries->count; i++) {
         const M_ENTRY *const entry = Vector_Get(listing->entries, i);
         if (strcmp(entry->normalized, part) != 0) {
             continue;
         }
         if (strcmp(entry->spelled, part) == 0) {
-            return entry->spelled;
+            return entry;
         }
         if (found == nullptr) {
-            found = entry->spelled;
+            found = entry;
         }
     }
     return found;
 }
 
 // Returns the disk path of the file or directory at path, or nullptr when the
-// disk has nothing there. Path "" names the root.
-static char *M_Walk(const M_DIR_SOURCE *const dir, const char *const path)
+// disk has nothing there. Path "" names the root, which is a directory. Sets
+// *out_is_dir from the cached listing, so a lookup that finds an entry reads
+// the disk only for listings not yet cached.
+static char *M_Walk(
+    const M_DIR_SOURCE *const dir, const char *const path,
+    bool *const out_is_dir)
 {
     char *disk = Memory_DupStr(dir->root);
     char *walked = Memory_DupStr("");
+    bool is_dir = true;
     const char *part = path;
     while (disk != nullptr && *part != '\0') {
         const size_t length = strcspn(part, "/");
         char *const name = Memory_Alloc(length + 1);
         memcpy(name, part, length);
 
-        const M_LISTING *const listing = M_GetListing(dir, walked, disk);
-        const char *const spelled = M_FindEntry(listing, name);
+        const M_ENTRY *entry = nullptr;
+        if (is_dir) {
+            const M_LISTING *const listing = M_GetListing(dir, walked, disk);
+            entry = M_FindEntry(listing, name);
+        }
         char *const next_disk =
-            spelled != nullptr ? M_Join(disk, spelled) : nullptr;
+            entry != nullptr ? M_Join(disk, entry->spelled) : nullptr;
+        is_dir = entry != nullptr && entry->is_dir;
         char *const next_walked = M_Join(walked, name);
         Memory_Free(name);
         Memory_FreePointer(&disk);
@@ -115,6 +126,9 @@ static char *M_Walk(const M_DIR_SOURCE *const dir, const char *const path)
         }
     }
     Memory_FreePointer(&walked);
+    if (out_is_dir != nullptr) {
+        *out_is_dir = disk != nullptr && is_dir;
+    }
     return disk;
 }
 
@@ -125,8 +139,9 @@ static char *M_Resolve(const M_DIR_SOURCE *const dir, const char *const path)
     if (path[0] == '\0') {
         return nullptr;
     }
-    char *disk = M_Walk(dir, path);
-    if (disk != nullptr && FS_DirExists(disk)) {
+    bool is_dir = false;
+    char *disk = M_Walk(dir, path, &is_dir);
+    if (is_dir) {
         Memory_FreePointer(&disk);
     }
     return disk;
@@ -156,11 +171,25 @@ static char *M_Locate(const VFS_SOURCE *const source, const char *const path)
     return M_Resolve((const M_DIR_SOURCE *)source, path);
 }
 
+static RESULT M_GetMeta(
+    const VFS_SOURCE *const source, const char *const path,
+    VFS_META *const out_meta)
+{
+    const M_DIR_SOURCE *const dir = (const M_DIR_SOURCE *)source;
+    char *const disk = M_Resolve(dir, path);
+    FAIL_IF(disk == nullptr, "%s: not found in %s", path, dir->root);
+    const bool found = FS_GetMeta(disk, &out_meta->size, &out_meta->mtime);
+    Memory_Free(disk);
+    FAIL_IF(!found, "%s: cannot read the size and time in %s", path, dir->root);
+    return OK;
+}
+
 static VECTOR *M_List(const VFS_SOURCE *const source, const char *const path)
 {
     const M_DIR_SOURCE *const dir = (const M_DIR_SOURCE *)source;
-    char *const disk = M_Walk(dir, path);
-    if (disk == nullptr || !FS_DirExists(disk)) {
+    bool is_dir = false;
+    char *const disk = M_Walk(dir, path, &is_dir);
+    if (!is_dir || (path[0] == '\0' && !FS_DirExists(disk))) {
         Memory_Free(disk);
         return nullptr;
     }
@@ -169,22 +198,20 @@ static VECTOR *M_List(const VFS_SOURCE *const source, const char *const path)
     VECTOR *const entries = Vector_Create(sizeof(VFS_ENTRY));
     for (int32_t i = 0; i < listing->entries->count; i++) {
         const M_ENTRY *const entry = Vector_Get(listing->entries, i);
-        if (M_FindEntry(listing, entry->normalized) != entry->spelled) {
+        if (M_FindEntry(listing, entry->normalized) != entry) {
             continue;
         }
-        char *const child = M_Join(disk, entry->spelled);
         const VFS_ENTRY listed = {
             .name = Memory_DupStr(entry->normalized),
-            .is_dir = FS_DirExists(child),
+            .is_dir = entry->is_dir,
         };
-        Memory_Free(child);
         Vector_Add(entries, &listed);
     }
     Memory_Free(disk);
     return entries;
 }
 
-static void M_Close(VFS_SOURCE *const source)
+static void M_Refresh(VFS_SOURCE *const source)
 {
     M_DIR_SOURCE *const dir = (M_DIR_SOURCE *)source;
     for (int32_t i = 0; i < dir->listings->count; i++) {
@@ -197,6 +224,106 @@ static void M_Close(VFS_SOURCE *const source)
         Vector_Free(listing->entries);
         Memory_FreePointer(&listing->path);
     }
+    Vector_Clear(dir->listings);
+}
+
+// Returns the disk path for writing the file at path, and makes the
+// directories that lead to it, the root included. Each component takes the
+// spelling of an existing entry that matches it, or the spelling of spelled
+// otherwise.
+static RESULT M_PrepareWrite(
+    M_DIR_SOURCE *const dir, const char *const path, const char *const spelled,
+    char **const out_disk)
+{
+    *out_disk = nullptr;
+    FAIL_IF(path[0] == '\0', "%s: a directory cannot be written", dir->root);
+    char *disk = Memory_DupStr(dir->root);
+    char *walked = Memory_DupStr("");
+    const char *part = path;
+    const char *spelled_part = spelled;
+    while (*part != '\0') {
+        const size_t length = strcspn(part, "/");
+        const size_t spelled_length = strcspn(spelled_part, "/");
+        char *const name = Memory_Alloc(length + 1);
+        memcpy(name, part, length);
+        char *const given = Memory_Alloc(spelled_length + 1);
+        memcpy(given, spelled_part, spelled_length);
+
+        const M_LISTING *const listing = M_GetListing(dir, walked, disk);
+        const M_ENTRY *const found = M_FindEntry(listing, name);
+        char *const next_disk =
+            M_Join(disk, found != nullptr ? found->spelled : given);
+        char *const next_walked = M_Join(walked, name);
+        Memory_Free(name);
+        Memory_Free(given);
+        Memory_FreePointer(&disk);
+        Memory_FreePointer(&walked);
+        disk = next_disk;
+        walked = next_walked;
+
+        part += length;
+        spelled_part += spelled_length;
+        if (*part == '/') {
+            part++;
+            spelled_part += *spelled_part == '/' ? 1 : 0;
+        }
+    }
+    Memory_FreePointer(&walked);
+    const RESULT result = FS_EnsureParentDirectories(disk);
+    if (IS_OK(result)) {
+        *out_disk = disk;
+    } else {
+        Memory_Free(disk);
+    }
+    return result;
+}
+
+static RESULT M_OpenWritable(
+    VFS_SOURCE *const source, const char *const path, const char *const spelled,
+    const FILE_OPEN_MODE mode, TRX_FILE **const out_file)
+{
+    M_DIR_SOURCE *const dir = (M_DIR_SOURCE *)source;
+    char *disk;
+    MUST(M_PrepareWrite(dir, path, spelled, &disk));
+    const RESULT result = File_OpenPath(disk, mode, out_file);
+    Memory_Free(disk);
+    M_Refresh(source);
+    return result;
+}
+
+static RESULT M_Delete(VFS_SOURCE *const source, const char *const path)
+{
+    const M_DIR_SOURCE *const dir = (const M_DIR_SOURCE *)source;
+    char *const disk = M_Resolve(dir, path);
+    FAIL_IF(disk == nullptr, "%s: not found in %s", path, dir->root);
+    const RESULT result = FS_Delete(disk);
+    Memory_Free(disk);
+    M_Refresh(source);
+    return result;
+}
+
+static RESULT M_Rename(
+    VFS_SOURCE *const source, const char *const from, const char *const to,
+    const char *const to_spelled)
+{
+    M_DIR_SOURCE *const dir = (M_DIR_SOURCE *)source;
+    char *const from_disk = M_Resolve(dir, from);
+    FAIL_IF(from_disk == nullptr, "%s: not found in %s", from, dir->root);
+    char *to_disk = nullptr;
+    RESULT result = M_PrepareWrite(dir, to, to_spelled, &to_disk);
+    if (IS_OK(result)) {
+        result = FS_Move(from_disk, to_disk);
+    }
+    Memory_Free(from_disk);
+    Memory_Free(to_disk);
+    M_Refresh(source);
+    return result;
+}
+
+static void M_Close(VFS_SOURCE *const source)
+{
+    M_DIR_SOURCE *const dir = (M_DIR_SOURCE *)source;
+    M_Refresh(source);
     Vector_Free(dir->listings);
     Memory_FreePointer(&dir->root);
     Memory_Free(dir);
@@ -206,19 +333,36 @@ static const VFS_SOURCE_FUNCS m_Funcs = {
     .contains = M_Contains,
     .open = M_Open,
     .locate = M_Locate,
+    .get_meta = M_GetMeta,
     .list = M_List,
+    .refresh = M_Refresh,
     .close = M_Close,
 };
 
+static const VFS_SOURCE_FUNCS m_WritableFuncs = {
+    .contains = M_Contains,
+    .open = M_Open,
+    .locate = M_Locate,
+    .get_meta = M_GetMeta,
+    .list = M_List,
+    .refresh = M_Refresh,
+    .close = M_Close,
+    .open_writable = M_OpenWritable,
+    .delete = M_Delete,
+    .rename = M_Rename,
+};
+
 RESULT Vfs_CreateDirSource(
-    const char *const path, VFS_SOURCE **const out_source)
+    const char *const path, const bool writable, VFS_SOURCE **const out_source)
 {
     *out_source = nullptr;
-    FAIL_IF(!FS_DirExists(path), "%s: not a directory", path);
+    FAIL_IF(
+        writable ? FS_Exists(path) && !FS_DirExists(path) : !FS_DirExists(path),
+        "%s: not a directory", path);
     M_DIR_SOURCE *const dir = Memory_Alloc(sizeof(M_DIR_SOURCE));
     dir->root = Memory_DupStr(path);
     dir->listings = Vector_Create(sizeof(M_LISTING));
-    dir->base.funcs = &m_Funcs;
+    dir->base.funcs = writable ? &m_WritableFuncs : &m_Funcs;
     dir->base.name = dir->root;
     *out_source = &dir->base;
     return OK;

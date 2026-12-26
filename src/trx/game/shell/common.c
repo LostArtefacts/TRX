@@ -59,16 +59,6 @@ static void M_ShowFatalError(
     Shell_Terminate(1);
 }
 
-const char *Shell_GetConfigDir(void)
-{
-    return GamePath_Get(GAME_PATH_CONFIG_DIR);
-}
-
-const char *Shell_GetCacheDir(void)
-{
-    return GamePath_Get(GAME_PATH_CACHE_DIR);
-}
-
 void Shell_Terminate(int32_t exit_code)
 {
     Shell_Shutdown();
@@ -87,17 +77,6 @@ void Shell_Terminate(int32_t exit_code)
         SDL_Quit();
     }
     exit(exit_code);
-}
-
-char *Shell_GetBasePath(void)
-{
-    const char *const base = SDL_GetBasePath();
-    if (base == nullptr) {
-        return nullptr;
-    }
-    char *const result = Memory_DupStr(base);
-    SDL_free((void *)base);
-    return result;
 }
 
 void Shell_ExitSystem(const char *message)

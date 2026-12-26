@@ -7,7 +7,7 @@ order: 8
   GENERATED FILE - do not edit.
   Regenerate with: tools/lint/gen/lua_docs
   The public API is declared next to its implementation, in
-  src/lua/trx/objects.lua. Edit it there.
+  data/trx/ship/lua/trx/objects.lua. Edit it there.
 -->
 
 ## <a id="objects" name="objects"></a>Object module

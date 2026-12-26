@@ -2,12 +2,13 @@
 
 #include <trx/av/audio.h>
 #include <trx/core/file.h>
-#include <trx/core/filesystem.h>
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
 #include <trx/core/vector.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
 #include <trx/game/music/const.h>
+#include <trx/game/paths.h>
 
 #include <inttypes.h>
 #include <stdarg.h>
@@ -32,13 +33,17 @@ static bool M_Parse(M_BACKEND_DATA *const data)
 {
     ASSERT(data != nullptr);
 
-    char *track_content = nullptr;
-    size_t track_content_size;
-    if (!IGNORE(
-            FS_Load(data->control_path, &track_content, &track_content_size))) {
+    TRX_FILE *control_file = nullptr;
+    if (!IGNORE(Vfs_OpenInMemory(data->control_path, &control_file))) {
         LOG_WARNING("Cannot find CDAudio control file: %s", data->control_path);
         return false;
     }
+    size_t track_content_size = 0;
+    const char *const control_bytes =
+        File_PeekBytes(control_file, &track_content_size);
+    char *const track_content = Memory_Alloc(track_content_size + 1);
+    memcpy(track_content, control_bytes, track_content_size);
+    File_Close(control_file);
 
     VECTOR *const tracks = Vector_Create(sizeof(M_CDAUDIO_TRACK));
     size_t offset = 0;
@@ -116,7 +121,7 @@ static bool M_Init(MUSIC_BACKEND *const backend)
     ASSERT(data != nullptr);
 
     TRX_FILE *fp = nullptr;
-    if (!IGNORE(File_OpenPath(data->path, FILE_OPEN_READ, &fp))) {
+    if (!IGNORE(Vfs_Open(data->path, &fp))) {
         return false;
     }
     File_Close(fp);

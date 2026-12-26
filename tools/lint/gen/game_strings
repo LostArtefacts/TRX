@@ -66,7 +66,7 @@ RE_LUA_HELP_ID_USAGE = re.compile(
 RE_LUA_DECLARE_CALL = re.compile(r"\btrx\.locale\.declare\s*\(")
 # The settings dialogs list their rows in one shipped table, one setting key a
 # line, and every row shows the title and the description of its setting.
-SETTINGS_TABS_SUFFIX = "modules/ui/settings/tabs.lua"
+SETTINGS_TABS_SUFFIX = "lua/common/ui/settings/tabs.lua"
 RE_LUA_SETTINGS_ROW = re.compile(r'^\s*"([a-z0-9_.]+)",\s*$', flags=re.M)
 # The ["key"] = part of a trx.locale.declare{} row. What follows it is read by
 # read_lua_string_expr, which a regex cannot do: the text may be a long-bracket

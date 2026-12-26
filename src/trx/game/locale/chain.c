@@ -2,12 +2,13 @@
 
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
+#include <trx/core/vfs.h>
 
 #include <ctype.h>
 #include <string.h>
 
 typedef struct {
-    GAME_DYNAMIC_PATH path;
+    const char *const *extensions;
 } M_RESOLVE_CONTEXT;
 
 static void M_AddCode(
@@ -27,8 +28,7 @@ static void M_AddCode(
 static char *M_ResolveFunc(const char *const path, void *const user_data)
 {
     const M_RESOLVE_CONTEXT *const ctx = user_data;
-    const char *const resolved = GamePath_PeekResolve(ctx->path, path);
-    return resolved != nullptr ? Memory_DupStr(resolved) : nullptr;
+    return Vfs_FindExt(path, ctx->extensions);
 }
 
 static char *M_MoveIntoFolder(const char *const path, const char *const code)
@@ -74,9 +74,9 @@ char *LocaleChain_Find(
 }
 
 char *LocaleChain_Resolve(
-    const LOCALE_CHAIN *const chain, const GAME_DYNAMIC_PATH path,
+    const LOCALE_CHAIN *const chain, const char *const *const extensions,
     const char *const rel)
 {
-    M_RESOLVE_CONTEXT ctx = { .path = path };
+    M_RESOLVE_CONTEXT ctx = { .extensions = extensions };
     return LocaleChain_Find(chain, rel, M_ResolveFunc, &ctx);
 }

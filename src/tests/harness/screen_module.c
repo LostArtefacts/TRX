@@ -15,7 +15,10 @@
 #include <trx/config/registry.h>
 #include <trx/config/types.h>
 #include <trx/core/log.h>
+#include <trx/core/memory.h>
 #include <trx/core/strings.h>
+#include <trx/core/vfs.h>
+#include <trx/core/vfs/memory.h>
 #include <trx/game/console/common.h>
 #include <trx/game/lua/common.h>
 #include <trx/game/lua/events.h>
@@ -228,6 +231,17 @@ static int M_FakeRelease(lua_State *const L)
     return 0;
 }
 
+// fake.add_file(path): puts an empty file at path in the game tree.
+static int M_FakeAddFile(lua_State *const L)
+{
+    VFS_MEMORY_FILE *const file = Memory_Alloc(sizeof(VFS_MEMORY_FILE));
+    file->path = Memory_DupStr(luaL_checkstring(L, 1));
+    file->data = "";
+    Vfs_MountSource(
+        Vfs_GetGameTree(), "", Vfs_CreateMemorySource(file, 1), 100);
+    return 0;
+}
+
 // The game opens no debug library, so neither does this test.
 static void M_Setup(lua_State *const L)
 {
@@ -241,6 +255,8 @@ static void M_PushFake(lua_State *const L)
     FakeGame_PushLua(L);
     FakeSavegame_PushLua(L);
     FakeInput_PushLua(L);
+    lua_pushcfunction(L, M_FakeAddFile);
+    lua_setfield(L, -2, "add_file");
     lua_pushcfunction(L, M_FakeErrors);
     lua_setfield(L, -2, "errors");
     lua_pushcfunction(L, M_FakeTick);

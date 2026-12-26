@@ -8,6 +8,12 @@ The following properties are in the root of the game flow document and control
 various pieces of global behaviour. Currently, the majority of this section
 remains distinct for each game.
 
+Each file name in the game flow is normally a full path below the game
+folder, with its folder: `levels/gym.phd`, `images/title.webp`,
+`fmv/intro.avi`, `injections/font.bin`. A bare name such as `gym.phd` is still
+found in the usual folder for its kind: `levels/` or `cuts/` for levels,
+`images/` for pictures, `injections/` for injections and `fmv/` for films.
+
 ### TR1
 
 #### Example structure
@@ -26,8 +32,8 @@ remains distinct for each game.
     "fog_end": 30.0,
     "ambient_tracks": [57, 58, 59, 60],
     "injections": [
-        "global_injection1.bin",
-        "global_injection2.bin",
+        "injections/global_injection1.bin",
+        "injections/global_injection2.bin",
         // etc
     ],
     "convert_dropped_guns": false,
@@ -39,19 +45,19 @@ remains distinct for each game.
     ],
     "levels": [
         {
-            "path": "gym.phd",
+            "path": "levels/gym.phd",
             // etc
         },
     ],
     "cutscenes": [
         {
-            "path": "cut1.phd",
+            "path": "levels/cut1.phd",
             // etc
         },
     ],
     "demos": [
         {
-            "path": "gym.phd",
+            "path": "levels/gym.phd",
             // etc
         },
     ],
@@ -192,7 +198,7 @@ remains distinct for each game.
           play. An array lists names tried in order. An object maps the
           language code of a dub to the names it gives the FMV, with
           <code>*</code> for the names every dub falls back to, for example
-          <code>{"*": "intr_eng.avi", "it": "intr_ita.avi"}</code>. Whichever
+          <code>{"*": "fmv/intr_eng.avi", "it": "fmv/intr_ita.avi"}</code>. Whichever
           form is used, a copy in the folder of the chosen dub, such as
           <code>fmv/it/</code>, plays before the file beside it.
         </li>
@@ -326,14 +332,14 @@ remains distinct for each game.
     // NOTE: bad changes to this file may result in crashes.
     // Lines starting with double slashes are comments and are ignored.
 
-    "main_menu_picture": "title_eu.webp",
+    "main_menu_picture": "images/title_eu.webp",
     "savegame_file_fmt": "save_tr2_%02d.dat",
 
     "title": {
-        "path": "title.tr2",
+        "path": "levels/title.tr2",
         "music_track": 60,
         "sequence": [
-            {"type": "display_picture", "path": "legal_eu.webp", "legal": true},
+            {"type": "display_picture", "path": "images/legal_eu.webp", "legal": true},
             {"type": "play_fmv", "fmv_id": 0},
             {"type": "play_fmv", "fmv_id": 1},
             {"type": "exit_to_title"},
@@ -342,28 +348,28 @@ remains distinct for each game.
 
     "sfx_path": "main.sfx",
     "injections": [
-        "pda_model.bin",
-        "winston_model.bin",
-        "font.bin",
+        "injections/pda_model.bin",
+        "injections/winston_model.bin",
+        "injections/font.bin",
     ],
 
     "levels": [
         {
-            "path": "gym.phd",
+            "path": "levels/gym.phd",
             // etc
         },
     ],
 
     "cutscenes": [
         {
-            "path": "cut1.phd",
+            "path": "levels/cut1.phd",
             // etc
         },
     ],
 
     "demos": [
         {
-            "path": "gym.phd",
+            "path": "levels/gym.phd",
             // etc
         },
     ],

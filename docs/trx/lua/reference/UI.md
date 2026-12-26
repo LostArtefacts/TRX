@@ -7,7 +7,7 @@ order: 20
   GENERATED FILE - do not edit.
   Regenerate with: tools/lint/gen/lua_docs
   The public API is declared next to its implementation, in
-  src/lua/trx/ui.lua. Edit it there.
+  data/trx/ship/lua/trx/ui.lua. Edit it there.
 -->
 
 ## <a id="ui" name="ui"></a>User interface module
@@ -1246,7 +1246,7 @@ lights its font.
 
   Example:
   ```lua
-  trx.ui.primitive.background("india.webp", true, 0.5)
+  trx.ui.primitive.background("images/india.webp", true, 0.5)
   ```
 
 - <a id="ui.primitive.sprite" name="ui.primitive.sprite"></a>[lua]`trx.ui.primitive.sprite(object, sprite_num, x, y, z, scale, color)`  
@@ -1571,7 +1571,7 @@ lights its font.
 
   Example:
   ```lua
-  local logo = trx.ui.widgets.Image({ path = "logo.webp", w = 512 })
+  local logo = trx.ui.widgets.Image({ path = "images/logo.webp", w = 512 })
   ```
 
 - <a id="ui.widgets.InputHint" name="ui.widgets.InputHint"></a>[lua]`trx.ui.widgets.InputHint(settings)`  

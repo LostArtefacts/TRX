@@ -149,8 +149,9 @@ static void M_DiscoverRequired(lua_State *const L, const char *const source)
 static void M_PathFromName(
     char *const out, const size_t size, const char *const name)
 {
-    snprintf(out, size, REPO_ROOT "/src/lua/trx/%s.lua", name);
-    for (char *c = out + strlen(REPO_ROOT "/src/lua/trx/"); *c != '\0'; c++) {
+    snprintf(out, size, REPO_ROOT "/data/trx/ship/lua/trx/%s.lua", name);
+    for (char *c = out + strlen(REPO_ROOT "/data/trx/ship/lua/trx/");
+         *c != '\0'; c++) {
         if (*c == '.') {
             *c = '/';
         }
@@ -290,7 +291,7 @@ int LuaSurface_Run(const LUA_SURFACE_TEST *const test)
             "  local stem = name:match('^common%.(.+)$')\n"
             "  if stem == nil then return nil end\n"
             "  local stem_path = '" REPO_ROOT
-            "/data/trx/ship/modules/' .. stem:gsub('%.', '/')\n"
+            "/data/trx/ship/lua/common/' .. stem:gsub('%.', '/')\n"
             // A directory answers to its name through its init.lua, as it does
             // in the game.
             "  local path = stem_path .. '.lua'\n"
@@ -366,7 +367,7 @@ int LuaSurface_Run(const LUA_SURFACE_TEST *const test)
         char path[512];
         char chunk_name[sizeof(path) + 1];
         snprintf(
-            path, sizeof(path), REPO_ROOT "/data/trx/ship/modules/%s.lua",
+            path, sizeof(path), REPO_ROOT "/data/trx/ship/lua/common/%s.lua",
             test->mod_script);
         snprintf(chunk_name, sizeof(chunk_name), "@%s", path);
         M_RunFileAs(L, path, chunk_name);

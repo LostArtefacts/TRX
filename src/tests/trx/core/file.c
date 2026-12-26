@@ -267,3 +267,69 @@ TEST(a_buffer_cannot_be_resized)
     CHECK_EQ_INT((int32_t)File_Size(file), (int32_t)sizeof(m_Bytes));
     File_Close(file);
 }
+
+TEST(a_disk_file_read_into_memory_keeps_its_path_and_supports_peeking)
+{
+    TRX_FILE *const disk = M_Disk();
+    File_Skip(disk, 3);
+    TRX_FILE *file = nullptr;
+    CHECK(IGNORE(File_IntoMemory(disk, &file)));
+    CHECK_EQ_INT(File_Size(file), sizeof(m_Bytes));
+    CHECK_EQ_INT(File_Pos(file), 0);
+    CHECK(strcmp(File_GetPath(file), M_TEMP_PATH) == 0);
+    size_t size = 0;
+    const char *const bytes = File_PeekBytes(file, &size);
+    CHECK_NOT_NULL(bytes);
+    CHECK_EQ_INT(size, sizeof(m_Bytes));
+    CHECK(memcmp(bytes, m_Bytes, sizeof(m_Bytes)) == 0);
+    File_Close(file);
+    M_DropDisk();
+}
+
+static TRX_FILE *M_Range(const size_t offset, const size_t size)
+{
+    FILE *const fp = fopen(M_TEMP_PATH, "wb");
+    CHECK_NOT_NULL(fp);
+    fwrite(m_Bytes, 1, sizeof(m_Bytes), fp);
+    fclose(fp);
+    TRX_FILE *file = nullptr;
+    const RESULT result =
+        File_OpenPathRange(M_TEMP_PATH, offset, size, "inner/name.bin", &file);
+    return IS_OK(result) ? file : nullptr;
+}
+
+TEST(a_range_of_a_disk_file_is_a_file_of_its_own)
+{
+    TRX_FILE *const file = M_Range(2, 4);
+    CHECK_NOT_NULL(file);
+    CHECK_EQ_INT(File_Size(file), 4);
+    CHECK_EQ_STR(File_GetPath(file), "inner/name.bin");
+    CHECK_EQ_INT(File_ReadU8(file), 0x03);
+    File_Seek(file, 3, FILE_SEEK_SET);
+    CHECK_EQ_INT(File_ReadU8(file), 0x06);
+    CHECK(!File_TrySeek(file, 5, FILE_SEEK_SET));
+
+    TRX_FILE *whole = nullptr;
+    CHECK(IGNORE(File_IntoMemory(file, &whole)));
+    CHECK_EQ_INT(File_Size(whole), 4);
+    CHECK_EQ_INT(File_ReadU8(whole), 0x03);
+    File_Close(whole);
+    M_DropDisk();
+}
+
+TEST(a_range_past_the_end_of_a_disk_file_is_refused)
+{
+    CHECK_NULL(M_Range(6, 4));
+    CHECK_NULL(M_Range(9, 0));
+    M_DropDisk();
+}
+
+TEST(an_owned_buffer_reads_its_bytes_and_keeps_its_name)
+{
+    char *const data = Memory_Dup(m_Bytes, sizeof(m_Bytes));
+    TRX_FILE *const file =
+        File_OpenOwnedBuffer(data, sizeof(m_Bytes), "levels/a.phd");
+    CHECK_EQ_STR(File_GetPath(file), "levels/a.phd");
+    CHECK_EQ_INT(File_ReadU8(file), 0x01);
+    File_Close(file);
+}

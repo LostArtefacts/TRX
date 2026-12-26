@@ -189,13 +189,14 @@ local function fresh_env(signatures)
     if loaded[name] == nil then
       local file = name:match("^trx%.(.+)$")
       assert(file ~= nil, "unexpected require: " .. name)
-      loaded[name] =
-        dofile(ROOT .. "src/lua/trx/" .. file:gsub("%.", "/") .. ".lua")
+      loaded[name] = dofile(
+        ROOT .. "data/trx/ship/lua/trx/" .. file:gsub("%.", "/") .. ".lua"
+      )
     end
     return loaded[name]
   end
 
-  dofile(ROOT .. "src/lua/trx/api.lua")
+  dofile(ROOT .. "data/trx/ship/lua/trx/api.lua")
 
   env.api = trx.api
   env.h = require("trx.internal.helpers")

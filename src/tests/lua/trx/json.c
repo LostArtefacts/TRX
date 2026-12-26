@@ -11,7 +11,7 @@ int main(void)
 {
     const LUA_SURFACE_TEST test = {
         .module = "json",
-        .deps = { "path" },
+        .deps = { "path", "files" },
         .tests = "trx/json",
         .push_fake = M_PushFake,
     };

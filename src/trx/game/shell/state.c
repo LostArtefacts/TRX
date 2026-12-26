@@ -1,16 +1,16 @@
 #include <trx/game/shell/state.h>
 
-#include <trx/core/file.h>
-#include <trx/core/filesystem.h>
 #include <trx/core/json.h>
 #include <trx/core/json/util/file.h>
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
+#include <trx/game/paths.h>
 #include <trx/game/shell.h>
 
 #include <string.h>
 
 #define M_LAST_PLAYED_MOD_KEY "last_played_mod"
+#define M_STATE_PATH MOUNT_CFG "/shell.json5"
 
 static char *m_LastPlayedMod = nullptr;
 
@@ -19,24 +19,15 @@ __attribute__((destructor)) static void M_Shutdown(void)
     Memory_FreePointer(&m_LastPlayedMod);
 }
 
-static const char *M_GetStatePath(void)
-{
-    return String_FormatStatic("%s/shell.json5", Shell_GetConfigDir());
-}
-
 static void M_LoadState(void)
 {
     if (m_LastPlayedMod != nullptr) {
         return;
     }
 
-    if (!FS_Exists(M_GetStatePath())) {
-        return;
-    }
-
     JSON_VALUE *root = nullptr;
     SHOULD(
-        JSONFile_Read(M_GetStatePath(), &root),
+        JSONFile_Read(M_STATE_PATH, &root),
         "TRX starts as though it had not run before");
     if (root == nullptr) {
         return;
@@ -76,19 +67,6 @@ void ShellState_RememberLastPlayedMod(const char *const mod_name)
     JSON_ObjectAppendString(root_obj, M_LAST_PLAYED_MOD_KEY, m_LastPlayedMod);
 
     JSON_VALUE *const root = JSON_ValueFromObject(root_obj);
-    const char *const state_path = M_GetStatePath();
-    SHOULD(FS_EnsureParentDirectories(state_path));
-    if (FS_Exists(state_path)) {
-        SHOULD(JSONFile_Write(state_path, root));
-    } else {
-        size_t out_len = 0;
-        char *out_data = JSON_WritePretty(root, "  ", "\n", &out_len);
-        TRX_FILE *fp = nullptr;
-        if (SHOULD(File_OpenPath(state_path, FILE_OPEN_WRITE, &fp))) {
-            File_WriteData(fp, out_data, out_len - 1); // w/o \0
-            File_Close(fp);
-        }
-        Memory_FreePointer(&out_data);
-    }
+    SHOULD(JSONFile_Write(M_STATE_PATH, root));
     JSON_ValueFree(root);
 }

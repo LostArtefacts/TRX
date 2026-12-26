@@ -1,11 +1,10 @@
 #include <trx/game/cutseq/pak.h>
 
-#include <trx/core/filesystem.h>
 #include <trx/core/memory.h>
 #include <trx/core/subsystem.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
 #include <trx/game/objects.h>
-#include <trx/game/paths.h>
 
 #include <string.h>
 #include <zlib.h>
@@ -42,7 +41,7 @@ static bool M_Inflate(const char *const path)
 {
     char *file_data = nullptr;
     size_t file_size = 0;
-    if (!SHOULD(FS_Load(path, &file_data, &file_size))) {
+    if (!SHOULD(Vfs_Load(path, &file_data, &file_size))) {
         return false;
     }
     if (file_size < sizeof(uint32_t)) {
@@ -106,8 +105,14 @@ static bool M_IsPathAlreadyRead(const char *const path)
 
 bool CutSeq_Pak_Load(void)
 {
-    const char *const path =
-        GamePath_TryResolve(GAME_DYNAMIC_PATH_LEVEL_FILE, M_PAK_FILE_NAME);
+    const char *path = "levels/" M_PAK_FILE_NAME;
+    if (!Vfs_Exists(path)) {
+        path = "cuts/" M_PAK_FILE_NAME;
+    }
+    if (!Vfs_Exists(path)) {
+        LOG_ERROR("Failed to find file: %s", path);
+        path = nullptr;
+    }
     if (m_Attempted && M_IsPathAlreadyRead(path)) {
         return m_Data != nullptr;
     }

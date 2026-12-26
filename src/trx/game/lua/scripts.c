@@ -1,12 +1,12 @@
 #include <trx/game/lua/scripts.h>
 
 #include <trx/core/log.h>
+#include <trx/core/vfs.h>
 #include <trx/game/console.h>
 #include <trx/game/game_flow.h>
 #include <trx/game/lua/common.h>
 #include <trx/game/lua/events.h>
 #include <trx/game/lua/registry.h>
-#include <trx/game/paths.h>
 
 // Whether a level script has run since the last drop, so the unload that opens
 // the first level of a session passes in silence.
@@ -22,9 +22,8 @@ RESULT LUA_RunGameScript(void)
     // An expansion with nothing of its own to set up runs the script of the
     // game it extends, so it ships a file only to replace one. What it wants
     // to keep from the game it extends it requires by name.
-    const char *const path =
-        GamePath_PeekResolve(GAME_DYNAMIC_PATH_GAME_SCRIPT_FILE, "_game.lua");
-    if (path == nullptr) {
+    const char *const path = "scripts/_game.lua";
+    if (!Vfs_Exists(path)) {
         return OK;
     }
 

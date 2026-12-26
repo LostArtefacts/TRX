@@ -47,6 +47,13 @@ repos:
     language: python
     files: \.(c|h|cpp|hpp|cc|cxx)$
 
+  - id: lint-vfs-only
+    name: Game code reaches files through the VFS
+    entry: tools/lint/checks/vfs_only
+    language: python
+    files: ^src/trx/.*\.c$
+    exclude: ^src/trx/core/
+
   - id: lint-meson-sort
     name: meson.build source list is ordered
     entry: tools/lint/checks/meson_sort
@@ -134,7 +141,7 @@ repos:
     entry: tools/lint/checks/lua_module_order
     language: python
     pass_filenames: false
-    files: ^src/lua/trx/.*\.lua$
+    files: ^data/trx/ship/lua/trx/.*\.lua$
 
   - id: lint-lua-error-case
     name: Lua error messages start in lowercase
@@ -165,12 +172,12 @@ repos:
       - pyjson5
 
   - id: gen-lua-docs
-    name: Regenerate Lua API docs from src/lua/trx
+    name: Regenerate Lua API docs from data/trx/ship/lua/trx
     entry: tools/lint/gen/lua_docs
     language: python
     stages: [pre-commit]
     pass_filenames: false
-    files: ^(docs/trx/lua/|src/lua/trx/)
+    files: ^(docs/trx/lua/|data/trx/ship/lua/trx/)
 
   - id: gen-trxc-meta
     name: Regenerate the trxc definitions from the C signatures
@@ -223,7 +230,7 @@ repos:
     entry: tools/lint/gen/te_symlinks
     language: python
     pass_filenames: false
-    files: ^(data/trx/ship/(cfg|modules|scripts|games)/|tools/lint/gen/te_symlinks$)
+    files: ^(data/trx/ship/(cfg|lua|games)/|tools/lint/gen/te_symlinks$)
 
 - repo: https://github.com/JohnnyMorganz/StyLua
   rev: v2.3.0

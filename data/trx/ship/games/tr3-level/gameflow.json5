@@ -12,23 +12,23 @@
 
     "sfx_path": "main.sfx",
     "injections": [
-        "font.bin",
-        "lara_animations.bin",
-        "pda_model.bin",
-        "controls_models.bin",
-        "lara_extra.bin",
-        "misc_sprites.bin",
-        "lara_outfits.bin",
-        "pickup_aid.bin",
-        "winston_model.bin",
-        "sparks_gfx.bin",
-        "inv_background.bin",
-        "binoculars.bin",
+        "injections/font.bin",
+        "injections/lara_animations.bin",
+        "injections/pda_model.bin",
+        "injections/controls_models.bin",
+        "injections/lara_extra.bin",
+        "injections/misc_sprites.bin",
+        "injections/lara_outfits.bin",
+        "injections/pickup_aid.bin",
+        "injections/winston_model.bin",
+        "injections/sparks_gfx.bin",
+        "injections/inv_background.bin",
+        "injections/binoculars.bin",
     ],
 
     "levels": [
         {
-            "path": "%direct_level%",
+            "path": "levels/direct.tr2",
             "music_track": -1,
             "lara_outfit": "tr3_classic",
             "sequence": [

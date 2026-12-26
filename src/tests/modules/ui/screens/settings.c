@@ -6,7 +6,8 @@
 int main(void)
 {
     static const char *const deps[] = {
-        "json", "objects", "path", "stats", "strings", "weapons", nullptr,
+        "files", "json",    "objects", "path",
+        "stats", "strings", "weapons", nullptr,
     };
     return ScreenModule_RunWith("modules/ui/screens/settings", deps);
 }

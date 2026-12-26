@@ -1,5 +1,6 @@
 #pragma once
 
+#include <trx/core/file.h>
 #include <trx/core/result.h>
 
 #include <SDL2/SDL_audio.h>
@@ -29,7 +30,7 @@ RESULT Audio_Stream_SetPaused(int32_t sound_id, bool is_paused);
 // Creates a stream and returns its id, reporting audio that cannot be read
 // and a state where every stream is already in use. The stream is paused, so
 // that the caller can seek it and set its volume before anything is heard; call
-// Audio_Stream_Unpause to start it.
+// Audio_Stream_Unpause to start it. Vfs_Open opens path.
 RESULT Audio_Stream_CreateFromFile(const char *path, int32_t *out_sound_id);
 RESULT Audio_Stream_CreateFromMemory(
     uint8_t *data, size_t size, int32_t *out_sound_id);

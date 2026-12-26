@@ -29,6 +29,14 @@ static inline const char *Vfs_PathBelow(const char *path, const char *dir)
     return path[length] == '/' ? path + length + 1 : nullptr;
 }
 
-// Builds the source that Vfs_MountDir mounts. Reports failure when path is
-// not a directory.
-RESULT Vfs_CreateDirSource(const char *path, VFS_SOURCE **out_source);
+// Builds the source that Vfs_MountDir or Vfs_MountWritableDir mounts. A
+// writable source accepts a missing directory and makes it on the first
+// write. Reports failure when path is not a directory, or for a writable
+// source when path is a file.
+RESULT Vfs_CreateDirSource(
+    const char *path, bool writable, VFS_SOURCE **out_source);
+
+// Builds the source that Vfs_MountFile mounts. Reports failure when path is
+// not a file or tree_path is not a valid tree path.
+RESULT Vfs_CreateFileSource(
+    const char *tree_path, const char *path, VFS_SOURCE **out_source);

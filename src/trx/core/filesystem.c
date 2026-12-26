@@ -1,3 +1,6 @@
+// Exposes the d_type field values of readdir under strict C2x.
+#define _DEFAULT_SOURCE
+
 #include <trx/core/filesystem.h>
 
 #include <trx/core/file.h>
@@ -25,16 +28,21 @@
     #define PATH_SEPARATOR "/"
 #endif
 
+typedef struct {
+#if defined(_WIN32)
+    _WDIR *handle;
+    char *name;
+#else
+    DIR *handle;
+#endif
+    char *path;
+} M_DIR;
+
 #if defined(_WIN32)
     #include <wchar.h>
     #include <stdlib.h>
     #include <string.h>
     #include <windows.h>
-
-typedef struct {
-    _WDIR *handle;
-    char *name;
-} M_DIR;
 
 static wchar_t *M_UTF8ToWide(const char *const utf8_str)
 {
@@ -291,6 +299,40 @@ RESULT FS_Delete(const char *const path)
     return OK;
 }
 
+RESULT FS_Move(const char *const from, const char *const to)
+{
+    FAIL_IF(from == nullptr || to == nullptr, "no file was named");
+#if defined(_WIN32)
+    wchar_t *const wide_from = M_UTF8ToWide(from);
+    wchar_t *const wide_to = M_UTF8ToWide(to);
+    const bool moved = _wrename(wide_from, wide_to) == 0;
+    Memory_Free(wide_from);
+    Memory_Free(wide_to);
+#else
+    const bool moved = rename(from, to) == 0;
+#endif
+    FAIL_IF(
+        !moved, "%s: the file could not be moved to %s: %s", from, to,
+        strerror(errno));
+    return OK;
+}
+
+RESULT FS_DeleteDirectory(const char *const path)
+{
+    FAIL_IF(path == nullptr, "no directory was named");
+#if defined(_WIN32)
+    wchar_t *const wide_path = M_UTF8ToWide(path);
+    const bool removed = _wrmdir(wide_path) == 0;
+    Memory_Free(wide_path);
+#else
+    const bool removed = rmdir(path) == 0;
+#endif
+    FAIL_IF(
+        !removed, "%s: the directory could not be deleted: %s", path,
+        strerror(errno));
+    return OK;
+}
+
 RESULT FS_EnsureParentDirectories(const char *path)
 {
     ASSERT(path != nullptr);
@@ -314,46 +356,68 @@ FS_DIR *FS_OpenDirectory(const char *const path)
     wchar_t *const wide_path = M_UTF8ToWide(path);
     _WDIR *const handle = _wopendir(wide_path);
     Memory_Free(wide_path);
+#else
+    DIR *const handle = opendir(path);
+#endif
     if (handle == nullptr) {
         return nullptr;
     }
     M_DIR *const dir = Memory_Alloc(sizeof(M_DIR));
     dir->handle = handle;
+    dir->path = Memory_DupStr(path);
     return (FS_DIR *)dir;
-#else
-    return (FS_DIR *)opendir(path);
-#endif
 }
 
 const char *FS_ReadDirectory(FS_DIR *const dir)
 {
+    return FS_ReadDirectoryEntry(dir, nullptr);
+}
+
+const char *FS_ReadDirectoryEntry(FS_DIR *const dir, bool *const out_is_dir)
+{
+    M_DIR *const handle = (M_DIR *)dir;
 #if defined(_WIN32)
-    M_DIR *const win_dir = (M_DIR *)dir;
-    Memory_FreePointer(&win_dir->name);
-    const struct _wdirent *const cur_file = _wreaddir(win_dir->handle);
+    Memory_FreePointer(&handle->name);
+    const struct _wdirent *const cur_file = _wreaddir(handle->handle);
     if (cur_file == nullptr) {
         return nullptr;
     }
-    win_dir->name = M_WideToUTF8(cur_file->d_name);
-    return win_dir->name;
+    handle->name = M_WideToUTF8(cur_file->d_name);
+    const char *const name = handle->name;
+    const bool known = false;
+    const bool is_dir = false;
 #else
-    const struct dirent *const cur_file = readdir((DIR *)dir);
+    const struct dirent *const cur_file = readdir(handle->handle);
     if (cur_file == nullptr) {
         return nullptr;
     }
-    return cur_file->d_name;
+    const char *const name = cur_file->d_name;
+    const bool known = cur_file->d_type == DT_DIR || cur_file->d_type == DT_REG;
+    const bool is_dir = cur_file->d_type == DT_DIR;
 #endif
+    if (out_is_dir != nullptr) {
+        if (known) {
+            *out_is_dir = is_dir;
+        } else {
+            char *const full =
+                String_Format("%s" PATH_SEPARATOR "%s", handle->path, name);
+            *out_is_dir = FS_DirExists(full);
+            Memory_Free(full);
+        }
+    }
+    return name;
 }
 
 void FS_CloseDirectory(FS_DIR *const dir)
 {
     ASSERT(dir != nullptr);
+    M_DIR *const handle = (M_DIR *)dir;
 #if defined(_WIN32)
-    M_DIR *const win_dir = (M_DIR *)dir;
-    _wclosedir(win_dir->handle);
-    Memory_FreePointer(&win_dir->name);
-    Memory_Free(win_dir);
+    _wclosedir(handle->handle);
+    Memory_FreePointer(&handle->name);
 #else
-    closedir((DIR *)dir);
+    closedir(handle->handle);
 #endif
+    Memory_FreePointer(&handle->path);
+    Memory_Free(handle);
 }

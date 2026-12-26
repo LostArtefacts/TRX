@@ -172,16 +172,17 @@ static RESULT M_LoadLevelsFromJSON(
     return OK;
 }
 
-RESULT GS_File_CreateFromPath(
-    const char *const path, const bool load_levels, GS_FILE **const out_gs_file)
+RESULT GS_File_CreateFromData(
+    const char *const name, const char *const data, const size_t size,
+    const bool load_levels, GS_FILE **const out_gs_file)
 {
     *out_gs_file = nullptr;
 
     JSON_VALUE *doc = nullptr;
-    MUST(JSONFile_ReadRequired(path, &doc));
+    MUST(JSONFile_Parse(name, data, size, &doc));
 
     GS_FILE *const gs_file = Memory_Alloc(sizeof(*gs_file));
-    gs_file->path = Memory_DupStr(path);
+    gs_file->path = Memory_DupStr(name);
 
     JSON_OBJECT *root_obj = JSON_ValueAsObject(doc);
     M_LoadTableFromJSON(root_obj, &gs_file->global);

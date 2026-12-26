@@ -94,20 +94,24 @@ test("a table that contains itself raises rather than running away", function()
 end)
 
 test("what a script writes it reads back", function()
-  local kept = trx.path.config_dir / "mymod" / "state.json"
+  local kept = trx.path.cfg / "mymod" / "state.json"
   trx.json.write_file(kept, { seen = { "vilcabamba" }, hp = 6 })
   local held = trx.json.read_file(kept)
   assert(held.hp == 6)
   assert(held.seen[1] == "vilcabamba")
 end)
 
-test("text says where a file is as well as a path does", function()
-  trx.json.write_file("/fake/config_dir/plain.json", { hp = 1 })
-  assert(trx.json.read_file("/fake/config_dir/plain.json").hp == 1)
-end)
+test(
+  "a game file outside the folders the game writes to is not written",
+  function()
+    raises(function()
+      trx.json.write_file("plain.json", { hp = 1 })
+    end, "writable")
+  end
+)
 
 test("a file that is not there reads as nothing", function()
-  assert(trx.json.read_file(trx.path.config_dir / "nothing.json") == nil)
+  assert(trx.json.read_file(trx.path.cfg / "nothing.json") == nil)
 end)
 
 test("a file outside the places a script reaches is refused", function()
@@ -118,12 +122,12 @@ test("a file outside the places a script reaches is refused", function()
     trx.json.write_file("/etc/passwd", { hp = 1 })
   end)
   raises(function()
-    trx.json.write_file(trx.path.config_dir / "a/../../out.json", {})
+    trx.json.write_file(trx.path.cfg / "a/../../out.json", {})
   end)
 end)
 
 test("a value with no JSON leaves nothing behind", function()
-  local lost = trx.path.config_dir / "lost.json"
+  local lost = trx.path.cfg / "lost.json"
   raises(function()
     trx.json.write_file(lost, { hp = 0 / 0 })
   end)
@@ -176,13 +180,22 @@ test("text nested past what the reader takes raises", function()
 end)
 
 test("a table read from a file says where it was written", function()
-  local kept = trx.path.config_dir / "where.json"
+  local kept = trx.path.cfg / "where.json"
   trx.json.write_file(kept, { hp = 1 })
   local held = trx.json.read_file(kept)
   local where = trx.json.where(held)
   assert(where ~= nil and where:find("where.json", 1, true), tostring(where))
   assert(trx.json.where({}) == nil, "one a script built carries none")
   assert(trx.json.where(7) == nil)
+end)
+
+fake_put_file("weapons.json5", "{ hp: 3 }")
+
+test("a name in the game is read through the files of the game", function()
+  local weapons = trx.json.read_file("weapons.json5")
+  assert(weapons.hp == 3)
+  assert(trx.json.where(weapons):find("weapons.json5", 1, true))
+  assert(trx.json.read_file("nothing.json5") == nil)
 end)
 
 return h.report()

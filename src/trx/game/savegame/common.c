@@ -1,6 +1,7 @@
 #include <trx/config.h>
 #include <trx/core/file.h>
 #include <trx/core/subsystem.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
 #include <trx/game/game.h>
 #include <trx/game/game_flow.h>
@@ -146,8 +147,7 @@ RESULT Savegame_Load(const SAVEGAME_SLOT_REF slot)
     SaveGame_ResetDropped();
 
     TRX_FILE *fp = nullptr;
-    RESULT result =
-        File_OpenPath(savegame_info->full_path, FILE_OPEN_READ, &fp);
+    RESULT result = Vfs_Open(savegame_info->full_path, &fp);
     if (IS_OK(result)) {
         result = SG_File_LoadFromFile(fp);
         File_Close(fp);
@@ -173,7 +173,7 @@ RESULT Savegame_LoadLevelEnd(const SAVEGAME_SLOT_REF slot)
     M_LoadPreprocess();
 
     TRX_FILE *fp = nullptr;
-    MUST(File_OpenPath(savegame_info->full_path, FILE_OPEN_READ, &fp));
+    MUST(Vfs_Open(savegame_info->full_path, &fp));
     const RESULT result = SG_File_LoadLevelEndFromFile(fp);
     File_Close(fp);
 
@@ -190,7 +190,7 @@ RESULT Savegame_UpdateDeathCounters(
     ASSERT(savegame_info->full_path != nullptr);
 
     TRX_FILE *fp = nullptr;
-    MUST(File_OpenPath(savegame_info->full_path, FILE_OPEN_READ_WRITE, &fp));
+    MUST(Vfs_OpenWritable(savegame_info->full_path, FILE_OPEN_READ_WRITE, &fp));
     const RESULT result =
         SG_File_UpdateDeathCounters(fp, savegame_info, death_count);
     File_Close(fp);
@@ -204,8 +204,7 @@ RESULT Savegame_LoadOnlyResumeInfo(const SAVEGAME_SLOT_REF slot)
     ASSERT(savegame_info->full_path != nullptr);
 
     TRX_FILE *fp = nullptr;
-    RESULT result =
-        File_OpenPath(savegame_info->full_path, FILE_OPEN_READ, &fp);
+    RESULT result = Vfs_Open(savegame_info->full_path, &fp);
     if (IS_OK(result)) {
         result = SG_File_LoadOnlyResumeInfo(fp);
         File_Close(fp);

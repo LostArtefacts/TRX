@@ -1,11 +1,13 @@
 #include <trx/game/lua/common.h>
 
+#include <trx/core/file.h>
 #include <trx/core/filesystem.h>
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
 #include <trx/core/shell.h>
 #include <trx/core/strings.h>
 #include <trx/core/vector.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
 #include <trx/game/console/common.h>
 #include <trx/game/game_flow/common.h>
@@ -23,6 +25,7 @@
 #include <lua.h>
 #include <lualib.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 // The pool beside the engine, and the root a script may not require: the
@@ -59,7 +62,19 @@ static const char m_RunningMark = 0;
 // which is why LUA_HardenGlobals takes load() and string.dump away.
 static int M_LoadFile(lua_State *const L, const char *const path)
 {
-    return luaL_loadfilex(L, path, "t");
+    TRX_FILE *file = nullptr;
+    const RESULT result = Vfs_OpenInMemory(path, &file);
+    if (!IS_OK(result)) {
+        lua_pushfstring(L, "cannot open %s", path);
+        return LUA_ERRFILE;
+    }
+    size_t size = 0;
+    const char *const data = File_PeekBytes(file, &size);
+    const char *const chunk_name = lua_pushfstring(L, "@%s", path);
+    const int status = luaL_loadbufferx(L, data, size, chunk_name, "t");
+    lua_remove(L, -2);
+    File_Close(file);
+    return status;
 }
 
 // Shared loader+pcall helper for Eval/EvalFile to capture errors with source
@@ -164,31 +179,115 @@ static RESULT M_SealPublicAPI(lua_State *const L)
     return OK;
 }
 
+static RESULT M_ReadFile(
+    const char *const path, char **const out_data, size_t *const out_size)
+{
+    TRX_FILE *file = nullptr;
+    MUST(Vfs_OpenInMemory(path, &file));
+    const size_t size = File_Size(file);
+    char *const data = Memory_Alloc(size + 1);
+    File_ReadData(file, data, size);
+    File_Close(file);
+    *out_data = data;
+    *out_size = size;
+    return OK;
+}
+
+static RESULT M_RegisterTRXPreloadFile(
+    lua_State *const L, const char *const path, const char *const rel)
+{
+    char *data = nullptr;
+    size_t size = 0;
+    MUST(M_ReadFile(path, &data, &size));
+    char *const name = M_DeriveTRXModuleName(rel);
+    const char *const chunk_name =
+        String_FormatStatic(LUA_API_CHUNK_PREFIX "%s", rel);
+    const int status = luaL_loadbuffer(L, data, size, chunk_name);
+    Memory_Free(data);
+    if (status != LUA_OK) {
+        const RESULT result = FAIL("%s: %s", path, lua_tostring(L, -1));
+        lua_pop(L, 1);
+        Memory_Free(name);
+        return result;
+    }
+    lua_getglobal(L, "package");
+    lua_getfield(L, -1, "preload");
+    lua_pushvalue(L, -3);
+    lua_setfield(L, -2, name);
+    lua_pop(L, 3);
+    Memory_Free(name);
+    return OK;
+}
+
+// Registers every .lua file of dir, and of the folders below it, as a TRX
+// module. rel is the part of the path below the API folder.
+static RESULT M_RegisterTRXPreloadDir(
+    lua_State *const L, const char *const dir, const char *const rel,
+    VECTOR *const names)
+{
+    VECTOR *const entries = Vfs_List(dir);
+    FAIL_IF(entries == nullptr, "%s: cannot read the folder", dir);
+    RESULT result = OK;
+    for (int32_t i = 0; IS_OK(result) && i < entries->count; i++) {
+        const VFS_ENTRY *const listed = Vector_Get(entries, i);
+        const char *const entry = listed->name;
+        if (entry[0] == '.') {
+            continue;
+        }
+        char *const path = String_Format("%s/%s", dir, entry);
+        char *entry_rel = rel[0] != '\0' ? String_Format("%s/%s", rel, entry)
+                                         : Memory_DupStr(entry);
+        if (listed->is_dir) {
+            result = M_RegisterTRXPreloadDir(L, path, entry_rel, names);
+        } else if (String_EndsWith(entry, ".lua")) {
+            result = M_RegisterTRXPreloadFile(L, path, entry_rel);
+            if (IS_OK(result)) {
+                Vector_Add(names, &entry_rel);
+                entry_rel = nullptr;
+            }
+        }
+        Memory_Free(entry_rel);
+        Memory_Free(path);
+    }
+    Vfs_FreeListing(entries);
+    return result;
+}
+
 static RESULT M_LoadTRXModules(lua_State *const L)
 {
+    char *const api_dir = Memory_DupStr(MOUNT_LUA "/trx");
+
     // Register every module's preload entry before requiring any of them.
     // Doing both in one pass would mean a module could only ever require one
-    // that happens to appear earlier in the list, which silently couples the
-    // Lua load order to the ordering of the source list in meson.build.
+    // that happens to appear earlier in the list.
+    VECTOR *const names = Vector_Create(sizeof(char *));
+    RESULT result = M_RegisterTRXPreloadDir(L, api_dir, "", names);
+    Memory_Free(api_dir);
+
     for (const LUA_EMBEDDED_SCRIPT *script = g_LUA_EmbeddedModules;
-         script->path != nullptr; script++) {
+         IS_OK(result) && script->path != nullptr; script++) {
         char *name = M_DeriveTRXModuleName(script->path);
         const char *const chunk_name =
             String_FormatStatic(LUA_API_CHUNK_PREFIX "%s", script->path);
         M_RegisterTRXPreloadEmbedded(
             L, script->data, script->size, chunk_name, name);
         Memory_FreePointer(&name);
+        char *const rel = Memory_DupStr(script->path);
+        Vector_Add(names, &rel);
     }
 
-    for (const LUA_EMBEDDED_SCRIPT *script = g_LUA_EmbeddedModules;
-         script->path != nullptr; script++) {
-        LOG_DEBUG("Loading TRX module %s", script->path);
-        char *name = M_DeriveTRXModuleName(script->path);
-        const RESULT result = M_RequireTRXModule(L, name);
-        Memory_FreePointer(&name);
-        MUST(result);
+    for (int32_t i = 0; i < names->count; i++) {
+        char **const rel = Vector_Get(names, i);
+        if (IS_OK(result)) {
+            LOG_DEBUG("Loading TRX module %s", *rel);
+            char *name = M_DeriveTRXModuleName(*rel);
+            result = M_RequireTRXModule(L, name);
+            Memory_FreePointer(&name);
+        }
+        Memory_Free(*rel);
     }
-    return OK;
+    Vector_Free(names);
+    return result;
 }
 
 // Run after M_SealPublicAPI, so a script reaches all of trx.* without naming
@@ -273,6 +372,31 @@ static bool M_HasRoot(
 // modules/ holds what a script requires; scripts/ holds what the engine runs,
 // and no name reaches it. The returned path is temporary. Load the file before
 // formatting another path.
+// Pushes the tree path of tail in the modules of game, searched from the
+// highest layer of the game chain down to the layer of game. Returns nullptr
+// without pushing when game is not in the chain or no layer has the file.
+static const char *M_PushGameModule(
+    lua_State *const L, const char *const game, const char *const tail)
+{
+    int32_t count = 0;
+    const char *const *const chain = GamePath_GetGameChain(&count);
+    int32_t last = -1;
+    for (int32_t i = 0; i < count; i++) {
+        if (String_Equivalent(chain[i], game)) {
+            last = i;
+            break;
+        }
+    }
+    for (int32_t i = 0; i <= last; i++) {
+        const char *const path =
+            String_FormatStatic(MOUNT_GAMES "/%s/modules/%s", chain[i], tail);
+        if (Vfs_Exists(path)) {
+            return lua_pushstring(L, path);
+        }
+    }
+    return nullptr;
+}
+
 static const char *M_ResolveScript(
     lua_State *const L, const char *const raw, const char *const name,
     const size_t root_len, const char *const stem, const char *const own_dir)
@@ -290,10 +414,7 @@ static const char *M_ResolveScript(
         for (int32_t i = 0; i < 2; i++) {
             const char *const candidate = lua_pushfstring(
                 L, i == 0 ? "%s/%s.lua" : "%s/%s/init.lua", own_dir, path_stem);
-            char *resolved = GamePath_ResolveCase(candidate);
-            found[i] =
-                resolved != nullptr ? lua_pushstring(L, resolved) : nullptr;
-            Memory_FreePointer(&resolved);
+            found[i] = Vfs_Exists(candidate) ? candidate : nullptr;
         }
         if (found[0] != nullptr && found[1] != nullptr) {
             luaL_error(
@@ -310,10 +431,6 @@ static const char *M_ResolveScript(
     }
 
     const bool is_common = M_HasRoot(name, root_len, M_COMMON_ROOT);
-    const GAME_DYNAMIC_PATH source = is_common
-        ? GAME_DYNAMIC_PATH_COMMON_MODULE_FILE
-        : GAME_DYNAMIC_PATH_GAME_MODULE_FILE;
-
     const char *mod = nullptr;
     if (!is_common) {
         lua_pushlstring(L, name, root_len);
@@ -321,16 +438,17 @@ static const char *M_ResolveScript(
     }
 
     // Check both forms so a module can grow from one file into a directory.
-    const char *rels[2] = { nullptr, nullptr };
     const char *found[2] = { nullptr, nullptr };
     for (int32_t i = 0; i < 2; i++) {
         const char *const tail =
             lua_pushfstring(L, i == 0 ? "%s.lua" : "%s/init.lua", path_stem);
-        rels[i] =
-            is_common ? tail : lua_pushfstring(L, "%s/modules/%s", mod, tail);
-        // Keep the path because the next resolver call may overwrite it.
-        const char *const path = GamePath_PeekResolve(source, rels[i]);
-        found[i] = path != nullptr ? lua_pushstring(L, path) : nullptr;
+        if (is_common) {
+            const char *const rel =
+                lua_pushfstring(L, MOUNT_LUA "/common/%s", tail);
+            found[i] = Vfs_Exists(rel) ? rel : nullptr;
+        } else {
+            found[i] = M_PushGameModule(L, mod, tail);
+        }
     }
 
     // Refuse an ambiguous module instead of choosing one file silently.
@@ -342,13 +460,9 @@ static const char *M_ResolveScript(
             raw, found[0], found[1]);
     }
 
-    const char *const rel = found[0] != nullptr ? rels[0]
-        : found[1] != nullptr                   ? rels[1]
-                                                : nullptr;
-    const char *const resolved =
-        rel != nullptr ? GamePath_PeekResolve(source, rel) : nullptr;
+    const char *const own = found[0] != nullptr ? found[0] : found[1];
     const char *const path =
-        resolved != nullptr ? String_FormatStatic("%s", resolved) : nullptr;
+        own != nullptr ? String_FormatStatic("%s", own) : nullptr;
     lua_settop(L, base);
     return path;
 }
@@ -437,7 +551,7 @@ static int M_L_Require(lua_State *const L)
     if (path == nullptr) {
         return luaL_error(L, "no such script: %s", raw);
     }
-    if (luaL_loadfilex(L, path, "t") != LUA_OK) {
+    if (M_LoadFile(L, path) != LUA_OK) {
         return luaL_error(L, "%s: %s", raw, lua_tostring(L, -1));
     }
 

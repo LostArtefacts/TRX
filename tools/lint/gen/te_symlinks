@@ -145,8 +145,8 @@ def create_engine_script_links() -> None:
     ship_dir = ROOT / "data" / "trx" / "ship"
     for game in TE_GAMES:
         engine_dir = ROOT / "data" / "te" / game / "Engine"
-        mirror_links(ship_dir / "modules", engine_dir / "modules")
-        mirror_links(ship_dir / "scripts", engine_dir / "scripts")
+        mirror_links(ship_dir / "lua" / "common", engine_dir / "lua" / "common")
+        mirror_links(ship_dir / "lua" / "startup", engine_dir / "lua" / "startup")
 
 
 def create_game_script_links() -> None:

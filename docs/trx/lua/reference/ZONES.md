@@ -7,7 +7,7 @@ order: 16
   GENERATED FILE - do not edit.
   Regenerate with: tools/lint/gen/lua_docs
   The public API is declared next to its implementation, in
-  src/lua/trx/zones.lua. Edit it there.
+  data/trx/ship/lua/trx/zones.lua. Edit it there.
 -->
 
 ## <a id="zones" name="zones"></a>Zones module

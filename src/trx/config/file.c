@@ -4,12 +4,12 @@
 #include <trx/config/legacy.h>
 #include <trx/config/registry.h>
 #include <trx/config/section.h>
-#include <trx/core/filesystem.h>
 #include <trx/core/json/util/file.h>
 #include <trx/core/json/util/value.h>
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
 #include <trx/core/subsystem.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
 
 #include <string.h>
@@ -114,7 +114,7 @@ RESULT ConfigFile_Read(
 {
     ASSERT(default_path != nullptr);
     M_FreeRetained();
-    m_CfgFound = FS_Exists(default_path);
+    m_CfgFound = Vfs_Exists(default_path);
 
     RESULT result = JSONFile_Read(default_path, &m_CfgRoot);
     if (m_CfgRoot == nullptr) {

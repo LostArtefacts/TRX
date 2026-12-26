@@ -2,9 +2,10 @@
 // they run against.
 //
 // Everything under them is real: the spatial query the zones ask, the event
-// registry they report through, and src/lua/trx/zones.lua itself. Only the item
-// world below that is fake. fake.control() fires the after_control event the
-// game phase fires, which is what drives a frame of the zones.
+// registry they report through, and data/trx/ship/lua/trx/zones.lua itself.
+// Only the item world below that is fake. fake.control() fires the
+// after_control event the game phase fires, which is what drives a frame of the
+// zones.
 
 #include <fakes/camera.h>
 #include <fakes/items.h>

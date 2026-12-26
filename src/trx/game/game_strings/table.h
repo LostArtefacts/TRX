@@ -8,5 +8,6 @@
 void GameStringTable_Init(void);
 void GameStringTable_Shutdown(void);
 
-RESULT GameStringTable_Load(const char *path, bool load_levels);
+RESULT GameStringTable_Load(
+    const char *name, const char *data, size_t size, bool load_levels);
 void GameStringTable_Apply(const GF_LEVEL *level);

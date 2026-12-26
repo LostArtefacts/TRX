@@ -3,13 +3,33 @@
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
 #include <trx/core/utils.h>
+#include <trx/game/paths.h>
 #include <trx/game/shell.h>
 #include <trx/game/shell/common.h>
 #include <trx/game/shell/mod.h>
 #include <trx/game/shell/tombstones.h>
 #include <trx/version.h>
 
+#include <SDL2/SDL.h>
 #include <string.h>
+
+// Names each file the engine does not read as the player expects in the log,
+// and in one dialog.
+// Hands the directory of the executable and the per-user folder of the
+// platform to the paths. Linux keeps the user directories in the XDG
+// directories, so it hands no per-user folder.
+static void M_SetPlatformDirs(void)
+{
+    char *const base_dir = SDL_GetBasePath();
+#ifdef __linux__
+    char *const pref_dir = nullptr;
+#else
+    char *const pref_dir = SDL_GetPrefPath("LostArtefacts", "TRX");
+#endif
+    GamePath_SetPlatformDirs(base_dir, pref_dir);
+    SDL_free(pref_dir);
+    SDL_free(base_dir);
+}
 
 int main(int argc, char *argv[])
 {
@@ -18,6 +38,8 @@ int main(int argc, char *argv[])
         char *const copied_arg = Memory_DupStr(argv[i]);
         Vector_Add(raw_args, &copied_arg);
     }
+
+    M_SetPlatformDirs();
 
     GamePath_Init(nullptr);
     EXIT_ON_FAIL(Shell_ScanAvailableMods(), "TRX cannot find the games");
@@ -31,8 +53,9 @@ int main(int argc, char *argv[])
 
     GamePath_Init(args);
 
-    char *log_path =
-        String_Format("%s/TRX.log", GamePath_Get(GAME_PATH_TRX_DIR));
+    char *log_path = String_Format("%s/TRX.log", GamePath_GetLogDir());
+    // A log that cannot be opened is no reason to stop.
+    SHOULD(FS_EnsureParentDirectories(log_path));
     Log_Init(log_path, args->quiet ? LOG_LEVEL_WARNING : LOG_LEVEL_MAX);
     Memory_FreePointer(&log_path);
 

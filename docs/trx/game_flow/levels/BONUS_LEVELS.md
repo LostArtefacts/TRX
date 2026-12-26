@@ -29,7 +29,7 @@ game will exit to title.
         },
 
         {
-            "path": "level1.phd",
+            "path": "levels/level1.phd",
             "music_track": 57,
             "sequence": [
                 {"type": "loop_game"},
@@ -39,7 +39,7 @@ game will exit to title.
         },
 
         {
-            "path": "level2.phd",
+            "path": "levels/level2.phd",
             "music_track": 57,
             "sequence": [
                 {"type": "loop_game"},
@@ -49,7 +49,7 @@ game will exit to title.
         },
 
         {
-            "path": "level3.phd",
+            "path": "levels/level3.phd",
             "music_track": 57,
             "sequence": [
                 {"type": "loop_game"},
@@ -65,11 +65,11 @@ game will exit to title.
         },
 
         {
-            "path": "bonus1.phd",
+            "path": "levels/bonus1.phd",
             "type": "bonus",
             "music_track": 57,
             "sequence": [
-                {"type": "play_fmv", "fmv_path": "snow.avi"},
+                {"type": "play_fmv", "fmv_path": "fmv/snow.avi"},
                 {"type": "loop_game"},
                 {"type": "play_cutscene", "cutscene_id": 0},
                 {"type": "level_stats"},
@@ -78,7 +78,7 @@ game will exit to title.
         },
 
         {
-            "path": "bonus2.phd",
+            "path": "levels/bonus2.phd",
             "type": "bonus",
             "music_track": 57,
             "sequence": [
@@ -93,7 +93,7 @@ game will exit to title.
 
     "cutscenes": [
         {
-            "path": "bonuscut1.phd",
+            "path": "levels/bonuscut1.phd",
             "music_track": 23,
             "sequence": [
                 {"type": "loop_game"},

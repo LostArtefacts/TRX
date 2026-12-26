@@ -20,6 +20,6 @@ char *LocaleChain_Find(
     const LOCALE_CHAIN *chain, const char *path, LOCALE_FIND_FUNC func,
     void *user_data);
 
-// LocaleChain_Find over GamePath_PeekResolve. The caller frees the result.
+// LocaleChain_Find over Vfs_FindExt. The caller frees the result.
 char *LocaleChain_Resolve(
-    const LOCALE_CHAIN *chain, GAME_DYNAMIC_PATH path, const char *rel);
+    const LOCALE_CHAIN *chain, const char *const *extensions, const char *rel);

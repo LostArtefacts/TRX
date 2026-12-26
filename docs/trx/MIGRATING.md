@@ -16,11 +16,194 @@ order: 3
    `%levels_dir%`, `%images_dir%`, `%injections_dir%` and `%scripts_dir%`
    are removed.
 
-2. **`trx.path.resolve` finds files only**
-   `trx.path.resolve` no longer returns a folder. To read the files of a
-   folder, such as `presets`, use `trx.path.resolve_all`. It lists the
-   files of that folder from every game of the mod and from the
-   configuration directory.
+   The path tokens `%trx_dir%`, `%games_dir%`, `%mod_dir%`,
+   `%base_mod_dir%`, `%mod%`, `%base_mod%` and `%direct_level%` are also
+   removed. Name a file by its name, such as `gym.phd`, or by its path in
+   the game folder, such as `levels/gym.phd`.
+
+2. **`trx.path.resolve`, `trx.path.resolve_all` and `trx.path.kinds` are
+   gone**
+   Read a game file with `trx.files`, which takes the path in the tree
+   of the game and searches every game of the mod chain.
+   - `trx.path.resolve` → `trx.files.read` or `trx.files.exists`
+   - `trx.path.resolve_all` → `trx.files.list`
+   - `trx.path.kinds` → no replacement
+   - `trx.json.read_file` takes the path in the tree too, such as
+     `trx.json.read_file("weapons.json5")`
+
+   Before:
+
+   ```lua
+   local found = trx.path.resolve("file", "weapons.json5")
+   local weapons = found ~= nil and trx.json.read_file(found) or {}
+   for _, file in ipairs(trx.path.resolve_all("file", "cfg/presets")) do
+     print(file.name)
+   end
+   ```
+
+   After:
+
+   ```lua
+   local weapons = trx.json.read_file("weapons.json5") or {}
+   for _, name in ipairs(trx.files.list("cfg/presets") or {}) do
+     print(name)
+   end
+   ```
+
+3. **One tree for every file**
+   A game folder in `games/` now holds its files at the same paths as the
+   engine. `cfg/` holds `base_strings*.json5`, `object_combos.json5`,
+   `object_families.json5`, `object_links.json5`, `outfits.json5`,
+   `poses.json5`, `ui.json5`, `presets/` and `shaders/`. The top of the
+   game folder holds `catalog_*.csv`, `strings*.json5`, `weapons.json5`,
+   `inv_ring.json5`, `gameflow.json5` and the sound bank. A file of a
+   game replaces the file of the same path
+   in the `cfg` folder of the TRX folder, and the log says so.
+
+   The kind `common_config` is gone with `trx.path.resolve`. Use
+   `trx.files` with the path in the tree.
+
+   Before:
+
+   ```lua
+   trx.path.resolve("common_config", "weapons.json5")
+   trx.path.resolve_all("common_config", "presets")
+   ```
+
+   After:
+
+   ```lua
+   trx.files.read("weapons.json5")
+   trx.files.list("cfg/presets")
+   ```
+
+   Music files stay in `music/` or `audio/`. TRX no longer reads
+   `cdaudio.dat` or the shaders from the top of the TRX folder.
+
+4. **Strings come from every game of the chain**
+   TRX reads `strings.json5` and its language variants from each game in
+   the chain of a mod, the lowest game first, and `cfg/base_strings.json5`
+   below them. Before this, a mod read only the game it builds on. A mod
+   that copied the strings of the game below it can keep only its own keys.
+
+5. **The Lua folders moved below `lua/`**
+   The Lua of the engine sits in `lua/` at the top of the TRX folder.
+   TRX no longer reads the old folders.
+   - `modules/` → `lua/common/`
+   - `scripts/` → `lua/startup/`
+
+   `require("common.name")` reads `lua/common/name.lua` from the TRX
+   folder or from any game of the mod chain. `lua/startup/` holds
+   the scripts the engine runs at the start, from every game of the
+   mod chain. A game keeps its own `scripts/` and `modules/` folders.
+   A file in the `lua/` folder of a game replaces the shipped file at the
+   same path, a file of the Lua API in `lua/trx/` included.
+
+   For example, `scripts/my_scripts/init.lua` becomes
+   `lua/startup/my_scripts/init.lua`.
+
+6. **Where the files live**
+   An install with `cfg/` next to the executable that TRX can write to is
+   portable: every folder stays in the TRX folder. Any other install,
+   such as a package, keeps the files of the player in the XDG folders
+   on Linux. The settings go to the configuration folder, and a file in
+   it, such as `ui.json5`, replaces the shipped file of the same name in
+   `cfg`.
+   The `TRX_DIR`, `TRX_CONFIG_DIR`, `TRX_CACHE_DIR`, `TRX_SAVES_DIR`,
+   `TRX_SCREENSHOTS_DIR` and `TRX_GAMES_DIR` variables still replace one
+   folder each, and the new `TRX_LOG_DIR` replaces the folder of the log.
+
+7. **The path tokens, `trx.path.new` and the directory fields of `trx.path` are gone**
+   Scripts reach only the folders of the configuration, the cache, the
+   saved games and the screenshots, and make a path by joining a name to
+   one of them. `trx.json.write_file` takes such a path, not text. The
+   fields name folders in the game tree, `cfg`, `cache`, `saves` and
+   `screenshots`, not folders on the disk. `cfg` is the configuration
+   folder over the shipped `cfg` folder. `trx.game.screenshot()` takes
+   a path in one of these folders, such as `screenshots/title.png`.
+
+   Before:
+
+   ```lua
+   trx.game.screenshot("C:/Games/TRX/screenshots/title.png")
+   ```
+
+   After:
+
+   ```lua
+   trx.game.screenshot("screenshots/title.png")
+   ```
+
+   - `trx.path.config_dir` → `trx.path.cfg`
+   - `trx.path.cache_dir` → `trx.path.cache`
+   - `trx.path.saves_dir` → `trx.path.saves`
+   - `trx.path.screenshots_dir` → `trx.path.screenshots`
+   - `trx.path.trx_dir` → no replacement
+   - `trx.path.games_dir` → no replacement
+   - `trx.path.legacy_saves_dir` → no replacement
+   - `trx.path.new("%config_dir%/mymod")` → `trx.path.cfg / "mymod"`
+
+8. **The old `<game>/gameflow.json5` check is gone**
+   TRX no longer stops at the start for a game folder in the
+   configuration folder that holds a `gameflow.json5`. A game is read
+   from `games/` only.
+
+9. **Level scripts and music tracks name a file by its game folder path**
+   `game.Level.script_path` and `Track:path()` return the path of the
+   file in the game folder, such as `scripts/gym.lua` or `music/track02.ogg`,
+   in place of a path on the disk. Read the file with `trx.files`.
+
+10. **Saved games are read from the folder of the game only**
+    Each game reads its saved games from its own folder in `saves/`,
+    such as `saves/tr1`. TRX no longer reads saved games from the top of
+    the TRX folder or from the top of the `saves` folder. Move such
+    files to the folder of the game.
+
+    Before:
+
+    ```
+    save_tr1_00.dat
+    saves/save_tr1_00.dat
+    ```
+
+    After:
+
+    ```
+    saves/tr1/save_tr1_00.dat
+    ```
+
+11. **A file in the per-user folder wins**
+    When the per-user folder, such as the XDG folders on Linux, and the
+    TRX folder next to the executable hold a file at the same path, TRX
+    reads the file from the per-user folder.
+
+12. **The file methods of `trx.path.Path` are in `trx.files`**
+    A path only names a place. Read, write and list the file it names
+    with `trx.files`, which takes a path or its text. A write reaches only
+    the folders that the game writes to. `trx.files.list` returns the
+    names of the files in a folder as text, without its folders.
+
+    Before:
+
+    ```lua
+    local kept = trx.path.cfg / "mymod" / "state.json"
+    kept:write_text("{}")
+    trx.log.info(kept:read_text())
+    ```
+
+    After:
+
+    ```lua
+    local kept = trx.path.cfg / "mymod" / "state.json"
+    trx.files.write(kept, "{}")
+    trx.log.info(trx.files.read(kept))
+    ```
+
+    - `Path:read_text()` → `trx.files.read(path)`
+    - `Path:write_text(text)` → `trx.files.write(path, text)`
+    - `Path:exists()` → `trx.files.exists(path)`
+    - `Path:list()` → `trx.files.list(path)`
+    - `Path:is_reachable()` → `trx.files.is_writable(path)`
 
 ### Version 1.12 to 1.13
 

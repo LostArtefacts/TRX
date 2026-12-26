@@ -1,13 +1,33 @@
 ## [Unreleased](https://github.com/LostArtefacts/TRX/compare/trx-1.13...develop) - ××××-××-××
 **Level and game data**
+- Added the `TRX_LOG_DIR` environment variable, which sets the folder of the log file
 - Changed config presets of a mod to add to the presets of the game, instead of replacing them
+- Changed the game flow to also accept the path of a file in the game folder, such as `levels/gym.phd`, and removed the path tokens
+- Changed the game folders to hold their files at the same paths as the engine, so that a game replaces any file of the `cfg` folder, such as a shader or a JSON5 table; the log names each file that is replaced
+- Changed the strings of a mod to add to the strings of every game it builds on, instead of only the first one
+- Changed the Lua folders of the engine to sit in `lua/`: `modules/` is now `lua/common/` and `scripts/` is now `lua/startup/`
+- Changed the install to keep the files of the player in the XDG folders on Linux when the TRX folder cannot be written to; a file there replaces the one in the TRX folder
+- Changed the game to read levels, pictures, music, films and Lua scripts from any place that holds the game files, not only from folders on the disk
+- Changed the Lua API of the engine to ship as files in `lua/trx/` instead of inside the executable
 - Removed support for game files in the `data`, `fmv`, `audio`, `music` and `cuts` folders at the top of the TRX folder. Each game reads its files from its own folder in `games/`
+- Removed reading saved games from the top of the TRX folder and from the top of the `saves` folder. Each game reads its saved games from its own folder in `saves/`, such as `saves/tr1`
 
 **Lua**
-- Added `trx.path.resolve_all`, which lists the files of a folder from the mod, the games it builds on and the configuration directory together
+- Added `trx.files`, which reads the game files and lists a folder from the mod, the games it builds on and the configuration directory together, and writes files in the folders that the game writes to
 - Added `trx.items.Item.include_in_kill_stats`, for leaving a spawned enemy out of the level kill statistics (TRX2206)
 - Added `trx.events.on_fmv_end`, which happens once a movie has finished or been skipped (TRX2152)
 - Changed `trx.lara.head_rot` and `trx.lara.torso_rot` to be writable (TRX2152)
+- Changed `trx.path.config_dir`, `trx.path.cache_dir`, `trx.path.saves_dir` and `trx.path.screenshots_dir` to be `trx.path.cfg`, `trx.path.cache`, `trx.path.saves` and `trx.path.screenshots`, which name a folder in the game tree instead of a folder on the disk
+- Changed the file methods of `trx.path.Path` to be functions of `trx.files`, so that `trx.path` only works with the text of a path:
+  - `Path:read_text()` → `trx.files.read(path)`
+  - `Path:write_text(text)` → `trx.files.write(path, text)`
+  - `Path:exists()` → `trx.files.exists(path)`
+  - `Path:list()` → `trx.files.list(path)`
+  - `Path:is_reachable()` → `trx.files.is_writable(path)`
+- Changed `trx.game.screenshot()` to take a path in a folder that the game writes to, such as `screenshots/title.png`, instead of a path on the disk
+- Changed `game.Level.script_path` and `Track:path()` to return a path in the game folder, such as `scripts/gym.lua`, instead of a path on the disk
+- Removed `trx.path.resolve`, `trx.path.resolve_all` and `trx.path.kinds` in favor of `trx.files`
+- Removed `trx.path.new`, `trx.path.trx_dir`, `trx.path.games_dir`, `trx.path.legacy_saves_dir` and the `%token%` text of paths
 
 **TR4**
 - Added a `remove_duplicates` property to pickups, which removes the other items of the same object from the level once Lara takes one (TRX2203)

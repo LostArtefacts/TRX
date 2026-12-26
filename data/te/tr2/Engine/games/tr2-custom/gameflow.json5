@@ -5,33 +5,33 @@
     "engine": 2,
     "name": "Tomb Raider II Custom Level",
 
-    "main_menu_picture": "title.webp",
+    "main_menu_picture": "images/title.webp",
     "savegame_file_fmt": "save_tr2_%02d.dat",
 
     "injections": [
-        "boat_bits.bin",
-        "crystal.bin",
-        "font.bin",
-        "lara_animations.bin",
-        "lara_extra.bin",
-        "lara_guns.bin",
-        "lara_outfits.bin",
-        "misc_sprites.bin",
-        "pda_model.bin",
-        "photo.bin",
-        "pickup_aid.bin",
-        "secret_models_gm.bin",
-        "secret_models_og.bin",
+        "injections/boat_bits.bin",
+        "injections/crystal.bin",
+        "injections/font.bin",
+        "injections/lara_animations.bin",
+        "injections/lara_extra.bin",
+        "injections/lara_guns.bin",
+        "injections/lara_outfits.bin",
+        "injections/misc_sprites.bin",
+        "injections/pda_model.bin",
+        "injections/photo.bin",
+        "injections/pickup_aid.bin",
+        "injections/secret_models_gm.bin",
+        "injections/secret_models_og.bin",
     ],
 
     "enable_tr2_item_drops": true,
     "convert_dropped_guns": true,
 
     "title": {
-        "path": "title.tr2",
+        "path": "levels/title.tr2",
         "music_track": 1,
         "sequence": [
-            {"type": "display_picture", "path": "legal.webp", "legal": true},
+            {"type": "display_picture", "path": "images/legal.webp", "legal": true},
             {"type": "exit_to_title"},
         ],
         "injections": [],
@@ -40,7 +40,7 @@
     "levels": [
         // Level 1: First level
         {
-            "path": "level1.tr2",
+            "path": "levels/level1.tr2",
             "music_track": 2,
             "lara_outfit": "tr2_classic",
             "sequence": [

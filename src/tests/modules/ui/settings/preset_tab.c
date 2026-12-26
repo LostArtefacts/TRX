@@ -5,6 +5,7 @@
 
 int main(void)
 {
-    static const char *const deps[] = { "json", "path", "strings", nullptr };
+    static const char *const deps[] = { "files", "json", "path", "strings",
+                                        nullptr };
     return ScreenModule_RunWith("modules/ui/settings/preset_tab", deps);
 }

@@ -7,11 +7,12 @@
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
 #include <trx/core/result.h>
+#include <trx/core/vfs.h>
 #include <trx/game/paths.h>
 
 #include <stdlib.h>
 
-#define M_TOMBSTONES_PATH "cfg/tombstones.json5"
+#define M_TOMBSTONES_PATH MOUNT_CFG "/tombstones.json5"
 
 static RESULT M_HashFile(const char *const path, uint64_t *const out_hash)
 {
@@ -34,54 +35,63 @@ static bool M_IsShipped(const JSON_ARRAY *const hashes, const uint64_t hash)
     return false;
 }
 
-static void M_Sweep(const char *const rel_path, const JSON_ARRAY *const hashes)
+// Deletes the file at rel in dir when its hash is one of the shipped ones.
+// Returns whether it deleted the file.
+static bool M_Sweep(
+    const VFS *const dir, const char *const rel, const JSON_ARRAY *const hashes)
 {
-    AUTO_FREE char *joined = GamePath_Join(GAME_PATH_TRX_DIR, rel_path);
-    AUTO_FREE char *path = GamePath_ResolveCase(joined);
+    AUTO_FREE char *path = Vfs_LocateFrom(dir, rel);
     if (path == nullptr) {
-        return;
+        return false;
     }
 
     uint64_t hash = 0;
     if (!SHOULD(M_HashFile(path, &hash), "The obsolete file stays in place")) {
-        return;
+        return false;
     }
     if (!M_IsShipped(hashes, hash)) {
         LOG_WARNING(
             "%s is no longer part of TRX and has local changes, so it stays "
             "in place. Remove it if TRX misbehaves.",
             path);
-        return;
+        return false;
     }
-    if (SHOULD(FS_Delete(path), "The obsolete file stays in place")) {
-        LOG_INFO("Removed obsolete file: %s", path);
+    if (!SHOULD(FS_Delete(path), "The obsolete file stays in place")) {
+        return false;
     }
+    LOG_INFO("Removed obsolete file: %s", path);
+    return true;
 }
 
 void Shell_SweepTombstones(void)
 {
-    AUTO_FREE char *manifest_path =
-        GamePath_Join(GAME_PATH_TRX_DIR, M_TOMBSTONES_PATH);
-    if (!FS_Exists(manifest_path)) {
-        return;
-    }
-
+    const char *const ship_dir = GamePath_GetShipDir();
+    VFS *const ship = Vfs_Create();
     JSON_VALUE *root = nullptr;
-    if (!SHOULD(
-            JSONFile_Read(manifest_path, &root),
-            "Obsolete files stay in place")) {
+    const bool read = Result_Absorb(Vfs_MountDir(ship, "", ship_dir, 0))
+        && SHOULD(JSONFile_ReadFrom(ship, M_TOMBSTONES_PATH, &root),
+                  "Obsolete files stay in place");
+    if (!read || root == nullptr) {
+        Vfs_Destroy(ship);
         return;
     }
 
+    bool removed = false;
     const JSON_OBJECT *const root_obj = JSON_ValueAsObject(root);
-    if (root_obj != nullptr) {
-        for (const JSON_OBJECT_ELEMENT *elem = root_obj->start; elem != nullptr;
-             elem = elem->next) {
-            const JSON_ARRAY *const hashes = JSON_ValueAsArray(elem->value);
-            if (hashes != nullptr) {
-                M_Sweep(elem->name->string, hashes);
-            }
+    for (const JSON_OBJECT_ELEMENT *elem = root_obj != nullptr ? root_obj->start
+                                                               : nullptr;
+         elem != nullptr; elem = elem->next) {
+        const JSON_ARRAY *const hashes = JSON_ValueAsArray(elem->value);
+        if (hashes == nullptr) {
+            continue;
         }
+        const char *const rel = elem->name->string;
+        removed |= M_Sweep(ship, rel, hashes);
     }
     JSON_ValueFree(root);
+    Vfs_Destroy(ship);
+
+    if (removed) {
+        GamePath_Refresh();
+    }
 }

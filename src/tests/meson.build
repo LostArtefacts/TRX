@@ -63,7 +63,7 @@ test_stubs = 'harness/stubs.c'
 # are two levels up from this project.
 repo_root = meson.current_source_dir() / '../..'
 
-# trx.internal.signatures is generated from the annotations in src/lua/trx, so the
+# trx.internal.signatures is generated from the annotations in data/trx/ship/lua/trx, so the
 # harness reads it from here rather than from the tree.
 lua_signatures = custom_target(
   'lua_signatures',
@@ -72,7 +72,7 @@ lua_signatures = custom_target(
     find_program('python3'),
     repo_root / 'tools/gen_lua_signatures.py',
     '--module-root',
-    repo_root / 'src/lua/trx',
+    repo_root / 'data/trx/ship/lua/trx',
     '--output',
     '@OUTPUT@',
   ],
@@ -82,7 +82,7 @@ lua_signatures = custom_target(
 
 # The public Lua surface, driven the way a level script drives it. Everything
 # below the assertions is real - the FIELD_DESC tables, the struct and enum
-# bridges, the trxc modules, and src/lua/trx/*.lua read from the tree - and only
+# bridges, the trxc modules, and data/trx/ship/lua/trx/*.lua read from the tree - and only
 # the engine underneath is faked. The modules are read from disk rather than from
 # the embedded copy, so the tests need to know where the tree is.
 b_lua_surface = {
@@ -276,6 +276,10 @@ b_screen_module = {
     'core/json/util/value.c',
     'core/json/util/write_io.c',
     'core/json/write.c',
+    'core/vfs.c',
+    'core/vfs/dir.c',
+    'core/vfs/file.c',
+    'core/vfs/memory.c',
     'game/lua/capi/assault.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
@@ -319,7 +323,7 @@ b_screen_module = {
 
 # One stanza per test. `name` is the test source, minus its .c, and mirrors what
 # the test exercises: src/tests/trx/core/vector.c tests src/trx/core/vector.c,
-# and src/tests/lua/trx/music.c stands trx.music up out of src/lua/trx/music.lua.
+# and src/tests/lua/trx/music.c stands trx.music up out of data/trx/ship/lua/trx/music.lua.
 # The same name with dots for slashes is what `meson test` calls it.
 #
 # The rest says what the test needs on top of the harness:
@@ -397,6 +401,28 @@ unit_tests += {
     'core/subsystem.c',
     'game/game_strings/entries.c',
   ],
+}
+
+unit_tests += {
+  'name': 'trx/game/game_strings/layers',
+  'src': ['harness/stubs_paths.c', 'harness/stubs_result.c'],
+  'engine': [
+    'core/file.c',
+    'core/filesystem.c',
+    'core/hash.c',
+    'core/memory.c',
+    'core/result.c',
+    'core/strings/case_funcs.c',
+    'core/strings/common.c',
+    'core/vector.c',
+    'core/vfs.c',
+    'core/vfs/dir.c',
+    'core/vfs/file.c',
+    'game/game_strings/layers.c',
+    'game/paths.c',
+  ],
+  'deps': [dep_pcre2],
+  'args': ['-DPCRE2_CODE_UNIT_WIDTH=8', '-D_DEFAULT_SOURCE'],
 }
 
 unit_tests += {
@@ -544,6 +570,8 @@ unit_tests += {
     'core/vector.c',
     'core/vfs.c',
     'core/vfs/dir.c',
+    'core/vfs/file.c',
+    'core/vfs/memory.c',
   ],
   'src': ['harness/stubs_result.c'],
   'deps': [dep_pcre2],
@@ -876,6 +904,7 @@ unit_tests += {
     'fakes/snapshot_slots.c',
     'fakes/sprites.c',
     'fakes/paths.c',
+    'fakes/vfs.c',
     'fakes/text_wrap.c',
     'fakes/ui_draw.c',
     'fakes/locale.c',
@@ -940,6 +969,12 @@ unit_tests += {
 }
 
 unit_tests += {
+  'name': 'lua/trx/files',
+  'bundles': [b_lua_surface],
+  'src': ['fakes/files.c', 'fakes/path.c'],
+}
+
+unit_tests += {
   'name': 'lua/trx/path',
   'bundles': [b_lua_surface],
   'src': ['fakes/path.c'],
@@ -950,7 +985,7 @@ unit_tests += {
 unit_tests += {
   'name': 'lua/trx/json',
   'bundles': [b_lua_surface],
-  'src': ['fakes/path.c'],
+  'src': ['fakes/files.c', 'fakes/path.c'],
   'engine': [
     'core/json/base.c',
     'core/json/parse.c',
@@ -1050,6 +1085,7 @@ unit_tests += {
     'fakes/snapshot_slots.c',
     'fakes/sprites.c',
     'fakes/paths.c',
+    'fakes/vfs.c',
     'fakes/text_wrap.c',
     'fakes/ui_draw.c',
     'fakes/locale.c',
@@ -1090,6 +1126,7 @@ unit_tests += {
     'fakes/snapshot_slots.c',
     'fakes/sprites.c',
     'fakes/paths.c',
+    'fakes/vfs.c',
     'fakes/text_wrap.c',
     'fakes/ui_draw.c',
     'fakes/locale.c',
@@ -1413,6 +1450,10 @@ unit_tests += {
     'core/json/util/file.c',
     'core/json/util/read_io.c',
     'core/json/write.c',
+    'core/vfs.c',
+    'core/vfs/dir.c',
+    'core/vfs/file.c',
+    'core/vfs/memory.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
     'game/lua/capi/config.c',
@@ -1494,6 +1535,9 @@ unit_tests += {
     'core/json/util/file.c',
     'core/json/util/read_io.c',
     'core/json/write.c',
+    'core/vfs.c',
+    'core/vfs/dir.c',
+    'core/vfs/file.c',
     'game/lua/capi/assault.c',
     'game/lua/capi/catalog.c',
     'game/lua/capi/config.c',
@@ -1559,6 +1603,9 @@ unit_tests += {
     'core/json/util/file.c',
     'core/json/util/read_io.c',
     'core/json/write.c',
+    'core/vfs.c',
+    'core/vfs/dir.c',
+    'core/vfs/file.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
     'game/lua/capi/config.c',
@@ -1639,6 +1686,10 @@ unit_tests += {
     'core/json/util/file.c',
     'core/json/util/read_io.c',
     'core/json/write.c',
+    'core/vfs.c',
+    'core/vfs/dir.c',
+    'core/vfs/file.c',
+    'core/vfs/memory.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
     'game/lua/capi/config.c',
@@ -1724,6 +1775,10 @@ unit_tests += {
     'core/json/util/file.c',
     'core/json/util/read_io.c',
     'core/json/write.c',
+    'core/vfs.c',
+    'core/vfs/dir.c',
+    'core/vfs/file.c',
+    'core/vfs/memory.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
     'game/lua/capi/config.c',
@@ -1811,6 +1866,10 @@ unit_tests += {
     'core/json/util/file.c',
     'core/json/util/read_io.c',
     'core/json/write.c',
+    'core/vfs.c',
+    'core/vfs/dir.c',
+    'core/vfs/file.c',
+    'core/vfs/memory.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
     'game/lua/capi/config.c',
@@ -1898,6 +1957,10 @@ unit_tests += {
     'core/json/util/file.c',
     'core/json/util/read_io.c',
     'core/json/write.c',
+    'core/vfs.c',
+    'core/vfs/dir.c',
+    'core/vfs/file.c',
+    'core/vfs/memory.c',
     'game/lua/capi/assault.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
@@ -1987,6 +2050,10 @@ unit_tests += {
     'core/json/util/file.c',
     'core/json/util/read_io.c',
     'core/json/write.c',
+    'core/vfs.c',
+    'core/vfs/dir.c',
+    'core/vfs/file.c',
+    'core/vfs/memory.c',
     'game/lua/capi/assault.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
@@ -2076,6 +2143,10 @@ unit_tests += {
     'core/json/util/file.c',
     'core/json/util/read_io.c',
     'core/json/write.c',
+    'core/vfs.c',
+    'core/vfs/dir.c',
+    'core/vfs/file.c',
+    'core/vfs/memory.c',
     'game/lua/capi/assault.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
@@ -2149,7 +2220,7 @@ unit_tests += {
     b_matrix,
     b_screen_module,
   ],
-  'src': ['fakes/path.c'],
+  'src': ['fakes/files.c', 'fakes/path.c'],
   'engine': ['game/lua/capi/json.c', 'gl/enum.c'],
   'stubs': false,
 }
@@ -2238,7 +2309,7 @@ unit_tests += {
     b_matrix,
     b_screen_module,
   ],
-  'src': ['fakes/path.c'],
+  'src': ['fakes/files.c', 'fakes/path.c'],
   'engine': ['game/lua/capi/json.c'],
   'stubs': false,
 }
@@ -2252,7 +2323,7 @@ unit_tests += {
     b_matrix,
     b_screen_module,
   ],
-  'src': ['fakes/path.c'],
+  'src': ['fakes/files.c', 'fakes/path.c'],
   'engine': ['game/lua/capi/json.c'],
   'stubs': false,
 }
@@ -2506,6 +2577,10 @@ unit_tests += {
     'core/json/util/file.c',
     'core/json/util/read_io.c',
     'core/json/write.c',
+    'core/vfs.c',
+    'core/vfs/dir.c',
+    'core/vfs/file.c',
+    'core/vfs/memory.c',
     'game/lua/capi/assault.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
@@ -2595,6 +2670,10 @@ unit_tests += {
     'core/json/util/file.c',
     'core/json/util/read_io.c',
     'core/json/write.c',
+    'core/vfs.c',
+    'core/vfs/dir.c',
+    'core/vfs/file.c',
+    'core/vfs/memory.c',
     'game/lua/capi/assault.c',
     'game/lua/capi/camera.c',
     'game/lua/capi/catalog.c',
@@ -2708,10 +2787,14 @@ unit_tests += {
 # which one a variable of its own moves.
 unit_tests += {
   'name': 'trx/game/paths',
-  'src': ['harness/stubs_paths.c', 'harness/stubs_result.c'],
+  'src': [
+    'harness/stubs_paths.c',
+    'harness/stubs_result.c',
+  ],
   'engine': [
     'core/file.c',
     'core/filesystem.c',
+    'core/hash.c',
     'core/memory.c',
     'core/result.c',
     'core/strings/case_funcs.c',
@@ -2719,6 +2802,8 @@ unit_tests += {
     'core/vector.c',
     'core/vfs.c',
     'core/vfs/dir.c',
+    'core/vfs/file.c',
+    'core/vfs/memory.c',
     'game/paths.c',
   ],
   'deps': [dep_pcre2],
@@ -2735,6 +2820,7 @@ unit_tests += {
   'engine': [
     'core/file.c',
     'core/filesystem.c',
+    'core/hash.c',
     'core/memory.c',
     'core/result.c',
     'core/strings/case_funcs.c',
@@ -2742,6 +2828,7 @@ unit_tests += {
     'core/vector.c',
     'core/vfs.c',
     'core/vfs/dir.c',
+    'core/vfs/file.c',
     'game/locale/chain.c',
     'game/paths.c',
   ],
@@ -2756,6 +2843,7 @@ unit_tests += {
     'core/event_manager.c',
     'core/file.c',
     'core/filesystem.c',
+    'core/hash.c',
     'core/memory.c',
     'core/result.c',
     'core/strings/case_funcs.c',
@@ -2763,6 +2851,7 @@ unit_tests += {
     'core/vector.c',
     'core/vfs.c',
     'core/vfs/dir.c',
+    'core/vfs/file.c',
     'game/locale/chain.c',
     'game/locale/common.c',
     'game/locale/path.c',
@@ -2778,6 +2867,7 @@ unit_tests += {
   'engine': [
     'core/file.c',
     'core/filesystem.c',
+    'core/hash.c',
     'core/memory.c',
     'core/result.c',
     'core/strings/case_funcs.c',
@@ -2785,6 +2875,7 @@ unit_tests += {
     'core/vector.c',
     'core/vfs.c',
     'core/vfs/dir.c',
+    'core/vfs/file.c',
     'game/locale/chain.c',
     'game/locale/path.c',
     'game/paths.c',
@@ -3063,7 +3154,7 @@ foreach spec : resolved
   endforeach
 endforeach
 
-# src/lua/trx/api.lua under a plain interpreter, with the C bridge stubbed in
+# data/trx/ship/lua/trx/api.lua under a plain interpreter, with the C bridge stubbed in
 # Lua. It is the one suite with no runner to build.
 lua_exe = find_program('lua', 'lua5.4', 'lua5.5', required: false)
 if lua_exe.found()
@@ -3079,7 +3170,7 @@ endif
 # engine code, so they mirror nothing under trx/.
 python_exe = find_program('python3', required: false)
 if python_exe.found()
-  foreach name : ['lua_sources', 'update_lua_docs', 'lua_annot', 'game_strings', 'cfuncs', 'cdecls', 'cforwards', 'object_taxonomy']
+  foreach name : ['lua_sources', 'update_lua_docs', 'lua_annot', 'game_strings', 'cfuncs', 'cdecls', 'cforwards', 'object_taxonomy', 'tombstones']
     test(
       'tools.' + name,
       python_exe,

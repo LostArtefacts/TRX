@@ -7,7 +7,7 @@ order: 29
   GENERATED FILE - do not edit.
   Regenerate with: tools/lint/gen/lua_docs
   The public API is declared next to its implementation, in
-  src/lua/trx/stats.lua. Edit it there.
+  data/trx/ship/lua/trx/stats.lua. Edit it there.
 -->
 
 ## <a id="stats" name="stats"></a>Stats module

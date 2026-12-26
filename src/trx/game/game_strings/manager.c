@@ -1,6 +1,5 @@
 #include <trx/game/game_strings/manager.h>
 
-#include <trx/core/filesystem.h>
 #include <trx/core/json.h>
 #include <trx/core/memory.h>
 #include <trx/core/result.h>
@@ -8,10 +7,13 @@
 #include <trx/core/subsystem.h>
 #include <trx/core/utils.h>
 #include <trx/core/vector.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
 #include <trx/game/game_flow/common.h>
+#include <trx/game/game_strings/layers.h>
 #include <trx/game/game_strings/table.h>
 #include <trx/game/locale/common.h>
+#include <trx/game/paths.h>
 #include <trx/game/shell.h>
 #include <trx/game/shell/platform.h>
 
@@ -24,6 +26,8 @@
 
 typedef struct {
     char *path;
+    char *data;
+    size_t size;
     bool load_levels;
 } M_FILE_ENTRY;
 
@@ -44,6 +48,7 @@ static void M_ClearFileEntries(VECTOR *const files)
     for (int32_t i = 0; i < files->count; i++) {
         const M_FILE_ENTRY *const file_entry = Vector_Get(files, i);
         Memory_Free(file_entry->path);
+        Memory_Free(file_entry->data);
     }
     Vector_Free(files);
 }
@@ -84,20 +89,22 @@ static M_LANG_ENTRY *M_FindLangEntry(const char *const lang)
 }
 
 // Create a new entry with the given file for the given language.
-static void M_AddPathForLang(
-    const char *const lang, char *const path, const bool load_levels)
+static void M_AddFileForLang(
+    const GAME_STRING_LAYER_FILE *const file, const bool load_levels)
 {
-    const M_LANG_ENTRY *lang_entry = M_FindLangEntry(lang);
+    const M_LANG_ENTRY *lang_entry = M_FindLangEntry(file->lang);
     if (lang_entry == nullptr) {
         M_LANG_ENTRY new_ent = {
-            .lang = Memory_DupStr(lang),
+            .lang = Memory_DupStr(file->lang),
             .files = Vector_Create(sizeof(M_FILE_ENTRY)),
         };
         Vector_Add(m_LangEntries, &new_ent);
-        lang_entry = M_FindLangEntry(lang);
+        lang_entry = M_FindLangEntry(file->lang);
     }
     const M_FILE_ENTRY file_entry = {
-        .path = path,
+        .path = file->path,
+        .data = file->data,
+        .size = file->size,
         .load_levels = load_levels,
     };
     Vector_Add(lang_entry->files, &file_entry);
@@ -116,14 +123,10 @@ static void M_LoadLanguageNames(void)
             continue;
         }
         const M_FILE_ENTRY *const file_entry = Vector_Get(lang_entry->files, 0);
-        char *data = nullptr;
-        size_t size = 0;
-        if (!SHOULD(FS_Load(file_entry->path, &data, &size))) {
-            continue;
-        }
         JSON_PARSE_RESULT pr = { 0 };
         JSON_VALUE *const root = JSON_ParseEx(
-            data, size, JSON_PARSE_FLAGS_ALLOW_JSON5, nullptr, nullptr, &pr);
+            file_entry->data, file_entry->size, JSON_PARSE_FLAGS_ALLOW_JSON5,
+            nullptr, nullptr, &pr);
         if (root != nullptr) {
             JSON_OBJECT *const obj = JSON_ValueAsObject(root);
             const char *const name =
@@ -142,7 +145,6 @@ static void M_LoadLanguageNames(void)
                 "failed to parse 'language_name' in %s: %s", file_entry->path,
                 JSON_GetErrorDescription(pr.error));
         }
-        Memory_Free(data);
     }
 }
 
@@ -219,7 +221,8 @@ static RESULT M_ReloadLangRec(const char *const lang, VECTOR *const visited)
     }
     for (int32_t i = 0; i < entry->files->count; i++) {
         const M_FILE_ENTRY *const fe = Vector_Get(entry->files, i);
-        MUST(GameStringTable_Load(fe->path, fe->load_levels));
+        MUST(GameStringTable_Load(
+            fe->path, fe->data, fe->size, fe->load_levels));
     }
     return OK;
 }
@@ -280,7 +283,7 @@ static void M_AddSourceFile(const char *const base_path, const bool load_levels)
     Vector_Add(m_SourceFiles, &fe);
 }
 
-static void M_DiscoverLanguages(void)
+static void M_DiscoverLanguages(const char *const game_dir)
 {
     if (m_SourceFiles == nullptr) {
         return;
@@ -289,49 +292,16 @@ static void M_DiscoverLanguages(void)
     m_LangEntries = Vector_Create(sizeof(M_LANG_ENTRY));
 
     for (int32_t i = 0; i < m_SourceFiles->count; ++i) {
-        const M_FILE_ENTRY *src = Vector_Get(m_SourceFiles, i);
-        char *dir = FS_GetParentDirectory(src->path);
-        const char *const base = FS_GetBaseName(src->path);
-        const char *ext = strrchr(base, '.');
-        if (dir == nullptr || ext == nullptr) {
-            Memory_Free(dir);
-            continue;
+        const M_FILE_ENTRY *const src = Vector_Get(m_SourceFiles, i);
+        VECTOR *const files = GameStringLayers_Find(
+            src->path, src->load_levels ? game_dir : nullptr);
+        for (int32_t j = 0; j < files->count; j++) {
+            GAME_STRING_LAYER_FILE *const file = Vector_Get(files, j);
+            M_AddFileForLang(file, file->in_game_dir);
+            file->path = nullptr;
+            file->data = nullptr;
         }
-        size_t stem_len = (size_t)(ext - base);
-        size_t ext_len = strlen(ext);
-
-        FS_DIR *dh = FS_OpenDirectory(dir);
-        if (dh != nullptr) {
-            const char *ent;
-            while ((ent = FS_ReadDirectory(dh))) {
-                if (ent[0] == '.') {
-                    continue;
-                }
-                size_t name_len = strlen(ent);
-                if (name_len < stem_len + ext_len) {
-                    continue;
-                }
-                if (strncmp(ent, base, stem_len) != 0
-                    || strcmp(ent + name_len - ext_len, ext) != 0) {
-                    continue;
-                }
-                char *code;
-                if (name_len == stem_len + ext_len) {
-                    code = Memory_DupStr("en");
-                } else if (ent[stem_len] == '-') {
-                    size_t code_len = name_len - stem_len - ext_len - 1;
-                    code = String_Format(
-                        "%.*s", (int32_t)code_len, ent + stem_len + 1);
-                } else {
-                    continue;
-                }
-                char *path = String_Format("%s/%s", dir, ent);
-                M_AddPathForLang(code, path, src->load_levels);
-                Memory_Free(code);
-            }
-            FS_CloseDirectory(dh);
-        }
-        Memory_Free(dir);
+        GameStringLayers_Free(files);
     }
 
     M_LoadLanguageNames();
@@ -341,28 +311,19 @@ static void M_DiscoverLanguages(void)
 RESULT GameStringManager_LoadForMod(const SHELL_MOD *const mod)
 {
     M_ClearSourceFiles();
-
-    const char *const common_strings_path = Shell_GetCommonStringsPath();
-    FAIL_IF(common_strings_path == nullptr, "Missing common strings file");
-    M_AddSourceFile(common_strings_path, false);
-
-    if (mod->base_mod != nullptr) {
-        char *base_strings_path = Shell_GetBaseGameStringsPath(mod);
-        FAIL_IF(
-            base_strings_path == nullptr,
-            "Missing base mod strings file for '%s'", mod->name);
-        M_AddSourceFile(base_strings_path, false);
-        Memory_FreePointer(&base_strings_path);
-    }
-
-    char *mod_strings_path = Shell_GetGameStringsPath(mod);
     FAIL_IF(
-        mod_strings_path == nullptr,
+        !Vfs_Exists(MOUNT_CFG "/base_strings.json5"),
+        "Missing common strings file");
+    FAIL_IF(
+        !Vfs_Exists("strings.json5"),
         "Missing strings file for selected mod '%s'", mod->name);
-    M_AddSourceFile(mod_strings_path, true);
-    Memory_FreePointer(&mod_strings_path);
+    M_AddSourceFile(MOUNT_CFG "/base_strings.json5", false);
+    M_AddSourceFile("strings.json5", true);
 
-    M_DiscoverLanguages();
+    char *const game_dir = String_Format(MOUNT_GAMES "/%s", mod->name);
+    M_DiscoverLanguages(game_dir);
+    Memory_Free(game_dir);
+
     VECTOR *const preferred = Shell_GetPreferredLanguages();
     Locale_ApplySystemLanguage(preferred);
     for (int32_t i = 0; i < preferred->count; i++) {

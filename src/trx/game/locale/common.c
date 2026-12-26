@@ -1,11 +1,11 @@
 #include <trx/game/locale/common.h>
 
 #include <trx/config.h>
-#include <trx/core/filesystem.h>
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
 #include <trx/core/subsystem.h>
+#include <trx/core/vfs.h>
 #include <trx/game/game_flow/common.h>
 #include <trx/game/game_strings/lang_match.h>
 #include <trx/game/game_strings/manager.h>
@@ -84,29 +84,16 @@ static void M_AddCode(VECTOR *const codes, const char *const code)
     Vector_Add(codes, &lowered);
 }
 
-static void M_AddDubFolders(VECTOR *const codes, const GAME_DYNAMIC_PATH path)
+static void M_AddDubFolders(VECTOR *const codes, const char *const folder)
 {
-    VECTOR *const dirs = GamePath_GetSearchDirs(path);
-    for (int32_t i = 0; i < dirs->count; i++) {
-        char *dir_path = *(char **)Vector_Get(dirs, i);
-        FS_DIR *const dir = FS_OpenDirectory(dir_path);
-        const char *name = nullptr;
-        while (dir != nullptr && (name = FS_ReadDirectory(dir)) != nullptr) {
-            if (!M_IsLangCode(name)) {
-                continue;
-            }
-            char *sub_path = String_Format("%s/%s", dir_path, name);
-            if (FS_DirExists(sub_path)) {
-                M_AddCode(codes, name);
-            }
-            Memory_FreePointer(&sub_path);
+    VECTOR *const entries = Vfs_List(folder);
+    for (int32_t i = 0; entries != nullptr && i < entries->count; i++) {
+        const VFS_ENTRY *const entry = Vector_Get(entries, i);
+        if (entry->is_dir && M_IsLangCode(entry->name)) {
+            M_AddCode(codes, entry->name);
         }
-        if (dir != nullptr) {
-            FS_CloseDirectory(dir);
-        }
-        Memory_FreePointer(&dir_path);
     }
-    Vector_Free(dirs);
+    Vfs_FreeListing(entries);
 }
 
 static void M_AddDubFMVNames(VECTOR *const codes)
@@ -121,9 +108,10 @@ static void M_AddDubFMVNames(VECTOR *const codes)
                 continue;
             }
             for (int32_t j = 0; j < entry->name_count; j++) {
-                if (GamePath_PeekResolve(
-                        GAME_DYNAMIC_PATH_FMV_FILE, entry->names[j])
-                    != nullptr) {
+                char *const found =
+                    Vfs_FindExt(entry->names[j], g_GamePathFmvExtensions);
+                if (found != nullptr) {
+                    Memory_Free(found);
                     M_AddCode(codes, entry->lang);
                     break;
                 }
@@ -135,9 +123,9 @@ static void M_AddDubFMVNames(VECTOR *const codes)
 static VECTOR *M_GetAvailableDubs(void)
 {
     VECTOR *const codes = Vector_Create(sizeof(char *));
-    M_AddDubFolders(codes, GAME_DYNAMIC_PATH_FMV_FILE);
-    M_AddDubFolders(codes, GAME_DYNAMIC_PATH_CDAUDIO_FILE);
-    M_AddDubFolders(codes, GAME_DYNAMIC_PATH_MUSIC_DIR);
+    M_AddDubFolders(codes, "fmv");
+    M_AddDubFolders(codes, "music");
+    M_AddDubFolders(codes, "audio");
     M_AddDubFMVNames(codes);
     return codes;
 }
@@ -234,18 +222,19 @@ char *Locale_Find(
 }
 
 char *Locale_Resolve(
-    const LOCALE_ROLE role, const GAME_DYNAMIC_PATH path, const char *const rel)
+    const LOCALE_ROLE role, const char *const *const extensions,
+    const char *const rel)
 {
     const LOCALE_CHAIN chain = Locale_GetChain(role);
-    return LocaleChain_Resolve(&chain, path, rel);
+    return LocaleChain_Resolve(&chain, extensions, rel);
 }
 
 char *Locale_ResolvePath(
-    const LOCALE_ROLE role, const GAME_DYNAMIC_PATH kind,
+    const LOCALE_ROLE role, const char *const *const extensions,
     const LOCALE_PATH *const path)
 {
     const LOCALE_CHAIN chain = Locale_GetChain(role);
-    return LocalePath_Resolve(path, &chain, kind);
+    return LocalePath_Resolve(path, &chain, extensions);
 }
 
 int32_t Locale_SubscribeChanges(

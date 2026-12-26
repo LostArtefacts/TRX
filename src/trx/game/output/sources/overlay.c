@@ -2,12 +2,14 @@
 
 #include <trx/av/image.h>
 #include <trx/config.h>
+#include <trx/core/file.h>
 #include <trx/core/filesystem.h>
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
 #include <trx/core/utils.h>
 #include <trx/core/vector.h>
+#include <trx/core/vfs.h>
 #include <trx/debug.h>
 #include <trx/game/fader.h>
 #include <trx/game/fmv.h>
@@ -289,6 +291,12 @@ static void M_ImageCandidates_Free(M_IMAGE_CACHE_ENTRY *const e)
     Memory_FreePointer(&e->scan_path);
 }
 
+static char *M_JoinPath(const char *const dir, const char *const name)
+{
+    return dir[0] == '\0' ? Memory_DupStr(name)
+                          : String_Format("%s/%s", dir, name);
+}
+
 static void M_ImageCandidates_Scan(
     M_IMAGE_CACHE_ENTRY *const e, const char *const base_image_path)
 {
@@ -302,25 +310,26 @@ static void M_ImageCandidates_Scan(
 
     char *dir_path = FS_GetParentDirectory(base_image_path);
     if (dir_path == nullptr) {
-        dir_path = Memory_DupStr(".");
+        dir_path = Memory_DupStr("");
     }
     const char *const file_name = FS_GetBaseName(base_image_path);
 
-    FS_DIR *const dir_handle = FS_OpenDirectory(dir_path);
-    if (dir_handle == nullptr) {
+    VECTOR *const entries = Vfs_List(dir_path);
+    if (entries == nullptr) {
         e->scan_path = dir_path;
         return;
     }
 
     candidates = Vector_Create(sizeof(M_IMAGE_CANDIDATE));
-    const char *entry;
-    while ((entry = FS_ReadDirectory(dir_handle)) != nullptr) {
+    for (int32_t i = 0; i < entries->count; i++) {
+        const char *const entry =
+            ((const VFS_ENTRY *)Vector_Get(entries, i))->name;
         // Match the file itself, and assume it's of 16:9 aspect ratio.
         if (String_Equivalent(entry, file_name)) {
             Vector_Add(
                 candidates,
                 &(M_IMAGE_CANDIDATE) {
-                    .path = String_Format("%s/%s", dir_path, file_name),
+                    .path = M_JoinPath(dir_path, file_name),
                     .width = 16,
                     .height = 9,
                 });
@@ -330,20 +339,23 @@ static void M_ImageCandidates_Scan(
         int32_t w = 0;
         int32_t h = 0;
         if (sscanf(entry, "%dx%d", &w, &h) == 2) {
-            const char *const candidate_path =
-                String_FormatStatic("%s/%s/%s", dir_path, entry, file_name);
-            if (FS_Exists(candidate_path)) {
+            char *const sized_dir = M_JoinPath(dir_path, entry);
+            char *const candidate_path = M_JoinPath(sized_dir, file_name);
+            Memory_Free(sized_dir);
+            if (Vfs_Exists(candidate_path)) {
                 Vector_Add(
                     candidates,
                     &(M_IMAGE_CANDIDATE) {
-                        .path = Memory_DupStr(candidate_path),
+                        .path = candidate_path,
                         .width = w,
                         .height = h,
                     });
+            } else {
+                Memory_Free(candidate_path);
             }
         }
     }
-    FS_CloseDirectory(dir_handle);
+    Vfs_FreeListing(entries);
 
     for (int32_t i = 0; i < candidates->count; i++) {
         const M_IMAGE_CANDIDATE *const candidate = Vector_Get(candidates, i);

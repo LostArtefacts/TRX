@@ -31,7 +31,7 @@ static void M_PlayIntroFMVs(void)
         const GF_FMV *const fmv = &g_GameFlow.fmvs[i];
         if (fmv->is_intro) {
             char *path = Locale_ResolvePath(
-                LOCALE_ROLE_AUDIO, GAME_DYNAMIC_PATH_FMV_FILE,
+                LOCALE_ROLE_AUDIO, g_GamePathFmvExtensions,
                 &fmv->localized_path);
             SHOULD(FMV_Play(path));
             Memory_FreePointer(&path);
