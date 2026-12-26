@@ -3529,6 +3529,9 @@
         "plinth_blade": {
             "name": "Plinth Blade",
         },
+        "plinth_receptacle": {
+            "name": "Plinth Receptacle",
+        },
         "plough": {
             "name": "Plough",
         },

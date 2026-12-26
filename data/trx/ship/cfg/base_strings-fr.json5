@@ -3426,6 +3426,9 @@
         "plinth_blade": {
             "name": "\\{review}Lame de socle",
         },
+        "plinth_receptacle": {
+            "name": "\\{review}Réceptacle du socle",
+        },
         "plough": {
             "name": "\\{review}Charrue",
         },

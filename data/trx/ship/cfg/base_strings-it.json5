@@ -3453,6 +3453,9 @@
         "plinth_blade": {
             "name": "\\{review}Lama del piedistallo",
         },
+        "plinth_receptacle": {
+            "name": "\\{review}Alloggiamento del piedistallo",
+        },
         "plough": {
             "name": "Lame Rotanti",
         },

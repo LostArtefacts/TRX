@@ -3453,6 +3453,9 @@
         "plinth_blade": {
             "name": "\\{review}Лезо постаменту",
         },
+        "plinth_receptacle": {
+            "name": "\\{review}Гніздо п'єдесталу",
+        },
         "plough": {
             "name": "\\{review}Плуг",
         },

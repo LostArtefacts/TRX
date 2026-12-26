@@ -3426,6 +3426,9 @@
         "plinth_blade": {
             "name": "\\{review}Ostrze cokołu",
         },
+        "plinth_receptacle": {
+            "name": "\\{review}Gniazdo cokołu",
+        },
         "plough": {
             "name": "\\{review}Pług",
         },
