@@ -168,6 +168,7 @@ local TABS = {
     "gameplay.fix_lara_pickup_embed",
     "gameplay.fix_breakable_wall_clip",
     "gameplay.fix_free_flare_glitch",
+    "gameplay.fix_flare_keyhole_glitch",
 
     "gameplay.fix_alligator_ai",
     "gameplay.fix_bear_ai",
