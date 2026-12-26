@@ -415,7 +415,7 @@ static void M_Stop(ITEM *const item, COLL_INFO *const coll)
         return;
     }
 
-    if (lara->interact_target.is_moving) {
+    if (lara->interact_target.is_moving && !Lara_Interact_IsGlitchy()) {
         return;
     }
 

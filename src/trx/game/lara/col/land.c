@@ -251,7 +251,7 @@ static void M_Pickup(ITEM *const item, COLL_INFO *const coll)
 static void M_FlarePickup(ITEM *const item, COLL_INFO *const coll)
 {
     M_Default(item, coll);
-    if (coll->side_mid.floor <= STEPUP_HEIGHT
+    if (!Lara_Interact_IsGlitchy() && coll->side_mid.floor <= STEPUP_HEIGHT
         && Item_TestAnimEqual(item, LA(LA_FLARE_PICKUP))) {
         Lara_Col_AlignToFloor(item, coll);
     }

@@ -5,6 +5,12 @@
 #include <trx/game/lara.h>
 #include <trx/game/objects/families.h>
 
+bool Lara_Interact_IsGlitchy(void)
+{
+    return !g_Config.gameplay.fix_flare_keyhole_glitch
+        && g_Config.gameplay.enable_walk_to_items;
+}
+
 bool Lara_Interact_HasActiveTarget(const int16_t item_num)
 {
     const LARA_INFO *const lara = Lara_GetLaraInfo();
