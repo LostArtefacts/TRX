@@ -3280,6 +3280,9 @@
         "load_option": {
             "name": "Load",
         },
+        "locust_emitter": {
+            "name": "Locust Emitter",
+        },
         "m16_ammo_item": {
             "name": "M16 Clips",
         },
