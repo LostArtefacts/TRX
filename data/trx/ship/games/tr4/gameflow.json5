@@ -24,6 +24,7 @@
         "inventory_models.bin",
         "controls_models.bin",
         "shell_casings.bin",
+        "grenade_colours.bin",
     ],
 
     "title": {
