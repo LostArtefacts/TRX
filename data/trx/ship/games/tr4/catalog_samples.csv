@@ -85,6 +85,7 @@
 210, mine_cart_pully_loop
 211, mine_cart_clunk_start
 212, save_crystal
+213, horse_ricochets
 214, shutters_break
 215, underwater_fan_on
 216, underwater_fan_off
@@ -113,6 +114,7 @@
 294, footsteps_old_metal
 299, english_hoy
 300, american_hoy
+301, horseman_take_hit
 305, security_guard_fire
 308, mapper_laser
 318, macaque_roll

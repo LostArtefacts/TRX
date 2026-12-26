@@ -2906,6 +2906,12 @@
         "hook": {
             "name": "\\{review}Крюк",
         },
+        "horse": {
+            "name": "\\{review}Лошадь",
+        },
+        "horseman": {
+            "name": "\\{review}Всадник",
+        },
         "horus": {
             "name": "\\{review}Гор",
         },
