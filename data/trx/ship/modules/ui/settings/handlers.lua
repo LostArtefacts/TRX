@@ -310,6 +310,11 @@ local HANDLERS = {
     end,
   },
   ["gameplay.fix_free_flare_glitch"] = { available = flare },
+  ["gameplay.fix_flare_keyhole_glitch"] = {
+    available = function()
+      return get("gameplay.enable_walk_to_items")
+    end,
+  },
   ["gameplay.enable_bouncy_grenades"] = {
     -- TR4 grenades always bounce, as in the original game.
     available = function()
