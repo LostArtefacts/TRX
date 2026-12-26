@@ -9,8 +9,10 @@
 #include <trx/game/fx/water.h>
 #include <trx/game/gun/common.h>
 #include <trx/game/gun/registry.h>
+#include <trx/game/inventory.h>
 #include <trx/game/lara.h>
 #include <trx/game/lara/common.h>
+#include <trx/game/objects/effects/gun_shell.h>
 #include <trx/game/output.h>
 #include <trx/game/random.h>
 #include <trx/game/rooms.h>
@@ -442,7 +444,11 @@ void Spawn_GunShell(const LARA_GUN_TYPE weapon_type, const bool right)
     effect->rot.y = 0;
     effect->rot.z = (int16_t)Random_GetControl();
     effect->speed = (int16_t)((Random_GetControl() & 0x1F) + 16);
-    effect->frame_num = Object_Get(effect->object_id)->mesh_idx;
+    effect->frame_num = effect->object_id == O_SHOTGUN_SHELL
+        ? GunShell_GetShotgunMeshIdx(
+              g_TRVersion == 4
+              && Inv_GetAmmoKind(weapon_type) == O_SHOTGUN_AMMO_2_ITEM)
+        : Object_Get(effect->object_id)->mesh_idx;
     effect->fall_speed = (int16_t)(-48 - (Random_GetControl() & 7));
     effect->shade = 0x4210;
     effect->counter = (int16_t)((Random_GetControl() & 1) + 1);
