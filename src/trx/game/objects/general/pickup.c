@@ -869,7 +869,8 @@ static void M_DoControlled(const int16_t item_num, ITEM *const lara_item)
                 goto cleanup;
             }
 
-            if (lara_item->current_anim_state == LS(LS_STOP)) {
+            if (lara_item->current_anim_state == LS(LS_STOP)
+                && !Lara_Interact_IsGlitchy()) {
                 lara->interact_target.is_moving = false;
             }
 

@@ -1198,6 +1198,13 @@ void Lara_Control(void)
         lara_info->gun_status = LGS_ARMLESS;
     }
 
+    if (Lara_Interact_IsGlitchy() && lara_info->gun_status == LGS_HANDS_BUSY
+        && item->current_anim_state == LS(LS_STOP)
+        && item->goal_anim_state == LS(LS_STOP)
+        && Item_GetRelativeAnim(item) == LA(LA_STAND_IDLE) && !item->gravity) {
+        lara_info->gun_status = LGS_ARMLESS;
+    }
+
     M_UpdateEnvironment();
 
     if (item->hit_points <= 0) {

@@ -1451,6 +1451,10 @@
             "title": "Correggi cadute",
             "description": "Risolve i problemi che permettono a Lara di saltare dalle botole appena si aprono invece di cadere, e che le impediscono di cadere quando il pavimento sotto di lei cede mentre si gira da accovacciata.",
         },
+        "gameplay.fix_flare_keyhole_glitch": {
+            "title": "\\{review}Correggi i bug di razzo e serratura",
+            "description": "\\{review}Corregge Lara che resta bloccata quando raccoglie un razzo contro un muro, che salta durante la raccolta e che usa serrature e fessure senza l'oggetto. Se disattivata, tornano questi bug del TR4 originale. Richiede le interazioni animate.",
+        },
         "gameplay.fix_flare_throw_priority": {
             "title": "Correggi priorità lancio razzi",
             "description": "Risolve il problema per cui Lara dà priorità al lancio di un razzo di segnalazione esaurito mentre è a mezz'aria, il che può impedirle di afferrare le sporgenze.",

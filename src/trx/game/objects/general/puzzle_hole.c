@@ -280,8 +280,12 @@ static void M_CollisionControlled(
             }
 
             if (lara->interact_target.item_num != item_num) {
-                lara->interact_target.is_moving = false;
-                return;
+                if (!Lara_Interact_IsGlitchy()
+                    || !lara->interact_target.is_moving) {
+                    lara->interact_target.is_moving = false;
+                    return;
+                }
+                lara->interact_target.item_num = item_num;
             }
 
             const XYZ_32 position = M_GetControlledPosition(item);

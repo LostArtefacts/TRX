@@ -1451,6 +1451,10 @@
             "title": "\\{review}Sturzfehler beheben",
             "description": "\\{review}Behebt Fehler, durch die Lara von Falltüren springen kann, sobald sie sich öffnen, anstatt hinunterzufallen, und durch die sie nicht hinunterfällt, wenn der Boden unter ihr beim Drehen im Kriechen nachgibt.",
         },
+        "gameplay.fix_flare_keyhole_glitch": {
+            "title": "\\{review}Fackel- und Schlüssellochfehler beheben",
+            "description": "\\{review}Behebt, dass Lara stecken bleibt, wenn sie an einer Wand eine Fackel aufhebt, dabei nach oben springt und Schlüssellöcher und Schlitze ohne den Gegenstand benutzt. Wenn diese Option aus ist, kehren diese Fehler des originalen TR4 zurück. Sie braucht animierte Interaktionen.",
+        },
         "gameplay.fix_flare_throw_priority": {
             "title": "Fix: Fackel-Wurf-Priorität",
             "description": "Fixt, dass Lara das Wegwerfen einer aufgebrauchten Fackel priorisiert, während sie sich in der Luft befindet. Dies kann manchmal dazu führen, dass sie nicht in der Lage ist, sich an Kanten festzuhalten.",

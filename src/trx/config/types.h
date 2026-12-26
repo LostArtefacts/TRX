@@ -288,6 +288,7 @@ typedef struct {
         bool fix_m16_accuracy;
         bool fix_flare_throw_priority;
         bool fix_free_flare_glitch;
+        bool fix_flare_keyhole_glitch;
         bool fix_walk_run_jump;
         bool fix_wade_wall_hit;
         bool fix_underwater_crawl;

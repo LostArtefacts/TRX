@@ -1451,6 +1451,10 @@
             "title": "\\{review}Napraw spadanie",
             "description": "\\{review}Naprawia błędy pozwalające Larze wyskakiwać z zapadni zaraz po ich otwarciu zamiast spadać, a także uniemożliwiające jej spadanie, gdy podłoga pod nią ustępuje podczas obracania się w pozycji czołgania.",
         },
+        "gameplay.fix_flare_keyhole_glitch": {
+            "title": "\\{review}Napraw błędy flary i dziurki od klucza",
+            "description": "\\{review}Naprawia utknięcie Lary przy podnoszeniu flary pod ścianą, podskakiwanie podczas podnoszenia oraz używanie dziurek od klucza i otworów bez przedmiotu. Po wyłączeniu wracają te błędy oryginalnego TR4. Wymaga animowanych interakcji.",
+        },
         "gameplay.fix_flare_throw_priority": {
             "title": "Napraw priorytet rzucania flar",
             "description": "Rozwiązuje problem, w którym Lara wyrzuca zużytą flarę w powietrze y nie może po tym złapać krawędzi.",
