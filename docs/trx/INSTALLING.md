@@ -1430,6 +1430,7 @@ If you install everything correctly, your game directory should look more or les
 │   │   │   ├── burial_textures.bin
 │   │   │   ├── controls_models.bin
 │   │   │   ├── font.bin
+│   │   │   ├── grenade_colours.bin
 │   │   │   ├── guardian_animating_bounds.bin
 │   │   │   ├── guardian_fd.bin
 │   │   │   ├── guardian_textures.bin
@@ -3100,6 +3101,7 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   │   ├── burial_textures.bin
     │   │   │   │   ├── controls_models.bin
     │   │   │   │   ├── font.bin
+    │   │   │   │   ├── grenade_colours.bin
     │   │   │   │   ├── guardian_animating_bounds.bin
     │   │   │   │   ├── guardian_fd.bin
     │   │   │   │   ├── guardian_textures.bin
