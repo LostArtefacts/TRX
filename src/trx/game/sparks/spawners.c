@@ -1265,6 +1265,76 @@ void Sparks_TriggerFlashSmoke(const XYZ_32 pos, const int16_t room_num)
     Sparks_FinishSetup(spark);
 }
 
+void Sparks_TriggerHammerSmoke(
+    const XYZ_32 pos, const int32_t count, const int16_t room_num)
+{
+    if (!Sparks_IsPosInRange(pos, 16)) {
+        return;
+    }
+
+    const bool is_outside = Room_Get(room_num)->flags.wind;
+    int16_t angle = (int16_t)(Random_GetControl() << 1);
+    const int16_t step = (int16_t)(0x10000 / count);
+    for (int32_t i = 0; i < count; i++, angle += step) {
+        SPARK *const spark = Sparks_InitialiseSpriteSpark(
+            SPARK_TYPE_EXPLOSION, SPARK_CONTEXT_SMOKE);
+        if (spark == nullptr) {
+            return;
+        }
+
+        const uint8_t shade = (Random_GetControl() & 0x1F) + 96;
+        spark->src_color = (RGB_888) {};
+        spark->dst_color = (RGB_888) { .r = shade, .g = shade, .b = shade };
+        // Smoke sparks lose two points of life per tick, so the life and the
+        // fades are half of the original values.
+        spark->col_fade_speed = 2;
+        spark->fade_to_black = (24 - (Random_GetControl() & 7)) >> 1;
+        spark->life = ((Random_GetControl() & 7) + 48) >> 1;
+        spark->s_life = spark->life;
+        spark->draw_type = DRAW_BLEND_ADD;
+        spark->extras = 0;
+        spark->dynamic = -1;
+        spark->pos = (XYZ_32) {
+            .x = pos.x + (Random_GetControl() & 0x1F) - 16,
+            .y = pos.y + (Random_GetControl() & 0x1F) - 16,
+            .z = pos.z + (Random_GetControl() & 0x1F) - 16,
+        };
+        const int32_t speed = (Random_GetControl() & 0xFF) + 256;
+        const XYZ_32 dir = XYZ_32_RotateYaw((XYZ_32) { .z = speed }, angle);
+        spark->vel = (XYZ_32) {
+            .x = dir.x,
+            .y = -32 - (Random_GetControl() & 0x3F),
+            .z = dir.z,
+        };
+        spark->friction = 9;
+
+        spark->flags =
+            SPARK_F_ALT_SPRITE | SPARK_F_SMOKE | SPARK_F_SPRITE | SPARK_F_SCALE;
+        if ((Random_GetControl() & 1) != 0) {
+            spark->flags |= SPARK_F_ROTATE;
+            spark->rot_angle = Random_GetControl() & 0xFFF;
+            if ((Random_GetControl() & 1) != 0) {
+                spark->rot_add = -64 - (Random_GetControl() & 0x3F);
+            } else {
+                spark->rot_add = (Random_GetControl() & 0x3F) + 64;
+            }
+        } else if (is_outside) {
+            spark->flags |= SPARK_F_OUTSIDE;
+        }
+
+        spark->scalar = 2;
+        spark->gravity = -4 - (Random_GetControl() & 3);
+        spark->max_y_vel = -4 - (Random_GetControl() & 3);
+        const uint8_t size = (Random_GetControl() & 0x3F) + 64;
+        spark->size.width = size >> 3;
+        spark->size.height = spark->size.width;
+        spark->src_size = spark->size;
+        spark->dst_size.width = size;
+        spark->dst_size.height = size;
+        Sparks_FinishSetup(spark);
+    }
+}
+
 void Sparks_TriggerExplosionSmokeEnd(
     const XYZ_32 pos, const bool uw, const int16_t room_num)
 {
