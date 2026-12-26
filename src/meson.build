@@ -632,6 +632,7 @@ common_sources = [
   'trx/game/objects/common.c',
   'trx/game/objects/creatures/ape.c',
   'trx/game/objects/creatures/atlantean.c',
+  'trx/game/objects/creatures/baboon.c',
   'trx/game/objects/creatures/bacon_lara.c',
   'trx/game/objects/creatures/baldy.c',
   'trx/game/objects/creatures/bandit_1.c',

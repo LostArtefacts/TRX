@@ -2354,6 +2354,15 @@
         "autos_item": {
             "name": "Automatik",
         },
+        "baboon_invisible": {
+            "name": "\\{review}Unsichtbarer Pavian",
+        },
+        "baboon_normal": {
+            "name": "\\{review}Pavian",
+        },
+        "baboon_silent": {
+            "name": "\\{review}Stiller Pavian",
+        },
         "bacon_lara": {
             "name": "Schinken Lara",
         },

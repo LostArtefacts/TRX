@@ -2354,6 +2354,15 @@
         "autos_item": {
             "name": "\\{review}Автоматические пистолеты",
         },
+        "baboon_invisible": {
+            "name": "\\{review}Невидимый бабуин",
+        },
+        "baboon_normal": {
+            "name": "\\{review}Бабуин",
+        },
+        "baboon_silent": {
+            "name": "\\{review}Тихий бабуин",
+        },
         "bacon_lara": {
             "name": "Двойник Лары",
         },

@@ -506,7 +506,6 @@ void Gun_HitTargetWithBlast(ITEM *const item, const ITEM *const source)
     // TODO: TR4 spares Ahmet, which TRX lacks.
     Gun_HitTarget(item, nullptr, nullptr, M_BLAST_DAMAGE);
     Stats_AddAmmoHits();
-    // TODO: TR4 lets the baboons, which TRX lacks, die their own way.
     if (item->hit_points <= 0 && Object_CanBeExploded(item)) {
         Creature_Die(
             Item_GetIndex(item),

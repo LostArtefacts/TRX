@@ -2366,6 +2366,15 @@
         "autos_item": {
             "name": "Pistole Automatiche",
         },
+        "baboon_invisible": {
+            "name": "\\{review}Babbuino invisibile",
+        },
+        "baboon_normal": {
+            "name": "\\{review}Babbuino",
+        },
+        "baboon_silent": {
+            "name": "\\{review}Babbuino silenzioso",
+        },
         "bacon_lara": {
             "name": "Sosia di Lara",
         },

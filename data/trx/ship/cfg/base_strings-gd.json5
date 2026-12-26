@@ -2354,6 +2354,15 @@
         "autos_item": {
             "name": "Piostalan Fèin-obrachail",
         },
+        "baboon_invisible": {
+            "name": "\\{review}Babún do-fhaicsinneach",
+        },
+        "baboon_normal": {
+            "name": "\\{review}Babún",
+        },
+        "baboon_silent": {
+            "name": "\\{review}Babún sàmhach",
+        },
         "bacon_lara": {
             "name": "Lara Bèicein",
         },

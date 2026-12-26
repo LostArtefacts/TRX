@@ -2354,6 +2354,15 @@
         "autos_item": {
             "name": "Pistolety automatyczne",
         },
+        "baboon_invisible": {
+            "name": "\\{review}Niewidzialny pawian",
+        },
+        "baboon_normal": {
+            "name": "\\{review}Pawian",
+        },
+        "baboon_silent": {
+            "name": "\\{review}Cichy pawian",
+        },
         "bacon_lara": {
             "name": "Klon Lary",
         },
