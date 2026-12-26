@@ -18,6 +18,12 @@
 **Saves and settings**
 - Fixed loading a save into a level whose items changed, which gave an item the saved state of another object (TRX2230)
 
+**TR4**
+- Added Harpy control (TRX2195)
+- Added Demigod 3 control (TRX2196)
+- Added Demigod 1 control (TRX2241)
+- Added Demigod 2 control (TRX2255)
+
 ## [1.13](https://github.com/LostArtefacts/TRX/compare/trx-1.12...trx-1.13) - 2026-12-24
 Showcase: https://youtu.be/z60YBXcOTO0
 **Lara's movement**
