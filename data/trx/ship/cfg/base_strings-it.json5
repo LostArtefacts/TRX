@@ -2420,6 +2420,9 @@
         "binoculars_item": {
             "name": "Binocolo",
         },
+        "bird_blade": {
+            "name": "\\{review}Lama uccello",
+        },
         "bird_guardian": {
             "name": "Uccello Guardiano",
         },

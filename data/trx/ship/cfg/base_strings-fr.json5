@@ -2408,6 +2408,9 @@
         "binoculars_item": {
             "name": "\\{review}Jumelles",
         },
+        "bird_blade": {
+            "name": "\\{review}Lame oiseau",
+        },
         "bird_guardian": {
             "name": "\\{review}Monstre oiseau",
         },

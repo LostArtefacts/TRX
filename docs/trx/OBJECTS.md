@@ -1108,6 +1108,14 @@ This page lists documented moveable object properties.
 
 ## Traps
 
+#### bird_blade
+<table width="100%">
+<thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>damage</code></td><td colspan="3" align="center">100</td><td>Damage dealt when Lara is struck by the blade.</td></tr>
+</tbody>
+</table>
+
 #### blade
 <table width="100%">
 <thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2 (81)</th><th align="center">TR3 (111)</th><th>Description</th></tr></thead>
