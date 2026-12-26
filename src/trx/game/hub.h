@@ -14,6 +14,8 @@ typedef struct {
 } HUB_START_POINT;
 
 void Hub_SetNextLevelIndex(int32_t level_idx);
+// Returns the next level without consuming it, or nullptr for none.
+const GF_LEVEL *Hub_PeekNextLevel(void);
 const GF_LEVEL *Hub_GetNextLevel(void);
 // Returns the next level index without consuming it, or 0 for none.
 int32_t Hub_GetNextLevelIndex(void);
@@ -47,6 +49,11 @@ void Hub_SetVehicle(OBJECT_ID object_id);
 void Hub_StoreLevel(const GF_LEVEL *level);
 // Reports whether the game remembers the state that Lara left the level in.
 bool Hub_HasLevel(const GF_LEVEL *level);
+// Reports whether the level is the last one of its hub: the next level that
+// Lara plays is one that a reset_hub event names, wherever that event sits, or
+// there is none. Every level is its own hub in a game flow with no reset_hub
+// event.
+bool Hub_IsLastLevel(const GF_LEVEL *level);
 // Puts the level back in the state that Lara left it in. Does nothing for a
 // level that the game does not remember.
 RESULT Hub_RestoreLevel(const GF_LEVEL *level);

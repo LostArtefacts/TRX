@@ -96,6 +96,25 @@ static bool M_IsEnabled(void)
     return false;
 }
 
+// Reports whether a reset_hub event anywhere in the game flow names the level,
+// which makes it the first level of a hub.
+static bool M_IsHubStart(const GF_LEVEL *const level)
+{
+    const GF_LEVEL_TABLE *const level_table = GF_GetLevelTable(GFLT_MAIN);
+    for (int32_t i = 0; i < level_table->count; i++) {
+        const GF_SEQUENCE *const sequence = &level_table->levels[i].sequence;
+        for (int32_t j = 0; j < sequence->length; j++) {
+            const GF_SEQUENCE_EVENT *const event = &sequence->events[j];
+            if (event->type == GFS_RESET_HUB
+                && GF_GetLevel(GFLT_MAIN, (int32_t)(intptr_t)event->data - 1)
+                    == level) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 static void M_BringVehicle(const ITEM *const lara_item)
 {
     if (m_Vehicle == NO_OBJECT) {
@@ -130,14 +149,14 @@ void Hub_SetNextLevelIndex(const int32_t level_idx)
     }
 }
 
+const GF_LEVEL *Hub_PeekNextLevel(void)
+{
+    return m_NextLevel > 0 ? M_GetNextLevel(m_NextLevel) : nullptr;
+}
+
 const GF_LEVEL *Hub_GetNextLevel(void)
 {
-    if (m_NextLevel <= 0) {
-        m_NextLevel = 0;
-        return nullptr;
-    }
-
-    const GF_LEVEL *const level = M_GetNextLevel(m_NextLevel);
+    const GF_LEVEL *const level = Hub_PeekNextLevel();
     m_NextLevel = 0;
     return level;
 }
@@ -233,6 +252,20 @@ void Hub_StoreLevel(const GF_LEVEL *const level)
 bool Hub_HasLevel(const GF_LEVEL *const level)
 {
     return level != nullptr && M_FindLevel(level->num) != nullptr;
+}
+
+bool Hub_IsLastLevel(const GF_LEVEL *const level)
+{
+    if (level == nullptr || level->type != GFL_NORMAL || !M_IsEnabled()
+        || !GF_IsLevelPlayed(level)) {
+        return true;
+    }
+
+    const GF_LEVEL *next_level = GF_GetLevelAfter(level);
+    while (next_level != nullptr && !GF_IsLevelPlayed(next_level)) {
+        next_level = GF_GetLevelAfter(next_level);
+    }
+    return next_level == nullptr || M_IsHubStart(next_level);
 }
 
 RESULT Hub_RestoreLevel(const GF_LEVEL *const level)

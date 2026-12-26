@@ -111,16 +111,6 @@ static void M_StoreGameToNextLevel(
     }
 }
 
-static bool M_IsPlayed(const GF_LEVEL *const level)
-{
-    for (int32_t i = 0; i < level->sequence.length; i++) {
-        if (level->sequence.events[i].type == GFS_LOOP_GAME) {
-            return true;
-        }
-    }
-    return false;
-}
-
 // Returns whether an FMV plays between the given event and the start of play.
 // A loading picture cannot hand over to the level across an FMV.
 static bool M_IsBeforeFMV(
@@ -142,7 +132,7 @@ static bool M_IsBeforeFMV(
 // passes her on, so the events of the level before it apply.
 static const GF_LEVEL *M_GetHubOrigin(const GF_LEVEL *const level)
 {
-    if (M_IsPlayed(level)) {
+    if (GF_IsLevelPlayed(level)) {
         return level;
     }
     const RESUME_INFO *const resume = SG_Resume_GetEntry(level);
@@ -536,10 +526,18 @@ M_GF_HANDLER(M_HandleLevelStats)
     const bool offers_save = M_LeadsToLevel(sequence, event_idx)
         && LUA_Hooks_CallBool(LUA_HOOK_SAVE_OFFER, 0, false,
                               LUA_ARG_LEVEL(level));
+    // Shows the hub totals when the move to the next level resets the hub,
+    // by the same test as GF_ApplyHubReset.
+    const GF_LEVEL *const peeked_level = Hub_PeekNextLevel();
+    const GF_LEVEL *const next_level = peeked_level != nullptr
+        ? peeked_level
+        : M_GetCanonicalNextLevel(Game_GetCurrentLevel());
     m_IsLevelEnding = true;
     PHASE *const phase = Phase_Stats_Create((PHASE_STATS_ARGS) {
         .level_num = -1,
         .show_final_stats = false,
+        .resets_hub =
+            GF_IsHubReset(M_GetHubOrigin(Game_GetCurrentLevel()), next_level),
         .use_bare_style = g_Config.ui.stats.style == STATS_STYLE_BARE,
         .offers_save = offers_save,
     });

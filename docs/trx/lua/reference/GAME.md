@@ -136,6 +136,7 @@ played.
     unrelated one.
 
     Properties:
+    - <a id="game.Level.hub_title" name="game.Level.hub_title"></a>**`hub_title`**: string. What the hub that this level starts is called, as shown to the player, or `nil` for a level that does not start a named hub. The statistics screen of a hub takes its title from the level that starts it. *(read-only)*
     - <a id="game.Level.is_completed" name="game.Level.is_completed"></a>**`is_completed`**: boolean. Whether the player has finished the level in the game being played. The statistics screen counts these to say how far into the game a level is. *(read-only)*
     - <a id="game.Level.is_remembered" name="game.Level.is_remembered"></a>**`is_remembered`**: boolean. Whether the game remembers the state Lara left the level in, which it puts back when she comes back to it, as TR4 does in its hubs. A level counts once she finishes it, and stops counting when the game flow resets the hub or a new game starts.
       On the level being played, this tells a return from a first visit. A
@@ -161,6 +162,7 @@ played.
     - <a id="game.Level.water_particles" name="game.Level.water_particles"></a>**`water_particles`**: boolean. Whether water particles are visible in the level's water. *(read-only)*
 
     Computed properties (derived, not stored on the object):
+    - <a id="game.Level.hub_levels" name="game.Level.hub_levels"></a>**`hub_levels`**: [trx.game.Level](#game.Level). The levels of the hub this level belongs to, in the order the game flow lists them. The level itself is among them, and alone in a game with no hubs.
     - <a id="game.Level.inventory" name="game.Level.inventory"></a>**`inventory`**: [trx.inventory.Inventory](INVENTORY.md#inventory.Inventory). What the level keeps for Lara's return, or `nil` for a level that keeps nothing: the title screen and the cutscenes. It is what she will arrive there with rather than what she is carrying now, which is [`trx.inventory`](INVENTORY.md#inventory) itself.
     - <a id="game.Level.stats" name="game.Level.stats"></a>**`stats`**: [trx.stats.Stats](STATS.md#stats.Stats). What the level keeps count of, or `nil` for a level that counts nothing: the title screen and the cutscenes. The level being played is also [`trx.stats`](STATS.md#stats) itself.
 

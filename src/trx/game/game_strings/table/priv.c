@@ -25,6 +25,7 @@ static void M_FreeLevelsTable(GS_LEVEL_TABLE *const levels)
     if (levels->entries != nullptr) {
         for (int32_t i = 0; i < levels->count; i++) {
             Memory_FreePointer(&levels->entries[i].title);
+            Memory_FreePointer(&levels->entries[i].hub_title);
             M_FreeTable(&levels->entries[i].table);
         }
         Memory_FreePointer(&levels->entries);

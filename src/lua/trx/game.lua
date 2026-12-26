@@ -111,8 +111,8 @@ M.LevelType = h.enum("game.LevelType", "GF_LEVEL_TYPE", LevelType)
 ---A level, as the game flow file declares it. Everything on it is read-only:
 ---a level is what the game flow says it is.
 ---@class (exact) trx.game.Level
----@trx.readonly is_completed, is_remembered, key, lara_outfit, music_track,
----  num, path, script_path, title, type, unobtainable_ally_kills,
+---@trx.readonly hub_title, is_completed, is_remembered, key, lara_outfit,
+---  music_track, num, path, script_path, title, type, unobtainable_ally_kills,
 ---  unobtainable_kills, unobtainable_pickups, unobtainable_secrets,
 ---  water_particles
 ---@field num trx.game.LevelNum
@@ -124,6 +124,7 @@ M.LevelType = h.enum("game.LevelType", "GF_LEVEL_TYPE", LevelType)
 ---  install.
 ---@field type trx.game.LevelType What kind of level it is.
 ---@field title string The level's name, as shown to the player.
+---@field hub_title string? What the hub that this level starts is called, as shown to the player, or `nil` for a level that does not start a named hub. The statistics screen of a hub takes its title from the level that starts it.
 ---@field path string Path to the level file.
 ---@field script_path string? Path to the Lua script that runs when the level loads, or `nil` if it has none.
 ---@field lara_outfit string The outfit Lara starts the level in.
@@ -144,6 +145,7 @@ M.LevelType = h.enum("game.LevelType", "GF_LEVEL_TYPE", LevelType)
 ---    end
 ---  end)
 ---  ```
+---@field hub_levels trx.game.Level[] The levels of the hub this level belongs to, in the order the game flow lists them. The level itself is among them, and alone in a game with no hubs.
 ---@field unobtainable_pickups integer Pickups the stats screen must not hold against the player, because they cannot be got.
 ---@field unobtainable_kills integer Kills the stats screen must not hold against the player.
 ---@field unobtainable_ally_kills integer Ally kills the stats screen must not hold against the player.
@@ -156,6 +158,7 @@ local Level = h.handle("game.Level", "GF_LEVEL", {
     key = "key",
     type = "type",
     title = "title",
+    hub_title = "hub_title",
     path = "path",
     script_path = "script_path",
     lara_outfit = "lara_outfit",
@@ -174,6 +177,21 @@ local Level = h.handle("game.Level", "GF_LEVEL", {
     end,
     stats = function(level)
       return raw_stats.get(level.num)
+    end,
+    hub_levels = function(level)
+      if level.type ~= M.LevelType.NORMAL then
+        return { level }
+      end
+      local levels = M.levels
+      local first = level.num
+      while first > 1 and not raw.is_hub_end(levels[first - 1].num) do
+        first = first - 1
+      end
+      local last = level.num
+      while last < #levels and not raw.is_hub_end(levels[last].num) do
+        last = last + 1
+      end
+      return table.move(levels, first, last, 1, {})
     end,
   },
 })

@@ -160,3 +160,12 @@ The text the player reads, in the player's own language.
   - <a id="locale.level_title.level" name="locale.level_title.level"></a>**`level`** ([trx.game.Level](GAME.md#game.Level)). The level.
 
   Returns: [trx.locale.Text](#locale.Text). The name.
+
+- <a id="locale.hub_title" name="locale.hub_title"></a>[lua]`trx.locale.hub_title(level)`  
+  The name the game shows for a hub, as text that follows the player's
+  language.
+
+  Parameters:
+  - <a id="locale.hub_title.level" name="locale.hub_title.level"></a>**`level`** ([trx.game.Level](GAME.md#game.Level)). The level that starts the hub, the one with a [`trx.game.Level.hub_title`](GAME.md#game.Level.hub_title).
+
+  Returns: [trx.locale.Text](#locale.Text). The name.

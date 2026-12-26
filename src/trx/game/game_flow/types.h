@@ -154,6 +154,9 @@ typedef struct {
     // The stem of path, lower-cased; nullptr for a level that loads no file.
     char *key;
     char *title;
+    // Names the hub that this level starts, or nullptr for a level that
+    // starts none.
+    char *hub_title;
     // Path to the Lua script executed when this level loads: scripts/<key>.lua
     // where the game ships one, nullptr where it does not.
     char *script_path;
