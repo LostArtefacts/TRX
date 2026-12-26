@@ -3873,6 +3873,9 @@
         "smashable_4": {
             "name": "Zerstörbares Fenster 4",
         },
+        "smashable_switch_1": {
+            "name": "\\{review}Zerstörbarer Schalter 1|Schalter zum Beschießen 1|Schalter",
+        },
         "smashable_switch_2": {
             "name": "\\{review}Zerstörbarer Schalter 2|Schalter zum Beschießen 2|Schalter",
         },

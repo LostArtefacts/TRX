@@ -3873,6 +3873,9 @@
         "smashable_4": {
             "name": "Okno 4",
         },
+        "smashable_switch_1": {
+            "name": "\\{review}Rozbijalny przełącznik 1|Przełącznik do strzelania 1|Przełącznik",
+        },
         "smashable_switch_2": {
             "name": "\\{review}Rozbijalny przełącznik 2|Przełącznik do strzelania 2|Przełącznik",
         },

@@ -3903,6 +3903,9 @@
         "smashable_4": {
             "name": "Oggetto Frantumabile 4|Finestra Frangibile 4",
         },
+        "smashable_switch_1": {
+            "name": "\\{review}Interruttore Frantumabile 1|Interruttore da Colpire 1|Interruttore",
+        },
         "smashable_switch_2": {
             "name": "\\{review}Interruttore Frantumabile 2|Interruttore da Colpire 2|Interruttore",
         },

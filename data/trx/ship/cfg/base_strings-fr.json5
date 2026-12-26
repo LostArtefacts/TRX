@@ -3873,6 +3873,9 @@
         "smashable_4": {
             "name": "\\{review}Fenêtre Brisable 4",
         },
+        "smashable_switch_1": {
+            "name": "\\{review}Interrupteur Brisable 1|Interrupteur à Tirer 1|Interrupteur",
+        },
         "smashable_switch_2": {
             "name": "\\{review}Interrupteur Brisable 2|Interrupteur à Tirer 2|Interrupteur",
         },
