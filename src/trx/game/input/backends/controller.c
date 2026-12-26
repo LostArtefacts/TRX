@@ -160,8 +160,8 @@ static const char *M_GetButtonName(const SDL_GameControllerButton button)
         case SDL_CONTROLLER_BUTTON_B:             return M_ICON_CIRCLE;
         case SDL_CONTROLLER_BUTTON_X:             return M_ICON_SQUARE;
         case SDL_CONTROLLER_BUTTON_Y:             return M_ICON_TRIANGLE;
-        case SDL_CONTROLLER_BUTTON_BACK:          return M_NAME_PS_OPTIONS;
-        case SDL_CONTROLLER_BUTTON_START:         return M_NAME_PS_SHARE;
+        case SDL_CONTROLLER_BUTTON_BACK:          return M_NAME_PS_SHARE;
+        case SDL_CONTROLLER_BUTTON_START:         return M_NAME_PS_OPTIONS;
         case SDL_CONTROLLER_BUTTON_LEFTSTICK:     return M_NAME_L_STICK;
         case SDL_CONTROLLER_BUTTON_RIGHTSTICK:    return M_NAME_R_STICK;
         case SDL_CONTROLLER_BUTTON_LEFTSHOULDER:  return M_ICON_L1;
