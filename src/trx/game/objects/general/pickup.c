@@ -56,6 +56,7 @@ typedef struct {
     bool keep_simulated;
     bool respawn;
     bool remove_duplicates;
+    bool invisible;
     bool was_collected;
     int16_t rotation;
     RGB_888 glow_color;
@@ -201,6 +202,10 @@ static void M_Initialise(const int16_t item_num)
         item->mesh_bits = 1;
     }
 
+    if (p->invisible) {
+        item->mesh_bits = 0;
+    }
+
     if (item->is_visible) {
         Item_AddSimulated(item_num);
     }
@@ -321,6 +326,10 @@ static void M_ControlPickupLights(ITEM *const item)
 
 static bool M_CanShowPickupAid(const M_PRIV *const p)
 {
+    if (p->invisible) {
+        return false;
+    }
+
     switch (p->pickup_mode) {
     case PICKUP_MODE_HIDDEN:
     case PICKUP_MODE_CROWBAR:
@@ -1091,6 +1100,10 @@ void Pickup_Setup(OBJECT *const obj)
             M_PRIV, remove_duplicates, false,
             "Remove every other item of the same object from the level once "
             "Lara picks this one up. TR4 levels set this with OCB 256."),
+        OBJECT_PROPERTY(
+            M_PRIV, invisible, false,
+            "Draw no meshes of the item, which Lara can still pick up. TR4 "
+            "levels set this with OCB 256."),
         OBJECT_PROPERTY_CHECKED(
             M_PRIV, rotation, 0, M_CheckRotation,
             "How much to rotate the item by each frame while it's active, in "
