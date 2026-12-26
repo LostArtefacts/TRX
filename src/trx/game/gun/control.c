@@ -566,12 +566,22 @@ int32_t Gun_FireWeapon(
             };
         Room_GetSector(hit_pos.pos, &hit_pos.room_num);
         const bool object_on_los = LOS_Check(&start, &hit_pos, true);
+        GAME_VECTOR blocker_pos = hit_pos;
+        ITEM *const blocker = g_TRVersion == 4
+            ? Gun_FindCreatureOnLine(start, &blocker_pos)
+            : nullptr;
+        if (blocker != nullptr) {
+            hit_pos = blocker_pos;
+        }
         if (Gun_ShootStatic(start, hit_pos)) {
             return -1;
         }
         if (Gun_SmashItems(start, hit_pos, &hit_pos.pos, NO_OBJECT)
             == PROJECTILE_HIT_STOP) {
             Room_GetSector(hit_pos.pos, &hit_pos.room_num);
+        } else if (blocker != nullptr) {
+            Gun_HitTarget(blocker, &start, &blocker_pos, weapon->damage);
+            return -1;
         }
         if (!object_on_los) {
             Spawn_RicochetRay(start, hit_pos, 8, false);
@@ -591,6 +601,15 @@ int32_t Gun_FireWeapon(
         return 1;
     }
     Gun_SmashItems(start, hit_pos, nullptr, NO_OBJECT);
+    if (g_TRVersion == 4) {
+        GAME_VECTOR blocker_pos = hit_pos;
+        LOS_Check(&start, &blocker_pos, true);
+        ITEM *const blocker = Gun_FindCreatureOnLine(start, &blocker_pos);
+        if (blocker != nullptr && blocker != target) {
+            Gun_HitTarget(blocker, &start, &blocker_pos, weapon->damage);
+            return 1;
+        }
+    }
     Gun_HitTarget(target, &start, &hit_pos, weapon->damage);
     M_CheckSmashablesBehindTarget(target, start, hit_pos, weapon->target_dist);
     return 1;
