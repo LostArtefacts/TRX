@@ -2243,6 +2243,9 @@
         "amber_light": {
             "name": "Solas Òmar",
         },
+        "ammit": {
+            "name": "\\{review}Ammit",
+        },
         "animating_1": {
             "name": "Beòthaladh 1",
         },
@@ -3234,6 +3237,9 @@
         "mine_cart": {
             "name": "Cairt-mhèinne",
         },
+        "mine_tr4": {
+            "name": "\\{review}Mèinn (TR4)",
+        },
         "mini_copter": {
             "name": "Heileacoptair 2",
         },
@@ -3752,6 +3758,9 @@
         },
         "scaled_spikes": {
             "name": "Geugan Sgèileachaidh",
+        },
+        "scales": {
+            "name": "\\{review}Meidh",
         },
         "scion_holder": {
             "name": "Greimiche Scion",

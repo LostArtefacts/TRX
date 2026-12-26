@@ -156,9 +156,12 @@ local function control(ctx, state, keys)
     turn(state, -1)
   elseif keys:pressed(trx.input.Role.MENU_CONFIRM) then
     -- The ring rests on what the two made once it settles again.
-    ring.request(
+    local combined =
       trx.inventory.combine(ctx.object, state.partners[state.selected:get()])
-    )
+    if combined == nil then
+      trx.sound.play(trx.catalog.samples.LARA_NO)
+    end
+    ring.request(combined)
     ctx:confirm()
   elseif keys:pressed(trx.input.Role.MENU_BACK) then
     -- The ring sounds the entry going away as it puts it away.

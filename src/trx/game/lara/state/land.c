@@ -5,6 +5,7 @@
 #include <trx/game/input.h>
 #include <trx/game/interpolation.h>
 #include <trx/game/lara.h>
+#include <trx/game/lara/pour.h>
 #include <trx/game/lara/util.h>
 #include <trx/game/random.h>
 #include <trx/game/rooms.h>
@@ -15,6 +16,8 @@
 #define M_WALK_BACK_DIST           140
 #define M_SIDE_STEP_DIST           148
 #define M_LF_ROLL                  2
+#define M_LF_DETONATOR_HOLD        16
+#define M_LF_DETONATOR_DROP        118
 #define M_CANCEL_POSE_TIME         (10 * LOGIC_FPS)               // = 300
 #define M_CANCEL_POSE_CHANCE       0x40                           // = 64
 #define M_FAST_TURN                ((DEG_1 * 6) + LARA_TURN_UNDO) // = 1456
@@ -78,6 +81,23 @@ static void M_Default(ITEM *const item, COLL_INFO *const coll)
 {
     coll->enable_hit = 0;
     coll->enable_baddie_push = 0;
+}
+
+static void M_Controlled(ITEM *const item, COLL_INFO *const coll)
+{
+    M_Default(item, coll);
+    Lara_Pour_Update(item);
+    if (!Item_TestAnimEqual(item, LA(LA_DETONATOR_USE))) {
+        return;
+    }
+
+    if (Item_TestFrameEqual(item, M_LF_DETONATOR_HOLD)) {
+        Lara_Skin_SetExtraEquipment(LM_HAND_R, EXTRA_MESH_DETONATOR);
+    } else if (Item_TestFrameEqual(item, M_LF_DETONATOR_DROP)) {
+        Lara_Skin_ClearEquipment(LM_HAND_R);
+    } else if (Item_TestFrameEqual(item, -1)) {
+        Lara_GetLaraInfo()->gun_status = LGS_ARMLESS;
+    }
 }
 
 static void M_PullUp(ITEM *const item, COLL_INFO *const coll)
@@ -952,7 +972,7 @@ REGISTER_LARA_STATE(LS_LIFT_DEATH,    M_Special)
 REGISTER_LARA_STATE(LS_WADE,          M_Wade)
 REGISTER_LARA_STATE(LS_SPRINT,        M_Sprint)
 REGISTER_LARA_STATE(LS_SPRINT_ROLL,   M_SprintRoll)
-REGISTER_LARA_STATE(LS_CONTROLLED,    M_Default)
+REGISTER_LARA_STATE(LS_CONTROLLED,    M_Controlled)
 REGISTER_LARA_STATE(LS_COG_SWITCH,    M_Default)
 REGISTER_LARA_STATE(LS_TURN_SWITCH,   M_Default)
 REGISTER_LARA_STATE(LS_PUSH_DOORS,    M_Default)

@@ -2255,6 +2255,9 @@
         "amber_light": {
             "name": "Luz ámbar",
         },
+        "ammit": {
+            "name": "\\{review}Ammit",
+        },
         "animating_1": {
             "name": "Objeto animado 1",
         },
@@ -3222,6 +3225,9 @@
         "mine_cart": {
             "name": "Vagoneta de mina",
         },
+        "mine_tr4": {
+            "name": "\\{review}Mina (TR4)",
+        },
         "mini_copter": {
             "name": "Helicóptero 2",
         },
@@ -3710,6 +3716,9 @@
         },
         "scaled_spikes": {
             "name": "Pinchos|Pinchos proporcionales",
+        },
+        "scales": {
+            "name": "\\{review}Balanza",
         },
         "scion_holder": {
             "name": "Soporte del Scion",

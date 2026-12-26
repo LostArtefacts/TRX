@@ -2243,6 +2243,9 @@
         "amber_light": {
             "name": "\\{review}Lumière Ambre",
         },
+        "ammit": {
+            "name": "\\{review}Ammit",
+        },
         "animating_1": {
             "name": "\\{review}Animation de l'objet 1",
         },
@@ -3234,6 +3237,9 @@
         "mine_cart": {
             "name": "\\{review}Wagonnet de Mine",
         },
+        "mine_tr4": {
+            "name": "\\{review}Mine (TR4)",
+        },
         "mini_copter": {
             "name": "\\{review}Hélicoptère 2",
         },
@@ -3752,6 +3758,9 @@
         },
         "scaled_spikes": {
             "name": "\\{review}Pointes redimensionnées",
+        },
+        "scales": {
+            "name": "\\{review}Balance",
         },
         "scion_holder": {
             "name": "Emplacement du Scion",
