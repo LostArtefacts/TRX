@@ -8,10 +8,12 @@
 #include <trx/game/gun/common.h>
 #include <trx/game/gun/registry.h>
 #include <trx/game/lara.h>
+#include <trx/game/lara/pour.h>
 #include <trx/game/objects/combos.h>
 #include <trx/game/objects/families.h>
 #include <trx/game/objects/links.h>
 #include <trx/game/objects/names.h>
+#include <trx/game/objects/waterskin.h>
 
 #include <string.h>
 
@@ -85,6 +87,22 @@ static void M_SetCount(
         .object_id = object_id,
         .qty = MIN(qty, MAX_QTY),
     };
+}
+
+// Pours as much of one waterskin into another as the other has room for.
+// Returns the waterskin that received the water, or NO_OBJECT where nothing
+// moved.
+static OBJECT_ID M_PourWaterskin(const OBJECT_ID from_id, const OBJECT_ID to_id)
+{
+    const int32_t room =
+        Waterskin_GetCapacity(to_id) - Inv_State_GetLitres(&m_State, to_id);
+    const int32_t litres = MIN(Inv_State_GetLitres(&m_State, from_id), room);
+    if (litres <= 0) {
+        return NO_OBJECT;
+    }
+    Inv_SetLitres(from_id, Inv_State_GetLitres(&m_State, from_id) - litres);
+    Inv_SetLitres(to_id, Inv_State_GetLitres(&m_State, to_id) + litres);
+    return to_id;
 }
 
 static void M_AddGun(const LARA_GUN_TYPE gun_type)
@@ -502,6 +520,26 @@ void Inv_State_AddCount(
         state, object_id, Inv_State_GetCount(state, object_id) + qty);
 }
 
+int32_t Inv_State_GetLitres(
+    const INVENTORY_STATE *const state, const OBJECT_ID object_id)
+{
+    const INVENTORY_ENTRY *const entry =
+        M_FindEntry(state, M_GetEntryID(object_id));
+    return entry == nullptr ? 0 : entry->litres;
+}
+
+void Inv_State_SetLitres(
+    INVENTORY_STATE *const state, const OBJECT_ID object_id,
+    const int32_t litres)
+{
+    const OBJECT_ID entry_id = M_GetEntryID(object_id);
+    const int32_t idx = M_FindEntryIndex(state, entry_id);
+    if (idx >= 0) {
+        state->entries[idx].litres =
+            MIN(MAX(litres, 0), Waterskin_GetCapacity(entry_id));
+    }
+}
+
 INVENTORY_STATE *Inv_GetState(void)
 {
     return &m_State;
@@ -525,6 +563,7 @@ void Inv_SetState(const INVENTORY_STATE *const state)
             m_State.entries[m_State.count++] = state->entries[i];
         }
     }
+    Waterskin_RefreshModels();
     // The compass and the stopwatch are not carried so much as always to hand,
     // so they are put back regardless of what the state says.
     Inv_EnsureItem(O_STOPWATCH_OPTION);
@@ -597,6 +636,10 @@ OBJECT_ID Inv_Combine(const OBJECT_ID object_id, const OBJECT_ID partner_id)
 
     const OBJECT_ID entry_id = M_GetEntryID(object_id);
     const OBJECT_ID partner_entry_id = M_GetEntryID(partner_id);
+    if (Waterskin_IsOption(entry_id) && Waterskin_IsOption(partner_entry_id)) {
+        return M_PourWaterskin(entry_id, partner_entry_id);
+    }
+
     LARA_GUN_TYPE gun_type = M_GetEntryGunType(entry_id);
     OBJECT_ID attachment_id = partner_entry_id;
     if (gun_type == LGT_UNARMED) {
@@ -644,14 +687,19 @@ INV_ITEM_ACTIONS Inv_GetItemActions(const OBJECT_ID object_id)
     OBJECT_ID partner;
     const bool can_combine = gun_type == LGT_UNARMED
         && Inv_GetCombinePartners(entry_id, &partner, 1) > 0;
+    // A waterskin is used to fill and to pour, and combines with the other.
+    const bool is_waterskin = Waterskin_IsOption(entry_id);
+    // A jerrycan or a bag of sand is used to pour it out.
+    const bool is_pourable = Lara_Pour_IsPourable(entry_id);
     // The binoculars are a generic entry that Lara uses by herself rather
     // than on a lock or a vehicle.
     const bool leads_nowhere = entry_id != O_BINOCULARS_OPTION
         && ObjectFamily_Has(entry_id, OBJ_FAMILY_GENERIC_INV_OPTION)
         && ObjectLink_Get(entry_id, OBJ_LINK_KEY_TO_RECEPTACLE) == NO_OBJECT
-        && ObjectLink_Get(entry_id, OBJ_LINK_KEY_TO_VEHICLE) == NO_OBJECT;
+        && ObjectLink_Get(entry_id, OBJ_LINK_KEY_TO_VEHICLE) == NO_OBJECT
+        && !is_waterskin && !is_pourable;
     return (INV_ITEM_ACTIONS) {
-        .can_use = !leads_nowhere && !can_combine,
+        .can_use = !leads_nowhere && (!can_combine || is_waterskin),
         .can_examine = g_Config.gameplay.enable_item_examining
             && Object_GetDescription(entry_id) != nullptr,
         .can_combine = can_combine,
@@ -703,6 +751,17 @@ int32_t Inv_GetDrawnEntries(
 bool Inv_HasItem(const OBJECT_ID object_id)
 {
     return Inv_GetItemCount(object_id) > 0;
+}
+
+int32_t Inv_GetLitres(const OBJECT_ID object_id)
+{
+    return Inv_State_GetLitres(&m_State, object_id);
+}
+
+void Inv_SetLitres(const OBJECT_ID object_id, const int32_t litres)
+{
+    Inv_State_SetLitres(&m_State, object_id, litres);
+    Waterskin_RefreshModels();
 }
 
 bool Inv_IsCarried(const OBJECT_ID object_id)
@@ -852,6 +911,19 @@ bool Inv_AddItem(const OBJECT_ID object_id)
         M_AddKindAmmo(
             ammo_gun_type, M_GetAmmoKindOf(entry_id, ammo_gun_type),
             Gun_GetRoundsPerBox(ammo_gun_type) * qty);
+        return true;
+    }
+
+    // Lara carries one waterskin of each size. Picking another up replaces
+    // what the first holds with what the pickup holds, and an inventory
+    // entry leaves it as it is.
+    if (Waterskin_IsOption(entry_id)) {
+        const int32_t litres = Waterskin_GetPickupLitres(object_id);
+        const bool is_carried = Inv_HasItem(entry_id);
+        M_SetCount(&m_State, entry_id, 1);
+        if (litres >= 0 || !is_carried) {
+            Inv_SetLitres(entry_id, MAX(litres, 0));
+        }
         return true;
     }
 

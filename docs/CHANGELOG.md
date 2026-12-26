@@ -8,6 +8,13 @@
 - Added `trx.items.Item.include_in_kill_stats`, for leaving a spawned enemy out of the level kill statistics (TRX2206)
 
 **TR4**
+- Added the hidden mines of Trenches, which blow up Lara when she walks into one (TRX2253)
+- Added the Mine Detonator in Trenches, which Lara can use to blow up the hidden mines (TRX2253)
+- Added the water in a waterskin: the small waterskin holds 3 litres and the large one 5, and the inventory and saves keep how much each holds (TRX2252)
+- Added filling a waterskin from the inventory where Lara stands in water, and pouring it out, with the waterskin in her hand (TRX2251 / TRX2252)
+- Added combining the two waterskins in the inventory, which pours the water of one into the other (TRX2252)
+- Added Scales control (TRX2257)
+- Added the Element Puzzle of The Mastabas, which Lara solves with water, a Jerrycan, a Bag of Sand and her torch, and pouring the Jerrycan and the Bag of Sand from the inventory (TRX2104)
 - Added a `remove_duplicates` property to pickups, which removes the other items of the same object from the level once Lara takes one (TRX2203)
 - Fixed the Sun Goddess disappearing from view during the flyby after Lara places it in Sacred Lake (TRX2212)
 - Fixed some animating objects being visible before they are triggered (TRX2226)

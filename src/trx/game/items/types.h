@@ -27,6 +27,9 @@ typedef struct CREATURE CREATURE;
 typedef struct ITEM_TRIGGER {
     ITEM_TRIGGER_KIND kind;
     int16_t mask;
+    // The mask that the item must hold for the trigger to toggle it, or 0 for
+    // no such condition.
+    int16_t required_mask;
     float timer;
     bool one_shot;
 } ITEM_TRIGGER;

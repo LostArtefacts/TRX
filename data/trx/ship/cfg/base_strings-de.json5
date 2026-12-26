@@ -2717,6 +2717,9 @@
         "electrical_light": {
             "name": "\\{review}Elektrisches Licht",
         },
+        "element_puzzle": {
+            "name": "\\{review}Elementrätsel",
+        },
         "ember": {
             "name": "Glut",
         },
@@ -3233,6 +3236,9 @@
         },
         "mine_cart": {
             "name": "\\{review}Grubenwagen",
+        },
+        "mine_tr4": {
+            "name": "\\{review}Mine (TR4)",
         },
         "mini_copter": {
             "name": "Helikopter 2",
@@ -3752,6 +3758,9 @@
         },
         "scaled_spikes": {
             "name": "\\{review}Skalierte Stacheln",
+        },
+        "scales": {
+            "name": "\\{review}Waage",
         },
         "scion_holder": {
             "name": "Scion-Halter",

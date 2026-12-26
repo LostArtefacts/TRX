@@ -2729,6 +2729,9 @@
         "electrical_light": {
             "name": "\\{review}Електричне світло",
         },
+        "element_puzzle": {
+            "name": "\\{review}Головоломка стихій",
+        },
         "ember": {
             "name": "\\{review}Жарина",
         },
@@ -3261,6 +3264,9 @@
         "mine_cart": {
             "name": "\\{review}Вагонетка",
         },
+        "mine_tr4": {
+            "name": "\\{review}Міна (TR4)",
+        },
         "mini_copter": {
             "name": "\\{review}Гелікоптер 2",
         },
@@ -3779,6 +3785,9 @@
         },
         "scaled_spikes": {
             "name": "\\{review}Шипи|Масштабовані шипи",
+        },
+        "scales": {
+            "name": "\\{review}Ваги",
         },
         "scion_holder": {
             "name": "\\{review}Тримач Сціона",

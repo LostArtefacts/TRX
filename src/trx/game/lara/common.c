@@ -18,6 +18,7 @@
 #include <trx/game/lara/draw.h>
 #include <trx/game/lara/poison.h>
 #include <trx/game/lara/pose.h>
+#include <trx/game/lara/pour.h>
 #include <trx/game/matrix.h>
 #include <trx/game/objects.h>
 #include <trx/game/objects/general/door.h>
@@ -25,6 +26,7 @@
 #include <trx/game/objects/general/switch.h>
 #include <trx/game/objects/links.h>
 #include <trx/game/objects/names.h>
+#include <trx/game/objects/waterskin.h>
 #include <trx/game/output.h>
 #include <trx/game/pathing.h>
 #include <trx/game/rooms.h>
@@ -233,6 +235,8 @@ void Lara_Initialise(const GF_LEVEL *const level)
     lara_info->interact_target.is_moving = false;
     lara_info->interact_target.item_num = NO_ITEM;
     lara_info->interact_target.move_count = 0;
+    lara_info->pour.mesh = EXTRA_MESH_NONE;
+    lara_info->pour.litres = 0;
     lara_info->rope.index = NO_ROPE;
     lara_info->poison.value = 0;
     lara_info->poison.target = 0;
@@ -349,6 +353,20 @@ void Lara_UseItem(const OBJECT_ID obj_id)
 
     LARA_GUN_TYPE request_gun_type =
         Gun_GetTypeForObject(Inv_GetItemPickup(obj_id));
+
+    if (Waterskin_IsOption(Inv_GetItemOption(obj_id))) {
+        if (!Lara_Pour_UseWaterskin(Inv_GetItemOption(obj_id))) {
+            Sound_Effect(SFX_LARA_NO, nullptr, SPM_NORMAL);
+        }
+        return;
+    }
+
+    if (Lara_Pour_IsPourable(Inv_GetItemOption(obj_id))) {
+        if (!Lara_Pour_UseItem(Inv_GetItemOption(obj_id))) {
+            Sound_Effect(SFX_LARA_NO, nullptr, SPM_NORMAL);
+        }
+        return;
+    }
 
     switch (obj_id) {
     case O_FLARES_BOX_ITEM:

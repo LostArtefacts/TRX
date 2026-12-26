@@ -2717,6 +2717,9 @@
         "electrical_light": {
             "name": "\\{review}Электрический свет",
         },
+        "element_puzzle": {
+            "name": "\\{review}Головоломка стихий",
+        },
         "ember": {
             "name": "Уголь",
         },
@@ -3233,6 +3236,9 @@
         },
         "mine_cart": {
             "name": "\\{review}Шахтная Вагонетка",
+        },
+        "mine_tr4": {
+            "name": "\\{review}Мина (TR4)",
         },
         "mini_copter": {
             "name": "\\{review}Вертолет 2",
@@ -3752,6 +3758,9 @@
         },
         "scaled_spikes": {
             "name": "\\{review}Масштабированные шипы",
+        },
+        "scales": {
+            "name": "\\{review}Весы",
         },
         "scion_holder": {
             "name": "Постамент Наследия",

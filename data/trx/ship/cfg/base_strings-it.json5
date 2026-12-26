@@ -2729,6 +2729,9 @@
         "electrical_light": {
             "name": "Luce Elettrica",
         },
+        "element_puzzle": {
+            "name": "\\{review}Enigma degli elementi",
+        },
         "ember": {
             "name": "Brace",
         },
@@ -3261,6 +3264,9 @@
         "mine_cart": {
             "name": "Carrello da Miniera",
         },
+        "mine_tr4": {
+            "name": "\\{review}Mina (TR4)",
+        },
         "mini_copter": {
             "name": "Elicottero 2",
         },
@@ -3779,6 +3785,9 @@
         },
         "scaled_spikes": {
             "name": "Spuntoni|Spine Squamose",
+        },
+        "scales": {
+            "name": "\\{review}Bilancia",
         },
         "scion_holder": {
             "name": "Supporto Scion",

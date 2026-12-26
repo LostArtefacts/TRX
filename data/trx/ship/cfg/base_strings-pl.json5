@@ -2717,6 +2717,9 @@
         "electrical_light": {
             "name": "Światło elektryczne",
         },
+        "element_puzzle": {
+            "name": "\\{review}Zagadka żywiołów",
+        },
         "ember": {
             "name": "Żar",
         },
@@ -3233,6 +3236,9 @@
         },
         "mine_cart": {
             "name": "Wózek kopalniany",
+        },
+        "mine_tr4": {
+            "name": "\\{review}Mina (TR4)",
         },
         "mini_copter": {
             "name": "Helikopter 2",
@@ -3752,6 +3758,9 @@
         },
         "scaled_spikes": {
             "name": "\\{review}Przeskalowane kolce",
+        },
+        "scales": {
+            "name": "\\{review}Waga",
         },
         "scion_holder": {
             "name": "Piedestał na Scion",
