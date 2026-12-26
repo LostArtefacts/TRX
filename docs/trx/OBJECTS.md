@@ -427,6 +427,17 @@ This page lists documented moveable object properties.
 </tbody>
 </table>
 
+#### harpy
+<table width="100%">
+<thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>max_hit_points</code></td><td colspan="3" align="center">60</td><td>Maximum hit points.</td></tr>
+<tr><td><code>claw_damage</code></td><td colspan="3" align="center">10</td><td>Damage dealt by each claw swipe.</td></tr>
+<tr><td><code>tail_damage</code></td><td colspan="3" align="center">100</td><td>Damage dealt by the tail.</td></tr>
+<tr><td><code>is_venomous</code></td><td colspan="3" align="center">true</td><td>Whether or not the tail poisons Lara.</td></tr>
+</tbody>
+</table>
+
 #### henchman_1
 <table width="100%">
 <thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>
@@ -487,6 +498,14 @@ This page lists documented moveable object properties.
 <tbody>
 <tr><td><code>max_hit_points</code></td><td colspan="3" align="center">10</td><td>Maximum hit points.</td></tr>
 <tr><td><code>damage</code></td><td colspan="3" align="center">5</td><td>Damage dealt by the jelly sting.</td></tr>
+</tbody>
+</table>
+
+#### lara_double
+<table width="100%">
+<thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>max_hit_points</code></td><td colspan="3" align="center">1000</td><td>Maximum hit points.</td></tr>
 </tbody>
 </table>
 

@@ -2894,6 +2894,12 @@
         "harpoon_gun_item": {
             "name": "\\{review}Fusil harpon",
         },
+        "harpy": {
+            "name": "\\{review}Harpie",
+        },
+        "harpy_missile": {
+            "name": "\\{review}Projectile de harpie",
+        },
         "henchman_1": {
             "name": "\\{review}Homme de main 1",
         },
@@ -3094,6 +3100,9 @@
         },
         "lara_desert_eagle": {
             "name": "\\{review}Animation du Desert Eagle",
+        },
+        "lara_double": {
+            "name": "\\{review}Sosie de Lara",
         },
         "lara_extra": {
             "name": "\\{review}Animation supplémentaire de Lara",

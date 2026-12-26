@@ -2894,6 +2894,12 @@
         "harpoon_gun_item": {
             "name": "Wyrzutnia harpunów",
         },
+        "harpy": {
+            "name": "\\{review}Harpia",
+        },
+        "harpy_missile": {
+            "name": "\\{review}Pocisk harpii",
+        },
         "henchman_1": {
             "name": "\\{review}Poplecznik 1",
         },
@@ -3094,6 +3100,9 @@
         },
         "lara_desert_eagle": {
             "name": "Animacja Desert Eagle",
+        },
+        "lara_double": {
+            "name": "\\{review}Sobowtór Lary",
         },
         "lara_extra": {
             "name": "Dodatkowa animacja Lary",

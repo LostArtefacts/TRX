@@ -220,6 +220,13 @@
         <property category="TRX" defaultValue="45" description="Maximum hit points." displayName="Max Hit Points" internalName="max_hit_points" minValue="0" type="Int" />
         <property category="TRX" defaultValue="120" description="Damage dealt by bite attacks." displayName="Damage" internalName="damage" minValue="0" type="Int" />
     </moveable>
+    <!--placeholder for O_HARPY-->
+    <moveable id="-1">
+        <property category="TRX" defaultValue="60" description="Maximum hit points." displayName="Max Hit Points" internalName="max_hit_points" minValue="0" type="Int" />
+        <property category="TRX" defaultValue="10" description="Damage dealt by each claw swipe." displayName="Claw Damage" internalName="claw_damage" minValue="0" type="Int" />
+        <property category="TRX" defaultValue="100" description="Damage dealt by the tail." displayName="Tail Damage" internalName="tail_damage" minValue="0" type="Int" />
+        <property category="TRX" defaultValue="true" description="Whether or not the tail poisons Lara." displayName="Is Venomous" internalName="is_venomous" type="Bool" />
+    </moveable>
     <!--placeholder for O_HENCHMAN_1-->
     <moveable id="-1">
         <property category="TRX" defaultValue="25" description="Maximum hit points." displayName="Max Hit Points" internalName="max_hit_points" minValue="0" type="Int" />
@@ -266,6 +273,10 @@
     <!--placeholder for O_KAYAK..O_UPV-->
     <moveable id="-1">
         <property category="TRX" defaultValue="true" description="Whether or not this vehicle can activate heavy triggers." displayName="Is Heavy" internalName="is_heavy" type="Bool" />
+    </moveable>
+    <!--placeholder for O_LARA_DOUBLE-->
+    <moveable id="-1">
+        <property category="TRX" defaultValue="1000" description="Maximum hit points." displayName="Max Hit Points" internalName="max_hit_points" minValue="0" type="Int" />
     </moveable>
     <!--placeholder for O_LARSON-->
     <moveable id="-1">

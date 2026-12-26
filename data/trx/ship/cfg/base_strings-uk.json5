@@ -2906,6 +2906,12 @@
         "harpoon_gun_item": {
             "name": "Гарпунна рушниця",
         },
+        "harpy": {
+            "name": "\\{review}Гарпія",
+        },
+        "harpy_missile": {
+            "name": "\\{review}Снаряд гарпії",
+        },
         "henchman_1": {
             "name": "\\{review}Поплічник 1",
         },
@@ -3106,6 +3112,9 @@
         },
         "lara_desert_eagle": {
             "name": "\\{review}Анімація Desert Eagle",
+        },
+        "lara_double": {
+            "name": "\\{review}Двійник Лари",
         },
         "lara_extra": {
             "name": "\\{review}Додаткова анімація Лари",

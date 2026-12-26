@@ -2930,6 +2930,12 @@
             "name": "Harpoon Gun",
         },
         "harpoon_gun_option": "$objects/harpoon_gun_item",
+        "harpy": {
+            "name": "Harpy",
+        },
+        "harpy_missile": {
+            "name": "Harpy Missile",
+        },
         "henchman_1": {
             "name": "Henchman 1",
         },
@@ -3158,6 +3164,9 @@
         },
         "lara_desert_eagle": {
             "name": "Desert Eagle Animation",
+        },
+        "lara_double": {
+            "name": "Lara Double",
         },
         "lara_extra": {
             "name": "Lara's Extra Animation",

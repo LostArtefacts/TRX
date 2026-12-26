@@ -2894,6 +2894,12 @@
         "harpoon_gun_item": {
             "name": "\\{review}Гарпунное ружьё",
         },
+        "harpy": {
+            "name": "\\{review}Гарпия",
+        },
+        "harpy_missile": {
+            "name": "\\{review}Снаряд гарпии",
+        },
         "henchman_1": {
             "name": "\\{review}Подручный 1",
         },
@@ -3094,6 +3100,9 @@
         },
         "lara_desert_eagle": {
             "name": "\\{review}Анимация Дезерт Игл",
+        },
+        "lara_double": {
+            "name": "\\{review}Двойник Лары",
         },
         "lara_extra": {
             "name": "Дополнительная анимация Лары",

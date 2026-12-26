@@ -2894,6 +2894,12 @@
         "harpoon_gun_item": {
             "name": "Harpune",
         },
+        "harpy": {
+            "name": "\\{review}Harpyie",
+        },
+        "harpy_missile": {
+            "name": "\\{review}Harpyien-Geschoss",
+        },
         "henchman_1": {
             "name": "\\{review}Handlanger 1",
         },
@@ -3094,6 +3100,9 @@
         },
         "lara_desert_eagle": {
             "name": "\\{review}Animation der Desert Eagle",
+        },
+        "lara_double": {
+            "name": "\\{review}Lara-Doppelgängerin",
         },
         "lara_extra": {
             "name": "Laras Extra Animation",

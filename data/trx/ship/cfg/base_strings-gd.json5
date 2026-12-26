@@ -2894,6 +2894,12 @@
         "harpoon_gun_item": {
             "name": "Harpùn",
         },
+        "harpy": {
+            "name": "Harpy",
+        },
+        "harpy_missile": {
+            "name": "\\{review}Harpy Missile",
+        },
         "henchman_1": {
             "name": "Fear-leantainn 1",
         },
@@ -3094,6 +3100,9 @@
         },
         "lara_desert_eagle": {
             "name": "Beòthalachd an Desert Eagle",
+        },
+        "lara_double": {
+            "name": "\\{review}Dùbladh Lara",
         },
         "lara_extra": {
             "name": "Beòthalachd Eile Lara",
