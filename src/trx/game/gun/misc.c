@@ -4,6 +4,7 @@
 #include <trx/core/math.h>
 #include <trx/core/utils.h>
 #include <trx/game/camera/binoculars.h>
+#include <trx/game/collision/los.h>
 #include <trx/game/creature.h>
 #include <trx/game/gun/common.h>
 #include <trx/game/gun/flare.h>
@@ -16,6 +17,7 @@
 #include <trx/game/lara.h>
 #include <trx/game/los.h>
 #include <trx/game/matrix.h>
+#include <trx/game/objects/families.h>
 #include <trx/game/output.h>
 #include <trx/game/output/water.h>
 #include <trx/game/pathing.h>
@@ -675,4 +677,28 @@ void Gun_DrawFlashMirrored(const LARA_GUN_TYPE weapon_type, const CLIP clip)
     SWAP(weapon->flash.pos.right, weapon->flash.pos.left);
     Gun_DrawFlash(weapon_type, clip, false);
     SWAP(weapon->flash.pos.right, weapon->flash.pos.left);
+}
+
+ITEM *Gun_FindCreatureOnLine(const GAME_VECTOR start, GAME_VECTOR *const end)
+{
+    ITEM *best = nullptr;
+    int32_t best_dist = INT32_MAX;
+    for (int16_t item_num = 0; item_num < Item_GetTotalCount(); item_num++) {
+        ITEM *const item = Item_Get(item_num);
+        if (item->is_finished || item->hit_points <= 0 || !Item_IsInPlay(item)
+            || !ObjectFamily_Has(item->object_id, OBJ_FAMILY_CREATURE)) {
+            continue;
+        }
+        GAME_VECTOR hit = *end;
+        if (!LOS_CheckItemIntersectSegment(&start, &hit, item)) {
+            continue;
+        }
+        const int32_t dist = XYZ_32_GetDistance(start.pos, hit.pos);
+        if (dist < best_dist) {
+            best_dist = dist;
+            best = item;
+            *end = hit;
+        }
+    }
+    return best;
 }
