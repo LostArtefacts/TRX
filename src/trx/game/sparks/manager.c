@@ -7,6 +7,7 @@
 #include <trx/core/utils.h>
 #include <trx/debug.h>
 #include <trx/game/camera.h>
+#include <trx/game/camera/binoculars.h>
 #include <trx/game/effects.h>
 #include <trx/game/lara.h>
 #include <trx/game/objects.h>
@@ -1054,7 +1055,12 @@ void Sparks_DetachItem(const int16_t item_num)
 
 bool Sparks_IsPosInRange(const XYZ_32 pos, const int32_t num_sectors)
 {
-    const XYZ_32 base_pos = g_Camera.target.pos;
+    // The binocular camera targets a point far ahead of Lara, so the range is
+    // measured from Lara instead.
+    const ITEM *const lara_item = Lara_GetItem();
+    const XYZ_32 base_pos = Camera_Binoculars_IsActive() && lara_item != nullptr
+        ? lara_item->pos
+        : g_Camera.target.pos;
     const XYZ_32 delta = XYZ_32_Subtract(base_pos, pos);
     const int32_t range = num_sectors * WALL_L;
     return ABS(delta.x) <= range && ABS(delta.z) <= range;
