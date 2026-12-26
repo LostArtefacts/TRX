@@ -2,6 +2,7 @@
 **Level and game data**
 - Changed config presets of a mod to add to the presets of the game, instead of replacing them
 - Removed support for game files in the `data`, `fmv`, `audio`, `music` and `cuts` folders at the top of the TRX folder. Each game reads its files from its own folder in `games/`
+- Fixed wrong sounds and effects in some animations when a mod edits objects that a level does not have (TRX2147)
 
 **Lua**
 - Added `trx.path.resolve_all`, which lists the files of a folder from the mod, the games it builds on and the configuration directory together
