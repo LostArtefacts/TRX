@@ -2762,6 +2762,9 @@
         "falling_ceiling_2": {
             "name": "Plafond tombant 2",
         },
+        "falling_ceiling_3": {
+            "name": "\\{review}Plafond qui tombe 3",
+        },
         "fire_head": {
             "name": "\\{review}Tête de Feu",
         },
@@ -3851,6 +3854,9 @@
         },
         "skybox": {
             "name": "\\{review}Ciel",
+        },
+        "sliding_block": {
+            "name": "\\{review}Bloc coulissant",
         },
         "sliding_pillar": {
             "name": "Pilier coulissant",

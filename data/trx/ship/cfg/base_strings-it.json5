@@ -2774,6 +2774,9 @@
         "falling_ceiling_2": {
             "name": "Soffitto Cedevole 2",
         },
+        "falling_ceiling_3": {
+            "name": "\\{review}Soffitto che cade 3",
+        },
         "fire_head": {
             "name": "Testa Sputafuoco",
         },
@@ -3878,6 +3881,9 @@
         },
         "skybox": {
             "name": "Cielo",
+        },
+        "sliding_block": {
+            "name": "\\{review}Blocco scorrevole",
         },
         "sliding_pillar": {
             "name": "Pilastro Scorrevole",
