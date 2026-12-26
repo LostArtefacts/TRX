@@ -26,6 +26,13 @@ test("a writable field writes straight through", function()
   assert(trx.lara.poison == 16)
 end)
 
+test("head and torso rotations can be written", function()
+  trx.lara.head_rot = { x = 0, y = 0, z = 0 }
+  trx.lara.torso_rot = { x = 0, y = 0, z = 0 }
+  assert(trx.lara.head_rot.y == 0)
+  assert(trx.lara.torso_rot.y == 0)
+end)
+
 test("a field declared read-only cannot be written", function()
   raises(function()
     trx.lara.water_status = trx.lara.WaterState.UNDERWATER
