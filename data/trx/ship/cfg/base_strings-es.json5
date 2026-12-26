@@ -3816,6 +3816,9 @@
         "smashable_4": {
             "name": "Objeto rompible 4|Ventana rompible 4",
         },
+        "smashable_switch_1": {
+            "name": "\\{review}Interruptor rompible 1|Interruptor de disparo 1|Interruptor",
+        },
         "smashable_switch_2": {
             "name": "\\{review}Interruptor rompible 2|Interruptor de disparo 2|Interruptor",
         },

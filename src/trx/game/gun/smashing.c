@@ -52,6 +52,7 @@ void Gun_SmashItem(const int16_t item_num)
         Gun_HitTarget(item, nullptr, nullptr, item->hit_points);
         break;
 
+    case O_SMASHABLE_SWITCH_1:
     case O_SMASHABLE_SWITCH_2:
         SmashableSwitch_Shoot(item_num);
         break;
@@ -110,7 +111,7 @@ PROJECTILE_HIT Gun_SmashItems(
             return PROJECTILE_HIT_STOP;
         case GUN_SMASH_POLICY_STOP:
             Gun_SmashItem(item_num);
-            if (item->object_id == O_SMASHABLE_SWITCH_2
+            if (SmashableSwitch_Is(item->object_id)
                 && missile_obj_id == NO_OBJECT && out_hit_pos != nullptr) {
                 Spawn_Ricochet(
                     (GAME_VECTOR) {
