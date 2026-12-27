@@ -1326,7 +1326,7 @@
         },
         "gameplay.enable_remote_triggers": {
             "title": "\\{review}Entfernte Auslöser",
-            "description": "\\{review}Bringt einen Fehler aus dem originalen TR3 und TR4 zurück. Steckt Lara in einer Wand fest, löst sie das zuletzt geprüfte Bodenfeld aus, zum Beispiel von einem Gegner, einer Fackel oder einer Rakete. Speedrunner nutzen das, um etwa Thames Wharf mit einer Rakete zu beenden. Ohne Wirkung, solange Lara im freien Raum steht. Lara kann nur in einer Wand steckenbleiben, wenn die Korrekturen für das Einbetten beim Aufheben und für Fackel- und Schlüssellochfehler aus sind oder das Gehen zu Gegenständen aus ist.",
+            "description": "\\{review}Bringt einen Fehler aus dem originalen TR3 und TR4 zurück. Steckt Lara in einer Wand fest, löst sie das zuletzt geprüfte Bodenfeld aus, zum Beispiel von einem Gegner, einer Fackel, einer Rakete oder der Kamera nach dem Fernglas. Speedrunner nutzen das, um etwa Thames Wharf mit einer Rakete zu beenden. Ohne Wirkung, solange Lara im freien Raum steht. Lara kann nur in einer Wand steckenbleiben, wenn die Korrekturen für das Einbetten beim Aufheben und für Fackel- und Schlüssellochfehler aus sind oder das Gehen zu Gegenständen aus ist.",
         },
         "gameplay.enable_responsive_crawl": {
             "title": "\\{review}Reaktionsschnelles Kriechen",

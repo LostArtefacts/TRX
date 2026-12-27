@@ -1326,7 +1326,7 @@
         },
         "gameplay.enable_remote_triggers": {
             "title": "\\{review}Zdalne wyzwalacze",
-            "description": "\\{review}Przywraca błąd z oryginalnych TR3 i TR4. Gdy Lara utknie w ścianie, uruchamia ostatnie pole podłogi sprawdzone przez coś innego, na przykład wroga, racę lub rakietę. Speedrunnerzy używają tego, by na przykład ukończyć Thames Wharf rakietą. Bez efektu, gdy Lara stoi w wolnej przestrzeni. Lara może utknąć w ścianie tylko wtedy, gdy poprawki osadzania przy podnoszeniu oraz błędów rac i dziurek od klucza są wyłączone albo gdy chodzenie do przedmiotów jest wyłączone.",
+            "description": "\\{review}Przywraca błąd z oryginalnych TR3 i TR4. Gdy Lara utknie w ścianie, uruchamia ostatnie pole podłogi sprawdzone przez coś innego, na przykład wroga, racę, rakietę lub kamerę po lornetce. Speedrunnerzy używają tego, by na przykład ukończyć Thames Wharf rakietą. Bez efektu, gdy Lara stoi w wolnej przestrzeni. Lara może utknąć w ścianie tylko wtedy, gdy poprawki osadzania przy podnoszeniu oraz błędów rac i dziurek od klucza są wyłączone albo gdy chodzenie do przedmiotów jest wyłączone.",
         },
         "gameplay.enable_responsive_crawl": {
             "title": "Responsywne kucanie",

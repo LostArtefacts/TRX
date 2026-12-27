@@ -1326,7 +1326,7 @@
         },
         "gameplay.enable_remote_triggers": {
             "title": "\\{review}Déclencheurs à distance",
-            "description": "\\{review}Rétablit un bug des TR3 et TR4 originaux. Quand Lara est coincée dans un mur, elle active la dernière case de sol testée par autre chose, comme un ennemi, une torche ou une roquette. Les speedrunners l'utilisent, par exemple, pour terminer Thames Wharf avec une roquette. Sans effet tant que Lara est en espace libre. Lara ne peut se coincer dans un mur que si les corrections de l'incrustation à la prise d'objet et des bugs de torche et de serrure sont désactivées, ou si la marche vers les objets est désactivée.",
+            "description": "\\{review}Rétablit un bug des TR3 et TR4 originaux. Quand Lara est coincée dans un mur, elle active la dernière case de sol testée par autre chose, comme un ennemi, une torche, une roquette ou la caméra après les jumelles. Les speedrunners l'utilisent, par exemple, pour terminer Thames Wharf avec une roquette. Sans effet tant que Lara est en espace libre. Lara ne peut se coincer dans un mur que si les corrections de l'incrustation à la prise d'objet et des bugs de torche et de serrure sont désactivées, ou si la marche vers les objets est désactivée.",
         },
         "gameplay.enable_responsive_crawl": {
             "title": "\\{review}Ramper réactif",
