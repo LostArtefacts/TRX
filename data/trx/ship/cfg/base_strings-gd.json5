@@ -1326,7 +1326,7 @@
         },
         "gameplay.enable_remote_triggers": {
             "title": "\\{review}Brosnachaidhean cian",
-            "description": "\\{review}Bheir seo air ais mearachd à TR3 agus TR4 tùsail. Fhad ‘s a tha Lara steigte ann am balla, bidh i a’ brosnachadh an t-sleamhnachaidh ùrlair mu dheireadh a rinn rudeigin eile sgrùdadh air, leithid nàmhaid, lasair no rocaid. Bidh luchd-speedrun ga chleachdadh, mar eisimpleir, airson Thames Wharf a chrìochnachadh le rocaid. Chan eil buaidh aige fhad ‘s a tha Lara ann an àite fosgailte. Chan urrainn do Lara stad ann am balla ach ma tha na ceartachaidhean airson freumhachadh aig togail agus mearachdan lasair is tuill-iuchrach dheth, no ma tha coiseachd gu nithean dheth.",
+            "description": "\\{review}Bheir seo air ais mearachd à TR3 agus TR4 tùsail. Fhad ‘s a tha Lara steigte ann am balla, bidh i a’ brosnachadh an t-sleamhnachaidh ùrlair mu dheireadh a rinn rudeigin eile sgrùdadh air, leithid nàmhaid, lasair, rocaid no an camara às dèidh nam prosbaigean. Bidh luchd-speedrun ga chleachdadh, mar eisimpleir, airson Thames Wharf a chrìochnachadh le rocaid. Chan eil buaidh aige fhad ‘s a tha Lara ann an àite fosgailte. Chan urrainn do Lara stad ann am balla ach ma tha na ceartachaidhean airson freumhachadh aig togail agus mearachdan lasair is tuill-iuchrach dheth, no ma tha coiseachd gu nithean dheth.",
         },
         "gameplay.enable_responsive_crawl": {
             "title": "Snàgadh freagairteach",

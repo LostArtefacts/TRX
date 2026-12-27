@@ -1326,7 +1326,7 @@
         },
         "gameplay.enable_remote_triggers": {
             "title": "\\{review}Activadores remotos",
-            "description": "\\{review}Recupera un fallo del TR3 y TR4 originales. Mientras Lara está atrapada dentro de una pared, activa la última casilla del suelo que comprobó otra cosa, como un enemigo, una bengala o un cohete. Los speedrunners lo usan, por ejemplo, para terminar Thames Wharf con un cohete. No tiene efecto mientras Lara está en espacio libre. Lara solo puede quedar atrapada en una pared si las correcciones de incrustación al recoger objetos y de fallos de bengalas y cerraduras están desactivadas, o si caminar hacia los objetos está desactivado.",
+            "description": "\\{review}Recupera un fallo del TR3 y TR4 originales. Mientras Lara está atrapada dentro de una pared, activa la última casilla del suelo que comprobó otra cosa, como un enemigo, una bengala, un cohete o la cámara tras los prismáticos. Los speedrunners lo usan, por ejemplo, para terminar Thames Wharf con un cohete. No tiene efecto mientras Lara está en espacio libre. Lara solo puede quedar atrapada en una pared si las correcciones de incrustación al recoger objetos y de fallos de bengalas y cerraduras están desactivadas, o si caminar hacia los objetos está desactivado.",
         },
         "gameplay.enable_responsive_crawl": {
             "title": "Movimiento a gatas mejorado",

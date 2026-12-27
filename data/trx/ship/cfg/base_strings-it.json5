@@ -1326,7 +1326,7 @@
         },
         "gameplay.enable_remote_triggers": {
             "title": "\\{review}Attivatori remoti",
-            "description": "\\{review}Ripristina un difetto dei TR3 e TR4 originali. Mentre Lara è incastrata in un muro, attiva l'ultima casella del pavimento controllata da altro, come un nemico, un razzo di segnalazione o un razzo. Gli speedrunner lo usano, ad esempio, per finire Thames Wharf con un razzo. Nessun effetto finché Lara è in spazio libero. Lara può restare incastrata in un muro solo se le correzioni dell'incastro durante la raccolta e dei difetti di razzi e serrature sono disattivate, oppure se camminare verso gli oggetti è disattivato.",
+            "description": "\\{review}Ripristina un difetto dei TR3 e TR4 originali. Mentre Lara è incastrata in un muro, attiva l'ultima casella del pavimento controllata da altro, come un nemico, un razzo di segnalazione, un razzo o la telecamera dopo il binocolo. Gli speedrunner lo usano, ad esempio, per finire Thames Wharf con un razzo. Nessun effetto finché Lara è in spazio libero. Lara può restare incastrata in un muro solo se le correzioni dell'incastro durante la raccolta e dei difetti di razzi e serrature sono disattivate, oppure se camminare verso gli oggetti è disattivato.",
         },
         "gameplay.enable_responsive_crawl": {
             "title": "Strisciare migliorato",

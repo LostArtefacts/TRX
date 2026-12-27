@@ -29,6 +29,7 @@
 #define M_MAX_HEAD_ROT_X 5460
 #define M_HEAD_TURN 364
 #define M_TARGET_DIST 20736
+#define M_EXIT_SNAP_FRAMES 8
 // How many ticks the look key stays held with a weapon ready before the
 // laser sight view opens. A shorter press is the original's target switch.
 #define M_LASER_SIGHT_HOLD_TICKS 6
@@ -64,6 +65,7 @@ static int32_t m_Range = M_MIN_RANGE;
 static int32_t m_OriginalFOV;
 static FOV_MODE m_OriginalFOVMode;
 static CAMERA_INFO m_OriginalCamera = {};
+static int32_t m_SnapFrames = 0;
 
 static bool M_CanEnter(void)
 {
@@ -343,6 +345,7 @@ void Camera_Binoculars_Reset(void)
     M_FOR_EACH_EXIT_INPUT(M_RESET_SUPPRESS_FLAG)
 #undef M_RESET_SUPPRESS_FLAG
     m_Range = M_MIN_RANGE;
+    m_SnapFrames = 0;
 }
 
 void Camera_Binoculars_Request(void)
@@ -421,6 +424,12 @@ void Camera_Binoculars_Control(void)
 
 void Camera_Binoculars_Update(void)
 {
+    // The original game probes the floor from an eye that is inside the wall
+    // while Lara is stuck there, and those probes never hit a floor. Probes
+    // made while the binoculars are up therefore stay out of the tracker of
+    // remote triggers.
+    Room_SetProbeTracking(false);
+
     ITEM *const lara_item = Lara_GetItem();
     LARA_INFO *const lara_info = Lara_GetLaraInfo();
 
@@ -514,6 +523,17 @@ void Camera_Binoculars_Exit(void)
     lara_info->torso_rot.y = 0;
     Viewport_AlterFOV(m_OriginalFOV, m_OriginalFOVMode);
 
+    if (g_Config.gameplay.enable_remote_triggers) {
+        // Keeps the position and the far target of the binoculars, as the
+        // original game does, and lets the camera snap to Lara for a few
+        // frames. A wall can leave the camera far out of the level.
+        g_Camera.type = m_OriginalCamera.type == CAM_BINOCULARS
+            ? CAM_CHASE
+            : m_OriginalCamera.type;
+        m_SnapFrames = M_EXIT_SNAP_FRAMES;
+        return;
+    }
+
     // Lara cannot move while the binoculars are up, so the camera state
     // saved on entering is still valid — restore it wholesale to return
     // exactly to the pre-binocular view.
@@ -522,6 +542,18 @@ void Camera_Binoculars_Exit(void)
     g_Camera.underwater = underwater;
     if (g_Camera.type == CAM_BINOCULARS) {
         g_Camera.type = CAM_CHASE;
+    }
+}
+
+bool Camera_Binoculars_IsSnapping(void)
+{
+    return m_SnapFrames > 0;
+}
+
+void Camera_Binoculars_StepSnap(void)
+{
+    if (m_SnapFrames > 0) {
+        m_SnapFrames--;
     }
 }
 

@@ -2,6 +2,7 @@
 #include <trx/core/math.h>
 #include <trx/debug.h>
 #include <trx/game/camera.h>
+#include <trx/game/camera/binoculars.h>
 #include <trx/game/lara.h>
 #include <trx/game/rooms.h>
 
@@ -88,10 +89,19 @@ static bool M_LOS(
     bool valid_space = false;
     bool clipped = false;
 
+    // With remote triggers on, the room follows every step, even those that
+    // are inside a wall, so that the line reaches rooms far away as in the
+    // original game.
+    const bool follow_rooms = g_Config.gameplay.enable_remote_triggers;
+    int16_t chain_room_num = room_num;
+    int16_t prev_room_num = room_num;
+
     int32_t i = 0;
     for (; i < M_LOS_STEPS; i++) {
-        int16_t next_room_num = room_num;
+        int16_t next_room_num = follow_rooms ? chain_room_num : room_num;
+        prev_room_num = chain_room_num;
         const SECTOR *const sector = Room_GetSector(pos, &next_room_num);
+        chain_room_num = next_room_num;
 
         if (Room_Get(next_room_num)->flags.swamp) {
             clipped = true;
@@ -148,6 +158,9 @@ static bool M_LOS(
         pos.z -= delta.z;
     }
 
+    if (follow_rooms) {
+        room_num = prev_room_num;
+    }
     Room_GetSector(pos, &room_num);
     target->pos = pos;
     target->room_num = room_num;
@@ -285,7 +298,8 @@ static bool M_UpdateLaraState(void)
     } else {
         same_lara_state &= !Lara_HasAnimation(m_ForceLookAnims);
     }
-    if (same_lara_state && same_camera_state) {
+    if (same_lara_state && same_camera_state
+        && !Camera_Binoculars_IsSnapping()) {
         return false;
     }
 
@@ -303,8 +317,13 @@ static bool M_UpdateLaraState(void)
     return true;
 }
 
-static void M_Move(GAME_VECTOR *const ideal, const int32_t speed)
+static void M_Move(GAME_VECTOR *const ideal, int32_t speed)
 {
+    if (Camera_Binoculars_IsSnapping()) {
+        speed = 1;
+        Camera_Binoculars_StepSnap();
+    }
+
     if (M_UpdateLaraState()) {
         m_LastIdeal.pos = *ideal;
     } else {
@@ -934,7 +953,7 @@ static void M_Update(
     if (g_Camera.type == CAM_LOOK || g_Camera.type == CAM_COMBAT) {
         target_y -= STEP_L;
         g_Camera.target.room_num = item->room_num;
-        if (g_Camera.fixed_camera) {
+        if (g_Camera.fixed_camera || Camera_Binoculars_IsSnapping()) {
             g_Camera.target.y = target_y;
             g_Camera.speed = 1;
         } else {
@@ -968,7 +987,8 @@ static void M_Update(
             g_Camera.fixed_camera = false;
         }
 
-        if (g_Camera.speed != 1 && m_LastState.cam_type != CAM_LOOK) {
+        if (g_Camera.speed != 1 && m_LastState.cam_type != CAM_LOOK
+            && !Camera_Binoculars_IsSnapping()) {
             g_Camera.target.x =
                 ((g_Camera.target.x - m_LastIdeal.target.x) >> 2)
                 + m_LastIdeal.target.x;
