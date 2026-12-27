@@ -352,6 +352,7 @@
                 {"type": "level_complete"},
             ],
             "injections": [
+                "injections/coastal_fd.bin",
                 "injections/coastal_token.bin",
             ],
             "unobtainable_pickups": 1,
