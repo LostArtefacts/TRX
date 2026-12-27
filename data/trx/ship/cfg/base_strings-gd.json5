@@ -1324,6 +1324,10 @@
             "title": "Cluich ìrean roimhe",
             "description": "Cuir comas air na feartan \"Cluich ìrean roimhe\" agus \"Sgeulachd gu ruige seo...\" anns an sgrion taghaidh Geama Ùr.",
         },
+        "gameplay.enable_remote_triggers": {
+            "title": "\\{review}Brosnachaidhean cian",
+            "description": "\\{review}Bheir seo air ais mearachd à TR3 agus TR4 tùsail. Fhad ‘s a tha Lara steigte ann am balla, bidh i a’ brosnachadh an t-sleamhnachaidh ùrlair mu dheireadh a rinn rudeigin eile sgrùdadh air, leithid nàmhaid, lasair no rocaid. Bidh luchd-speedrun ga chleachdadh, mar eisimpleir, airson Thames Wharf a chrìochnachadh le rocaid. Chan eil buaidh aige fhad ‘s a tha Lara ann an àite fosgailte. Chan urrainn do Lara stad ann am balla ach ma tha na ceartachaidhean airson freumhachadh aig togail agus mearachdan lasair is tuill-iuchrach dheth, no ma tha coiseachd gu nithean dheth.",
+        },
         "gameplay.enable_responsive_crawl": {
             "title": "Snàgadh freagairteach",
             "description": "Cuiridh seo air dòigh leasachaidhean air meacanaig an t-snàgaidh thùsail.\n\n- Leigidh le snàgadh ath-thòiseachadh nas luaithe às dèidh stad.\n- Leigidh le gluasad bho ruith/spìonadh gu snàgadh gun stad an toiseach.\n- Leigidh le gluasad bho shnàgadh gu rola crom (ma tha e air a chur an comas) gun cromadh le làimh an toiseach.\n- Leigidh le Lara tionndadh fhad 's a tha i crom.\n- Leigidh le beòthachadh-togail sonraichte a chleachdadh fhad 's a tha Lara a' snàgadh (ach a-mhàin lòchran).",

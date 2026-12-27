@@ -19,6 +19,10 @@
 static int32_t m_AbyssMinHeight = 0;
 static int32_t m_AbyssMaxHeight = 0;
 static HEIGHT_TYPE m_HeightType = HT_WALL;
+// Last sector that a floor height query hit outside of a wall. Recorded only
+// when remote triggers are enabled.
+static const SECTOR *m_LastProbedSector = nullptr;
+static bool m_IsProbeTrackingOn = false;
 
 static inline int32_t M_GetTiltShift(
     const XZ_16 tilt, const int32_t x, const int32_t z, const bool is_ceiling)
@@ -298,7 +302,7 @@ SECTOR *Room_GetSectorOnWalkable(const XYZ_32 pos, int16_t *const room_num)
     }
 
     // Check if on a walkable.
-    const int32_t room_height = Room_GetHeight(sector, pos);
+    const int32_t room_height = Room_GetHeightUntracked(sector, pos);
     const bool skip_pit = Room_IsOnWalkable(
         sector,
         (XYZ_32) {
@@ -417,6 +421,32 @@ int32_t Room_GetHeight(const SECTOR *const sector, const XYZ_32 pos)
         });
 }
 
+const SECTOR *Room_GetLastProbedSector(void)
+{
+    return m_LastProbedSector;
+}
+
+void Room_SetProbeTracking(const bool enabled)
+{
+    m_IsProbeTrackingOn = enabled;
+}
+
+void Room_ResetProbeTracking(void)
+{
+    m_IsProbeTrackingOn = false;
+    m_LastProbedSector = nullptr;
+}
+
+int32_t Room_GetHeightUntracked(const SECTOR *const sector, const XYZ_32 pos)
+{
+    return Room_GetHeightEx(
+        sector, pos,
+        &(ROOM_HEIGHT_CTX) {
+            .fix_tilts = g_Config.gameplay.fix_wall_geometry,
+            .untracked = true,
+        });
+}
+
 int32_t Room_GetFloorHeightForSector(
     const SECTOR *const sector, const int32_t x, const int32_t z,
     const bool fix_tilts)
@@ -465,6 +495,11 @@ int32_t Room_GetHeightEx(
     if (base_height != height) {
         // A walkable is present, which always override slopes below.
         m_HeightType = HT_WALL;
+    }
+
+    if (g_Config.gameplay.enable_remote_triggers && m_IsProbeTrackingOn
+        && !ctx->untracked && height != NO_HEIGHT) {
+        m_LastProbedSector = pit_sector;
     }
 
     return height;
@@ -624,7 +659,7 @@ bool Room_IsOnWalkable(
 {
     sector = Room_GetPitSector(sector, pos.x, pos.z);
 
-    int32_t height = Room_GetHeight(
+    int32_t height = Room_GetHeightUntracked(
         sector, (XYZ_32) { pos.x, sector->floor.height + STEP_L, pos.z });
     bool object_found = false;
     for (const WALKABLE *w = sector->walkable; w != nullptr; w = w->next) {

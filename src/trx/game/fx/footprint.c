@@ -71,7 +71,7 @@ static int32_t M_GetVertexYOffset(
         return 0;
     }
 
-    const int32_t height = Room_GetHeight(sector, pos);
+    const int32_t height = Room_GetHeightUntracked(sector, pos);
     if (height == NO_HEIGHT) {
         return 0;
     }
@@ -235,7 +235,7 @@ void FX_Footprint_Add(const ITEM *const lara_item, const bool is_left_foot)
         return;
     }
 
-    const int32_t y = Room_GetHeight(sector, pos);
+    const int32_t y = Room_GetHeightUntracked(sector, pos);
     if (y == NO_HEIGHT || Room_IsOnWalkable(sector, pos, y, NO_ITEM)) {
         return;
     }

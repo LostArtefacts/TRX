@@ -25,6 +25,18 @@ HEIGHT_TYPE Room_GetHeightType(void);
 XZ_16 Room_GetTiltType(const SECTOR *sector, XYZ_32 pos);
 
 int32_t Room_GetHeight(const SECTOR *sector, XYZ_32 pos);
+// Returns the last sector that a floor height query hit outside of a wall.
+// Tracked only while gameplay.enable_remote_triggers is on; otherwise null.
+const SECTOR *Room_GetLastProbedSector(void);
+// Limits the tracker to the part of a game tick that the original game
+// probes in, from the items up to the camera.
+void Room_SetProbeTracking(bool enabled);
+// Stops tracking and forgets the last probed sector, which a new level or a
+// loaded game leaves dangling.
+void Room_ResetProbeTracking(void);
+// Same as Room_GetHeight, but leaves the tracker of the last probed sector
+// alone. Used by queries that the original game does not make.
+int32_t Room_GetHeightUntracked(const SECTOR *sector, XYZ_32 pos);
 int32_t Room_GetHeightEx(
     const SECTOR *sector, XYZ_32 pos, const ROOM_HEIGHT_CTX *ctx);
 int32_t Room_GetCeiling(const SECTOR *sector, XYZ_32 pos);

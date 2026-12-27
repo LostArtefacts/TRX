@@ -49,6 +49,7 @@ static void M_Shutdown(void)
 {
     m_RoomCount = 0;
     m_Rooms = nullptr;
+    Room_ResetProbeTracking();
     m_FlipStatus = false;
     m_FlipEffect = -1;
     m_FlipTimer = 0;
@@ -183,6 +184,7 @@ static bool M_IsInsideRoomXZ(
 void Room_InitialiseRooms(const int32_t num_rooms)
 {
     m_RoomCount = num_rooms;
+    Room_ResetProbeTracking();
     Handle_EpochBump(&m_RoomEpoch);
     m_Rooms = num_rooms == 0
         ? nullptr
@@ -431,7 +433,7 @@ int32_t Room_GetOutsideStatus(
 
         int16_t rn = candidate_room_num;
         const SECTOR *const sector = Room_GetSector(pos, &rn);
-        const int32_t floor = Room_GetHeight(sector, pos);
+        const int32_t floor = Room_GetHeightUntracked(sector, pos);
         if (floor == NO_HEIGHT || pos.y > floor) {
             return -2;
         }
@@ -474,7 +476,7 @@ bool Room_GetOutsideColumn(
         const XYZ_32 pos = { x, (room->max_ceiling + room->min_floor) / 2, z };
         int16_t rn = room_num;
         const SECTOR *const sector = Room_GetSector(pos, &rn);
-        const int32_t floor = Room_GetHeight(sector, pos);
+        const int32_t floor = Room_GetHeightUntracked(sector, pos);
         const int32_t ceiling = Room_GetCeiling(sector, pos);
         if (floor == NO_HEIGHT || ceiling == NO_HEIGHT || ceiling >= floor) {
             continue;
@@ -683,7 +685,7 @@ bool Room_PointInside(const ROOM *const room, const XYZ_32 point)
     if (point.x >= x1 && point.x < x2 && point.y >= y1 && point.y <= y2
         && point.z >= z1 && point.z < z2) {
         const SECTOR *sector = Room_GetWorldSector(room, point.x, point.z);
-        const int32_t height = Room_GetHeight(sector, point);
+        const int32_t height = Room_GetHeightUntracked(sector, point);
         if (height != NO_HEIGHT) {
             return true;
         }
@@ -820,7 +822,7 @@ bool Room_FindValidPos(XYZ_32 *const out_pos, int16_t *const out_room_num)
     }
 
     const SECTOR *sector = Room_GetSector(*out_pos, &room_num);
-    int32_t height = Room_GetHeight(sector, *out_pos);
+    int32_t height = Room_GetHeightUntracked(sector, *out_pos);
 
     int32_t x = out_pos->x;
     int32_t y = out_pos->y;

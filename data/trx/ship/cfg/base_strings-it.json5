@@ -1324,6 +1324,10 @@
             "title": "Gioca livelli precedenti",
             "description": "Abilita le opzioni \"Gioca livelli precedenti\" e \"Un po' di storia...\" nella schermata di selezione Nuova Partita.",
         },
+        "gameplay.enable_remote_triggers": {
+            "title": "\\{review}Attivatori remoti",
+            "description": "\\{review}Ripristina un difetto dei TR3 e TR4 originali. Mentre Lara è incastrata in un muro, attiva l'ultima casella del pavimento controllata da altro, come un nemico, un razzo di segnalazione o un razzo. Gli speedrunner lo usano, ad esempio, per finire Thames Wharf con un razzo. Nessun effetto finché Lara è in spazio libero. Lara può restare incastrata in un muro solo se le correzioni dell'incastro durante la raccolta e dei difetti di razzi e serrature sono disattivate, oppure se camminare verso gli oggetti è disattivato.",
+        },
         "gameplay.enable_responsive_crawl": {
             "title": "Strisciare migliorato",
             "description": "Abilita miglioramenti rispetto alle meccaniche originali.\n\n- Consente di riprendere a gattonare più rapidamente dopo essersi fermati.\n- Consente di passare dalla corsa/scatto al gattonare senza prima fermarsi.\n- Consente di passare dal gattonare alla capriola da accovacciata (se abilitata) senza doversi prima accovacciare manualmente.\n- Consente di girarsi mentre si è accovacciati.\n- Ripristina l’animazione di Lara di raccolta degli oggetti mentre va a carponi (esclusi i razzi).",

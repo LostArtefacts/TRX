@@ -92,6 +92,9 @@ typedef struct {
     // The item the lookup is made for. Walkables whose surfaces depend on
     // where the asker stands read it, and fall back to Lara without one.
     const ITEM *subject;
+    // Keeps the lookup out of the tracker of the last probed sector, for
+    // queries that the original game does not make.
+    bool untracked;
 } ROOM_HEIGHT_CTX;
 
 typedef struct {

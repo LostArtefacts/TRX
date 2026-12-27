@@ -397,6 +397,8 @@ void Collide_GetCollisionInfo(
     coll->side_mid.floor = height;
     coll->side_mid.ceiling = ceiling;
     coll->side_mid.type = Room_GetHeightType();
+    coll->remote_trigger_sector =
+        room_height == NO_HEIGHT ? Room_GetLastProbedSector() : nullptr;
 
     bool is_on_walkable = M_IsOnWalkable(sector, sample_pos, room_height);
     if (is_on_walkable) {

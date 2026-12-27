@@ -1324,6 +1324,10 @@
             "title": "\\{review}Jouer les niveaux précédents",
             "description": "\\{review}Active les fonctionnalités \"Jouer aux niveaux précédents\" et \"Histoire jusqu'à présent...\" dans l'écran de sélection Nouveau Jeu.",
         },
+        "gameplay.enable_remote_triggers": {
+            "title": "\\{review}Déclencheurs à distance",
+            "description": "\\{review}Rétablit un bug des TR3 et TR4 originaux. Quand Lara est coincée dans un mur, elle active la dernière case de sol testée par autre chose, comme un ennemi, une torche ou une roquette. Les speedrunners l'utilisent, par exemple, pour terminer Thames Wharf avec une roquette. Sans effet tant que Lara est en espace libre. Lara ne peut se coincer dans un mur que si les corrections de l'incrustation à la prise d'objet et des bugs de torche et de serrure sont désactivées, ou si la marche vers les objets est désactivée.",
+        },
         "gameplay.enable_responsive_crawl": {
             "title": "\\{review}Ramper réactif",
             "description": "\\{review}Active des améliorations par rapport aux mécaniques de ramper d’origine.\n\n- Permet de reprendre le rampement plus rapidement après un arrêt.\n- Permet de passer de la course/sprint au rampement sans devoir s’arrêter d’abord.\n- Permet de passer du rampement à la roulade accroupie (si activée) sans devoir s’accroupir manuellement.\n- Permet de se tourner en position accroupie.\n- Restaure l’animation de ramassage en rampant de Lara (hors torches).",

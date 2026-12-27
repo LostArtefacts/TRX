@@ -302,7 +302,8 @@ static int M_L_RoomsGetHeight(lua_State *const L)
 
     const SECTOR *const sector = Room_GetSector(pos, &room_num);
     const int32_t height = Room_GetHeightEx(
-        sector, pos, &(ROOM_HEIGHT_CTX) { .fix_tilts = fix_tilts });
+        sector, pos,
+        &(ROOM_HEIGHT_CTX) { .fix_tilts = fix_tilts, .untracked = true });
     if (height == NO_HEIGHT) {
         lua_pushnil(L);
     } else {

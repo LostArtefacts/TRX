@@ -1324,6 +1324,10 @@
             "title": "Play previous levels",
             "description": "Enables the \"Play previous levels\" and \"Story so far...\" features in the New Game selection screen.",
         },
+        "gameplay.enable_remote_triggers": {
+            "title": "Remote triggers",
+            "description": "Brings back a glitch of the original TR3 and TR4. While Lara is stuck inside a wall, she triggers the last floor tile that anything else checked, such as an enemy, a flare or a rocket. This is used by speedrunners, for example to end Thames Wharf with a rocket. It has no effect while Lara stands in open space. Lara can only get stuck in a wall while the fixes for pickup embedding and for flare and keyhole glitches are off, or while walking to items is off.",
+        },
         "gameplay.enable_responsive_crawl": {
             "title": "Responsive crawling",
             "description": "Enables enhancements over original crawling mechanics.\n\n- Allows resuming crawling more quickly after coming to a stop.\n- Allows transitioning from run/sprint to crawl without first coming to a stop.\n- Allows transitioning from crawl to crouch-roll (if enabled) without manually crouching first.\n- Allows turning while crouched.\n- Restores Lara's crawl pickup animation (excluding flares).",

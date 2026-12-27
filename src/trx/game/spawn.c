@@ -393,7 +393,7 @@ int16_t Spawn_GunMiss(
     const XYZ_32 probe = { pos.x, lara_item->pos.y - STEP_L, pos.z };
     int16_t floor_room_num = lara_item->room_num;
     const SECTOR *const sector = Room_GetSector(probe, &floor_room_num);
-    const int32_t floor = Room_GetHeight(sector, probe);
+    const int32_t floor = Room_GetHeightUntracked(sector, probe);
     if (floor != NO_HEIGHT) {
         pos.y = floor;
         pos.room_num = floor_room_num;
