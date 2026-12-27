@@ -426,6 +426,7 @@ void Room_PopulateSectorData(
         tilt.z = tilt_value >> 8;                                              \
     } while (false)
 
+    const int32_t num_rooms = Room_GetCount();
     const int16_t *data = &floor_data[start_index];
     int16_t fd_entry;
     do {
@@ -442,7 +443,8 @@ void Room_PopulateSectorData(
 
         case FT_DOOR:
             const int16_t portal_room = *data++;
-            if (sector->portal_room.wall == NO_ROOM) {
+            if (sector->portal_room.wall == NO_ROOM && portal_room >= 0
+                && portal_room < num_rooms) {
                 sector->portal_room.wall = portal_room;
             }
             break;
