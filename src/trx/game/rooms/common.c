@@ -181,6 +181,69 @@ static bool M_IsInsideRoomXZ(
         && x < room->pos.x + (room->size.x << WALL_SHIFT) - WALL_L;
 }
 
+static int32_t M_GetOutsideStatus(
+    const XYZ_32 pos, int16_t *const out_room_num,
+    int16_t *const out_bbox_room_num, const bool is_tracked)
+{
+    if (out_room_num != nullptr) {
+        *out_room_num = NO_ROOM;
+    }
+    if (out_bbox_room_num != nullptr) {
+        *out_bbox_room_num = NO_ROOM;
+    }
+
+    M_OUTSIDE_CELL cell;
+    if (!M_BeginOutsideCell(pos.x, pos.z, &cell)) {
+        return -2;
+    }
+
+    int16_t candidate_room_num;
+    while ((candidate_room_num = M_NextOutsideRoom(&cell)) != NO_ROOM) {
+        const ROOM *const room = Room_Get(candidate_room_num);
+        if (room == nullptr) {
+            continue;
+        }
+
+        if (pos.y <= room->max_ceiling || pos.y >= room->min_floor) {
+            continue;
+        }
+
+        if (!M_IsInsideRoomXZ(room, pos.x, pos.z)) {
+            continue;
+        }
+
+        // Like the OG's IsRoomOutsideNo, the first bounding-box match is
+        // reported even when the point fails the height or flag checks below.
+        if (out_bbox_room_num != nullptr) {
+            *out_bbox_room_num = candidate_room_num;
+        }
+
+        int16_t rn = candidate_room_num;
+        const SECTOR *const sector = Room_GetSector(pos, &rn);
+        const int32_t floor = is_tracked ? Room_GetHeight(sector, pos)
+                                         : Room_GetHeightUntracked(sector, pos);
+        if (floor == NO_HEIGHT || pos.y > floor) {
+            return -2;
+        }
+
+        const int32_t ceiling = Room_GetCeiling(sector, pos);
+        if (pos.y < ceiling) {
+            return -2;
+        }
+
+        if (!room->flags.underwater && !room->flags.wind) {
+            return -3;
+        }
+
+        if (out_room_num != nullptr) {
+            *out_room_num = candidate_room_num;
+        }
+        return 1;
+    }
+
+    return -2;
+}
+
 void Room_InitialiseRooms(const int32_t num_rooms)
 {
     m_RoomCount = num_rooms;
@@ -398,62 +461,14 @@ int32_t Room_GetOutsideStatus(
     const XYZ_32 pos, int16_t *const out_room_num,
     int16_t *const out_bbox_room_num)
 {
-    if (out_room_num != nullptr) {
-        *out_room_num = NO_ROOM;
-    }
-    if (out_bbox_room_num != nullptr) {
-        *out_bbox_room_num = NO_ROOM;
-    }
+    return M_GetOutsideStatus(pos, out_room_num, out_bbox_room_num, true);
+}
 
-    M_OUTSIDE_CELL cell;
-    if (!M_BeginOutsideCell(pos.x, pos.z, &cell)) {
-        return -2;
-    }
-
-    int16_t candidate_room_num;
-    while ((candidate_room_num = M_NextOutsideRoom(&cell)) != NO_ROOM) {
-        const ROOM *const room = Room_Get(candidate_room_num);
-        if (room == nullptr) {
-            continue;
-        }
-
-        if (pos.y <= room->max_ceiling || pos.y >= room->min_floor) {
-            continue;
-        }
-
-        if (!M_IsInsideRoomXZ(room, pos.x, pos.z)) {
-            continue;
-        }
-
-        // Like the OG's IsRoomOutsideNo, the first bounding-box match is
-        // reported even when the point fails the height or flag checks below.
-        if (out_bbox_room_num != nullptr) {
-            *out_bbox_room_num = candidate_room_num;
-        }
-
-        int16_t rn = candidate_room_num;
-        const SECTOR *const sector = Room_GetSector(pos, &rn);
-        const int32_t floor = Room_GetHeightUntracked(sector, pos);
-        if (floor == NO_HEIGHT || pos.y > floor) {
-            return -2;
-        }
-
-        const int32_t ceiling = Room_GetCeiling(sector, pos);
-        if (pos.y < ceiling) {
-            return -2;
-        }
-
-        if (!room->flags.underwater && !room->flags.wind) {
-            return -3;
-        }
-
-        if (out_room_num != nullptr) {
-            *out_room_num = candidate_room_num;
-        }
-        return 1;
-    }
-
-    return -2;
+int32_t Room_GetOutsideStatusUntracked(
+    const XYZ_32 pos, int16_t *const out_room_num,
+    int16_t *const out_bbox_room_num)
+{
+    return M_GetOutsideStatus(pos, out_room_num, out_bbox_room_num, false);
 }
 
 bool Room_GetOutsideColumn(

@@ -236,7 +236,7 @@ static void M_StageFlare(
         for (int32_t i = 0; i < 16; i++) {
             // Like the OG, any bounding-box match ends the search, even when
             // the point isn't strictly inside that room.
-            Room_GetOutsideStatus(pos, nullptr, &room_num);
+            Room_GetOutsideStatusUntracked(pos, nullptr, &room_num);
             if (room_num != NO_ROOM) {
                 break;
             }

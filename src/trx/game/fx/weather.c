@@ -213,7 +213,7 @@ static bool M_SpawnParticle(XYZ_32 *const pos)
     pos->y -= (Random_GetDraw() & M_RAIN_Y_RND_MASK);
 
     int16_t room_num = NO_ROOM;
-    if (Room_GetOutsideStatus(*pos, &room_num, nullptr) != 1) {
+    if (Room_GetOutsideStatusUntracked(*pos, &room_num, nullptr) != 1) {
         pos->x = 0;
         return false;
     }
@@ -237,7 +237,7 @@ static bool M_FindLanding(
 
     const int32_t top = MAX(ceiling + 1, base_pos.y - M_RAIN_Y_RND_MASK);
     if (top > base_pos.y || top >= floor
-        || Room_GetOutsideStatus(
+        || Room_GetOutsideStatusUntracked(
                (XYZ_32) { pos.x, top, pos.z }, nullptr, nullptr)
             != 1) {
         return false;
@@ -245,7 +245,7 @@ static bool M_FindLanding(
 
     int16_t room_num = NO_ROOM;
     const XYZ_32 above = { pos.x, floor - 1, pos.z };
-    if (Room_GetOutsideStatus(above, &room_num, nullptr) != 1) {
+    if (Room_GetOutsideStatusUntracked(above, &room_num, nullptr) != 1) {
         return false;
     }
     int32_t height = floor;
@@ -272,7 +272,8 @@ static void M_SpawnRainDrop(
 
     XYZ_32 pos = M_GetSpreadPos(base_pos, reach, wedge);
     pos.y -= Random_GetDraw() & M_RAIN_Y_RND_MASK;
-    if (pos.x == 0 || Room_GetOutsideStatus(pos, nullptr, nullptr) != 1) {
+    if (pos.x == 0
+        || Room_GetOutsideStatusUntracked(pos, nullptr, nullptr) != 1) {
         return;
     }
     drop->pos = pos;
@@ -470,7 +471,7 @@ static void M_UpdateRain(void)
 
         int16_t room_num = NO_ROOM;
         const int32_t outside =
-            Room_GetOutsideStatus(drop->pos, nullptr, &room_num);
+            Room_GetOutsideStatusUntracked(drop->pos, nullptr, &room_num);
         if (outside == -2
             || (room_num != NO_ROOM && Room_Get(room_num)->flags.underwater)
             || drop->life > 240
@@ -602,7 +603,8 @@ static void M_UpdateSnow(void)
             snow->pos.y += (snow->vel.y & 0xF8) >> 2;
             snow->pos.z += snow->vel.z;
 
-            outside = Room_GetOutsideStatus(snow->pos, &room_num, nullptr);
+            outside =
+                Room_GetOutsideStatusUntracked(snow->pos, &room_num, nullptr);
             if (outside == -3) {
                 snow->pos.x = 0;
                 continue;

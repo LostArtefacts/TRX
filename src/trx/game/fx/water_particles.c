@@ -1,3 +1,5 @@
+#include <trx/game/fx/water_particles.h>
+
 #include <trx/config.h>
 #include <trx/core/json/util/read_io.h>
 #include <trx/core/json/util/write_io.h>
@@ -75,7 +77,7 @@ static void M_Spawn(M_WATER_PARTICLE *const particle)
     particle->pos.y += (Random_GetDraw() & M_SPAWN_Y_MASK) + M_BASE_Y_OFF;
 
     int16_t room_num = NO_ROOM;
-    Room_GetOutsideStatus(particle->pos, &room_num, nullptr);
+    Room_GetOutsideStatusUntracked(particle->pos, &room_num, nullptr);
     if (room_num == NO_ROOM || !Room_Get(room_num)->flags.underwater) {
         particle->pos.x = 0;
         return;
@@ -293,5 +295,16 @@ static const FX_MODULE m_Module = {
     .save_func = M_Save,
     .load_func = M_Load,
 };
+
+void FX_WaterParticles_ProbeRemoteTriggers(void)
+{
+    for (int32_t i = 0; i < M_MAX_WATER_PARTICLES_ALIVE; i++) {
+        const int32_t dist = Random_GetDraw() & M_SPAWN_DIST_MASK;
+        const int32_t angle = (Random_GetDraw() & M_SPAWN_ANGLE_MASK) * 8;
+        XYZ_32 pos = XYZ_32_OffsetYaw(g_Camera.pos.pos, angle, dist);
+        pos.y += (Random_GetDraw() & M_SPAWN_Y_MASK) + M_BASE_Y_OFF;
+        Room_GetOutsideStatus(pos, nullptr, nullptr);
+    }
+}
 
 REGISTER_FX(m_Module)
