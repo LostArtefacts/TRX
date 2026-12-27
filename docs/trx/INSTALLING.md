@@ -1432,6 +1432,7 @@ If you install everything correctly, your game directory should look more or les
 │   │   │   ├── burial_animating_bounds.bin
 │   │   │   ├── burial_fd.bin
 │   │   │   ├── burial_textures.bin
+│   │   │   ├── coastal_token.bin
 │   │   │   ├── controls_models.bin
 │   │   │   ├── font.bin
 │   │   │   ├── grenade_colours.bin
@@ -3104,6 +3105,7 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   │   ├── burial_animating_bounds.bin
     │   │   │   │   ├── burial_fd.bin
     │   │   │   │   ├── burial_textures.bin
+    │   │   │   │   ├── coastal_token.bin
     │   │   │   │   ├── controls_models.bin
     │   │   │   │   ├── font.bin
     │   │   │   │   ├── grenade_colours.bin

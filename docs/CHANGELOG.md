@@ -64,6 +64,7 @@
 - Fixed a missing water flush sound in Temple of Poseidon (TRX2250)
 - Fixed enemies that should disappear staying in Temple of Karnak, The Great Hypostyle Hall, Desert Railroad and Catacombs (TRX2248)
 - Fixed wrong textures on the last carriage of the train in Desert Railroad (OG bug) (TRX2124)
+- Fixed the token pickup in Coastal Ruins appearing before the token has fallen out of the wall (OG bug) (TRX2281)
 - Fixed the wideshot shotgun shells and the super and flash grenades having the colour of the normal ammo (TRX1884)
 - Fixed the train connectors in Alexandria sitting too high and missing outer pieces at the carriage joint (OG bug) (TRX2124)
 

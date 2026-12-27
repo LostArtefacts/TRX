@@ -1,6 +1,8 @@
 local cutscenes = require("tr4.cutscenes")
 
 local KEY_CUTSCENE = 21
+local TOKEN_LANDED_EFFECT = 200
+local TOKEN_PICKUP = 57
 
 trx.events.on_game_start(function()
   trx.objects.animating_14.properties.collidable = false
@@ -13,6 +15,10 @@ trx.events.on_game_start(function()
   trx.items[36].properties.pickup_mode = trx.items.PickupMode.CROWBAR
   trx.objects.scaled_spikes.properties.scaled_spikes_mode =
     trx.items.ScaledSpikesMode.ONE_SHOT
+end)
+
+trx.events.on_flip_effect(TOKEN_LANDED_EFFECT, function()
+  trx.items[TOKEN_PICKUP]:activate()
 end)
 
 require("tr4.inv_setup").apply({
