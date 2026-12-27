@@ -3,6 +3,7 @@
 - Added the `TRX_LOG_DIR` environment variable, which sets the folder of the log file
 - Added mods: each folder or zip archive in `mods/` with a `mod.txt` applies over the games, or only over the one game that `game(tr1)` names
 - Added mod settings: options that a `mod.txt` declares show in the gameplay settings, with the name of the mod in the language of the player, and can switch the mod on or off
+- Changed the BFG9000 to be a mod, which the gameplay settings can switch off
 - Changed config presets of a mod to add to the presets of the game, instead of replacing them
 - Changed the game flow to also accept the path of a file in the game folder, such as `levels/gym.phd`, and removed the path tokens
 - Changed the game folders to hold their files at the same paths as the engine, so that a game replaces any file of the `cfg` folder, such as a shader or a JSON5 table; the log names each file that is replaced
