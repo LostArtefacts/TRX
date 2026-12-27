@@ -144,12 +144,12 @@
             "restart_level": "Restartuj poziom",
             "save_game": "Zapisz grę",
             "save_slot_unsupported": "Ten zapis nie obsługuje tej funkcji.",
+            "select_game": "Wybierz grę",
             "select_level": "Wybierz poziom",
-            "select_mod": "Wybierz grę",
             "select_mode": "Wybierz tryb",
             "select_save": "Wybierz zapis",
             "story_so_far": "Co się wydarzyło do tej pory",
-            "switch_mod": "Zmień grę",
+            "switch_game": "Zmień grę",
         },
         "pause": {
             "are_you_sure": "Czy na pewno?",
@@ -378,6 +378,11 @@
             "fps": {
                 "help": "Zmienia liczbę klatek na sekundę.",
             },
+            "game": {
+                "current": "\\{review}Aktualnie załadowana gra: %s",
+                "help": "Przełącza do określonej gry.",
+                "invalid": "\\{review}Nieprawidłowa gra: %s",
+            },
             "give": {
                 "added": "Dodano %s do ekwipunku Lary",
                 "all_given": "Plecak Lary stał się znacznie cięższy!",
@@ -446,11 +451,6 @@
                 "help": "Wykonuje podany kod Lua.",
                 "runtime_error": "Błąd wykonania: %s",
                 "syntax_error": "Błąd składni: %s",
-            },
-            "mod": {
-                "current": "\\{review}Aktualnie załadowany mod: %s",
-                "help": "Przełącza do określonej gry.",
-                "invalid": "\\{review}Nieprawidłowy mod: %s",
             },
             "music": {
                 "available_tracks": "\\{review}Dostępne utwory muzyczne: %s",
@@ -692,7 +692,7 @@
                 "tr4_young": "\\{review}TR4 Młoda",
             }
         },
-        "mods": {
+        "games": {
             "tr1": {
                 "title": "Tomb Raider I",
             },

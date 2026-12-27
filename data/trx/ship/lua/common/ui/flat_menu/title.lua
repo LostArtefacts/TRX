@@ -209,32 +209,32 @@ function M.open(ctx)
     end)
   end
 
-  local function switch_mod()
+  local function switch_game()
     local current = 1
-    local mods = list_of(function()
+    local games = list_of(function()
       local entries = {}
-      for _, mod in ipairs(pages.switchable_mods()) do
-        local key = "dynamic/mods/" .. mod.name .. "/title"
+      for _, game in ipairs(pages.switchable_games()) do
+        local key = "dynamic/games/" .. game.name .. "/title"
         local title = trx.locale.text(key)
         if trx.locale.get(key) == key then
-          title = mod.title or mod.name
+          title = game.title or game.name
         end
         entries[#entries + 1] = {
           text = title,
           choose = function()
-            trx.mod.switch(mod)
+            trx.mod.switch(game)
             leave()
           end,
         }
-        if trx.mod.current ~= nil and mod.name == trx.mod.current.name then
+        if trx.mod.current ~= nil and game.name == trx.mod.current.name then
           current = #entries
         end
       end
-      return trx.locale.text("general/passport/select_mod"), entries
+      return trx.locale.text("general/passport/select_game"), entries
     end)
-    mods.selected = current
-    mods:follow()
-    push(mods)
+    games.selected = current
+    games:follow()
+    push(games)
   end
 
   -- What each choice of a new game does.
@@ -249,7 +249,7 @@ function M.open(ctx)
     end,
     play_prev = play_previous,
     story = story,
-    switch_mod = switch_mod,
+    switch_game = switch_game,
   }
 
   local function new_game()

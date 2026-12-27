@@ -1657,19 +1657,19 @@ If you install everything correctly, your game directory should look more or les
 
 - To play the last selected game or expansion, run `TRX.exe`.
 - To launch a specific base game from a shortcut, use one of the following commands:
-    - `TRX.exe --mod tr1`
-    - `TRX.exe --mod tr2`
-    - `TRX.exe --mod tr3`
+    - `TRX.exe --game tr1`
+    - `TRX.exe --game tr2`
+    - `TRX.exe --game tr3`
 - To launch a specific expansion pack from a shortcut, use one of the following commands:
-    - `TRX.exe --mod tr1-ub`
-    - `TRX.exe --mod tr2-gm`
-    - `TRX.exe --mod tr3-la`
+    - `TRX.exe --game tr1-ub`
+    - `TRX.exe --game tr2-gm`
+    - `TRX.exe --game tr3-la`
 
 ## Migrating from previous TRX installations
 
 If TRX shows an error like `Mixed mod layout detected: found legacy mod data`,
 your install contains a mix of the old layout and the new one. Older combined
-builds stored mod definitions under `cfg/<game-id>/`, with the matching game
+builds stored game definitions under `cfg/<game-id>/`, with the matching game
 files in top-level folders such as `data/`, `fmv/`, `music/`, `audio/`, and
 `cuts/`. Current combined builds keep each game together under
 `games/<game-id>/`. That means each game now has its own directory, such as:
@@ -1679,7 +1679,7 @@ files in top-level folders such as `data/`, `fmv/`, `music/`, `audio/`, and
 - `games/tr3/`
 
 Inside each of those folders you will find the game's own files, for example
-`levels/`, `fmv/`, `music/`, `audio/`, `cuts/`, and the mod's `gameflow.json5`. To fix the error:
+`levels/`, `fmv/`, `music/`, `audio/`, `cuts/`, and the game's `gameflow.json5`. To fix the error:
 
 1. Keep the shared `cfg/` directory from the current combined TRX build.
 2. Remove any legacy per-game folders from `cfg/`, such as:

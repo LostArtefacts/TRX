@@ -12,7 +12,7 @@ local M = {}
 -- translations take precedence.
 trx.locale.declare({
   ["general/passport/new_game"] = "New Game",
-  ["general/passport/select_mod"] = "Select Game",
+  ["general/passport/select_game"] = "Select Game",
   ["general/passport/save_slot_unsupported"] = "This save does not support this feature.",
   ["general/passport/restart_level"] = "Restart Level",
   ["general/passport/exit_to_title"] = "Exit to Title",
@@ -23,7 +23,7 @@ trx.locale.declare({
   ["general/passport/select_save"] = "Select Save",
   ["general/passport/select_level"] = "Select Level",
   ["general/passport/story_so_far"] = "Story so far...",
-  ["general/passport/switch_mod"] = "Switch Game",
+  ["general/passport/switch_game"] = "Switch Game",
   ["general/passport/play_previous_levels"] = "Play previous levels",
 })
 

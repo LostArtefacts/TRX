@@ -36,7 +36,7 @@ static void M_ShowHelp(void)
     puts("Available options:");
     puts("");
     puts("-h/--help: show this help.");
-    puts("   --mod <MOD_ID>: launch a specific game or mod directly.");
+    puts("   --game <GAME_ID>: launch a specific game directly.");
     puts("-e/--engine <1|2|3|4>: pick a game engine explicitly.");
     puts("-l/--level <PATH|NUM>: launch a level file or level number.");
     puts(
@@ -57,29 +57,29 @@ static void M_ShowHelp(void)
         "frame.");
     puts("");
 
-    puts("Available mods:");
-    for (int32_t i = 0; i < Shell_GetModCount(); i++) {
-        const SHELL_MOD *const mod = Shell_GetMod(i);
-        if (mod == nullptr || !mod->is_available) {
+    puts("Available games:");
+    for (int32_t i = 0; i < Shell_GetGameCount(); i++) {
+        const SHELL_GAME *const game = Shell_GetGame(i);
+        if (game == nullptr || !game->is_available) {
             continue;
         }
-        if (mod->mod_type == MOD_DIRECT_LEVEL) {
+        if (game->type == GAME_TYPE_DIRECT_LEVEL) {
             continue;
         }
-        if (mod->title != nullptr && strcmp(mod->title, mod->name) != 0) {
-            printf("  %s (%s)\n", mod->name, mod->title);
+        if (game->title != nullptr && strcmp(game->title, game->name) != 0) {
+            printf("  %s (%s)\n", game->name, game->title);
         } else {
-            printf("  %s\n", mod->name);
+            printf("  %s\n", game->name);
         }
     }
     puts("");
 
     puts("Legacy options:");
     puts("-g/--gold/-gold: launch the matching Gold expansion pack.");
-    if (Shell_GetModByName("tr1-demo-pc") != nullptr) {
+    if (Shell_GetGameByName("tr1-demo-pc") != nullptr) {
         puts("   --demo-pc/-demo_pc: launch the TR1 PC demo.");
     }
-    puts("These options are deprecated; please use --mod instead.");
+    puts("These options are deprecated; please use --game instead.");
 }
 
 // Returns the disk path of the level file that path names: path itself when it
@@ -203,17 +203,17 @@ RESULT Shell_ParseArgs(VECTOR *const args, SHELL_ARGS **const out_args)
         }
 
         if (!strcmp(arg, "--demo-pc") || !strcmp(arg, "-demo_pc")) {
-            result->startup.mod = Shell_GetModByName("tr1-demo-pc");
-            result->startup.mod_request = "tr1-demo-pc";
-            result->startup.mod_explicit = true;
+            result->startup.game = Shell_GetGameByName("tr1-demo-pc");
+            result->startup.game_request = "tr1-demo-pc";
+            result->startup.game_explicit = true;
         }
-        if (!strcmp(arg, "--mod") && next_arg != nullptr) {
-            const SHELL_MOD *const mod = Shell_GetModByName(next_arg);
-            if (mod != nullptr) {
-                result->startup.mod = mod;
+        if (!strcmp(arg, "--game") && next_arg != nullptr) {
+            const SHELL_GAME *const game = Shell_GetGameByName(next_arg);
+            if (game != nullptr) {
+                result->startup.game = game;
             }
-            result->startup.mod_request = next_arg;
-            result->startup.mod_explicit = true;
+            result->startup.game_request = next_arg;
+            result->startup.game_explicit = true;
             i++;
         }
 
@@ -222,12 +222,12 @@ RESULT Shell_ParseArgs(VECTOR *const args, SHELL_ARGS **const out_args)
             int32_t lvnum = -1;
             if (String_ParseInteger(next_arg, &lvnum)) {
                 result->startup.level_request.num = lvnum;
-                if (result->startup.mod == nullptr
+                if (result->startup.game == nullptr
                     && result->startup.engine_version > 0) {
-                    result->startup.mod = Shell_GetModByType(
-                        MOD_BASE_GAME, result->startup.engine_version);
-                    result->startup.mod_request = "the base game";
-                    result->startup.mod_explicit = true;
+                    result->startup.game = Shell_GetGameByType(
+                        GAME_TYPE_BASE, result->startup.engine_version);
+                    result->startup.game_request = "the base game";
+                    result->startup.game_explicit = true;
                 }
             } else {
                 char **const level_arg = Vector_Get(args, i + 1);
@@ -258,9 +258,9 @@ RESULT Shell_ParseArgs(VECTOR *const args, SHELL_ARGS **const out_args)
                             "--level does not say which engine to play it "
                             "with. Please give --engine as well.");
                     }
-                    result->startup.mod = Shell_GetModByType(
-                        MOD_DIRECT_LEVEL, result->startup.engine_version);
-                    if (result->startup.mod == nullptr) {
+                    result->startup.game = Shell_GetGameByType(
+                        GAME_TYPE_DIRECT_LEVEL, result->startup.engine_version);
+                    if (result->startup.game == nullptr) {
                         const int32_t engine_version =
                             result->startup.engine_version;
                         Shell_FreeArgs(result);
@@ -307,26 +307,26 @@ RESULT Shell_ParseArgs(VECTOR *const args, SHELL_ARGS **const out_args)
         }
     }
 
-    if (result->startup.mod == nullptr && !result->startup.mod_explicit) {
-        result->startup.mod =
-            Shell_SelectStartupMod(result->startup.engine_version);
+    if (result->startup.game == nullptr && !result->startup.game_explicit) {
+        result->startup.game =
+            Shell_SelectStartupGame(result->startup.engine_version);
     }
-    if (!explicit_engine_version && result->startup.mod != nullptr) {
-        result->startup.engine_version = result->startup.mod->engine_version;
+    if (!explicit_engine_version && result->startup.game != nullptr) {
+        result->startup.engine_version = result->startup.game->engine_version;
     }
     if (wants_gold) {
         const int32_t engine_version = result->startup.engine_version != 0
             ? result->startup.engine_version
-            : (result->startup.mod != nullptr
-                   ? result->startup.mod->engine_version
+            : (result->startup.game != nullptr
+                   ? result->startup.game->engine_version
                    : 0);
-        const SHELL_MOD *const gold_mod =
-            Shell_GetModByType(MOD_EXPANSION_PACK, engine_version);
-        result->startup.mod_request = "the gold expansion";
-        result->startup.mod_explicit = true;
-        if (gold_mod != nullptr) {
-            result->startup.mod = gold_mod;
-            result->startup.engine_version = gold_mod->engine_version;
+        const SHELL_GAME *const gold_game =
+            Shell_GetGameByType(GAME_TYPE_EXPANSION_PACK, engine_version);
+        result->startup.game_request = "the gold expansion";
+        result->startup.game_explicit = true;
+        if (gold_game != nullptr) {
+            result->startup.game = gold_game;
+            result->startup.engine_version = gold_game->engine_version;
         }
     }
 

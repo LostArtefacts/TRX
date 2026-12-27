@@ -66,9 +66,9 @@ static const char *M_GetScreenshotFileExt(const SCREENSHOT_FORMAT format)
 static char *M_GetScreenshotDir(void)
 {
     const SHELL_ARGS *const args = Shell_GetArgs();
-    if (args != nullptr && args->startup.mod != nullptr
-        && args->startup.mod->name != nullptr) {
-        return String_Format(MOUNT_SCREENSHOTS "/%s", args->startup.mod->name);
+    if (args != nullptr && args->startup.game != nullptr
+        && args->startup.game->name != nullptr) {
+        return String_Format(MOUNT_SCREENSHOTS "/%s", args->startup.game->name);
     }
     return Memory_DupStr(MOUNT_SCREENSHOTS);
 }

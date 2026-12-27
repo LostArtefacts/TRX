@@ -142,13 +142,13 @@ static uint64_t M_GetLevelHash(const GF_LEVEL *const level)
 static const char *M_GetPath(const char *const filename)
 {
     const SHELL_ARGS *const args = Shell_GetArgs();
-    if (args == nullptr || args->startup.mod == nullptr
-        || args->startup.mod->name == nullptr) {
+    if (args == nullptr || args->startup.game == nullptr
+        || args->startup.game->name == nullptr) {
         return nullptr;
     }
 
     return String_FormatStatic(
-        MOUNT_CACHE "/%s/%s", args->startup.mod->name, filename);
+        MOUNT_CACHE "/%s/%s", args->startup.game->name, filename);
 }
 
 // Returns the file name of the level that the command line names, so that

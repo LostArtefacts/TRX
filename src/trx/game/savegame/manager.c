@@ -26,9 +26,9 @@ static SAVEGAME_SLOT_REF m_BoundSlot = { .index = -1 };
 static const char *M_GetSaveWriteDir(void)
 {
     const SHELL_ARGS *const args = Shell_GetArgs();
-    if (args != nullptr && args->startup.mod != nullptr
-        && args->startup.mod->name != nullptr) {
-        return String_FormatStatic(MOUNT_SAVES "/%s", args->startup.mod->name);
+    if (args != nullptr && args->startup.game != nullptr
+        && args->startup.game->name != nullptr) {
+        return String_FormatStatic(MOUNT_SAVES "/%s", args->startup.game->name);
     }
     return MOUNT_SAVES;
 }

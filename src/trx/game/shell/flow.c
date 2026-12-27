@@ -32,23 +32,23 @@
 
 static SHELL_SESSION *m_Session = nullptr;
 static SDL_Window *m_Window = nullptr;
-static char *m_PendingMod = nullptr;
+static char *m_PendingGame = nullptr;
 
-// Flags preserved across mod switches (needed to rebuild args in main()).
+// Flags preserved across game switches (needed to rebuild args in main()).
 static bool m_PrevHeadless = false;
 static bool m_PrevQuiet = false;
 
 // Set while a replay runs a stretch with the drawing off.
 static bool m_DrawingSkipped = false;
 
-// Given back before the config module goes down, so a mod switch does not
+// Given back before the config module goes down, so a game switch does not
 // leave a copy behind.
 static int32_t m_ConfigListener = -1;
 
 static RESULT M_CreateGameWindow(void)
 {
     if (m_Window != nullptr) {
-        return OK; // Window persists across mod switches
+        return OK; // Window persists across game switches
     }
     m_Window = SDL_CreateWindow(
         "TRX", g_Config.window.x, g_Config.window.y, g_Config.window.width,
@@ -93,7 +93,7 @@ static RESULT M_FailUnsupportedGraphics(const RESULT cause)
 static RESULT M_CreateGLContext(void)
 {
     if (TRX_GL_Context_GetWindowHandle() != nullptr) {
-        return OK; // GL context persists across mod switches
+        return OK; // GL context persists across game switches
     }
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
@@ -221,27 +221,28 @@ static RESULT M_PrepareSystem(void)
     Math_SetCoarseTrig(g_TRVersion == 3);
     LOG_INFO("Engine version: %d", g_TRVersion);
     LOG_INFO(
-        "Mod: %s",
-        s->args->startup.mod != nullptr ? s->args->startup.mod->name : nullptr);
-    const SHELL_MOD *const requested_mod = s->args->startup.mod;
-    if (s->args->startup.mod_explicit
-        && (requested_mod == nullptr || !requested_mod->is_valid)) {
-        const char *const name = requested_mod != nullptr
-            ? requested_mod->name
-            : s->args->startup.mod_request;
-        const char *const reason = Shell_GetModRejection(name);
+        "Game: %s",
+        s->args->startup.game != nullptr ? s->args->startup.game->name
+                                         : nullptr);
+    const SHELL_GAME *const requested_game = s->args->startup.game;
+    if (s->args->startup.game_explicit
+        && (requested_game == nullptr || !requested_game->is_valid)) {
+        const char *const name = requested_game != nullptr
+            ? requested_game->name
+            : s->args->startup.game_request;
+        const char *const reason = Shell_GetGameRejection(name);
         if (reason != nullptr) {
             return FAIL("%s cannot be played.\n\n%s", name, reason);
         }
-        if (requested_mod == nullptr) {
+        if (requested_game == nullptr) {
             return FAIL("there is no game called %s.", name);
         }
         return FAIL("%s cannot be played.", name);
     }
 
     if (s->args->startup.engine_version <= 0
-        || s->args->startup.mod == nullptr) {
-        const char *const rejections = Shell_GetModRejections();
+        || s->args->startup.game == nullptr) {
+        const char *const rejections = Shell_GetGameRejections();
         if (rejections != nullptr) {
             return FAIL(
                 "There is no game to play.\n\nThe following were passed "
@@ -250,9 +251,9 @@ static RESULT M_PrepareSystem(void)
         }
         return FAIL("There is no game to play.");
     }
-    if (s->args->startup.mod->mod_type != MOD_DIRECT_LEVEL
+    if (s->args->startup.game->type != GAME_TYPE_DIRECT_LEVEL
         && test_replay_path == nullptr) {
-        ShellState_RememberLastPlayedMod(s->args->startup.mod->name);
+        ShellState_RememberLastPlayedGame(s->args->startup.game->name);
     }
 
     Config_RegisterBuiltInOptions();
@@ -279,7 +280,7 @@ static RESULT M_PrepareSystem(void)
         SHOULD(
             Config_Read(
                 engine_config_path,
-                Shell_GetGameFlowPath(s->args->startup.mod)),
+                Shell_GetGameFlowPath(s->args->startup.game)),
             "The settings start from their defaults");
         Memory_FreePointer(&engine_config_path);
 
@@ -294,20 +295,20 @@ static RESULT M_PrepareSystem(void)
     return OK;
 }
 
-void Shell_RequestModSwitch(const char *const mod_name)
+void Shell_RequestGameSwitch(const char *const game_name)
 {
-    Memory_FreePointer(&m_PendingMod);
-    m_PendingMod = Memory_DupStr(mod_name);
+    Memory_FreePointer(&m_PendingGame);
+    m_PendingGame = Memory_DupStr(game_name);
 }
 
-const char *Shell_GetPendingMod(void)
+const char *Shell_GetPendingGame(void)
 {
-    return m_PendingMod;
+    return m_PendingGame;
 }
 
-void Shell_ClearPendingMod(void)
+void Shell_ClearPendingGame(void)
 {
-    Memory_FreePointer(&m_PendingMod);
+    Memory_FreePointer(&m_PendingGame);
 }
 
 bool Shell_GetPrevHeadless(void)
@@ -361,8 +362,8 @@ int32_t Shell_Main(const SHELL_ARGS *const args)
 
     EXIT_ON_FAIL(M_InitModules(), "TRX could not start");
     EXIT_ON_FAIL(M_PrepareSystem(), "TRX could not start");
-    if (s->args->startup.mod == nullptr) {
-        Shell_ExitSystem("No --mod specified.");
+    if (s->args->startup.game == nullptr) {
+        Shell_ExitSystem("No --game specified.");
         return 1;
     }
     GamePath_Init(s->args);
@@ -377,13 +378,13 @@ int32_t Shell_Main(const SHELL_ARGS *const args)
 
     GF_Init();
     EXIT_ON_FAIL(
-        GF_LoadFromFile(Shell_GetGameFlowPath(s->args->startup.mod)),
+        GF_LoadFromFile(Shell_GetGameFlowPath(s->args->startup.game)),
         "Failed to load the game flow");
 
     EXIT_ON_FAIL(
-        GameStringManager_LoadForMod(s->args->startup.mod),
-        "Failed to load the game strings for mod '%s'",
-        s->args->startup.mod->name);
+        GameStringManager_LoadForGame(s->args->startup.game),
+        "Failed to load the game strings for game '%s'",
+        s->args->startup.game->name);
 
     // Load scripts before savegames so saved weapons are already declared.
     EXIT_ON_FAIL(LUA_RunStartupScripts(), "A Lua startup script failed");
@@ -408,7 +409,7 @@ int32_t Shell_Main(const SHELL_ARGS *const args)
         GF_DoFrontendSequence(&gf_cmd), "Cannot work out where to start");
     EXIT_ON_FAIL(GF_RunUntilExit(gf_cmd), "The game flow could not carry on");
 
-    if (m_PendingMod != nullptr) {
+    if (m_PendingGame != nullptr) {
         if (TestReplay_IsOpened()) {
             TestReplay_Close();
         }

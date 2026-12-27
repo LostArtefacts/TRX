@@ -182,8 +182,10 @@ static void M_DumpStartup(TRX_FILE *const fp)
         return;
     }
 
-    if (args->startup.mod != nullptr && args->startup.mod->name != nullptr) {
-        File_WriteString(fp, "startup mod \"%s\"\n", args->startup.mod->name);
+    if (args->startup.game != nullptr && args->startup.game->name != nullptr) {
+        // The token `startup mod` is part of the recording format and keeps
+        // its old name, so that existing recordings still play.
+        File_WriteString(fp, "startup mod \"%s\"\n", args->startup.game->name);
     } else if (args->startup.engine_version > 0) {
         File_WriteString(
             fp, "startup engine %d\n", args->startup.engine_version);

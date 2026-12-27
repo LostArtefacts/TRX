@@ -707,10 +707,10 @@ def get_used_outfit_strings(
             yield 0, name_gs
 
 
-def get_used_mod_strings() -> Iterable[tuple[int, str]]:
-    for mod_path in (DATA_DIR / "trx" / "ship" / "games").glob("*"):
-        if (mod_path / "gameflow.json5").exists():
-            yield 0, f"dynamic/mods/{mod_path.name}/title"
+def get_used_game_strings() -> Iterable[tuple[int, str]]:
+    for game_path in (DATA_DIR / "trx" / "ship" / "games").glob("*"):
+        if (game_path / "gameflow.json5").exists():
+            yield 0, f"dynamic/games/{game_path.name}/title"
 
 
 def get_used_preset_strings(
@@ -766,10 +766,10 @@ class RunContext:
         self.args = args
 
         self.base = GameStringSet(vfs, CommonPaths.shipped_data_dir / "cfg")
-        self.mods = {
-            mod_path.name: GameStringSet(vfs, mod_path)
-            for mod_path in (DATA_DIR / "trx" / "ship" / "games").glob("*")
-            if mod_path.is_dir()
+        self.games = {
+            game_path.name: GameStringSet(vfs, game_path)
+            for game_path in (DATA_DIR / "trx" / "ship" / "games").glob("*")
+            if game_path.is_dir()
         }
 
         versioned_files = list(find_versioned_files(REPO_DIR))
@@ -826,13 +826,13 @@ class RunContext:
                 vfs, CommonPaths.shipped_data_dir / "cfg/presets"
             )
         )
-        self.used_game_strings += list(get_used_mod_strings())
+        self.used_game_strings += list(get_used_game_strings())
 
         self.object_names_dict = get_objects_map(source_files)
 
     @property
     def all_files(self) -> Iterable[GameStringFile]:
-        for gs in (self.base, *self.mods.values()):
+        for gs in (self.base, *self.games.values()):
             yield gs.main
             yield from gs.translations.values()
 
@@ -1032,7 +1032,7 @@ def remove_unused_defines(ctx: RunContext) -> None:
 
 @step
 def sync_base_strings(ctx: RunContext) -> None:
-    """Sync base strings and clear changed keys in translations and mods."""
+    """Sync base strings and clear changed keys in translations and games."""
     old_flat = root_flatten(ctx.base.main.data)
     used = {key for _, key in ctx.used_game_strings}
     new_flat = dict(ctx.game_strings_dict)
@@ -1059,7 +1059,7 @@ def sync_base_strings(ctx: RunContext) -> None:
         for file in ctx.base.translations.values():
             if not file.extends:
                 root_set(file.data, key, REVIEW_MARKER)
-        for gs in ctx.mods.values():
+        for gs in ctx.games.values():
             if root_get(gs.main.data, key):
                 root_set(gs.main.data, key, REVIEW_MARKER)
                 for file in gs.translations.values():
@@ -1112,10 +1112,10 @@ def sync_base_strings(ctx: RunContext) -> None:
                         trans_obj["description"] = ""
                     else:
                         trans_obj["description"] = REVIEW_MARKER
-        for gs in ctx.mods.values():
+        for gs in ctx.games.values():
             if gs.main.data.get("objects", {}).get(key):
-                mod_obj = gs.main.data.setdefault("objects", {}).setdefault(key, {})
-                mod_obj["name"] = REVIEW_MARKER
+                game_obj = gs.main.data.setdefault("objects", {}).setdefault(key, {})
+                game_obj["name"] = REVIEW_MARKER
                 for file in gs.translations.values():
                     if not file.extends:
                         trans_obj = file.data.setdefault("objects", {}).setdefault(
@@ -1132,8 +1132,8 @@ def sync_base_strings(ctx: RunContext) -> None:
 
 @step
 def resolve_missing_translations(ctx: RunContext) -> None:
-    """Fill missing translations from base and mods."""
-    for gs in (ctx.base, *ctx.mods.values()):
+    """Fill missing translations from base and games."""
+    for gs in (ctx.base, *ctx.games.values()):
         base_file = gs.main
         for lang, trans_file in gs.translations.items():
             if ctx.args.fill:
@@ -1150,17 +1150,17 @@ def resolve_missing_translations(ctx: RunContext) -> None:
 
 
 @step
-def remove_duplicate_mod_strings(ctx: RunContext) -> None:
-    """Removes mods base keys if they're identical to the main base strings.
+def remove_duplicate_game_strings(ctx: RunContext) -> None:
+    """Removes game base keys if they're identical to the main base strings.
     Only applies to game strings.
     """
     base_gs = root_flatten(ctx.base.main.data)
-    for gs in ctx.mods.values():
-        mod_gs = root_flatten(gs.main.data)
-        if not mod_gs:
+    for gs in ctx.games.values():
+        game_gs = root_flatten(gs.main.data)
+        if not game_gs:
             continue
-        for key in list(mod_gs.keys()):
-            if key in base_gs and base_gs[key] == mod_gs[key]:
+        for key in list(game_gs.keys()):
+            if key in base_gs and base_gs[key] == game_gs[key]:
                 root_delete(gs.main.data, key)
                 for file in gs.translations.values():
                     if root_get(file.data, key) is not None:
@@ -1172,7 +1172,7 @@ def remove_extra_translation_strings(ctx: RunContext) -> None:
     """Remove translation keys that aren't present in the base files.
     Applies both to game strings and object names.
     """
-    for gs in (ctx.base, *ctx.mods.values()):
+    for gs in (ctx.base, *ctx.games.values()):
         base_data = gs.main.data
         for file in gs.translations.values():
             gs_trans = root_flatten(file.data)

@@ -18,7 +18,7 @@ comments and supports a layering mechanism for overrides.
 This document serves two main audiences:
 
 - **Level builders**: Customize object names, level titles, and UI strings for
-  custom levels and mod packs.
+  custom levels and custom games.
 - **Translators**: Translate the full game text (gameplay, UI, and menus) into
   different languages.
 
@@ -40,20 +40,20 @@ This document serves two main audiences:
 
 TRX supports multiple layers of strings files that are loaded in a specific
 order. Later layers override earlier ones, allowing expansion packs and custom
-mods to selectively override base text. The default load order is:
+games to selectively override base text. The default load order is:
 
 1. `base_strings.json5` — Common defaults for all engines and languages.
 2. `tr1/strings.json5` — Base strings for the main game.
 3. `tr1-ub/strings.json5` — Overrides for the Unfinished Business expansion pack
-   (or other expansion packs/mods).
+   (or other expansion packs/custom games).
 
-   Depending on which mod or pack you run, the third layer may vary:
+   Depending on which game you run, the third layer may vary:
    - `tr1-ub/strings.json5` for the Unfinished Business expansion pack
    - `tr2-gm/strings.json5` for the Golden Mask TR2 expansion pack
    - `tr1-demo-pc/strings.json5` for the PC TR1 demo
    - `tr*-level/strings.json5` for the -l/--level command line switch
 
-A mod that builds on a game that itself builds on another game reads the
+A game that builds on a game that itself builds on another game reads the
 `strings.json5` of every game in the chain, the lowest game first.
 A language that only one game has is read from that game alone.
 
@@ -407,7 +407,7 @@ English base for that layer by default.
 
 To apply changes to string files without restarting the game, use the `/strings`
 console command. It reloads all string layers for the current language (common,
-base, and mod-specific), making it easy to test translation or custom overrides
+base, and game-specific), making it easy to test translation or custom overrides
 on the fly.
 
 In addition, languages can be switched at runtime without the need to use the

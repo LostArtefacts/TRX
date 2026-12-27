@@ -144,12 +144,12 @@
             "restart_level": "Ricomincia Livello",
             "save_game": "Salva Partita",
             "save_slot_unsupported": "Questo salvataggio non supporta questa funzione.",
+            "select_game": "Seleziona Gioco",
             "select_level": "Seleziona Livello",
-            "select_mod": "Seleziona Gioco",
             "select_mode": "Seleziona Modalità",
             "select_save": "Seleziona Salvataggio",
             "story_so_far": "Un po' di storia...",
-            "switch_mod": "Cambia Gioco",
+            "switch_game": "Cambia Gioco",
         },
         "pause": {
             "are_you_sure": "Sei sicuro?",
@@ -378,6 +378,11 @@
             "fps": {
                 "help": "Modifica il valore dei fotogrammi al secondo.",
             },
+            "game": {
+                "current": "\\{review}Gioco attualmente caricato: %s",
+                "help": "\\{review}Passa al gioco specificato e riavvia il gioco.",
+                "invalid": "\\{review}Gioco non valido: %s",
+            },
             "give": {
                 "added": "Aggiunto %s all'inventario di Lara",
                 "all_given": "Lo zaino di Lara è diventato molto più pesante!",
@@ -446,11 +451,6 @@
                 "help": "Esegue la stringa di codice Lua specificata.",
                 "runtime_error": "Errore di esecuzione Lua: %s",
                 "syntax_error": "Errore di sintassi Lua: %s",
-            },
-            "mod": {
-                "current": "Mod attualmente caricata: %s",
-                "help": "Passa alla mod specificata e riavvia il gioco.",
-                "invalid": "Mod non valida: %s",
             },
             "music": {
                 "available_tracks": "Tracce musicali disponibili: %s",
@@ -692,7 +692,7 @@
                 "tr4_young": "Lara Giovane TR4",
             }
         },
-        "mods": {
+        "games": {
             "tr1": {
                 "title": "Tomb Raider I",
             },

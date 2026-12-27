@@ -58,7 +58,7 @@ static void M_WaitForFrame(const double frames)
 static void M_Init(void)
 {
     m_Frequency = SDL_GetPerformanceFrequency();
-    // Keep the real clock monotonic across mod switches. Reinitialising the
+    // Keep the real clock monotonic across game switches. Reinitialising the
     // counter leaves timers that survive the switch with a future reference.
     if (m_InitCounter == 0) {
         m_InitCounter = SDL_GetPerformanceCounter();

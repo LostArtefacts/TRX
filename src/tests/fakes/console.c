@@ -137,7 +137,7 @@ static int M_L_IsRegistered(lua_State *const L)
 }
 
 // fake.reload() - the state that registered the commands shuts down, as it does
-// on a mod switch, and takes its commands with it.
+// on a game switch, and takes its commands with it.
 static int M_L_Reload(lua_State *const L)
 {
     Console_Registry_Clear();

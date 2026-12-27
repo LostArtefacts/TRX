@@ -144,12 +144,12 @@
             "restart_level": "Перезапустить уровень",
             "save_game": "Сохранить игру",
             "save_slot_unsupported": "\\{review}Это сохранение не поддерживает эту функцию.",
+            "select_game": "\\{review}Выбрать игру",
             "select_level": "Выбор уровня",
-            "select_mod": "\\{review}Выбрать игру",
             "select_mode": "Выбор режима",
             "select_save": "\\{review}Выбрать сохранение",
             "story_so_far": "История до сих пор...",
-            "switch_mod": "\\{review}Сменить игру",
+            "switch_game": "\\{review}Сменить игру",
         },
         "pause": {
             "are_you_sure": "Вы уверены?",
@@ -378,6 +378,11 @@
             "fps": {
                 "help": "Изменяет значение FPS.",
             },
+            "game": {
+                "current": "\\{review}Текущая загруженная игра: %s",
+                "help": "\\{review}Переключается на указанную игру и перезапускает игру.",
+                "invalid": "\\{review}Неверная игра: %s",
+            },
             "give": {
                 "added": "%s добавлен в инвентарь Лары",
                 "all_given": "Рюкзак Лары только что стал намного тяжелее!",
@@ -446,11 +451,6 @@
                 "help": "Выполняет заданную строку кода Lua.",
                 "runtime_error": "Ошибка выполнения Lua: %s",
                 "syntax_error": "Ошибка синтаксиса Lua: %s",
-            },
-            "mod": {
-                "current": "\\{review}Текущий загруженный мод: %s",
-                "help": "\\{review}Переключается на указанный мод и перезапускает игру.",
-                "invalid": "\\{review}Неверный мод: %s",
             },
             "music": {
                 "available_tracks": "\\{review}Доступные музыкальные треки: %s",
@@ -692,7 +692,7 @@
                 "tr4_young": "\\{review}TR4 Юная",
             }
         },
-        "mods": {
+        "games": {
             "tr1": {
                 "title": "\\{review}Tomb Raider I",
             },

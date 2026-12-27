@@ -6,8 +6,8 @@
 // have been brought up first.
 //
 // A module that registers here comes up when a session starts and goes down
-// when it ends, so what it holds lasts a session. That matters because a mod
-// switch restarts the game in place: state left from the last mod is state the
+// when it ends, so what it holds lasts a session. That matters because a game
+// switch restarts the game in place: state left from the last game is state the
 // next one never asked for. A load-time constructor gives the module the
 // lifetime of the process instead.
 //
@@ -38,7 +38,7 @@ typedef struct SUBSYSTEM {
     const char *name;
     // Stand the module up. Only the tiers below this one are up.
     SUBSYSTEM_FUNC init;
-    // Read what the module keeps on disk. The mod's paths are resolved by now.
+    // Read what the module keeps on disk. The game's paths are resolved by now.
     // A module that cannot read what it needs reports it rather than ending
     // the run, and the shell decides what that costs.
     SUBSYSTEM_RESULT_FUNC load;
@@ -60,7 +60,7 @@ void Subsystem_Register(SUBSYSTEM *subsystem);
 // Bring every registered subsystem up, a tier at a time.
 void Subsystem_InitAll(void);
 
-// Read what each subsystem keeps on disk, once the mod's paths are resolved.
+// Read what each subsystem keeps on disk, once the game's paths are resolved.
 // Reports the first module that could not read what it needs, naming it, and
 // leaves the modules after it unread.
 RESULT Subsystem_LoadAll(void);

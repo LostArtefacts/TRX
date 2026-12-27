@@ -205,7 +205,7 @@ local List = {
   PLAY_PREV_SLOT = "play_prev_slot",
   PLAY_PREV_LEVEL = "play_prev_level",
   STORY_SLOT = "story_slot",
-  SWITCH_MOD = "switch_mod",
+  SWITCH_GAME = "switch_game",
   SELECT_LEVEL_MODE = "select_level_mode",
   CONFIRM_DELETE = "confirm_delete",
 }
@@ -216,7 +216,7 @@ local LIST_CAPTIONS = {
   [List.PLAY_PREV_SLOT] = "general/passport/play_previous_levels",
   [List.PLAY_PREV_LEVEL] = "general/passport/play_previous_levels",
   [List.STORY_SLOT] = "general/passport/story_so_far",
-  [List.SWITCH_MOD] = "general/passport/switch_mod",
+  [List.SWITCH_GAME] = "general/passport/switch_game",
   [List.SELECT_LEVEL_MODE] = "general/passport/select_level",
 }
 
@@ -429,24 +429,24 @@ function Passport:choose_new_game(row)
       )
     )
     return
-  elseif row.choice == "switch_mod" then
-    local mod_rows = {}
+  elseif row.choice == "switch_game" then
+    local game_rows = {}
     local current = 1
-    for _, mod in ipairs(pages.switchable_mods()) do
-      local key = "dynamic/mods/" .. mod.name .. "/title"
+    for _, game in ipairs(pages.switchable_games()) do
+      local key = "dynamic/games/" .. game.name .. "/title"
       local title = trx.locale.text(key)
       if trx.locale.get(key) == key then
-        title = mod.title or mod.name
+        title = game.title or game.name
       end
-      mod_rows[#mod_rows + 1] = { text = title, mod = mod }
-      if trx.mod.current ~= nil and mod.name == trx.mod.current.name then
-        current = #mod_rows
+      game_rows[#game_rows + 1] = { text = title, game = game }
+      if trx.mod.current ~= nil and game.name == trx.mod.current.name then
+        current = #game_rows
       end
     end
     local req =
-      list_req(mod_rows, trx.locale.text("general/passport/select_mod"))
+      list_req(game_rows, trx.locale.text("general/passport/select_game"))
     req.list:select(current)
-    self:push_list(List.SWITCH_MOD, req)
+    self:push_list(List.SWITCH_GAME, req)
     return
   end
   self:close(true)
@@ -538,8 +538,8 @@ function Passport:choose(entry, row)
   elseif role == List.STORY_SLOT then
     trx.savegame.play_story(row.slot_num, row.pool)
     self:close(true)
-  elseif role == List.SWITCH_MOD then
-    trx.mod.switch(row.mod)
+  elseif role == List.SWITCH_GAME then
+    trx.mod.switch(row.game)
     self:close(true)
   end
 end

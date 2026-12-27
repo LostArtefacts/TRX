@@ -144,12 +144,12 @@
             "restart_level": "Recommencer le niveau",
             "save_game": "Sauvegarder la partie",
             "save_slot_unsupported": "\\{review}Cette sauvegarde ne prend pas en charge cette fonctionnalité.",
+            "select_game": "\\{review}Sélectionner le jeu",
             "select_level": "Sélectionner le niveau",
-            "select_mod": "\\{review}Sélectionner le jeu",
             "select_mode": "Sélectionner le mode",
             "select_save": "\\{review}Sélectionner Enregistrer",
             "story_so_far": "L'histoire jusqu'à maintenant...",
-            "switch_mod": "\\{review}Changer de jeu",
+            "switch_game": "\\{review}Changer de jeu",
         },
         "pause": {
             "are_you_sure": "Êtes-vous sûr ?",
@@ -378,6 +378,11 @@
             "fps": {
                 "help": "Change le nombre de FPS.",
             },
+            "game": {
+                "current": "\\{review}Jeu actuellement chargé : %s",
+                "help": "\\{review}Bascule vers le jeu spécifié et redémarre le jeu.",
+                "invalid": "\\{review}Jeu invalide : %s",
+            },
             "give": {
                 "added": "%s ajouté à l'inventaire de Lara",
                 "all_given": "Le sac à dos de Lara est soudainement beaucoup plus lourd !",
@@ -446,11 +451,6 @@
                 "help": "\\{review}Exécute la chaîne de code Lua donnée.",
                 "runtime_error": "\\{review}Erreur d'exécution Lua : %s",
                 "syntax_error": "\\{review}Erreur de syntaxe Lua : %s",
-            },
-            "mod": {
-                "current": "\\{review}Mod actuellement chargé : %s",
-                "help": "\\{review}Bascule vers le mod spécifié et redémarre le jeu.",
-                "invalid": "\\{review}Mod invalide : %s",
             },
             "music": {
                 "available_tracks": "\\{review}Pistes musicales disponibles : %s",
@@ -692,7 +692,7 @@
                 "tr4_young": "\\{review}TR4 Jeune",
             }
         },
-        "mods": {
+        "games": {
             "tr1": {
                 "title": "\\{review}Tomb Raider I",
             },

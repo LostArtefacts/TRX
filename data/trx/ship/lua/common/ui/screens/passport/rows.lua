@@ -116,10 +116,10 @@ function M.new_game_rows()
       choice = "story",
     }
   end
-  if #pages.switchable_mods() > 1 then
+  if #pages.switchable_games() > 1 then
     extras[#extras + 1] = {
-      text = trx.locale.text("general/passport/switch_mod"),
-      choice = "switch_mod",
+      text = trx.locale.text("general/passport/switch_game"),
+      choice = "switch_game",
     }
   end
   for index, row in ipairs(extras) do

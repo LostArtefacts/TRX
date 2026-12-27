@@ -144,12 +144,12 @@
             "restart_level": "Level Neu starten",
             "save_game": "Spiel speichern",
             "save_slot_unsupported": "\\{review}Dieser Speicherstand unterstützt diese Funktion nicht.",
+            "select_game": "\\{review}Spiel auswählen",
             "select_level": "Level auswählen",
-            "select_mod": "\\{review}Spiel auswählen",
             "select_mode": "Modus Auswählen",
             "select_save": "\\{review}Speicher auswählen",
             "story_so_far": "Bisherige Geschichte...",
-            "switch_mod": "\\{review}Spiel wechseln",
+            "switch_game": "\\{review}Spiel wechseln",
         },
         "pause": {
             "are_you_sure": "Sind sie sicher?",
@@ -378,6 +378,11 @@
             "fps": {
                 "help": "Erhöht oder senkt den FPS-Wert.",
             },
+            "game": {
+                "current": "\\{review}Aktuell geladenes Spiel: %s",
+                "help": "\\{review}Wechselt zum angegebenen Spiel und startet das Spiel neu.",
+                "invalid": "\\{review}Ungültiges Spiel: %s",
+            },
             "give": {
                 "added": "Es wurde %s zu Laras Inventar hinzugefügt.",
                 "all_given": "Laras Rucksack ist schwerer geworden!",
@@ -446,11 +451,6 @@
                 "help": "\\{review}Führt den angegebenen Lua-Code-String aus.",
                 "runtime_error": "\\{review}Lua-Laufzeitfehler: %s",
                 "syntax_error": "\\{review}Lua-Syntaxfehler: %s",
-            },
-            "mod": {
-                "current": "\\{review}Aktuell geladene Mod: %s",
-                "help": "\\{review}Wechselt zum angegebenen Mod und startet das Spiel neu.",
-                "invalid": "\\{review}Ungültige Mod: %s",
             },
             "music": {
                 "available_tracks": "\\{review}Verfügbare Musikstücke: %s",
@@ -692,7 +692,7 @@
                 "tr4_young": "\\{review}TR4 Jung",
             }
         },
-        "mods": {
+        "games": {
             "tr1": {
                 "title": "\\{review}Tomb Raider I",
             },

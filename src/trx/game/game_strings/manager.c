@@ -308,7 +308,7 @@ static void M_DiscoverLanguages(const char *const game_dir)
     M_ReorderLanguages();
 }
 
-RESULT GameStringManager_LoadForMod(const SHELL_MOD *const mod)
+RESULT GameStringManager_LoadForGame(const SHELL_GAME *const game)
 {
     M_ClearSourceFiles();
     FAIL_IF(
@@ -316,11 +316,11 @@ RESULT GameStringManager_LoadForMod(const SHELL_MOD *const mod)
         "Missing common strings file");
     FAIL_IF(
         !Vfs_Exists("strings.json5"),
-        "Missing strings file for selected mod '%s'", mod->name);
+        "Missing strings file for selected game '%s'", game->name);
     M_AddSourceFile(MOUNT_CFG "/base_strings.json5", false);
     M_AddSourceFile("strings.json5", true);
 
-    char *const game_dir = String_Format(MOUNT_GAMES "/%s", mod->name);
+    char *const game_dir = String_Format(MOUNT_GAMES "/%s", game->name);
     M_DiscoverLanguages(game_dir);
     Memory_Free(game_dir);
 

@@ -346,7 +346,7 @@ bool Gym_IsInventoryOpenEnabled(void)
 {
     const M_PRIV *const p = &m_Priv;
     // Until the game says otherwise, the answer follows the engine version,
-    // which changes under us when the player switches mods.
+    // which changes under us when the player switches games.
     if (p->is_inventory_open_enabled == -1) {
         return g_TRVersion >= 2;
     }

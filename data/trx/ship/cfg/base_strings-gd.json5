@@ -144,12 +144,12 @@
             "restart_level": "Ath-thòisich an Ìre",
             "save_game": "Sàbhail Geama",
             "save_slot_unsupported": "Cha bheir an sàbhaladh seo taic don fheart seo.",
+            "select_game": "Tagh Geama",
             "select_level": "Tagh Ìre",
-            "select_mod": "Tagh Geama",
             "select_mode": "Tagh Modh",
             "select_save": "Tagh Sàbhail",
             "story_so_far": "An sgeul gu ruige seo...",
-            "switch_mod": "Atharraich Geama",
+            "switch_game": "Atharraich Geama",
         },
         "pause": {
             "are_you_sure": "A bheil thu cinnteach?",
@@ -378,6 +378,11 @@
             "fps": {
                 "help": "Atharraicheas an suidheachadh FPS.",
             },
+            "game": {
+                "current": "\\{review}Geama air a luchdadh an-dràsta: %s",
+                "help": "\\{review}Ath-thòisich an geama le geama sònraichte.",
+                "invalid": "\\{review}Geama mì-dhligheach: %s",
+            },
             "give": {
                 "added": "Chaidh %s air a chur ri clàr-seilbhe Lara",
                 "all_given": "Tha baga-droma Lara mòran nas truime a-nis!",
@@ -446,11 +451,6 @@
                 "help": "Ruith an t-sreang còd Lua a chaidh a thoirt seachad.",
                 "runtime_error": "Mearachd a' ruith Lua: %s",
                 "syntax_error": "Mearachd sìntacs Lua: %s",
-            },
-            "mod": {
-                "current": "Am mod air a luchdadh an-dràsta: %s",
-                "help": "Ath-thòisich an geama le mod sònraichte.",
-                "invalid": "Mod mì-dhligheach: %s",
             },
             "music": {
                 "available_tracks": "Tracannan-ciùil rim faighinn: %s",
@@ -692,7 +692,7 @@
                 "tr4_young": "TR4 Òg",
             }
         },
-        "mods": {
+        "games": {
             "tr1": {
                 "title": "Tomb Raider I",
             },
@@ -1542,7 +1542,7 @@
         },
         "gameplay.intro_fmv_mode": {
             "title": "Ro-ràdh FMV",
-            "description": "Atharraichidh cuin a chluicheas FMV sgeulachd fosglaidh gach geama.\n\n- Geama ùr: cluich nuair a thòisicheas geama ùr.\n- Tòiseachadh: cluich gach uair a' thòisicheas a' gheama no nuair a dh'atharraicheas am mod, coltach ris na geamannan tùsail.",
+            "description": "\\{review}Atharraichidh cuin a chluicheas FMV sgeulachd fosglaidh gach geama.\n\n- Geama ùr: cluich nuair a thòisicheas geama ùr.\n- Tòiseachadh: cluich gach uair a' thòisicheas a' gheama no nuair a dh'atharraicheas an geama, coltach ris na geamannan tùsail.",
         },
         "gameplay.jump_lock_mode": {
             "title": "Modh glasadh leum",

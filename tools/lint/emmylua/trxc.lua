@@ -404,11 +404,11 @@ trxc = {}
 ---@field sin fun(angle: trx.math.Angle): number
 
 ---@class (exact) trxc.mod
----@field can_switch fun(mod: trx.mod.Mod|string): boolean
+---@field can_switch fun(game: trx.mod.Mod|string): boolean
 ---@field count fun(): integer
 ---@field get fun(index: integer): trx.mod.Mod?
 ---@field get_current fun(): trx.mod.Mod?
----@field switch fun(mod: trx.mod.Mod|string): boolean
+---@field switch fun(game: trx.mod.Mod|string): boolean
 
 ---@class (exact) trxc.music
 ---@field get_looped_track fun(): trx.music.TrackNum?

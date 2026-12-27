@@ -25,9 +25,9 @@ bool Shell_IsFocused(void);
 // Whether the game holds still because the window is not the one in front.
 bool Shell_ShouldPauseForFocusLoss(void);
 
-void Shell_RequestModSwitch(const char *mod_name);
-const char *Shell_GetPendingMod(void);
-void Shell_ClearPendingMod(void);
+void Shell_RequestGameSwitch(const char *game_name);
+const char *Shell_GetPendingGame(void);
+void Shell_ClearPendingGame(void);
 bool Shell_GetPrevHeadless(void);
 bool Shell_GetPrevQuiet(void);
 const SHELL_ARGS *Shell_GetArgs(void);
