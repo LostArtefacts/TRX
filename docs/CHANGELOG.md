@@ -12,6 +12,7 @@
 - Removed support for game files in the `data`, `fmv`, `audio`, `music` and `cuts` folders at the top of the TRX folder. Each game reads its files from its own folder in `games/`
 - Fixed wrong sounds and effects in some animations when a mod edits objects that a level does not have (TRX2147)
 - Fixed wrong sprites when a mod edits a sprite that a level does not have (TRX2147)
+- Fixed a crash on some older TRLEs that used incorrect wall portals (#7379 / TRX2277)
 
 **Controls**
 - Removed reading saved games from the top of the TRX folder and from the top of the `saves` folder. Each game reads its saved games from its own folder in `saves/`, such as `saves/tr1`
