@@ -8,6 +8,7 @@
 #include <trx/game/effects.h>
 #include <trx/game/flyby_mode.h>
 #include <trx/game/fx.h>
+#include <trx/game/fx/water_particles.h>
 #include <trx/game/game.h>
 #include <trx/game/game_flow/sequencer_events.h>
 #include <trx/game/game_strings/entries.h>
@@ -271,6 +272,10 @@ void Game_TickPostControl(void)
     CutSeq_Control();
     CutSeq_PostControl();
     Camera_Update();
+    if (g_Config.gameplay.enable_remote_triggers) {
+        Room_SetProbeTracking(true);
+        FX_WaterParticles_ProbeRemoteTriggers();
+    }
     Room_SetProbeTracking(false);
     ItemAction_RunActive();
     Sound_UpdateEffects();

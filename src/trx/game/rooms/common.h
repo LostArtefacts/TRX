@@ -69,6 +69,10 @@ BOUNDS_32 Room_GetWorldBounds(void);
 void Room_BuildOutsideTable(void);
 int32_t Room_GetOutsideStatus(
     XYZ_32 pos, int16_t *out_room_num, int16_t *out_bbox_room_num);
+// Same as Room_GetOutsideStatus, but leaves the tracker of the last probed
+// sector alone. Used by queries that the original game does not make.
+int32_t Room_GetOutsideStatusUntracked(
+    XYZ_32 pos, int16_t *out_room_num, int16_t *out_bbox_room_num);
 // Finds the open sky above a spot: the ceiling and the floor there, as seen
 // from the first outside room that the spot lies in. Returns false where no
 // outside room covers the spot.
