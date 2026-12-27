@@ -49,5 +49,5 @@ int32_t Config_GetGeneration(void);
 //
 // An option the file turns out to say nothing about goes back to its default,
 // so nothing a hold applied outlives the read. The config is read once per
-// game rather than once per process: switching mod restarts the game in place.
+// game rather than once per process: switching game restarts the game in place.
 void Config_ClearHolds(void);

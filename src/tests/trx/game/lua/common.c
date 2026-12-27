@@ -358,20 +358,20 @@ TEST(a_required_script_runs_once_and_hands_back_what_it_returned)
 // value would have the second require of one told it requires itself.
 TEST(a_game_module_comes_from_the_highest_layer_that_has_it)
 {
-    static const char *const chain[] = { "mod", "tr1" };
+    static const char *const chain[] = { "custom", "tr1" };
     M_Booted();
     FakeGameScript_SetGameChain(chain, 2);
     M_WriteGameScript("layered", "return 'base'\n");
     M_WriteScriptIn(
-        FAKE_SCRIPT_GAME_MODULE, M_GAMES_DIR, "mod/modules/layered",
-        "return 'mod'\n");
+        FAKE_SCRIPT_GAME_MODULE, M_GAMES_DIR, "custom/modules/layered",
+        "return 'custom'\n");
     M_WriteGameScript("base_only", "return 'base'\n");
 
     M_CheckEval(
-        "assert(require('tr1.layered') == 'mod')\n"
+        "assert(require('tr1.layered') == 'custom')\n"
         "assert(require('tr1.base_only') == 'base')\n"
-        "assert(require('mod.layered') == 'mod')\n"
-        "assert(not pcall(require, 'mod.base_only'))\n"
+        "assert(require('custom.layered') == 'custom')\n"
+        "assert(not pcall(require, 'custom.base_only'))\n"
         "assert(not pcall(require, 'tr2.layered'))\n");
 
     M_Done();

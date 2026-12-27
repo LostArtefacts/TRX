@@ -40,12 +40,12 @@ static const char *const m_TreeFiles[] = {
     M_TREE "/data/images/c.webp",
     M_TREE "/games/base/images/a.webp",
     M_TREE "/games/base/images/b.webp",
-    M_TREE "/games/mod/Images/A.webp",
-    M_TREE "/games/mod/Images/e.webp",
+    M_TREE "/games/custom/Images/A.webp",
+    M_TREE "/games/custom/Images/e.webp",
     M_TREE "/d.webp",
     // clang-format off
-    M_TREE "/games/mod/config_1.json5",
-    M_TREE "/games/mod/cfg/config_3.json5",
+    M_TREE "/games/custom/config_1.json5",
+    M_TREE "/games/custom/cfg/config_3.json5",
     M_TREE "/games/base/cfg/config_2.json5",
     M_TREE "/games/base/config_1.json5",
     M_TREE "/cfg/config_1.json5",
@@ -56,7 +56,7 @@ static const char *const m_TreeFiles[] = {
     M_TREE "/data/config_5.json5",
     M_TREE "/config_5.json5",
 
-    M_TREE "/games/mod/injections/inject_1.bin",
+    M_TREE "/games/custom/injections/inject_1.bin",
     M_TREE "/games/base/injections/inject_1.bin",
     M_TREE "/data/injections/inject_1.bin",
     M_TREE "/inject_1.bin",
@@ -67,7 +67,7 @@ static const char *const m_TreeFiles[] = {
     M_TREE "/inject_4.bin",
     M_TREE "/cfg/inject_5.bin",
 
-    M_TREE "/games/mod/scripts/script_1.lua",
+    M_TREE "/games/custom/scripts/script_1.lua",
     M_TREE "/games/base/scripts/script_1.lua",
     M_TREE "/data/scripts/script_1.lua",
     M_TREE "/games/base/scripts/script_2.lua",
@@ -75,7 +75,7 @@ static const char *const m_TreeFiles[] = {
     M_TREE "/data/scripts/script_3.lua",
     M_TREE "/script_4.lua",
 
-    M_TREE "/games/mod/sound_1.sfx",
+    M_TREE "/games/custom/sound_1.sfx",
     M_TREE "/games/base/sound_1.sfx",
     M_TREE "/data/sound_1.sfx",
     M_TREE "/sound_1.sfx",
@@ -86,8 +86,8 @@ static const char *const m_TreeFiles[] = {
     M_TREE "/sound_4.sfx",
     M_TREE "/cfg/sound_5.sfx",
 
-    M_TREE "/games/mod/cfg/shaders/shader_1.glsl",
-    M_TREE "/games/mod/shaders/shader_1.glsl",
+    M_TREE "/games/custom/cfg/shaders/shader_1.glsl",
+    M_TREE "/games/custom/shaders/shader_1.glsl",
     M_TREE "/games/base/shaders/shader_1.glsl",
     M_TREE "/shaders/shader_1.glsl",
     M_TREE "/cfg/shaders/shader_1.glsl",
@@ -98,19 +98,19 @@ static const char *const m_TreeFiles[] = {
     M_TREE "/cfg/shaders/shader_4.glsl",
     M_TREE "/data/shaders/shader_5.glsl",
 
-    M_TREE "/games/mod/cfg/presets/a.json5",
+    M_TREE "/games/custom/cfg/presets/a.json5",
     M_TREE "/games/base/cfg/Presets/A.json5",
     M_TREE "/games/base/cfg/Presets/b.json5",
     M_TREE "/cfg/presets/b.json5",
     M_TREE "/cfg/presets/c.json5",
 
-    M_TREE "/games/mod/fmv/fmv_1.avi",
+    M_TREE "/games/custom/fmv/fmv_1.avi",
     M_TREE "/games/base/fmv/fmv_1.avi",
     M_TREE "/fmv_1.avi",
     M_TREE "/games/base/fmv/fmv_2.mp4",
     M_TREE "/fmv_3.avi",
 
-    M_TREE "/games/mod/Music/Track01.ogg",
+    M_TREE "/games/custom/Music/Track01.ogg",
     M_TREE "/games/base/music/track01.ogg",
     M_TREE "/games/base/music/track02.flac",
     M_TREE "/games/grand/music/track03.ogg",
@@ -118,7 +118,7 @@ static const char *const m_TreeFiles[] = {
     M_TREE "/games/base/music/cdaudio.wad",
     M_TREE "/cdaudio.dat",
 
-    M_TREE "/games/mod/Levels/level_1.phd",
+    M_TREE "/games/custom/Levels/level_1.phd",
     M_TREE "/games/base/levels/level_1.phd",
     M_TREE "/games/base/levels/title.phd",
     M_TREE "/level_2.phd",
@@ -126,19 +126,19 @@ static const char *const m_TreeFiles[] = {
 
     M_TREE "/lua/common/x.lua",
     M_TREE "/lua/common/y.lua",
-    M_TREE "/games/mod/lua/common/x.lua",
+    M_TREE "/games/custom/lua/common/x.lua",
     M_TREE "/lua/startup/a.lua",
     M_TREE "/lua/startup/c.lua",
     M_TREE "/lua/startup/tool/init.lua",
-    M_TREE "/games/mod/lua/startup/b.lua",
+    M_TREE "/games/custom/lua/startup/b.lua",
     M_TREE "/games/base/lua/startup/a.lua",
     M_TREE "/games/base/lua/startup/tool/init.lua",
     // clang-format on
 };
 
-static const SHELL_MOD m_TreeMods[] = {
-    { .name = "mod", .base_mod = "base" },
-    { .name = "base", .base_mod = "grand" },
+static const SHELL_GAME m_TreeGames[] = {
+    { .name = "custom", .base_game = "base" },
+    { .name = "base", .base_game = "grand" },
     { .name = "grand" },
 };
 
@@ -547,7 +547,7 @@ TEST(the_games_of_every_root_are_listed_once)
     M_DropRoots();
 }
 
-static void M_InitTree(const int32_t mod_count)
+static void M_InitTree(const int32_t game_count)
 {
     M_EnterRunDir();
     for (size_t i = 0; i < sizeof(m_TreeFiles) / sizeof(m_TreeFiles[0]); i++) {
@@ -558,9 +558,9 @@ static void M_InitTree(const int32_t mod_count)
     }
     CHECK_NOT_NULL(realpath(M_TREE, m_TreeRoot));
 
-    FakePaths_SetMods(m_TreeMods, mod_count);
+    FakePaths_SetGames(m_TreeGames, game_count);
     static SHELL_ARGS args = {};
-    args.startup.mod = &m_TreeMods[0];
+    args.startup.game = &m_TreeGames[0];
     setenv("TRX_DIR", m_TreeRoot, 1);
     GamePath_Init(&args);
 }
@@ -568,7 +568,7 @@ static void M_InitTree(const int32_t mod_count)
 static void M_DropTree(void)
 {
     static const SHELL_ARGS args = {};
-    FakePaths_SetMods(nullptr, 0);
+    FakePaths_SetGames(nullptr, 0);
     unsetenv("TRX_DIR");
     GamePath_Init(&args);
     M_LeaveRunDir();
@@ -639,7 +639,7 @@ static void M_CheckImage(const char *const rel, const char *const expected)
 TEST(an_image_comes_from_the_nearest_layer)
 {
     M_InitTree(3);
-    M_CheckImage("images/a.webp", "games/mod/Images/A.webp");
+    M_CheckImage("images/a.webp", "games/custom/Images/A.webp");
     M_CheckImage("images/b.webp", "games/base/images/b.webp");
     CHECK_NULL(M_LocateExt("d.webp", g_GamePathImageExtensions));
     M_DropTree();
@@ -655,7 +655,7 @@ TEST(a_bare_image_name_finds_no_file)
 TEST(an_image_is_found_under_another_extension)
 {
     M_InitTree(3);
-    M_CheckImage("images/e.png", "games/mod/Images/e.webp");
+    M_CheckImage("images/e.png", "games/custom/Images/e.webp");
     CHECK_NULL(M_LocateExt("images/f.png", g_GamePathImageExtensions));
     M_DropTree();
 }
@@ -663,7 +663,7 @@ TEST(an_image_is_found_under_another_extension)
 TEST(an_image_path_ignores_dot_components)
 {
     M_InitTree(3);
-    M_CheckImage("./images/a.webp", "games/mod/Images/A.webp");
+    M_CheckImage("./images/a.webp", "games/custom/Images/A.webp");
     M_DropTree();
 }
 
@@ -683,10 +683,10 @@ TEST(an_image_is_not_read_from_the_legacy_data_directory)
     M_DropTree();
 }
 
-TEST(a_base_game_missing_from_the_mod_list_still_provides_images)
+TEST(a_base_game_missing_from_the_game_list_still_provides_images)
 {
     M_InitTree(1);
-    M_CheckImage("images/a.webp", "games/mod/Images/A.webp");
+    M_CheckImage("images/a.webp", "games/custom/Images/A.webp");
     M_CheckImage("images/b.webp", "games/base/images/b.webp");
     M_DropTree();
 }
@@ -696,10 +696,10 @@ TEST(a_base_game_missing_from_the_mod_list_still_provides_images)
 TEST(a_file_comes_from_the_highest_layer_that_has_it)
 {
     M_InitTree(3);
-    M_CheckPath("config_1.json5", "games/mod/config_1.json5");
+    M_CheckPath("config_1.json5", "games/custom/config_1.json5");
     M_CheckPath("config_2.json5", "games/base/config_2.json5");
     M_CheckPath("cfg/config_2.json5", "games/base/cfg/config_2.json5");
-    M_CheckPath("cfg/config_3.json5", "games/mod/cfg/config_3.json5");
+    M_CheckPath("cfg/config_3.json5", "games/custom/cfg/config_3.json5");
     M_CheckPath("cfg/config_1.json5", "cfg/config_1.json5");
     M_CheckPath("config_4.json5", "games/grand/config_4.json5");
     M_CheckPath("config_5.json5", nullptr);
@@ -712,7 +712,7 @@ TEST(a_command_line_level_appears_at_the_path_of_its_engine)
     char level[PATH_MAX + 64];
     snprintf(level, sizeof(level), "%s/cfg/config_1.json5", m_TreeRoot);
     static SHELL_ARGS args = {};
-    args.startup.mod = &m_TreeMods[0];
+    args.startup.game = &m_TreeGames[0];
     args.startup.engine_version = 3;
     args.startup.level_request.path = level;
     GamePath_Init(&args);
@@ -726,14 +726,15 @@ TEST(a_portable_cfg_folder_is_writable_below_the_games)
 {
     M_InitTree(3);
     CHECK(Vfs_IsWritable("cfg/x.json5"));
-    M_CheckPath("cfg/config_3.json5", "games/mod/cfg/config_3.json5");
+    M_CheckPath("cfg/config_3.json5", "games/custom/cfg/config_3.json5");
     M_DropTree();
 }
 
 TEST(an_injection_comes_from_the_games_only)
 {
     M_InitTree(3);
-    M_CheckPath("injections/inject_1.bin", "games/mod/injections/inject_1.bin");
+    M_CheckPath(
+        "injections/inject_1.bin", "games/custom/injections/inject_1.bin");
     M_CheckPath(
         "injections/inject_2.bin", "games/base/injections/inject_2.bin");
     M_CheckPath("injections/inject_3.bin", nullptr);
@@ -745,7 +746,7 @@ TEST(an_injection_comes_from_the_games_only)
 TEST(a_game_script_comes_from_the_games_only)
 {
     M_InitTree(3);
-    M_CheckPath("scripts/script_1.lua", "games/mod/scripts/script_1.lua");
+    M_CheckPath("scripts/script_1.lua", "games/custom/scripts/script_1.lua");
     M_CheckPath("scripts/script_2.lua", "games/base/scripts/script_2.lua");
     M_CheckPath("scripts/script_3.lua", nullptr);
     M_CheckPath("scripts/script_4.lua", nullptr);
@@ -755,7 +756,7 @@ TEST(a_game_script_comes_from_the_games_only)
 TEST(a_level_comes_from_the_games_only)
 {
     M_InitTree(3);
-    M_CheckPath("levels/level_1.phd", "games/mod/Levels/level_1.phd");
+    M_CheckPath("levels/level_1.phd", "games/custom/Levels/level_1.phd");
     M_CheckPath("levels/title.phd", "games/base/levels/title.phd");
     M_CheckPath("cuts/cut_1.phd", "games/base/cuts/cut_1.phd");
     M_CheckPath("level_2.phd", nullptr);
@@ -767,7 +768,7 @@ TEST(a_level_comes_from_the_games_only)
 TEST(a_sound_file_comes_from_the_games_only)
 {
     M_InitTree(3);
-    M_CheckPath("sound_1.sfx", "games/mod/sound_1.sfx");
+    M_CheckPath("sound_1.sfx", "games/custom/sound_1.sfx");
     M_CheckPath("sound_2.sfx", "games/base/sound_2.sfx");
     M_CheckPath("sound_3.sfx", nullptr);
     M_CheckPath("sound_4.sfx", nullptr);
@@ -779,7 +780,7 @@ TEST(a_shader_comes_from_the_games_then_the_engine)
 {
     M_InitTree(3);
     M_CheckPath(
-        "cfg/shaders/shader_1.glsl", "games/mod/cfg/shaders/shader_1.glsl");
+        "cfg/shaders/shader_1.glsl", "games/custom/cfg/shaders/shader_1.glsl");
     M_CheckPath("cfg/shaders/shader_3.glsl", "cfg/shaders/shader_3.glsl");
     M_CheckPath("cfg/shaders/shader_4.glsl", "cfg/shaders/shader_4.glsl");
     M_CheckPath("shaders/shader_3.glsl", nullptr);
@@ -830,7 +831,7 @@ TEST(a_missing_folder_lists_no_files)
 TEST(an_fmv_comes_from_the_games_only)
 {
     M_InitTree(3);
-    M_CheckFmv("fmv/fmv_1.avi", "games/mod/fmv/fmv_1.avi");
+    M_CheckFmv("fmv/fmv_1.avi", "games/custom/fmv/fmv_1.avi");
     M_CheckFmv("fmv/fmv_2.avi", "games/base/fmv/fmv_2.mp4");
     M_CheckFmv("fmv_3.rpl", nullptr);
     M_CheckFmv("fmv/fmv_4.avi", nullptr);
@@ -873,7 +874,8 @@ TEST(locate_tries_the_other_extensions)
     static const char *const extensions[] = { ".ogg", ".flac", nullptr };
     char *located = M_LocateExt("music/TRACK01.flac", extensions);
     char full[PATH_MAX + 64];
-    snprintf(full, sizeof(full), "%s/games/mod/Music/Track01.ogg", m_TreeRoot);
+    snprintf(
+        full, sizeof(full), "%s/games/custom/Music/Track01.ogg", m_TreeRoot);
     CHECK_EQ_STR(located, full);
     Memory_FreePointer(&located);
 
@@ -887,23 +889,23 @@ TEST(locate_tries_the_other_extensions)
 TEST(a_common_module_comes_from_the_highest_layer_that_has_it)
 {
     M_InitTree(3);
-    M_CheckPath("lua/common/x.lua", "games/mod/lua/common/x.lua");
+    M_CheckPath("lua/common/x.lua", "games/custom/lua/common/x.lua");
     M_CheckPath("lua/common/y.lua", "lua/common/y.lua");
     M_CheckPath("lua/common/z.lua", nullptr);
     M_DropTree();
 }
 
-TEST(the_game_chain_runs_from_the_mod_to_the_game_it_extends)
+TEST(the_game_chain_runs_from_the_custom_game_to_the_game_it_extends)
 {
     M_InitTree(3);
-    M_CheckGameChain((const char *[]) { "mod", "base", "grand" }, 3);
+    M_CheckGameChain((const char *[]) { "custom", "base", "grand" }, 3);
     M_DropTree();
 }
 
-TEST(a_mod_that_stands_alone_keeps_its_base_game_in_the_chain)
+TEST(a_game_that_stands_alone_keeps_its_base_game_in_the_chain)
 {
     M_InitTree(1);
-    M_CheckGameChain((const char *[]) { "mod", "base" }, 2);
+    M_CheckGameChain((const char *[]) { "custom", "base" }, 2);
     M_DropTree();
 }
 

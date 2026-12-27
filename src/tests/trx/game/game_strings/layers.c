@@ -22,7 +22,7 @@ static const char *const m_Dirs[] = {
     M_TREE "/games",
     M_TREE "/games/grand",
     M_TREE "/games/base",
-    M_TREE "/games/mod",
+    M_TREE "/games/custom",
 };
 
 static const char *const m_Files[] = {
@@ -31,14 +31,14 @@ static const char *const m_Files[] = {
     M_TREE "/games/grand/strings.json5",
     M_TREE "/games/grand/strings-de.json5",
     M_TREE "/games/base/strings.json5",
-    M_TREE "/games/mod/strings.json5",
-    M_TREE "/games/mod/strings-it.json5",
-    M_TREE "/games/mod/strings.txt",
+    M_TREE "/games/custom/strings.json5",
+    M_TREE "/games/custom/strings-it.json5",
+    M_TREE "/games/custom/strings.txt",
 };
 
-static const SHELL_MOD m_Mods[] = {
-    { .name = "mod", .base_mod = "base" },
-    { .name = "base", .base_mod = "grand" },
+static const SHELL_GAME m_Games[] = {
+    { .name = "custom", .base_game = "base" },
+    { .name = "base", .base_game = "grand" },
     { .name = "grand" },
 };
 
@@ -55,9 +55,9 @@ static void M_Init(void)
         fclose(fp);
     }
     CHECK_NOT_NULL(realpath(M_TREE, m_Root));
-    FakePaths_SetMods(m_Mods, 3);
+    FakePaths_SetGames(m_Games, 3);
     static SHELL_ARGS args = {};
-    args.startup.mod = &m_Mods[0];
+    args.startup.game = &m_Games[0];
     setenv("TRX_DIR", m_Root, 1);
     GamePath_Init(&args);
 }
@@ -65,7 +65,7 @@ static void M_Init(void)
 static void M_Drop(void)
 {
     static const SHELL_ARGS args = {};
-    FakePaths_SetMods(nullptr, 0);
+    FakePaths_SetGames(nullptr, 0);
     unsetenv("TRX_DIR");
     GamePath_Init(&args);
     for (size_t i = 0; i < sizeof(m_Files) / sizeof(m_Files[0]); i++) {
@@ -104,7 +104,7 @@ TEST(a_chain_of_three_games_gives_three_files_lowest_first)
     static const char *const english[] = {
         "games/grand/strings.json5",
         "games/base/strings.json5",
-        "games/mod/strings.json5",
+        "games/custom/strings.json5",
     };
     M_CheckLanguage(files, "en", english, 3);
     GameStringLayers_Free(files);
@@ -115,7 +115,7 @@ TEST(a_language_in_one_layer_only_gives_that_file)
 {
     M_Init();
     VECTOR *const files = GameStringLayers_Find("strings.json5", nullptr);
-    static const char *const italian[] = { "games/mod/strings-it.json5" };
+    static const char *const italian[] = { "games/custom/strings-it.json5" };
     M_CheckLanguage(files, "it", italian, 1);
     GameStringLayers_Free(files);
     M_Drop();
@@ -142,7 +142,8 @@ TEST(a_language_in_two_layers_stacks_them)
 TEST(only_the_copies_in_the_game_folder_are_in_it)
 {
     M_Init();
-    VECTOR *const files = GameStringLayers_Find("strings.json5", "games/mod");
+    VECTOR *const files =
+        GameStringLayers_Find("strings.json5", "games/custom");
     int32_t english = 0;
     for (int32_t i = 0; i < files->count; i++) {
         const GAME_STRING_LAYER_FILE *const file = Vector_Get(files, i);

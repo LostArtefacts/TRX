@@ -39,17 +39,17 @@
 // Counts logged errors, because the dispatcher continues after them.
 static int32_t m_ErrorCount = 0;
 
-static SHELL_MOD m_Mods[] = {
+static SHELL_GAME m_Games[] = {
     {
         .name = "base",
         .title = "Base",
-        .mod_type = MOD_BASE_GAME,
+        .type = GAME_TYPE_BASE,
         .is_available = true,
         .is_valid = true,
     },
 };
 
-static SHELL_ARGS m_Args = { .startup = { .mod = &m_Mods[0] } };
+static SHELL_ARGS m_Args = { .startup = { .game = &m_Games[0] } };
 
 static int M_FakeReset(lua_State *const L)
 {
@@ -341,14 +341,14 @@ void Console_ShowImpl(
     fputc('\n', stderr);
 }
 
-int32_t Shell_GetModCount(void)
+int32_t Shell_GetGameCount(void)
 {
     return 1;
 }
 
-const SHELL_MOD *Shell_GetMod(const int32_t index)
+const SHELL_GAME *Shell_GetGame(const int32_t index)
 {
-    return index == 0 ? &m_Mods[0] : nullptr;
+    return index == 0 ? &m_Games[0] : nullptr;
 }
 
 const SHELL_ARGS *Shell_GetArgs(void)
@@ -356,17 +356,17 @@ const SHELL_ARGS *Shell_GetArgs(void)
     return &m_Args;
 }
 
-const SHELL_MOD *Shell_GetModByName(const char *const name)
+const SHELL_GAME *Shell_GetGameByName(const char *const name)
 {
-    return strcmp(name, m_Mods[0].name) == 0 ? &m_Mods[0] : nullptr;
+    return strcmp(name, m_Games[0].name) == 0 ? &m_Games[0] : nullptr;
 }
 
-bool Shell_CanSwitchToMod(const SHELL_MOD *const mod)
+bool Shell_CanSwitchToGame(const SHELL_GAME *const game)
 {
     return false;
 }
 
-void Shell_RequestModSwitch(const char *const mod_name)
+void Shell_RequestGameSwitch(const char *const game_name)
 {
 }
 

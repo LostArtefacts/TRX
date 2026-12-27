@@ -17,7 +17,7 @@ GF_COMMAND GF_RunGame(const GF_LEVEL *level, GF_SEQUENCE_CONTEXT seq_ctx);
 GF_COMMAND GF_RunGlobeSelect(const char *background_path);
 
 // Act on what the flow asks for, starting from the given command, until it
-// asks to leave the game or switch mod. Leaves no level loaded.
+// asks to leave the game or switch game. Leaves no level loaded.
 // Runs the game flow until it says to stop. Reports a game flow with no
 // title level to fall back to.
 RESULT GF_RunUntilExit(GF_COMMAND gf_cmd);

@@ -6,7 +6,7 @@
 
 // Game path module.
 // Finds the install, builds the game list, and mounts the game tree in the
-// order of the mod chain. Files in that tree are read through core/vfs.h and
+// order of the game chain. Files in that tree are read through core/vfs.h and
 // named by their tree path, such as levels/level1.phd.
 
 // The top folders of the game tree, each a mount point. A tree path below
@@ -54,7 +54,7 @@ const char *GamePath_GetLogDir(void);
 const char *GamePath_GetShipDir(void);
 
 // Returns the IDs of the games mounted in the game tree, from the highest
-// layer to the lowest, and sets *count to their number. A mod that stands
+// layer to the lowest, and sets *count to their number. A game that stands
 // alone still has the layer of its base game. The array stays valid until the
 // next GamePath_Init.
 const char *const *GamePath_GetGameChain(int32_t *count);

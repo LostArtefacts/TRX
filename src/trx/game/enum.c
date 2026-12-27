@@ -28,7 +28,7 @@
 #include <trx/game/rooms/enum.h>
 #include <trx/game/savegame/types.h>
 #include <trx/game/screenshot.h>
-#include <trx/game/shell/mod.h>
+#include <trx/game/shell/game.h>
 #include <trx/game/sound/ids.h>
 #include <trx/game/sparks/enum.h>
 #include <trx/game/ui/common.h>
@@ -355,11 +355,11 @@ static __attribute__((constructor)) void M_Init(void)
     ENUM_MAP(WEATHER_TYPE, WEATHER_RAIN, "rain");
     ENUM_MAP(WEATHER_TYPE, WEATHER_SNOW, "snow");
 
-    ENUM_MAP(SHELL_MOD_TYPE, MOD_BASE_GAME, "base_game");
-    ENUM_MAP(SHELL_MOD_TYPE, MOD_EXPANSION_PACK, "expansion_pack");
-    ENUM_MAP(SHELL_MOD_TYPE, MOD_MISC, "misc");
-    ENUM_MAP(SHELL_MOD_TYPE, MOD_DIRECT_LEVEL, "direct_level");
-    ENUM_MAP(SHELL_MOD_TYPE, MOD_CUSTOM, "custom");
+    ENUM_MAP(SHELL_GAME_TYPE, GAME_TYPE_BASE, "base_game");
+    ENUM_MAP(SHELL_GAME_TYPE, GAME_TYPE_EXPANSION_PACK, "expansion_pack");
+    ENUM_MAP(SHELL_GAME_TYPE, GAME_TYPE_MISC, "misc");
+    ENUM_MAP(SHELL_GAME_TYPE, GAME_TYPE_DIRECT_LEVEL, "direct_level");
+    ENUM_MAP(SHELL_GAME_TYPE, GAME_TYPE_CUSTOM, "custom");
 
     ENUM_MAP(SAVEGAME_SLOT_POOL, SAVEGAME_SLOT_POOL_NORMAL, "normal");
     ENUM_MAP(SAVEGAME_SLOT_POOL, SAVEGAME_SLOT_POOL_QUICK, "quick");

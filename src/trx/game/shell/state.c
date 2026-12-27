@@ -9,19 +9,19 @@
 
 #include <string.h>
 
-#define M_LAST_PLAYED_MOD_KEY "last_played_mod"
+#define M_LAST_PLAYED_GAME_KEY "last_played_game"
 #define M_STATE_PATH MOUNT_CFG "/shell.json5"
 
-static char *m_LastPlayedMod = nullptr;
+static char *m_LastPlayedGame = nullptr;
 
 __attribute__((destructor)) static void M_Shutdown(void)
 {
-    Memory_FreePointer(&m_LastPlayedMod);
+    Memory_FreePointer(&m_LastPlayedGame);
 }
 
 static void M_LoadState(void)
 {
-    if (m_LastPlayedMod != nullptr) {
+    if (m_LastPlayedGame != nullptr) {
         return;
     }
 
@@ -34,37 +34,38 @@ static void M_LoadState(void)
     }
 
     JSON_OBJECT *const root_obj = JSON_ValueAsObject(root);
-    const char *const mod_name =
-        JSON_ObjectGetString(root_obj, M_LAST_PLAYED_MOD_KEY, nullptr);
-    if (mod_name != nullptr) {
-        m_LastPlayedMod = Memory_DupStr(mod_name);
+    const char *const game_name =
+        JSON_ObjectGetString(root_obj, M_LAST_PLAYED_GAME_KEY, nullptr);
+    if (game_name != nullptr) {
+        m_LastPlayedGame = Memory_DupStr(game_name);
     }
 
     JSON_ValueFree(root);
 }
 
-const char *ShellState_GetLastPlayedMod(void)
+const char *ShellState_GetLastPlayedGame(void)
 {
     M_LoadState();
-    return m_LastPlayedMod;
+    return m_LastPlayedGame;
 }
 
-void ShellState_RememberLastPlayedMod(const char *const mod_name)
+void ShellState_RememberLastPlayedGame(const char *const game_name)
 {
-    if (mod_name == nullptr) {
+    if (game_name == nullptr) {
         return;
     }
 
     M_LoadState();
-    if (m_LastPlayedMod != nullptr && strcmp(m_LastPlayedMod, mod_name) == 0) {
+    if (m_LastPlayedGame != nullptr
+        && strcmp(m_LastPlayedGame, game_name) == 0) {
         return;
     }
 
-    Memory_FreePointer(&m_LastPlayedMod);
-    m_LastPlayedMod = Memory_DupStr(mod_name);
+    Memory_FreePointer(&m_LastPlayedGame);
+    m_LastPlayedGame = Memory_DupStr(game_name);
 
     JSON_OBJECT *const root_obj = JSON_ObjectNew();
-    JSON_ObjectAppendString(root_obj, M_LAST_PLAYED_MOD_KEY, m_LastPlayedMod);
+    JSON_ObjectAppendString(root_obj, M_LAST_PLAYED_GAME_KEY, m_LastPlayedGame);
 
     JSON_VALUE *const root = JSON_ValueFromObject(root_obj);
     SHOULD(JSONFile_Write(M_STATE_PATH, root));

@@ -144,12 +144,12 @@
             "restart_level": "Reiniciar nivel",
             "save_game": "Guardar partida",
             "save_slot_unsupported": "Este guardado no admite esta función.",
+            "select_game": "Seleccionar juego",
             "select_level": "Seleccionar nivel",
-            "select_mod": "Seleccionar juego",
             "select_mode": "Seleccionar modo",
             "select_save": "Seleccionar guardado",
             "story_so_far": "La historia hasta ahora...",
-            "switch_mod": "Cambiar de juego",
+            "switch_game": "Cambiar de juego",
         },
         "pause": {
             "are_you_sure": "¿Estás seguro?",
@@ -378,6 +378,11 @@
             "fps": {
                 "help": "Cambia el valor de FPS.",
             },
+            "game": {
+                "current": "\\{review}Juego cargado actualmente: %s",
+                "help": "\\{review}Cambia al juego especificado y reinicia el juego.",
+                "invalid": "\\{review}Juego no válido: %s",
+            },
             "give": {
                 "added": "Se ha añadido %s al inventario de Lara",
                 "all_given": "¡La mochila de Lara acaba de volverse mucho más pesada!",
@@ -446,11 +451,6 @@
                 "help": "Ejecuta la cadena de código Lua especificada.",
                 "runtime_error": "Error de ejecución de Lua: %s",
                 "syntax_error": "Error de sintaxis de Lua: %s",
-            },
-            "mod": {
-                "current": "Mod cargado actualmente: %s",
-                "help": "Cambia al mod especificado y reinicia el juego.",
-                "invalid": "Mod no válido: %s",
             },
             "music": {
                 "available_tracks": "Pistas de música disponibles: %s",
@@ -692,7 +692,7 @@
                 "tr4_young": "TR4 Joven",
             }
         },
-        "mods": {
+        "games": {
             "tr1": {
                 "title": "Tomb Raider I",
             },

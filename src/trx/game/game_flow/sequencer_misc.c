@@ -450,7 +450,7 @@ RESULT GF_RunUntilExit(GF_COMMAND gf_cmd)
             break;
 
         case GF_EXIT_GAME:
-        case GF_SWITCH_MOD:
+        case GF_SWITCH_GAME:
             loop_continue = false;
             break;
 

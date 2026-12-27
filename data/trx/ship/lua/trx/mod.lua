@@ -26,27 +26,27 @@ local Type = {
   ---A custom mod.
   CUSTOM = h.IntegerConstant,
 }
-M.Type = h.enum("mod.Type", "SHELL_MOD_TYPE", Type)
+M.Type = h.enum("mod.Type", "SHELL_GAME_TYPE", Type)
 
 ---A mod the game can run. Everything on it is read-only.
 ---@class (exact) trx.mod.Mod
----@trx.readonly base_mod, can_switch, engine_version, is_available, is_valid,
+---@trx.readonly base_game, can_switch, engine_version, is_available, is_valid,
 ---  name, title, type
 ---@field name string The mod's identifier, as `trx.mod.switch` takes it.
 ---@field title string The mod's name, as shown to the player.
 ---@field type trx.mod.Type What kind of mod it is.
 ---@field engine_version integer Which Tomb Raider the mod runs on.
----@field base_mod string? The mod this one builds on, or `nil` if it stands alone.
+---@field base_game string? The mod this one builds on, or `nil` if it stands alone.
 ---@field is_available boolean Whether the mod's files are present.
 ---@field is_valid boolean Whether the mod can be loaded.
 ---@field can_switch boolean Whether `trx.mod.switch` accepts the mod. A single level loaded on its own is valid, but is not a mod to switch to.
-local Mod = h.handle("mod.Mod", "SHELL_MOD", {
+local Mod = h.handle("mod.Mod", "SHELL_GAME", {
   fields = {
     name = "name",
     title = "title",
-    type = "mod_type",
+    type = "type",
     engine_version = "engine_version",
-    base_mod = "base_mod",
+    base_game = "base_game",
     is_available = "is_available",
     is_valid = "is_valid",
     can_switch = "can_switch",

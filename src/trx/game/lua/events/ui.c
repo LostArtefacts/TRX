@@ -53,7 +53,7 @@ static void M_Init(void)
 }
 
 // Lets go of the screen with the scripts, so that a fade still holding it when
-// the game switches mods does not go on holding it in the next one.
+// the player switches games does not go on holding it in the next one.
 static void M_Shutdown(void)
 {
     m_HoldingScreen = false;

@@ -49,7 +49,7 @@ LUA_RESULT LUA_EvalFile(const char *path);
 // The module runs once, every later call handed what the first one returned.
 // "trx" is reserved: the engine's own modules are the global trx table. What
 // the engine runs lives in scripts/ instead, out of reach of a name.
-void LUA_InstallModRequire(lua_State *L);
+void LUA_InstallGameRequire(lua_State *L);
 
 // Lets go of what a level's scripts required, so the next level runs them
 // again. A module a level required attached its listeners as the level's, and

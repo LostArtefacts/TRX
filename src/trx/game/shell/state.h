@@ -1,4 +1,4 @@
 #pragma once
 
-const char *ShellState_GetLastPlayedMod(void);
-void ShellState_RememberLastPlayedMod(const char *mod_name);
+const char *ShellState_GetLastPlayedGame(void);
+void ShellState_RememberLastPlayedGame(const char *game_name);

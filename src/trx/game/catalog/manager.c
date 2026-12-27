@@ -118,7 +118,7 @@ static RESULT M_AddName(
 
 // Mint the built-ins, walking each .def in file order, so that the ID of a
 // built-in equals the enum constant it was declared with. This runs before
-// main because the mods are scanned before the subsystems come up, and that
+// main because the games are scanned before the subsystems come up, and that
 // scan already names objects.
 __attribute__((constructor)) static void M_MintBuiltIns(void)
 {
@@ -138,12 +138,12 @@ __attribute__((constructor)) static void M_MintBuiltIns(void)
     }
 }
 
-// Drop what the session minted and unbind the built-ins, so that the next mod
+// Drop what the session minted and unbind the built-ins, so that the next game
 // starts from what the exe names.
 static void M_Shutdown(void)
 {
     // Drop what is keyed by a minted identity before the ids are given out
-    // again, so that the next mod does not read the last one's rows.
+    // again, so that the next game does not read the last one's rows.
     CatalogTable_FreeAll();
 
     for (size_t ctx = 0; ctx < CATALOG_CONTEXT_MAX; ctx++) {

@@ -293,27 +293,27 @@ static SHELL_ARGS *M_BuildArgsFromStartupSnapshot(M_PARSE_CTX *const ctx)
     ctx->startup.settings.level_request.path = nullptr;
     ctx->startup.settings.level_request.query = nullptr;
 
-    // A level named by path plays through the direct level mod, the same as
+    // A level named by path plays through the direct level game, the same as
     // --level does, so a recording that names a game as well still plays the
     // file it names rather than that game's first level.
     if (args->startup.level_request.path != nullptr) {
-        const SHELL_MOD *const direct_mod =
-            Shell_GetModByType(MOD_DIRECT_LEVEL, args->startup.engine_version);
-        if (direct_mod != nullptr) {
-            args->startup.mod = direct_mod;
+        const SHELL_GAME *const direct_game = Shell_GetGameByType(
+            GAME_TYPE_DIRECT_LEVEL, args->startup.engine_version);
+        if (direct_game != nullptr) {
+            args->startup.game = direct_game;
         }
     }
 
-    if (args->startup.mod == nullptr) {
+    if (args->startup.game == nullptr) {
         if (args->startup.level_request.path != nullptr) {
-            args->startup.mod = Shell_GetModByType(
-                MOD_DIRECT_LEVEL, args->startup.engine_version);
+            args->startup.game = Shell_GetGameByType(
+                GAME_TYPE_DIRECT_LEVEL, args->startup.engine_version);
         } else if (args->startup.level_request.query != nullptr) {
-            args->startup.mod =
-                Shell_GetModByType(MOD_BASE_GAME, args->startup.engine_version);
+            args->startup.game = Shell_GetGameByType(
+                GAME_TYPE_BASE, args->startup.engine_version);
         } else if (args->startup.engine_version > 0) {
-            args->startup.mod =
-                Shell_GetModByType(MOD_BASE_GAME, args->startup.engine_version);
+            args->startup.game = Shell_GetGameByType(
+                GAME_TYPE_BASE, args->startup.engine_version);
         }
     }
     return args;
@@ -956,16 +956,17 @@ static bool M_ParseStartup(const char *const line, M_PARSE_CTX *const ctx)
     if (sscanf(line, "startup engine %d", &int_val) == 1) {
         ctx->startup.settings.engine_version = int_val;
     } else if (M_ParseQuotedPayload(line, "startup mod", &str, &str_len)) {
-        const char *const mod_name =
+        const char *const game_name =
             String_FormatStatic("%.*s", (int)str_len, str);
-        ctx->startup.settings.mod = Shell_GetModByName(mod_name);
-        if (ctx->startup.settings.mod == nullptr) {
-            LOG_ERROR("the replay names a game that is not here: %s", mod_name);
+        ctx->startup.settings.game = Shell_GetGameByName(game_name);
+        if (ctx->startup.settings.game == nullptr) {
+            LOG_ERROR(
+                "the replay names a game that is not here: %s", game_name);
             return false;
         }
         if (ctx->startup.settings.engine_version <= 0) {
             ctx->startup.settings.engine_version =
-                ctx->startup.settings.mod->engine_version;
+                ctx->startup.settings.game->engine_version;
         }
     } else if (sscanf(line, "startup level-num %d", &int_val) == 1) {
         ctx->startup.settings.level_request.num = int_val;

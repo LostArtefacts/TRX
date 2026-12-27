@@ -1,29 +1,29 @@
-// What game/paths.c reaches for outside itself: the mod lookup behind the mod
-// chain. The mods come from the game flow, which is not what a path is being
-// tested for.
+// What game/paths.c reaches for outside itself: the game lookup behind the
+// extends chain. The games come from the game flow, which is not what a path
+// is being tested for.
 
 #include <harness/stubs_paths.h>
 
-#include <trx/game/shell/mod.h>
+#include <trx/game/shell/game.h>
 #include <trx/version.h>
 
 #include <stdlib.h>
 #include <string.h>
 
-static const SHELL_MOD *m_Mods = nullptr;
-static int32_t m_ModCount = 0;
+static const SHELL_GAME *m_Games = nullptr;
+static int32_t m_GameCount = 0;
 
-void FakePaths_SetMods(const SHELL_MOD *const mods, const int32_t count)
+void FakePaths_SetGames(const SHELL_GAME *const games, const int32_t count)
 {
-    m_Mods = mods;
-    m_ModCount = mods != nullptr ? count : 0;
+    m_Games = games;
+    m_GameCount = games != nullptr ? count : 0;
 }
 
-const SHELL_MOD *Shell_GetModByName(const char *const name)
+const SHELL_GAME *Shell_GetGameByName(const char *const name)
 {
-    for (int32_t i = 0; i < m_ModCount; i++) {
-        if (strcmp(m_Mods[i].name, name) == 0) {
-            return &m_Mods[i];
+    for (int32_t i = 0; i < m_GameCount; i++) {
+        if (strcmp(m_Games[i].name, name) == 0) {
+            return &m_Games[i];
         }
     }
     return nullptr;

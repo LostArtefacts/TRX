@@ -7,9 +7,9 @@ order: 1
 
 Currently the following command line interface options are available:
 
-- `--mod <MOD_ID>`  
-  Runs a specific game or mod directly.
-  Available mods:
+- `--game <GAME_ID>`  
+  Runs a specific game directly.
+  Available games:
   - `tr1` (Tomb Raider I)
   - `tr1-ub` (Tomb Raider I: Unfinished Business)
   - `tr1-demo-pc` (Tomb Raider I: PC Demo)
@@ -20,7 +20,7 @@ Currently the following command line interface options are available:
 
   TRX remembers the last selected game or expansion when no explicit startup
   option is given. Because of that, `TRX.exe` starts whichever game or
-  expansion was selected most recently. Use `TRX.exe --mod` to force the
+  expansion was selected most recently. Use `TRX.exe --game` to force the
   matching expansion pack from a shortcut.
 
 - `-l <path|num>`, `--level <path|num>`  
@@ -61,7 +61,7 @@ Currently the following command line interface options are available:
 > [!TIP]
 > If you want `TRX.exe` to start the main game again after using an expansion
 > shortcut, switch back to the main game in the passport first, or launch it
-> with `--mod`/`--engine` from the shortcut as needed.
+> with `--game`/`--engine` from the shortcut as needed.
 
 > [!NOTE]
 > Gameplay capture is considered an internal testing tool, and may be
@@ -71,7 +71,7 @@ Currently the following command line interface options are available:
 
 - `-g`, `--gold` (legacy: `-gold`)  
   Runs the Unfinished Business or the Golden Mask expansion pack, depending
-  on the last launched game. Please use `--mod` option instead.
+  on the last launched game. Please use `--game` option instead.
 
 - `--demo-pc` (legacy: `-demo_pc`) (TR1 only)  
-  Runs the PC demo level. Please use `--mod` option instead.
+  Runs the PC demo level. Please use `--game` option instead.

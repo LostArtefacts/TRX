@@ -144,12 +144,12 @@
             "restart_level": "Restart Level",
             "save_game": "Save Game",
             "save_slot_unsupported": "This save does not support this feature.",
+            "select_game": "Select Game",
             "select_level": "Select Level",
-            "select_mod": "Select Game",
             "select_mode": "Select Mode",
             "select_save": "Select Save",
             "story_so_far": "Story so far...",
-            "switch_mod": "Switch Game",
+            "switch_game": "Switch Game",
         },
         "pause": {
             "are_you_sure": "Are you sure?",
@@ -378,6 +378,11 @@
             "fps": {
                 "help": "Changes the FPS value.",
             },
+            "game": {
+                "current": "Currently loaded game: %s",
+                "help": "Switches to the specified game and restarts the game.",
+                "invalid": "Invalid game: %s",
+            },
             "give": {
                 "added": "Added %s to Lara's inventory",
                 "all_given": "Lara's backpack just got way heavier!",
@@ -446,11 +451,6 @@
                 "help": "Executes the given Lua code string.",
                 "runtime_error": "Lua runtime error: %s",
                 "syntax_error": "Lua syntax error: %s",
-            },
-            "mod": {
-                "current": "Currently loaded mod: %s",
-                "help": "Switches to the specified mod and restarts the game.",
-                "invalid": "Invalid mod: %s",
             },
             "music": {
                 "available_tracks": "Available music tracks: %s",
@@ -692,7 +692,7 @@
                 "tr4_young": "TR4 Young",
             }
         },
-        "mods": {
+        "games": {
             "tr1": {
                 "title": "Tomb Raider I",
             },

@@ -407,7 +407,7 @@ static void M_InheritRootSfxPath(
         src->sfx_path != nullptr ? Memory_DupStr(src->sfx_path) : nullptr;
 }
 
-static RESULT M_ReadModMeta(JSON_READ_IO *const io, GF_MOD_META *const meta)
+static RESULT M_ReadGameMeta(JSON_READ_IO *const io, GF_GAME_META *const meta)
 {
     meta->name = nullptr;
     meta->engine = 0;
@@ -434,7 +434,7 @@ static RESULT M_LoadRoot(const M_CONTEXT *const ctx)
     JSON_READ_IO *const io = ctx->io;
     const char *tmp_s = nullptr;
 
-    MUST(M_ReadModMeta(io, &ctx->gf->meta));
+    MUST(M_ReadGameMeta(io, &ctx->gf->meta));
 
     // A title that names no picture shows its own level behind the menu. One
     // that names a picture and cannot find it is a broken install, not that.
@@ -1322,7 +1322,7 @@ static RESULT M_LoadGameFlowDoc(
     JSON_ReadIO_Destroy(ctx.io);
     JSON_ValueFree(doc);
     if (!IS_OK(result)) {
-        // The failure already says what stopped the read and where; the mod
+        // The failure already says what stopped the read and where; the game
         // list shows that to the player.
         if (error_out != nullptr && result.msg != nullptr) {
             *error_out = Memory_DupStr(result.msg);
@@ -1357,19 +1357,19 @@ bool GF_TryLoadFromFile(const char *const path)
     return Result_Absorb(M_LoadGameFlowEx(path, false, nullptr));
 }
 
-bool GF_ValidateMod(
-    const char *const mod_name, const char *const path, char **const error_out)
+bool GF_ValidateGame(
+    const char *const game_name, const char *const path, char **const error_out)
 {
     if (!Result_Absorb(M_LoadGameFlowEx(path, true, error_out))) {
-        LOG_WARNING("Mod '%s' has invalid gameflow data", mod_name);
+        LOG_WARNING("Game '%s' has invalid gameflow data", game_name);
         return false;
     }
     GF_Shutdown();
     return true;
 }
 
-bool GF_ReadModMeta(
-    const char *const path, GF_MOD_META *const meta, char **const error_out)
+bool GF_ReadGameMeta(
+    const char *const path, GF_GAME_META *const meta, char **const error_out)
 {
     ASSERT(meta != nullptr);
 
@@ -1384,7 +1384,7 @@ bool GF_ReadModMeta(
     }
 
     JSON_READ_IO *const io = JSON_ReadIO_Create(doc, 0, path);
-    const bool ok = Result_Absorb(M_ReadModMeta(io, meta));
+    const bool ok = Result_Absorb(M_ReadGameMeta(io, meta));
     JSON_ReadIO_Destroy(io);
     JSON_ValueFree(doc);
     return ok;

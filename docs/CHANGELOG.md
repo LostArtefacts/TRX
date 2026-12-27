@@ -10,6 +10,7 @@
 - Changed the strings of a mod to add to the strings of every game it builds on, instead of only the first one
 - Changed the Lua folders of the engine to sit in `lua/`: `modules/` is now `lua/common/` and `scripts/` is now `lua/startup/`
 - Changed the install to keep the files of the player in the XDG folders on Linux when the TRX folder cannot be written to; a file there replaces the one in the TRX folder
+- Changed the `--mod` command-line option to `--game`, and the `/mod` console command to `/game`
 - Changed the game to read levels, pictures, music, films and Lua scripts from any place that holds the game files, not only from folders on the disk
 - Changed the Lua API of the engine to ship as files in `lua/trx/` instead of inside the executable
 - Removed support for game files in the `data`, `fmv`, `audio`, `music` and `cuts` folders at the top of the TRX folder. Each game reads its files from its own folder in `games/`

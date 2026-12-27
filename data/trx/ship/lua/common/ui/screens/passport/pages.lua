@@ -94,14 +94,14 @@ function M.has_saves()
   return found
 end
 
-function M.switchable_mods()
-  local mods = {}
-  for _, mod in ipairs(trx.mod.list) do
-    if trx.mod.can_switch(mod) then
-      mods[#mods + 1] = mod
+function M.switchable_games()
+  local games = {}
+  for _, game in ipairs(trx.mod.list) do
+    if trx.mod.can_switch(game) then
+      games[#games + 1] = game
     end
   end
-  return mods
+  return games
 end
 
 function M.saving_enabled()

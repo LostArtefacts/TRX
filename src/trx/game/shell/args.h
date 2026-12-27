@@ -1,18 +1,18 @@
 #pragma once
 
 #include <trx/core/vector.h>
-#include <trx/game/shell/mod.h>
+#include <trx/game/shell/game.h>
 
 typedef struct {
     int32_t engine_version;
 
     bool check_lua_api;
-    const SHELL_MOD *mod;
+    const SHELL_GAME *game;
     // The game the player named on the command line, and whether they named
     // one at all. A named game that cannot be played is an error rather than
     // something to quietly pick around.
-    const char *mod_request;
-    bool mod_explicit;
+    const char *game_request;
+    bool game_explicit;
     struct {
         int32_t num;
         const char *query;

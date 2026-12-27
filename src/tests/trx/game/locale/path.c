@@ -69,10 +69,10 @@ static bool M_MakeInstall(void)
     M_Touch("games/tr1/fmv/fr/intr_eng.avi");
     M_Touch("games/tr1/fmv/ende.avi");
 
-    static const SHELL_MOD mod = { .name = "tr1" };
-    FakePaths_SetMods(&mod, 1);
+    static const SHELL_GAME game = { .name = "tr1" };
+    FakePaths_SetGames(&game, 1);
     static SHELL_ARGS args = {};
-    args.startup.mod = &mod;
+    args.startup.game = &game;
     setenv("TRX_DIR", m_Dir, 1);
     GamePath_Init(&args);
     return true;

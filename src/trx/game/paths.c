@@ -11,7 +11,7 @@
 #include <trx/debug.h>
 #include <trx/game/mods.h>
 #include <trx/game/shell/common.h>
-#include <trx/game/shell/mod.h>
+#include <trx/game/shell/game.h>
 #include <trx/version.h>
 
 #include <stdint.h>
@@ -19,7 +19,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define M_MAX_MOD_CHAIN 8
+#define M_MAX_GAME_CHAIN 8
 #define M_PROBE_NAME ".trx_write_test"
 #define M_FIXED_PRIORITY 1000
 
@@ -34,9 +34,9 @@ typedef struct {
     char *screenshots_dir;
     char *saves_dir;
     const SHELL_ARGS *args;
-    const char *mod_chain[M_MAX_MOD_CHAIN];
-    int32_t mod_chain_count;
-    const char *game_chain[M_MAX_MOD_CHAIN + 1];
+    const char *extends_chain[M_MAX_GAME_CHAIN];
+    int32_t extends_chain_count;
+    const char *game_chain[M_MAX_GAME_CHAIN + 1];
     int32_t game_chain_count;
     bool inited;
 } M_CONTEXT;
@@ -76,45 +76,45 @@ static char *M_JoinPath(const char *const a, const char *const b)
     return String_Format("%s%s%s", a, sep, b_join);
 }
 
-static const char *M_GetCurrentModID(void)
+static const char *M_GetCurrentGameID(void)
 {
-    if (m_Context.mod_chain_count > 0) {
-        return m_Context.mod_chain[0];
+    if (m_Context.extends_chain_count > 0) {
+        return m_Context.extends_chain[0];
     }
-    if (m_Context.args != nullptr && m_Context.args->startup.mod != nullptr) {
-        return m_Context.args->startup.mod->name;
+    if (m_Context.args != nullptr && m_Context.args->startup.game != nullptr) {
+        return m_Context.args->startup.game->name;
     }
     return nullptr;
 }
 
-static char *M_GetModDir(const char *const mod_id)
+static char *M_GetGameDir(const char *const game_id)
 {
-    if (mod_id == nullptr || String_IsEmpty(mod_id)
+    if (game_id == nullptr || String_IsEmpty(game_id)
         || m_Context.games_dir == nullptr) {
         return nullptr;
     }
-    return M_JoinPath(m_Context.games_dir, mod_id);
+    return M_JoinPath(m_Context.games_dir, game_id);
 }
 
-static char *M_GetCurrentModDir(void)
+static char *M_GetCurrentGameDir(void)
 {
-    return M_GetModDir(M_GetCurrentModID());
+    return M_GetGameDir(M_GetCurrentGameID());
 }
 
-static const char *M_GetBaseModID(void)
+static const char *M_GetBaseGameID(void)
 {
-    if (m_Context.mod_chain_count > 1) {
-        return m_Context.mod_chain[1];
+    if (m_Context.extends_chain_count > 1) {
+        return m_Context.extends_chain[1];
     }
-    if (m_Context.args != nullptr && m_Context.args->startup.mod != nullptr) {
-        return m_Context.args->startup.mod->base_mod;
+    if (m_Context.args != nullptr && m_Context.args->startup.game != nullptr) {
+        return m_Context.args->startup.game->base_game;
     }
     return nullptr;
 }
 
-static char *M_GetBaseModDir(void)
+static char *M_GetBaseGameDir(void)
 {
-    return M_GetModDir(M_GetBaseModID());
+    return M_GetGameDir(M_GetBaseGameID());
 }
 
 static void M_TrimTrailingSeparators(char *const path)
@@ -134,52 +134,53 @@ static void M_TrimTrailingSeparators(char *const path)
     }
 }
 
-static void M_BuildModChain(const SHELL_ARGS *const args)
+static void M_BuildExtendsChain(const SHELL_ARGS *const args)
 {
-    m_Context.mod_chain_count = 0;
-    if (args == nullptr || args->startup.mod == nullptr) {
+    m_Context.extends_chain_count = 0;
+    if (args == nullptr || args->startup.game == nullptr) {
         return;
     }
 
-    const SHELL_MOD *mod = args->startup.mod;
-    while (mod != nullptr && m_Context.mod_chain_count < M_MAX_MOD_CHAIN) {
-        for (int32_t i = 0; i < m_Context.mod_chain_count; i++) {
-            if (strcmp(m_Context.mod_chain[i], mod->name) == 0) {
+    const SHELL_GAME *game = args->startup.game;
+    while (game != nullptr
+           && m_Context.extends_chain_count < M_MAX_GAME_CHAIN) {
+        for (int32_t i = 0; i < m_Context.extends_chain_count; i++) {
+            if (strcmp(m_Context.extends_chain[i], game->name) == 0) {
                 LOG_WARNING(
-                    "Mod chain cycle detected at '%s'; stopping traversal",
-                    mod->name);
+                    "Extends chain cycle detected at '%s'; stopping traversal",
+                    game->name);
                 return;
             }
         }
-        m_Context.mod_chain[m_Context.mod_chain_count++] = mod->name;
-        if (mod->base_mod == nullptr) {
+        m_Context.extends_chain[m_Context.extends_chain_count++] = game->name;
+        if (game->base_game == nullptr) {
             break;
         }
-        mod = Shell_GetModByName(mod->base_mod);
-        if (mod == nullptr) {
+        game = Shell_GetGameByName(game->base_game);
+        if (game == nullptr) {
             break;
         }
     }
-    if (mod != nullptr && m_Context.mod_chain_count == M_MAX_MOD_CHAIN) {
+    if (game != nullptr && m_Context.extends_chain_count == M_MAX_GAME_CHAIN) {
         LOG_WARNING(
-            "Mod chain truncated at %d entries; remaining base_mod links will "
+            "Extends chain truncated at %d entries; remaining links will "
             "be ignored",
-            M_MAX_MOD_CHAIN);
+            M_MAX_GAME_CHAIN);
     }
 }
 
-// Lists the games of the mod chain. A mod that stands alone also gets the base
-// game that it names, even when the mod chain does not list that game, so that
-// the mod still reads the files of its base game.
+// Lists the games of the extends chain. A game that stands alone also gets the
+// base game that it names, even when the extends chain does not list that game,
+// so that the game still reads the files of its base game.
 static void M_BuildGameChain(void)
 {
     m_Context.game_chain_count = 0;
-    for (int32_t i = 0; i < m_Context.mod_chain_count; i++) {
+    for (int32_t i = 0; i < m_Context.extends_chain_count; i++) {
         m_Context.game_chain[m_Context.game_chain_count++] =
-            m_Context.mod_chain[i];
+            m_Context.extends_chain[i];
     }
-    if (m_Context.mod_chain_count == 1 && M_GetBaseModID() != nullptr) {
-        m_Context.game_chain[m_Context.game_chain_count++] = M_GetBaseModID();
+    if (m_Context.extends_chain_count == 1 && M_GetBaseGameID() != nullptr) {
+        m_Context.game_chain[m_Context.game_chain_count++] = M_GetBaseGameID();
     }
 }
 
@@ -320,7 +321,7 @@ static void M_ReportReplaced(
 // games.
 static void M_MountMods(void)
 {
-    if (m_Context.args == nullptr || m_Context.args->startup.mod == nullptr) {
+    if (m_Context.args == nullptr || m_Context.args->startup.game == nullptr) {
         return;
     }
     const char *dirs[2];
@@ -335,7 +336,7 @@ static void M_MountMods(void)
         dirs[count++] = user_mods;
     }
     GameMods_Mount(
-        m_Vfs, dirs, count, m_Context.args->startup.mod->engine_version,
+        m_Vfs, dirs, count, m_Context.args->startup.game->engine_version,
         m_Context.game_chain_count + 1);
     Memory_Free((char *)dirs[0]);
     Memory_Free(user_mods);
@@ -371,7 +372,7 @@ static void M_MountDirectLevel(void)
 }
 
 // Mounts the layers of the tree from the lowest to the highest: the cfg
-// folder of the engine, then the mod chain with each game over the one it
+// folder of the engine, then the game chain with each game over the one it
 // extends, all at the root. The user directories, including the
 // configuration folder at cfg/, every game folder below games/ and the
 // level file that the command line names go above all of them.
@@ -425,7 +426,7 @@ __attribute__((destructor)) static void M_Shutdown(void)
     Vfs_ClearGameTree();
     m_Vfs = nullptr;
     m_Context.args = nullptr;
-    m_Context.mod_chain_count = 0;
+    m_Context.extends_chain_count = 0;
     m_Context.game_chain_count = 0;
     m_Context.inited = false;
 }
@@ -588,7 +589,7 @@ void GamePath_Init(const SHELL_ARGS *const args)
 
     M_DetectInstall();
 
-    M_BuildModChain(args);
+    M_BuildExtendsChain(args);
     M_BuildGameChain();
     M_MountLayers();
     m_Context.inited = true;

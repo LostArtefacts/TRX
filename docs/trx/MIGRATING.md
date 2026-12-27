@@ -205,6 +205,13 @@ order: 3
     - `Path:list()` → `trx.files.list(path)`
     - `Path:is_reachable()` → `trx.files.is_writable(path)`
 
+13. **Games are called games, not mods**
+    The games in `games/` are called games. The name "mod" is for the
+    folders and zip archives in `mods/`.
+    - `--mod <id>` → `--game <id>`
+    - `/mod {name}` → `/game {name}`
+    - `last_played_mod` in the saved settings → `last_played_game`
+
 ### Version 1.12 to 1.13
 
 1. **`trx.weapons.all` lists the TR4 torch**

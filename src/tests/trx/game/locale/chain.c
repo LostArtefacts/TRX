@@ -44,10 +44,10 @@ static const char *M_MakeInstall(void)
     M_Touch(dir, "games/tr1/fmv/it/intro.avi");
     M_Touch(dir, "games/tr1/fmv/ending.avi");
 
-    static const SHELL_MOD mod = { .name = "tr1" };
-    FakePaths_SetMods(&mod, 1);
+    static const SHELL_GAME game = { .name = "tr1" };
+    FakePaths_SetGames(&game, 1);
     static SHELL_ARGS args = {};
-    args.startup.mod = &mod;
+    args.startup.game = &game;
     setenv("TRX_DIR", dir, 1);
     GamePath_Init(&args);
     return dir;

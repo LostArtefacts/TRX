@@ -431,10 +431,10 @@ static const char *M_ResolveScript(
     }
 
     const bool is_common = M_HasRoot(name, root_len, M_COMMON_ROOT);
-    const char *mod = nullptr;
+    const char *game = nullptr;
     if (!is_common) {
         lua_pushlstring(L, name, root_len);
-        mod = lua_tostring(L, -1);
+        game = lua_tostring(L, -1);
     }
 
     // Check both forms so a module can grow from one file into a directory.
@@ -447,7 +447,7 @@ static const char *M_ResolveScript(
                 lua_pushfstring(L, MOUNT_LUA "/common/%s", tail);
             found[i] = Vfs_Exists(rel) ? rel : nullptr;
         } else {
-            found[i] = M_PushGameModule(L, mod, tail);
+            found[i] = M_PushGameModule(L, game, tail);
         }
     }
 
@@ -598,7 +598,7 @@ RESULT LUA_Init(void)
     MUST(M_SealPublicAPI(L));
     MUST(M_RunTRXRuntimeScripts(L));
     LUA_HardenGlobals(L);
-    LUA_InstallModRequire(L);
+    LUA_InstallGameRequire(L);
     return OK;
 }
 
@@ -636,7 +636,7 @@ LUA_RESULT LUA_EvalFile(const char *const path)
     return M_LuaLoadAndRun(p->state, M_LoadFile, path);
 }
 
-void LUA_InstallModRequire(lua_State *const L)
+void LUA_InstallGameRequire(lua_State *const L)
 {
     for (LUA_CONTEXT context = 0; context < LUA_CONTEXT_NUMBER_OF; context++) {
         M_ClearRequired(L, context);

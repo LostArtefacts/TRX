@@ -12,7 +12,7 @@
 #include <string.h>
 
 // Store each object's families in a per-object list, using null for none;
-// family lists are short and remain session-local because they share the mod
+// family lists are short and remain session-local because they share the game
 // lifetime.
 static VECTOR **m_Members = nullptr;
 static int32_t m_MemberCount = 0;
