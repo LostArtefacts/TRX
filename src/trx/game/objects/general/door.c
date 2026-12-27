@@ -79,6 +79,10 @@ static SECTOR *M_GetRoomRelSector(
         .x = ((item->pos.x - room->pos.x) >> WALL_SHIFT) + sector_dx,
         .z = ((item->pos.z - room->pos.z) >> WALL_SHIFT) + sector_dz,
     };
+    if (sector.x < 0 || sector.z < 0 || sector.x >= room->size.x
+        || sector.z >= room->size.z) {
+        return nullptr;
+    }
     return Room_GetUnitSector(room, sector.x, sector.z);
 }
 
@@ -182,11 +186,18 @@ static void M_InitialisePortal(
     door_pos->sector = M_GetRoomRelSector(room, item, sector_dx, sector_dz);
 
     const SECTOR *sector = door_pos->sector;
+    if (sector == nullptr) {
+        return;
+    }
 
     const int16_t room_num = door_pos->sector->portal_room.wall;
     if (room_num != NO_ROOM) {
         sector =
             M_GetRoomRelSector(Room_Get(room_num), item, sector_dx, sector_dz);
+        if (sector == nullptr) {
+            door_pos->sector = nullptr;
+            return;
+        }
     }
 
     int16_t box_num = sector->box;
@@ -369,12 +380,14 @@ void Door_Initialise(const int16_t item_num)
         M_InitialisePortal(room, item, dx, dz, &p->d1flip);
     }
 
-    room_num = p->d1.sector->portal_room.wall;
+    if (p->d1.sector != nullptr) {
+        room_num = p->d1.sector->portal_room.wall;
+    }
     p->draw_room_num = g_TRVersion >= 2 ? room_num : NO_ROOM;
     M_Shut(&p->d1);
     M_Shut(&p->d1flip);
 
-    if (room_num == NO_ROOM) {
+    if (p->d1.sector == nullptr || room_num == NO_ROOM) {
         p->d2.sector = nullptr;
         p->d2flip.sector = nullptr;
     } else {
