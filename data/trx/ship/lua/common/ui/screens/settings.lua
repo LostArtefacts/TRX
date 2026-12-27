@@ -98,6 +98,17 @@ local function declared_by_tab()
       })
     end
   end
+  local mod_keys = {}
+  for key in pairs(trx.config.list()) do
+    if key:find("^mods%.") ~= nil then
+      table.insert(mod_keys, key)
+    end
+  end
+  table.sort(mod_keys)
+  result.gameplay_mods = result.gameplay_mods or {}
+  for _, key in ipairs(mod_keys) do
+    table.insert(result.gameplay_mods, { key = key })
+  end
   return result
 end
 
