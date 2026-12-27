@@ -254,6 +254,7 @@ void Game_TickBeginFrame(void)
 {
     Output_ResetDynamicLights();
     FX_NewFrame();
+    Room_SetProbeTracking(true);
 }
 
 void Game_TickWorld(void)
@@ -270,6 +271,7 @@ void Game_TickPostControl(void)
     CutSeq_Control();
     CutSeq_PostControl();
     Camera_Update();
+    Room_SetProbeTracking(false);
     ItemAction_RunActive();
     Sound_UpdateEffects();
     Music_Tick();
@@ -277,6 +279,7 @@ void Game_TickPostControl(void)
 
 void Game_TickEndFrame(void)
 {
+    Room_SetProbeTracking(false);
     Output_AnimateTextures(1);
     Output_Overlay_UpdateLetterbox();
     Output_Sky_Update();

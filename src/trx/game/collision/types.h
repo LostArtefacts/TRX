@@ -2,6 +2,7 @@
 
 #include <trx/core/math.h>
 #include <trx/game/items/types.h>
+#include <trx/game/rooms/types.h>
 
 typedef struct {
     int32_t floor;
@@ -41,6 +42,8 @@ typedef struct {
     DIRECTION quadrant;
     int16_t coll_type;
     XZ_16 tilt;
+    // Set when Lara's own floor probe hits a wall and remote triggers are on.
+    const SECTOR *remote_trigger_sector;
     int8_t hit_by_baddie;
     int8_t hit_static;
     // clang-format off

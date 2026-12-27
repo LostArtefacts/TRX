@@ -1324,6 +1324,10 @@
             "title": "Jugar niveles anteriores",
             "description": "Activa las funciones \"Jugar niveles anteriores\" y \"La historia hasta ahora...\" en la pantalla de selección de nueva partida.",
         },
+        "gameplay.enable_remote_triggers": {
+            "title": "\\{review}Activadores remotos",
+            "description": "\\{review}Recupera un fallo del TR3 y TR4 originales. Mientras Lara está atrapada dentro de una pared, activa la última casilla del suelo que comprobó otra cosa, como un enemigo, una bengala o un cohete. Los speedrunners lo usan, por ejemplo, para terminar Thames Wharf con un cohete. No tiene efecto mientras Lara está en espacio libre. Lara solo puede quedar atrapada en una pared si las correcciones de incrustación al recoger objetos y de fallos de bengalas y cerraduras están desactivadas, o si caminar hacia los objetos está desactivado.",
+        },
         "gameplay.enable_responsive_crawl": {
             "title": "Movimiento a gatas mejorado",
             "description": "Activa mejoras sobre las mecánicas originales de ir a gatas.\n\n- Permite reanudar el avance a gatas más rápido tras detenerse.\n- Permite pasar de correr/esprintar a ir a gatas sin tener que detenerse por completo primero.\n- Permite pasar de ir a gatas a dar una voltereta agachada (si está activada) sin tener que agacharse manualmente primero.\n- Permite girar mientras se está agachada.\n- Restaura la animación de Lara para recoger objetos a gatas (excepto bengalas).",

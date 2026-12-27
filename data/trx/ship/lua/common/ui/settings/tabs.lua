@@ -124,6 +124,7 @@ local TABS = {
   gameplay_mods = {
     "gameplay.enable_cheats",
     "gameplay.enable_console",
+    "gameplay.enable_remote_triggers",
 
     "gameplay.harpoon_recoil",
 

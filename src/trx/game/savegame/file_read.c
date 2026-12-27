@@ -1101,6 +1101,7 @@ static RESULT M_LoadLegacyItems(JSON_READ_IO *const io)
         const SECTOR *const sector = Room_GetSector(item->pos, &room_num);
         item->floor = Room_GetHeight(sector, item->pos);
     }
+    Room_ResetProbeTracking();
     return OK;
 }
 

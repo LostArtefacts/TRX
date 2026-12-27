@@ -87,6 +87,16 @@ static SECTOR *M_GetCurrentSector(void)
         (XYZ_32) { lara_item->pos.x, MAX_HEIGHT, lara_item->pos.z }, &room_num);
 }
 
+static void M_TestTriggers(
+    const ITEM *const item, const SECTOR *sector, const COLL_INFO *const coll)
+{
+    if (g_Config.gameplay.enable_remote_triggers
+        && coll->remote_trigger_sector != nullptr) {
+        sector = coll->remote_trigger_sector;
+    }
+    Room_TestSectorTrigger(item, sector);
+}
+
 static void M_Cheat(void)
 {
     if (!g_Config.gameplay.enable_cheats) {
@@ -796,7 +806,7 @@ static void M_HandleAboveWater(COLL_INFO *const coll)
 
     Lara_UpdateRoomToHeight(-LARA_HEIGHT / 2);
     Gun_Control();
-    Room_TestSectorTrigger(item, sector);
+    M_TestTriggers(item, sector, coll);
 }
 
 static void M_HandleUnderwater(COLL_INFO *const coll)
@@ -883,7 +893,7 @@ static void M_HandleUnderwater(COLL_INFO *const coll)
 
     Lara_UpdateRoomToHeight(0);
     Gun_Control();
-    Room_TestSectorTrigger(item, sector);
+    M_TestTriggers(item, sector, coll);
 }
 
 static void M_HandleSurface(COLL_INFO *const coll)
@@ -937,7 +947,7 @@ static void M_HandleSurface(COLL_INFO *const coll)
 
     Lara_UpdateRoomToHeight(100);
     Gun_Control();
-    Room_TestSectorTrigger(item, sector);
+    M_TestTriggers(item, sector, coll);
 }
 
 static void M_HandleExposure(void)
