@@ -58,6 +58,7 @@
 - Changed Lara's bullets to hit an enemy standing between her and the enemy she targets, as in the original game (TRX1865)
 - Fixed the Sun Goddess disappearing from view during the flyby after Lara places it in Sacred Lake (TRX2212)
 - Fixed some animating objects being visible before they are triggered (TRX2226)
+- Fixed objects that vanish at the end of their animation, such as the falling token in Coastal Ruins, visibly sliding away at 60 FPS (TRX2281)
 - Fixed cogs not hurting Lara while they turn, and Lara walking through a cog that is still (TRX2199)
 - Fixed the fuse flames in the Palaces levels not moving toward the oily water (TRX2210)
 - Fixed Lara's reflection disappearing from the mirror while she uses the binoculars (TRX2211)

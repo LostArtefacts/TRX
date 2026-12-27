@@ -101,10 +101,18 @@ static bool M_IsHalfTurn(const XYZ_16 rot_a, const XYZ_16 rot_b)
     return Matrix_GetTurnRot16(rot_a, rot_b) >= DEG_135;
 }
 
-// Reports whether a mesh turns by about half a turn between the key frames
-// of the last game frame. The pose halfway through such a turn is not part
-// of the animation, so it must not be drawn.
-static bool M_HasHalfTurn(const ITEM *const item)
+static bool M_IsRootJump(const XYZ_16 offset_a, const XYZ_16 offset_b)
+{
+    return ABS(offset_b.x - offset_a.x) >= WALL_L
+        || ABS(offset_b.y - offset_a.y) >= WALL_L
+        || ABS(offset_b.z - offset_a.z) >= WALL_L;
+}
+
+// Reports whether a mesh turns by about half a turn, or the root moves by a
+// sector or more, between the key frames of the last game frame. The pose
+// halfway through such a jump is not part of the animation, so it must not be
+// drawn.
+static bool M_HasPoseJump(const ITEM *const item)
 {
     const OBJECT *const obj = Object_Get(item->object_id);
     const ANIM *const anim = Item_GetAnim(item);
@@ -120,6 +128,9 @@ static bool M_HasHalfTurn(const ITEM *const item)
     for (int32_t key = MAX(first_key, 0); key < end_key; key++) {
         const ANIM_FRAME *const frame_a = &anim->frame_ptr[key];
         const ANIM_FRAME *const frame_b = &anim->frame_ptr[key + 1];
+        if (M_IsRootJump(frame_a->offset, frame_b->offset)) {
+            return true;
+        }
         for (int32_t i = 0; i < obj->mesh_count; i++) {
             if (M_IsHalfTurn(frame_a->mesh_rots[i], frame_b->mesh_rots[i])) {
                 return true;
@@ -490,7 +501,7 @@ bool Object_CanInterpolate(
 {
     const OBJECT *const obj = Object_Get(item->object_id);
     return item->enable_interpolation && obj->enable_interpolation
-        && item->prev_frame_num != item->frame_num && !M_HasHalfTurn(item);
+        && item->prev_frame_num != item->frame_num && !M_HasPoseJump(item);
 }
 
 bool Object_CanBeExploded(const ITEM *const item)
