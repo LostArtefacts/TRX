@@ -411,6 +411,9 @@
                 {"type": "loop_game"},
                 {"type": "level_complete"},
             ],
+            "injections": [
+                "injections/poseidon_fd.bin",
+            ],
         },
 
         // 20. The Lost Library

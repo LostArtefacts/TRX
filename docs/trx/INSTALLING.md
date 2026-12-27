@@ -1454,6 +1454,7 @@ If you install everything correctly, your game directory should look more or les
 │   │   │   ├── mastabas_torch.bin
 │   │   │   ├── pharos_pillar.bin
 │   │   │   ├── pickup_aid.bin
+│   │   │   ├── poseidon_fd.bin
 │   │   │   ├── race_fd.bin
 │   │   │   ├── race_textures.bin
 │   │   │   ├── semerkhet_bolt.bin
@@ -3201,6 +3202,7 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   │   ├── mastabas_torch.bin
     │   │   │   │   ├── pharos_pillar.bin
     │   │   │   │   ├── pickup_aid.bin
+    │   │   │   │   ├── poseidon_fd.bin
     │   │   │   │   ├── race_fd.bin
     │   │   │   │   ├── race_textures.bin
     │   │   │   │   ├── semerkhet_bolt.bin
