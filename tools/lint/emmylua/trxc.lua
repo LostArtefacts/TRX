@@ -17,6 +17,7 @@
 ---@field files trxc.files
 ---@field fx trxc.fx
 ---@field game trxc.game
+---@field games trxc.games
 ---@field hooks trxc.hooks
 ---@field inject trxc.inject
 ---@field input trxc.input
@@ -28,7 +29,6 @@
 ---@field log trxc.log
 ---@field lua trxc.lua
 ---@field math trxc.math
----@field mod trxc.mod
 ---@field music trxc.music
 ---@field objects trxc.objects
 ---@field overlay trxc.overlay
@@ -274,6 +274,13 @@ trxc = {}
 ---@field start_new_game fun(ng_plus?: boolean)
 ---@field tr_version fun(): integer
 
+---@class (exact) trxc.games
+---@field can_switch fun(game: trx.games.Game|string): boolean
+---@field count fun(): integer
+---@field get fun(index: integer): trx.games.Game?
+---@field get_current fun(): trx.games.Game?
+---@field switch fun(game: trx.games.Game|string): boolean
+
 ---@class (exact) trxc.hooks
 ---@field set fun(name: string, fn?: function, ...: any)
 
@@ -402,13 +409,6 @@ trxc = {}
 ---@field cos fun(angle: trx.math.Angle): number
 ---@field rotate fun(vec: trx.math.Vec3, rot: trx.math.Rot): trx.math.Vec3
 ---@field sin fun(angle: trx.math.Angle): number
-
----@class (exact) trxc.mod
----@field can_switch fun(game: trx.mod.Mod|string): boolean
----@field count fun(): integer
----@field get fun(index: integer): trx.mod.Mod?
----@field get_current fun(): trx.mod.Mod?
----@field switch fun(game: trx.mod.Mod|string): boolean
 
 ---@class (exact) trxc.music
 ---@field get_looped_track fun(): trx.music.TrackNum?

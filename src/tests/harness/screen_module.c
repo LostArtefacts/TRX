@@ -382,7 +382,7 @@ int ScreenModule_RunWith(
         .module = "ui",
         .deps = { "config",    "events",       "signal",     "catalog",
                   "locale",    "math",         "input",      "sound",
-                  "game",      "savegame",     "mod",        "inventory",
+                  "game",      "savegame",     "games",      "inventory",
                   "overlay",   "ui.primitive", "ui.widgets", "ui.regions",
                   "ui.layers", "ui.screens",   "ui.tween",   "store",
                   nullptr },

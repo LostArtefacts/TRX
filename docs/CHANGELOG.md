@@ -30,6 +30,7 @@
 - Added `trx.game.Level.hub_levels`, which lists the levels of the hub a level belongs to (TRX2269)
 - Added `trx.game.Level.hub_title`, which names the hub that a level starts (TRX2269)
 - Added a `hub_title` field to the level entries of the game strings, which names the hub that the level starts (TRX2269)
+- Changed `trx.mod` to be `trx.games`, which lists the games and switches between them
 - Changed `trx.lara.head_rot` and `trx.lara.torso_rot` to be writable (TRX2152)
 - Changed `trx.path.config_dir`, `trx.path.cache_dir`, `trx.path.saves_dir` and `trx.path.screenshots_dir` to be `trx.path.cfg`, `trx.path.cache`, `trx.path.saves` and `trx.path.screenshots`, which name a folder in the game tree instead of a folder on the disk
 - Changed the file methods of `trx.path.Path` to be functions of `trx.files`, so that `trx.path` only works with the text of a path:

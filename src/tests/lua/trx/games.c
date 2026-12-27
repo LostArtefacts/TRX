@@ -1,4 +1,4 @@
-// The mod surface. The assertions live in mod.lua.
+// The games surface. The assertions live in games.lua.
 //
 // The shell scans the games once and hands out const pointers into a fixed
 // list; the fake below is that list, plus the startup game the args carry.
@@ -103,8 +103,8 @@ int main(void)
 {
     const LUA_SURFACE_TEST test = {
         .fake_reset = M_FakeReset,
-        .module = "mod",
-        .tests = "trx/mod",
+        .module = "games",
+        .tests = "trx/games",
         .seal = true,
     };
     return LuaSurface_Run(&test);
