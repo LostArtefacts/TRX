@@ -637,6 +637,7 @@ GS_DEFINE(settings/input.touch_dpad_scale/description,                  "Adjusts
 GS_DEFINE(settings/input.touch_dpad_deadzone/description,               "Adjusts the deadzone of the on-screen D-pad. A larger deadzone requires more movement before directional input is registered.")
 GS_DEFINE(settings/input.touch_opacity/description,                     "Adjusts the transparency of the on-screen touch control buttons.")
 GS_DEFINE(settings/language/description,                                "Changes the language of the UI text.")
+GS_DEFINE(settings/mods/next_start,                                     "The change applies when a game starts again.")
 GS_DEFINE(settings/rendering.anisotropy_filter/description,             "Enhances texture filtering at distances.")
 GS_DEFINE(settings/rendering.aspect_mode/description,                   "Forces certain game aspect ratios with letterbox.")
 GS_DEFINE(settings/rendering.borders/description,                       "Adds black borders around the game window.")

@@ -22,6 +22,9 @@ typedef struct {
     const char *data;
 } M_ITEM;
 
+static bool m_SettingValue = false;
+static int32_t m_SettingCalls = 0;
+
 static char m_RunDir[] = "mods_run_XXXXXX";
 
 static void M_MakeParents(const char *const path)
@@ -138,6 +141,8 @@ static void M_Begin(void)
 
 static void M_End(void)
 {
+    GameMods_SetSettingsFunc(nullptr);
+    GameMods_Shutdown();
     nftw(m_RunDir, M_RemoveEntry, 16, FTW_DEPTH | FTW_PHYS);
     strcpy(m_RunDir, "mods_run_XXXXXX");
 }
@@ -162,6 +167,16 @@ static int32_t M_Mount(VFS *const vfs, const int32_t engine_version)
     const int32_t count = GameMods_Mount(vfs, dirs, 1, engine_version, 2);
     Memory_Free(mods);
     return count;
+}
+
+static void M_SetSettings(GAME_MOD_SETTING *const settings, const int32_t count)
+{
+    m_SettingCalls++;
+    CHECK_EQ_INT(count, 1);
+    CHECK_EQ_STR(settings[0].key, "mods.big_gun_enabled");
+    CHECK(settings[0].default_value);
+    CHECK(settings[0].value);
+    settings[0].value = m_SettingValue;
 }
 
 static VFS *M_CreateGameVfs(void)
@@ -278,5 +293,78 @@ TEST(mod_txt_takes_quoted_names_comments_and_unknown_calls)
     CHECK_EQ_INT(M_Mount(vfs2, 2), 1);
     M_CheckContent(vfs2, "images/title.webp", "modded");
     Vfs_Destroy(vfs2);
+    M_End();
+}
+
+TEST(a_mod_mounts_only_while_its_when_options_are_on)
+{
+    M_Begin();
+    M_Write(
+        "mods/Big Gun/mod.txt",
+        "option(enabled, default=true)\n"
+        "when(enabled)\n");
+    M_Write("mods/Big Gun/images/title.webp", "modded");
+    GameMods_SetSettingsFunc(M_SetSettings);
+    m_SettingCalls = 0;
+
+    m_SettingValue = false;
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 0);
+    M_CheckContent(vfs, "images/title.webp", "shipped");
+    Vfs_Destroy(vfs);
+
+    m_SettingValue = true;
+    VFS *const vfs2 = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs2, 1), 1);
+    M_CheckContent(vfs2, "images/title.webp", "modded");
+    Vfs_Destroy(vfs2);
+
+    CHECK_EQ_INT(m_SettingCalls, 2);
+    CHECK_EQ_INT(GameMods_GetSettingCount(), 1);
+    CHECK_EQ_STR(GameMods_GetSettingKey(0), "mods.big_gun_enabled");
+    M_End();
+}
+
+TEST(a_mod_whose_when_names_no_option_is_not_mounted)
+{
+    M_Begin();
+    VFS *const vfs = M_CreateGameVfs();
+    M_Write("mods/m/mod.txt", "when(missing)\n");
+    CHECK_EQ_INT(M_Mount(vfs, 1), 0);
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_setting_takes_the_name_in_the_players_language)
+{
+    M_Begin();
+    VFS *const vfs = M_CreateGameVfs();
+    M_Write(
+        "mods/gun/mod.txt",
+        "name(\"Gun\")\n"
+        "name(\"Dzialo\", lang=\"pl\")\n"
+        "description(\"Shoots\")\n"
+        "option(enabled)\n"
+        "option(fast, default=false)\n");
+    CHECK_EQ_INT(M_Mount(vfs, 1), 1);
+    CHECK_EQ_INT(GameMods_GetSettingCount(), 2);
+    CHECK_EQ_STR(GameMods_GetSettingKey(1), "mods.gun_fast");
+
+    const struct {
+        const char *lang;
+        const char *title;
+    } cases[] = {
+        { "pl", "Dzialo: enabled" },
+        { "pl-pl", "Dzialo: enabled" },
+        { "de", "Gun: enabled" },
+        { nullptr, "Gun: enabled" },
+    };
+    for (size_t i = 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
+        char *const title = GameMods_GetSettingTitle(0, cases[i].lang);
+        CHECK_EQ_STR(title, cases[i].title);
+        Memory_Free(title);
+    }
+    CHECK_EQ_STR(GameMods_GetSettingDescription(1, "de"), "Shoots");
+    Vfs_Destroy(vfs);
     M_End();
 }

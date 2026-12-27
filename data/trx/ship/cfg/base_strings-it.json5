@@ -1656,6 +1656,9 @@
             "title": "Lingua",
             "description": "Cambia la lingua dell'interfaccia utente.",
         },
+        "mods": {
+            "next_start": "\\{review}La modifica avrà effetto al prossimo avvio del gioco.",
+        },
         "rendering.anisotropy_filter": {
             "title": "Filtro anisotropico",
             "description": "Migliora il filtraggio delle texture a distanza.",

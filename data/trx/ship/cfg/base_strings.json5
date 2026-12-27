@@ -1656,6 +1656,9 @@
             "title": "Language",
             "description": "Changes the language of the UI text.",
         },
+        "mods": {
+            "next_start": "The change applies when a game starts again.",
+        },
         "rendering.anisotropy_filter": {
             "title": "Anisotropy filter",
             "description": "Enhances texture filtering at distances.",

@@ -421,6 +421,7 @@ __attribute__((destructor)) static void M_Shutdown(void)
     Memory_FreePointer(&m_Context.games_dir);
     Memory_FreePointer(&m_Context.screenshots_dir);
     Memory_FreePointer(&m_Context.saves_dir);
+    GameMods_Shutdown();
     Vfs_ClearGameTree();
     m_Vfs = nullptr;
     m_Context.args = nullptr;

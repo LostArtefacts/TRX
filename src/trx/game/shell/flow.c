@@ -13,6 +13,7 @@
 #include <trx/game/game_strings/manager.h>
 #include <trx/game/lua.h>
 #include <trx/game/lua/startup.h>
+#include <trx/game/mods/settings.h>
 #include <trx/game/output.h>
 #include <trx/game/paths.h>
 #include <trx/game/replay/test_recorder.h>
@@ -255,6 +256,7 @@ static RESULT M_PrepareSystem(void)
     }
 
     Config_RegisterBuiltInOptions();
+    GameModSettings_Init();
 
     GamePath_Init(s->args);
 
