@@ -439,7 +439,7 @@ function Passport:choose_new_game(row)
         title = game.title or game.name
       end
       game_rows[#game_rows + 1] = { text = title, game = game }
-      if trx.mod.current ~= nil and game.name == trx.mod.current.name then
+      if trx.games.current ~= nil and game.name == trx.games.current.name then
         current = #game_rows
       end
     end
@@ -539,7 +539,7 @@ function Passport:choose(entry, row)
     trx.savegame.play_story(row.slot_num, row.pool)
     self:close(true)
   elseif role == List.SWITCH_GAME then
-    trx.mod.switch(row.game)
+    trx.games.switch(row.game)
     self:close(true)
   end
 end

@@ -211,6 +211,13 @@ order: 3
     - `--mod <id>` → `--game <id>`
     - `/mod {name}` → `/game {name}`
     - `last_played_mod` in the saved settings → `last_played_game`
+    - `trx.mod` → `trx.games`
+    - `trx.mod.list` → `trx.games.list`
+    - `trx.mod.current` → `trx.games.current`
+    - `trx.mod.switch` → `trx.games.switch`
+    - `trx.mod.can_switch` → `trx.games.can_switch`
+    - `trx.mod.Mod` → `trx.games.Game`
+    - `trx.mod.Type` → `trx.games.GameType`
 
 ### Version 1.12 to 1.13
 

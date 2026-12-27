@@ -222,11 +222,13 @@ function M.open(ctx)
         entries[#entries + 1] = {
           text = title,
           choose = function()
-            trx.mod.switch(game)
+            trx.games.switch(game)
             leave()
           end,
         }
-        if trx.mod.current ~= nil and game.name == trx.mod.current.name then
+        if
+          trx.games.current ~= nil and game.name == trx.games.current.name
+        then
           current = #entries
         end
       end

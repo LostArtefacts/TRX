@@ -70,14 +70,14 @@ static void M_PushGameByPtr(lua_State *const L, const SHELL_GAME *const game)
     lua_pushnil(L);
 }
 
-// trxc.mod.count(): integer
+// trxc.games.count(): integer
 static int M_L_GameCount(lua_State *const L)
 {
     lua_pushinteger(L, Shell_GetGameCount());
     return 1;
 }
 
-// trxc.mod.get(index: integer): trx.mod.Mod?
+// trxc.games.get(index: integer): trx.games.Game?
 // The index counts from 0.
 static int M_L_GameGet(lua_State *const L)
 {
@@ -90,7 +90,7 @@ static int M_L_GameGet(lua_State *const L)
     return 1;
 }
 
-// trxc.mod.get_current(): trx.mod.Mod?
+// trxc.games.get_current(): trx.games.Game?
 static int M_L_GameGetCurrent(lua_State *const L)
 {
     M_PushGameByPtr(L, Shell_GetArgs()->startup.game);
@@ -106,14 +106,14 @@ static const SHELL_GAME *M_CheckGame(lua_State *const L, const int arg)
     return LUA_Struct_Deref(L, ref);
 }
 
-// trxc.mod.can_switch(game: trx.mod.Mod|string): boolean
+// trxc.games.can_switch(game: trx.games.Game|string): boolean
 static int M_L_GameCanSwitch(lua_State *const L)
 {
     lua_pushboolean(L, Shell_CanSwitchToGame(M_CheckGame(L, 1)));
     return 1;
 }
 
-// trxc.mod.switch(game: trx.mod.Mod|string): boolean
+// trxc.games.switch(game: trx.games.Game|string): boolean
 static int M_L_GameSwitch(lua_State *const L)
 {
     const SHELL_GAME *const game = M_CheckGame(L, 1);
@@ -141,7 +141,7 @@ static const luaL_Reg m_Module[] = {
 static void M_Create(lua_State *const L)
 {
     LUA_Struct_Register(L, &TYPE_SHELL_GAME, nullptr);
-    LUA_RegisterModule(L, "mod", m_Module);
+    LUA_RegisterModule(L, "games", m_Module);
 }
 
 REGISTER_LUA_CAPI(.create = M_Create)

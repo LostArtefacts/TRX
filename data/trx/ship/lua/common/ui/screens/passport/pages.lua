@@ -96,8 +96,8 @@ end
 
 function M.switchable_games()
   local games = {}
-  for _, game in ipairs(trx.mod.list) do
-    if trx.mod.can_switch(game) then
+  for _, game in ipairs(trx.games.list) do
+    if trx.games.can_switch(game) then
       games[#games + 1] = game
     end
   end

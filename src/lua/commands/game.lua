@@ -8,7 +8,7 @@ trx.locale.declare({
 
 local function game_names()
   local out = {}
-  for _, game in ipairs(trx.mod.list) do
+  for _, game in ipairs(trx.games.list) do
     if game.can_switch then
       out[#out + 1] = game.name
     end
@@ -25,12 +25,12 @@ trx.console.register({
   run = function(args)
     if args.name == nil then
       trx.console.log(
-        trx.locale.format("console/cmd/game/current", trx.mod.current.name)
+        trx.locale.format("console/cmd/game/current", trx.games.current.name)
       )
       return
     end
 
-    if not trx.mod.switch(args.name) then
+    if not trx.games.switch(args.name) then
       return trx.console.Result.FAILURE,
         trx.locale.format("console/cmd/game/invalid", args.name)
     end
