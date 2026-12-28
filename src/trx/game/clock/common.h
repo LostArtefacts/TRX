@@ -3,6 +3,11 @@
 #include <stddef.h>
 #include <stdint.h>
 
+// Waits for the given number of milliseconds. Each platform has its own
+// version. A wait of zero does nothing on the desktop, and lets a browser show
+// the frame and deliver input.
+void Clock_Delay(int32_t ms);
+
 // Disables any kind of waiting in Clock_WaitTick
 void Clock_DisableWait(void);
 
