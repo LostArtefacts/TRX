@@ -25,6 +25,7 @@
 
 **Lua**
 - Added `trx.files`, which reads the game files and lists a folder from the mod, the games it builds on and the configuration directory together, and writes files in the folders that the game writes to
+- Added `trx.mods`, which lists the mods
 - Added `trx.items.Item.include_in_kill_stats`, for leaving a spawned enemy out of the level kill statistics (TRX2206)
 - Added `trx.events.on_fmv_end`, which happens once a movie has finished or been skipped (TRX2152)
 - Added `trx.events.on_secret_found`, which happens when Lara finds a secret she did not have

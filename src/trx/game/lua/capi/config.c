@@ -554,6 +554,7 @@ static int M_L_ConfigDeclare(lua_State *const L)
     const M_DECLARATION spec = M_ReadDeclaration(L);
     CONFIG_OPTION *const option = Config_Register(&(CONFIG_OPTION_DESC) {
         .name = spec.key,
+        .nested = strncmp(spec.key, "mods.", 5) == 0,
         .default_value = spec.default_value,
         .bounds = spec.has_bounds ? &spec.bounds : nullptr,
     });

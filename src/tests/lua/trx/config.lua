@@ -291,6 +291,22 @@ test("a game declares a setting of its own", function()
   assert(trx.config.get("mod.scanlines") == false, "the write did not take")
 end)
 
+test("a setting of a mod is saved nested, one of a game is not", function()
+  trx.config.declare({
+    key = "mods.gun.loud",
+    kind = "boolean",
+    default = true,
+  })
+  trx.config.declare({
+    key = "mod.hum",
+    kind = "boolean",
+    default = true,
+  })
+  assert(fake.is_nested("mods.gun.loud"))
+  assert(trx.config.get("mod.hum") == true)
+  assert(not fake.is_nested("mod.hum"))
+end)
+
 test("a declared setting takes a row on a tab", function()
   trx.config.declare({
     key = "mod.grain",

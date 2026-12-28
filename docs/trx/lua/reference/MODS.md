@@ -1,0 +1,51 @@
+---
+title: Mods
+order: 46
+---
+
+<!--
+  GENERATED FILE - do not edit.
+  Regenerate with: tools/lint/gen/lua_docs
+  The public API is declared next to its implementation, in
+  data/trx/ship/lua/trx/mods.lua. Edit it there.
+-->
+
+## <a id="mods" name="mods"></a>Mods module
+
+The mods the game found for the loaded game.
+
+### Properties
+
+- <a id="mods.list" name="mods.list"></a>**`trx.mods.list`** (a list of [trx.mods.Mod](#mods.Mod)). The mods, whether or not they are switched on. *(read-only)*
+
+### Structures
+
+- <a id="mods.Mod" name="mods.Mod"></a>[lua]`trx.mods.Mod`
+
+    A mod of the loaded game. Everything on it is read-only.
+
+    The player switches each mod in the gameplay settings, and the switch
+    applies at the next start. A mod reads its own options with
+    [`trx.config.get`](CONFIG.md#config.get) and watches them with [`trx.signal.config`](SIGNAL.md#signal.config), like every
+    other setting.
+
+    Properties:
+    - <a id="mods.Mod.description" name="mods.Mod.description"></a>**`description`**: string. The mod's description in the player's language, or `nil` if it has none. *(read-only)*
+    - <a id="mods.Mod.enabled" name="mods.Mod.enabled"></a>**`enabled`**: boolean. Whether the mod applies in this session. The saved switch is the setting `mods.<id>.enabled`. *(read-only)*
+    - <a id="mods.Mod.id" name="mods.Mod.id"></a>**`id`**: string. The mod's identifier: its folder or archive name in lowercase. *(read-only)*
+    - <a id="mods.Mod.name" name="mods.Mod.name"></a>**`name`**: string. The mod's name in the player's language, as the settings show it. A mod with no name gives its identifier. *(read-only)*
+
+### Functions
+
+- <a id="mods.get" name="mods.get"></a>[lua]`trx.mods.get(id)`  
+  Returns the mod with an identifier.
+
+  Parameters:
+  - <a id="mods.get.id" name="mods.get.id"></a>**`id`** (string). The mod's identifier.
+
+  Returns: [trx.mods.Mod](#mods.Mod). The mod. An unknown identifier is an error.
+
+  Example:
+  ```lua
+  local bfg = trx.mods.get("bfg")
+  ```

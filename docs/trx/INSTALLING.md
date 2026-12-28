@@ -1697,6 +1697,7 @@ If you install everything correctly, your game directory should look more or les
 │       ├── log.lua
 │       ├── lua.lua
 │       ├── math.lua
+│       ├── mods.lua
 │       ├── music.lua
 │       ├── objects.lua
 │       ├── overlay.lua
@@ -3457,6 +3458,7 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │       ├── log.lua
     │   │       ├── lua.lua
     │   │       ├── math.lua
+    │   │       ├── mods.lua
     │   │       ├── music.lua
     │   │       ├── objects.lua
     │   │       ├── overlay.lua
