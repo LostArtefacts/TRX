@@ -36,7 +36,7 @@ trx.events.on_game_start(function(is_save)
   trx.objects.switch_type_generic_2.properties.switch_mode =
     trx.items.SwitchMode.SHOVE
 
-  require("tr4.expanding_blocks").initialise(
+  require("tr4.expanding_blocks").initialise_object(
     trx.objects.raising_block_2,
     true,
     not is_save

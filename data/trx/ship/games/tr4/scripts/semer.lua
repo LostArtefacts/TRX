@@ -35,7 +35,7 @@ trx.events.on_game_start(function(is_save)
   trx.items[2].properties.win_item_nums = { 0, 1, 6, 7, 8 }
   trx.items[2].properties.lose_item_nums = { 15, 16, 17, 90 }
 
-  require("tr4.expanding_blocks").initialise(
+  require("tr4.expanding_blocks").initialise_object(
     trx.objects.raising_block_1,
     true,
     not is_save
