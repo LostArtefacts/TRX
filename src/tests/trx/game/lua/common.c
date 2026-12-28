@@ -685,3 +685,20 @@ TEST(what_the_game_script_required_outlives_a_level)
 
     M_Done();
 }
+
+TEST(a_mod_script_receives_its_mod_as_the_argument)
+{
+    M_Booted();
+    M_CheckEval(
+        "trx.mods = { get = function(id) return { id = id } end }\n"
+        "seen = {}");
+    const char code[] = "local mod = ...; seen[#seen + 1] = mod.id";
+    LUA_RESULT res = LUA_EvalModScript(code, sizeof(code) - 1, "a.lua", "one");
+    CHECK_EQ_INT(res.code, LUA_OK);
+    LUA_FreeResult(&res);
+    res = LUA_EvalModScript(code, sizeof(code) - 1, "a.lua", "two");
+    CHECK_EQ_INT(res.code, LUA_OK);
+    LUA_FreeResult(&res);
+    M_CheckEval("assert(seen[1] == 'one' and seen[2] == 'two')");
+    M_Done();
+}

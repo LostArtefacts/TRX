@@ -636,6 +636,37 @@ LUA_RESULT LUA_EvalFile(const char *const path)
     return M_LuaLoadAndRun(p->state, M_LoadFile, path);
 }
 
+LUA_RESULT LUA_EvalModScript(
+    const char *const code, const size_t size, const char *const name,
+    const char *const mod_id)
+{
+    lua_State *const L = m_Priv.state;
+    LUA_RESULT result = { .code = LUA_OK, .message = nullptr };
+    const int32_t base = lua_gettop(L);
+    lua_getglobal(L, "trx");
+    lua_getfield(L, -1, "mods");
+    lua_getfield(L, -1, "get");
+    lua_pushstring(L, mod_id);
+    int status = lua_pcall(L, 1, 1, 0);
+    if (status == LUA_OK) {
+        lua_insert(L, base + 1);
+        lua_settop(L, base + 1);
+        const char *const chunk_name = lua_pushfstring(L, "@%s", name);
+        status = luaL_loadbufferx(L, code, size, chunk_name, "t");
+        lua_remove(L, -2);
+        if (status == LUA_OK) {
+            lua_insert(L, base + 1);
+            status = lua_pcall(L, 1, LUA_MULTRET, 0);
+        }
+    }
+    if (status != LUA_OK) {
+        result.code = status;
+        result.message = Memory_DupStr(lua_tostring(L, -1));
+    }
+    lua_settop(L, base);
+    return result;
+}
+
 void LUA_InstallGameRequire(lua_State *const L)
 {
     for (LUA_CONTEXT context = 0; context < LUA_CONTEXT_NUMBER_OF; context++) {
