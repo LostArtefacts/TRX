@@ -7,7 +7,7 @@
 - Changed config presets of a mod to add to the presets of the game, instead of replacing them
 - Changed the game flow to also accept the path of a file in the game folder, such as `levels/gym.phd`, and removed the path tokens
 - Changed the game folders to hold their files at the same paths as the engine, so that a game replaces any file of the `cfg` folder, such as a shader or a JSON5 table; the log names each file that is replaced
-- Changed the strings of a mod to add to the strings of every game it builds on, instead of only the first one
+- Changed the strings of a game to add to the strings of every game it builds on, instead of only the first one
 - Changed the Lua folders of the engine to sit in `lua/`: `modules/` is now `lua/common/` and `scripts/` is now `lua/startup/`
 - Changed the install to keep the files of the player in the XDG folders on Linux when the TRX folder cannot be written to; a file there replaces the one in the TRX folder
 - Changed the `--mod` command-line option to `--game`, and the `/mod` console command to `/game`

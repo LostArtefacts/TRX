@@ -2,6 +2,8 @@
 
 #include <trx/core/file.h>
 #include <trx/core/filesystem.h>
+#include <trx/core/json.h>
+#include <trx/core/json/util/file.h>
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
 #include <trx/core/result.h>
@@ -27,12 +29,6 @@ typedef struct {
     char *value;
 } M_ARG;
 
-typedef struct {
-    // nullptr for the text that every other language falls back to.
-    char *lang;
-    char *text;
-} M_TEXT;
-
 // One line of mod.txt, such as game(tr1). The verb and the arguments point
 // into buffer.
 typedef struct {
@@ -46,13 +42,13 @@ typedef struct {
 typedef struct {
     // A bit mask of the engine versions the mod is for, 0 for all.
     int32_t games;
-    VECTOR *names;
-    VECTOR *descriptions;
 } M_MANIFEST;
 
 typedef struct {
     char *id;
     char *setting_key;
+    // The folder or archive of the mod, to read its strings files from.
+    M_ENTRY entry;
     M_MANIFEST manifest;
     bool enabled;
 } M_MOD;
@@ -241,39 +237,9 @@ static const char *M_GetArg(const M_CALL *const call, const int32_t index)
     return nullptr;
 }
 
-// Returns the keyword argument key, or nullptr if there is none.
-static const char *M_GetKeyword(const M_CALL *const call, const char *const key)
-{
-    for (int32_t i = 0; i < call->arg_count; i++) {
-        if (call->args[i].key != nullptr
-            && strcmp(call->args[i].key, key) == 0) {
-            return call->args[i].value;
-        }
-    }
-    return nullptr;
-}
-
-static void M_AddText(VECTOR *const texts, const M_CALL *const call)
-{
-    const char *const text = M_GetArg(call, 0);
-    if (text == nullptr) {
-        return;
-    }
-    const char *const lang = M_GetKeyword(call, "lang");
-    const M_TEXT entry = {
-        .lang = lang != nullptr ? Memory_DupStr(lang) : nullptr,
-        .text = Memory_DupStr(text),
-    };
-    Vector_Add(texts, (void *)&entry);
-}
-
 static void M_ApplyCall(const M_CALL *const call, M_MANIFEST *const manifest)
 {
-    if (strcmp(call->verb, "name") == 0) {
-        M_AddText(manifest->names, call);
-    } else if (strcmp(call->verb, "description") == 0) {
-        M_AddText(manifest->descriptions, call);
-    } else if (strcmp(call->verb, "game") == 0) {
+    if (strcmp(call->verb, "game") == 0) {
         const char *const name = M_GetArg(call, 0);
         if (name != nullptr && strlen(name) == 3 && strncmp(name, "tr", 2) == 0
             && name[2] >= '1' && name[2] <= '0' + M_MAX_ENGINES) {
@@ -286,10 +252,7 @@ static void M_ApplyCall(const M_CALL *const call, M_MANIFEST *const manifest)
 // left out, so that a mod written for a later build still loads.
 static M_MANIFEST M_ReadManifest(const char *const text)
 {
-    M_MANIFEST manifest = {
-        .names = Vector_Create(sizeof(M_TEXT)),
-        .descriptions = Vector_Create(sizeof(M_TEXT)),
-    };
+    M_MANIFEST manifest = {};
     const char *line = text;
     while (*line != '\0') {
         const char *const eol = strchr(line, '\n');
@@ -305,27 +268,12 @@ static M_MANIFEST M_ReadManifest(const char *const text)
     return manifest;
 }
 
-static void M_FreeTexts(VECTOR *const texts)
-{
-    for (int32_t i = 0; i < texts->count; i++) {
-        M_TEXT *const entry = Vector_Get(texts, i);
-        Memory_Free(entry->lang);
-        Memory_Free(entry->text);
-    }
-    Vector_Free(texts);
-}
-
-static void M_FreeManifest(M_MANIFEST *const manifest)
-{
-    M_FreeTexts(manifest->names);
-    M_FreeTexts(manifest->descriptions);
-}
-
 static void M_FreeMod(M_MOD *const mod)
 {
     Memory_Free(mod->id);
     Memory_Free(mod->setting_key);
-    M_FreeManifest(&mod->manifest);
+    Memory_Free(mod->entry.name);
+    Memory_Free(mod->entry.path);
     Memory_Free(mod);
 }
 
@@ -338,29 +286,6 @@ static void M_FreeMods(void)
         Vector_Free(m_Mods);
         m_Mods = nullptr;
     }
-}
-
-// Returns the text for the language with the code lang, such as en-gb: the
-// text for that language, else the text for its base language, else the text
-// with no language.
-static const char *M_PickText(const VECTOR *const texts, const char *const lang)
-{
-    const char *fallback = nullptr;
-    const char *base = nullptr;
-    const size_t base_length = lang != nullptr ? strcspn(lang, "-_") : 0;
-    for (int32_t i = 0; i < texts->count; i++) {
-        const M_TEXT *const entry = Vector_Get(texts, i);
-        if (entry->lang == nullptr) {
-            fallback = fallback != nullptr ? fallback : entry->text;
-        } else if (lang != nullptr && String_Equivalent(entry->lang, lang)) {
-            return entry->text;
-        } else if (
-            lang != nullptr && strlen(entry->lang) == base_length
-            && strncmp(entry->lang, lang, base_length) == 0) {
-            base = base != nullptr ? base : entry->text;
-        }
-    }
-    return base != nullptr ? base : fallback;
 }
 
 // Returns the mod's name as the settings key takes it: lowercase letters,
@@ -414,6 +339,62 @@ static bool M_ReadModText(const M_ENTRY *const entry, char **const out_text)
     return found;
 }
 
+// Returns a field of the setting with key in one strings file of the mod, for
+// the caller to free, or nullptr if the file gives none.
+static char *M_ReadSettingText(
+    VFS *const vfs, const char *const path, const char *const key,
+    const char *const field)
+{
+    if (!Vfs_ExistsFrom(vfs, path)) {
+        return nullptr;
+    }
+    JSON_VALUE *root = nullptr;
+    char *result = nullptr;
+    if (Result_Absorb(JSONFile_ReadFrom(vfs, path, &root))) {
+        const JSON_OBJECT *const settings =
+            JSON_ObjectGetObject(JSON_ValueAsObject(root), "settings");
+        const char *const text = JSON_ObjectGetString(
+            JSON_ObjectGetObject(settings, key), field, nullptr);
+        if (text != nullptr) {
+            result = Memory_DupStr(text);
+        }
+    }
+    JSON_ValueFree(root);
+    return result;
+}
+
+// Returns a field of the switch of the mod in the language with the code
+// lang, such as en-gb, for the caller to free: from the strings file for that
+// language, else for its base language, else from strings.json5. Reads the
+// files of the mod itself, so that a mod that is switched off still has a
+// name.
+static char *M_ReadSwitchText(
+    const M_MOD *const mod, const char *const lang, const char *const field)
+{
+    VFS *const scratch = Vfs_Create();
+    char *result = nullptr;
+    if (Result_Absorb(M_MountEntry(scratch, &mod->entry, 0))) {
+        if (lang != nullptr) {
+            char *const path = String_Format("strings-%s.json5", lang);
+            result = M_ReadSettingText(scratch, path, mod->setting_key, field);
+            Memory_Free(path);
+        }
+        const size_t base_length = lang != nullptr ? strcspn(lang, "-_") : 0;
+        if (result == nullptr && lang != nullptr && lang[base_length] != '\0') {
+            char *const path =
+                String_Format("strings-%.*s.json5", (int)base_length, lang);
+            result = M_ReadSettingText(scratch, path, mod->setting_key, field);
+            Memory_Free(path);
+        }
+        if (result == nullptr) {
+            result = M_ReadSettingText(
+                scratch, "strings.json5", mod->setting_key, field);
+        }
+    }
+    Vfs_Destroy(scratch);
+    return result;
+}
+
 int32_t GameMods_Mount(
     VFS *const vfs, const char *const *const mods_dirs, const int32_t count,
     const int32_t engine_version, const int32_t first_priority)
@@ -446,6 +427,11 @@ int32_t GameMods_Mount(
         M_MOD *const mod = Memory_Alloc(sizeof(M_MOD));
         mod->id = M_MakeId(entry->name);
         mod->setting_key = String_Format("mods.%s.enabled", mod->id);
+        mod->entry = (M_ENTRY) {
+            .name = Memory_DupStr(entry->name),
+            .path = Memory_DupStr(entry->path),
+            .is_zip = entry->is_zip,
+        };
         mod->manifest = M_ReadManifest(text);
         Memory_Free(text);
         const int32_t games = mod->manifest.games;
@@ -525,17 +511,17 @@ bool GameMods_IsEnabled(const int32_t index)
     return mod->enabled;
 }
 
-const char *GameMods_GetName(const int32_t index, const char *const lang)
+char *GameMods_GetName(const int32_t index, const char *const lang)
 {
     const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
-    const char *const name = M_PickText(mod->manifest.names, lang);
-    return name != nullptr ? name : mod->id;
+    char *const name = M_ReadSwitchText(mod, lang, "title");
+    return name != nullptr ? name : Memory_DupStr(mod->id);
 }
 
-const char *GameMods_GetDescription(const int32_t index, const char *const lang)
+char *GameMods_GetDescription(const int32_t index, const char *const lang)
 {
     const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
-    return M_PickText(mod->manifest.descriptions, lang);
+    return M_ReadSwitchText(mod, lang, "description");
 }
 
 void GameMods_Shutdown(void)

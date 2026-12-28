@@ -5,17 +5,15 @@
 // A mod is a folder or a zip archive in a mods folder, with a mod.txt at its
 // root. mod.txt holds one call per line:
 //
-//   name("BFG9000")                 what the settings call the mod
-//   name("BFG9000", lang="pl")      the same, in one language
-//   description("...")              what the settings say about the mod; also
-//                                   takes lang
 //   game(tr1)                       limits the mod to the games named
 //
 // A mod applies to every game, unless a game(...) call names the games it is
 // for. A call that this build does not know is left out.
 //
 // Each mod has one setting, mods.<id>.enabled, that switches it on or off and
-// is on by default. A mod that is switched off is not mounted.
+// is on by default. A mod that is switched off is not mounted. The title and
+// the description of the switch come from the strings files of the mod, as
+// settings/mods.<id>.enabled/title and description.
 
 typedef struct {
     const char *key;
@@ -51,12 +49,15 @@ const char *GameMods_GetId(int32_t index);
 const char *GameMods_GetSettingKey(int32_t index);
 bool GameMods_IsEnabled(int32_t index);
 
-// Returns the name of a mod in the language with the code lang, or the id
-// where mod.txt gives no name.
-const char *GameMods_GetName(int32_t index, const char *lang);
+// Returns the name of a mod in the language with the code lang, for the
+// caller to free: the title of its switch, or the id where the strings files
+// of the mod give none. Reads the files of the mod, whether or not it is
+// switched on.
+char *GameMods_GetName(int32_t index, const char *lang);
 
-// Returns the description of a mod in the language with the code lang, or
-// nullptr if mod.txt gives none.
-const char *GameMods_GetDescription(int32_t index, const char *lang);
+// Returns the description of the switch of a mod in the language with the
+// code lang, for the caller to free, or nullptr if the strings files of the
+// mod give none.
+char *GameMods_GetDescription(int32_t index, const char *lang);
 
 void GameMods_Shutdown(void);
