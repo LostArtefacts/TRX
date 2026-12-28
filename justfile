@@ -50,11 +50,13 @@ _docker_run tag *args:
 image-win force="1": (_docker_build "tools/shared/docker/game-win/Dockerfile" "rrdash/trx-win" force)
 image-win32 force="1": (_docker_build "tools/shared/docker/game-win32/Dockerfile" "rrdash/trx-win32" force)
 image-linux force="1": (_docker_build "tools/shared/docker/game-linux/Dockerfile" "rrdash/trx-linux" force)
+image-webgl force="1": (_docker_build "tools/shared/docker/game-webgl/Dockerfile" "rrdash/trx-webgl" force)
 image-win-installer force="1": (_docker_build "tools/shared/docker/installer/Dockerfile" "rrdash/trx-installer" force)
 
 push-image-linux: (image-linux "0") (_docker_push "rrdash/trx-linux")
 push-image-win: (image-win "0") (_docker_push "rrdash/trx-win")
 push-image-win32: (image-win32 "0") (_docker_push "rrdash/trx-win32")
+push-image-webgl: (image-webgl "0") (_docker_push "rrdash/trx-webgl")
 
 download-assets tr_version='all':
     tools/download_assets {{tr_version}}
