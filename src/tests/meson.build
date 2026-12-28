@@ -1114,6 +1114,19 @@ unit_tests += {
 }
 
 unit_tests += {
+  'name': 'lua/trx/mods',
+  'bundles': [b_lua_surface, b_config, b_lua_math, b_lua_strings],
+  'src': ['fakes/level.c', 'harness/stubs_console.c', 'fakes/locale.c', 'fakes/rooms.c'],
+  'engine': [
+    'game/lua/capi/config.c',
+    'game/lua/capi/events.c',
+    'game/lua/capi/locale.c',
+    'game/lua/capi/mods.c',
+    'game/lua/events/manager.c',
+  ],
+}
+
+unit_tests += {
   'name': 'lua/trx/savegame',
   'bundles': [b_lua_surface],
   'engine': ['game/lua/capi/savegame.c'],

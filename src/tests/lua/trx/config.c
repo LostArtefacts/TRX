@@ -59,6 +59,15 @@ static int M_FakeAddBlankValue(lua_State *const L)
     return 0;
 }
 
+static int M_FakeIsNested(lua_State *const L)
+{
+    const CONFIG_OPTION *const option =
+        Config_FindOption(luaL_checkstring(L, 1));
+    lua_pushboolean(
+        L, option != nullptr && (option->flags & CONFIG_OPTION_NESTED) != 0);
+    return 1;
+}
+
 static void M_PushFake(lua_State *const L)
 {
     lua_pushcfunction(L, M_FakeSetEnforced);
@@ -73,6 +82,8 @@ static void M_PushFake(lua_State *const L)
     lua_setfield(L, -2, "load_world");
     lua_pushcfunction(L, M_FakeAddBlankValue);
     lua_setfield(L, -2, "add_blank_value");
+    lua_pushcfunction(L, M_FakeIsNested);
+    lua_setfield(L, -2, "is_nested");
 }
 
 int main(void)

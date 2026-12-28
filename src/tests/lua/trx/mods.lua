@@ -1,0 +1,43 @@
+local h = require("harness")
+local test = h.test
+
+test("list gives the mods in order", function()
+  local mods = trx.mods.list
+  assert(#mods == 2)
+  assert(mods[1].id == "bfg")
+  assert(mods[2].id == "gun")
+end)
+
+test("get finds a mod by id and refuses an unknown one", function()
+  assert(trx.mods.get("gun").id == "gun")
+  assert(not pcall(trx.mods.get, "nope"))
+end)
+
+test("a mod gives its name and description", function()
+  local bfg = trx.mods.get("bfg")
+  assert(bfg.name == "BFG9000")
+  assert(bfg.description == "Adds a joke weapon.")
+end)
+
+test("a mod with no texts is named by its id", function()
+  local gun = trx.mods.get("gun")
+  assert(gun.name == "gun")
+  assert(gun.description == nil)
+end)
+
+test("a mod says whether it applies", function()
+  assert(trx.mods.get("bfg").enabled == true)
+  assert(trx.mods.get("gun").enabled == false)
+end)
+
+test("a mod has no writable members", function()
+  local bfg = trx.mods.get("bfg")
+  assert(not pcall(function()
+    bfg.id = "x"
+  end))
+  assert(not pcall(function()
+    bfg.enabled = false
+  end))
+end)
+
+return h.report()

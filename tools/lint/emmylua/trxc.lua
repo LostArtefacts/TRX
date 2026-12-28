@@ -29,6 +29,7 @@
 ---@field log trxc.log
 ---@field lua trxc.lua
 ---@field math trxc.math
+---@field mods trxc.mods
 ---@field music trxc.music
 ---@field objects trxc.objects
 ---@field overlay trxc.overlay
@@ -409,6 +410,12 @@ trxc = {}
 ---@field cos fun(angle: trx.math.Angle): number
 ---@field rotate fun(vec: trx.math.Vec3, rot: trx.math.Rot): trx.math.Vec3
 ---@field sin fun(angle: trx.math.Angle): number
+
+---@class (exact) trxc.mods
+---@field count fun(): integer
+---@field description fun(index: integer): string?
+---@field get fun(index: integer): { id: string, enabled: boolean }?
+---@field name fun(index: integer): string?
 
 ---@class (exact) trxc.music
 ---@field get_looped_track fun(): trx.music.TrackNum?
