@@ -82,6 +82,22 @@ test("giving a secret Lara already holds is refused", function()
   assert(trx.stats.secrets.count == 1)
 end)
 
+test("a secret found once announces itself once", function()
+  level_with({ 1, 2 })
+  local seen = {}
+  local listener = trx.events.on_secret_found(function(num)
+    seen[#seen + 1] = num
+  end)
+
+  assert(trx.stats.give_secret(2))
+  assert(not trx.stats.give_secret(2))
+  assert(not trx.stats.give_secret(9))
+  assert(trx.stats.give_secret(1))
+  listener:detach()
+
+  assert(table.concat(seen, ",") == "2,1", "got " .. table.concat(seen, ","))
+end)
+
 test("take_secret leaves it to be found again", function()
   level_with({ 1, 2 })
   fake.set_found(1, true)

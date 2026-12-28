@@ -396,6 +396,25 @@ return.
 
   Returns: [trx.events.Listener](#events.Listener). The attached handler.
 
+- <a id="events.on_secret_found" name="events.on_secret_found"></a>[lua]`trx.events.on_secret_found(callback)`  
+  Happens when a secret is found: when Lara walks into one, and when
+  [`trx.stats.give_secret`](STATS.md#stats.Stats.give_secret) gives her one she did not have. It does not happen
+  again for a secret she already has.
+
+  Parameters:
+  - <a id="events.on_secret_found.callback" name="events.on_secret_found.callback"></a>**`callback`** (function). What to run when it happens.
+    Called with:
+    - <a id="events.on_secret_found.num" name="events.on_secret_found.num"></a>**`num`** ([trx.stats.SecretNum](STATS.md#stats.SecretNum)). The secret that was found, as the player counts them.
+
+  Returns: [trx.events.Listener](#events.Listener). The attached handler.
+
+  Example:
+  ```lua
+  trx.events.on_secret_found(function(num)
+    trx.log.info("found secret " .. num)
+  end)
+  ```
+
 - <a id="events.before_control" name="events.before_control"></a>[lua]`trx.events.before_control(callback)`  
   Happens on every logical game frame, before the main game logic runs. The
   handler takes no arguments.

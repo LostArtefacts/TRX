@@ -48,6 +48,8 @@ static int M_FakeFire(lua_State *const L)
         LUA_FireEvent(LUA_EVENT_AFTER_CONTROL);
     } else if (strcmp(name, "on_pickup") == 0) {
         LUA_FireEventInt32(LUA_EVENT_PICKUP, luaL_checkinteger(L, 2));
+    } else if (strcmp(name, "on_secret_found") == 0) {
+        LUA_FireEventInt32(LUA_EVENT_SECRET_FOUND, luaL_checkinteger(L, 2));
     } else if (strcmp(name, "on_game_start") == 0) {
         LUA_FireEventBool(LUA_EVENT_GAME_START, lua_toboolean(L, 2));
     } else if (strcmp(name, "on_title_start") == 0) {

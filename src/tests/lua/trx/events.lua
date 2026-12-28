@@ -89,6 +89,15 @@ test("on_pickup passes the item number", function()
   assert(seen == 42, "on_pickup did not receive the item number")
 end)
 
+test("on_secret_found passes the secret number", function()
+  local seen = nil
+  trx.events.on_secret_found(function(num)
+    seen = num
+  end)
+  fake.fire("on_secret_found", 3)
+  assert(seen == 3, "on_secret_found did not receive the secret number")
+end)
+
 test("on_game_start passes the savegame flag", function()
   local seen = nil
   trx.events.on_game_start(function(is_save)
