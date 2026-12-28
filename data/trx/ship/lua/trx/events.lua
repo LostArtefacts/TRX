@@ -388,6 +388,21 @@ M.on_pickup = hook(types.PICKUP)
 ---@type fun(callback: fun(object: trx.catalog.objects)): trx.events.Listener
 M.on_show_pickup = hook(types.SHOW_PICKUP)
 
+---Happens when a secret is found: when Lara walks into one, and when
+---`trx.stats.give_secret` gives her one she did not have. It does not happen
+---again for a secret she already has.
+---
+---```lua
+---trx.events.on_secret_found(function(num)
+---  trx.log.info("found secret " .. num)
+---end)
+---```
+---@param callback fun(num: trx.stats.SecretNum) What to run when it happens.
+---@trx.arg callback.num The secret that was found, as the player counts them.
+---@return trx.events.Listener # The attached handler.
+---@type fun(callback: fun(num: trx.stats.SecretNum)): trx.events.Listener
+M.on_secret_found = hook(types.SECRET_FOUND)
+
 ---Happens on every logical game frame, before the main game logic runs. The
 ---handler takes no arguments.
 ---@param callback function What to run when it happens.

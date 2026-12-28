@@ -3,6 +3,7 @@
 #include <trx/debug.h>
 #include <trx/game/game.h>
 #include <trx/game/game_flow.h>
+#include <trx/game/lua/events.h>
 #include <trx/game/objects/general/pickup.h>
 #include <trx/game/savegame.h>
 #include <trx/game/stats.h>
@@ -157,6 +158,7 @@ bool Stats_AddSecret(const GF_LEVEL *const level, const int16_t secret_idx)
     LOG_INFO("Adding secret %d", secret_idx);
     stats->secret_flags |= secret_mask;
     stats->counts[STATS_CAT_SECRETS]++;
+    LUA_FireEventInt32(LUA_EVENT_SECRET_FOUND, secret_idx + 1);
     return true;
 }
 
