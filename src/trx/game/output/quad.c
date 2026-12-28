@@ -365,7 +365,7 @@ void Output_Quad_SetExternalTexture(
         .height = height,
         .bit_count = 32,
         .tex_format = GL_RGBA,
-        .tex_type = GL_UNSIGNED_INT_8_8_8_8_REV,
+        .tex_type = GL_UNSIGNED_BYTE,
         .uv = {
             { .u = 0.0f, .v = v0 },
             { .u = 1.0f, .v = v0 },
