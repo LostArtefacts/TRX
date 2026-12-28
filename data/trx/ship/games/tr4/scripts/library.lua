@@ -57,8 +57,10 @@ trx.events.on_game_start(function()
   trx.items[141].properties.pickup_mode = trx.items.PickupMode.CROWBAR
 
   local expanding_blocks = require("tr4.expanding_blocks")
-  expanding_blocks.initialise(trx.objects.raising_block_1, true, false)
-  expanding_blocks.initialise(trx.objects.raising_block_2, true, false)
+  expanding_blocks.initialise_item(trx.items[15], false, false)
+  expanding_blocks.initialise_item(trx.items[50], true, false)
+  expanding_blocks.initialise_item(trx.items[51], true, false)
+  expanding_blocks.initialise_item(trx.items[67], false, false)
 
   serpent_puzzle:initialise()
 end)

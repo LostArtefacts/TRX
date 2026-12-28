@@ -25,7 +25,7 @@ trx.events.on_game_start(function(is_save)
   trx.items[154].properties.pickup_mode = trx.items.PickupMode.HIDDEN
   trx.items[137].properties.pickup_mode = trx.items.PickupMode.CROWBAR
 
-  require("tr4.expanding_blocks").initialise(
+  require("tr4.expanding_blocks").initialise_object(
     trx.objects.raising_block_2,
     true,
     not is_save

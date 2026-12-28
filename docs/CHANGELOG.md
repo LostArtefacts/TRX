@@ -82,6 +82,7 @@
 - Fixed the wideshot shotgun shells and the super and flash grenades having the colour of the normal ammo (TRX1884)
 - Fixed the train connectors in Alexandria sitting too high and missing outer pieces at the carriage joint (OG bug) (TRX2124)
 - Fixed the Pharos Pillar in Cleopatra's Palaces having the wrong name and inventory position, and turning into the Pharos Knot in Pharos, Temple of Isis (OG bug) (TRX518)
+- Fixed all expanding platforms in The Lost Library shaking the camera rather than only those that should (TRX2291, regression from 1.12)
 
 **Saves and settings**
 - Fixed loading a save into a level whose items changed, which gave an item the saved state of another object (TRX2230)
