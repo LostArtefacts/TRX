@@ -284,15 +284,6 @@
             "usage": "Utilizzo: %s",
         },
         "cmd": {
-            "bignasty": {
-                "failure": "Non puoi ottenerlo in questo livello.",
-                "got": "Hai ottenuto il BFG9000.",
-                "greedy": "Lo possiedi già.",
-                "help": "Effettua un ordine speciale.",
-                "success_1": "Consegna speciale!",
-                "success_2": "Guarda in alto!",
-                "success_3": "Le celle ronzano…",
-            },
             "braid": {
                 "help": "Attiva o disattiva la treccia di Lara.",
             },

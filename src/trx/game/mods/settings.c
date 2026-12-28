@@ -59,15 +59,10 @@ static void M_DeclareSettings(
     JSON_ValueFree(root);
 }
 
-static void M_Override(const char *const key, const char *const text)
-{
-    if (!GameString_IsKnown(key)) {
-        GameString_Override(key, text);
-    }
-}
-
-// Gives each setting its title and description again, because a reload of
-// the strings takes back every override.
+// Gives each switch its title and description again, because a reload of the
+// strings takes back every override. The strings files of a mod that is
+// switched off are not loaded, so the text comes from the files of the mod
+// itself.
 static void M_HandleStringsChange(const EVENT *const event, void *const data)
 {
     const char *const lang = Locale_GetCode(LOCALE_ROLE_TEXT);
@@ -75,18 +70,21 @@ static void M_HandleStringsChange(const EVENT *const event, void *const data)
         const char *const setting_key = GameMods_GetSettingKey(i);
 
         char *const title_key = String_Format("settings/%s/title", setting_key);
-        M_Override(title_key, GameMods_GetName(i, lang));
+        char *const title = GameMods_GetName(i, lang);
+        GameString_Override(title_key, title);
+        Memory_Free(title);
         Memory_Free(title_key);
 
         char *const description_key =
             String_Format("settings/%s/description", setting_key);
         const char *const note = GS("settings/mods/next_start");
-        const char *const description = GameMods_GetDescription(i, lang);
+        char *const description = GameMods_GetDescription(i, lang);
         char *const text = description != nullptr
             ? String_Format("%s\n\n%s", description, note)
             : Memory_DupStr(note);
-        M_Override(description_key, text);
+        GameString_Override(description_key, text);
         Memory_Free(text);
+        Memory_Free(description);
         Memory_Free(description_key);
     }
 }

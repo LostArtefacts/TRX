@@ -1,0 +1,34 @@
+{
+    // For usage, refer to the documentation here:
+    // https://lostartefacts.dev/trx/docs/stable/game_strings
+    "console": {
+        "cmd": {
+            "bignasty": {
+                "failure": "There is no room for it in this level.",
+                "got": "You got the BFG9000.",
+                "greedy": "You already have it.",
+                "help": "Calls in a special delivery.",
+                "success_1": "Special delivery!",
+                "success_2": "Look up!",
+                "success_3": "The cells hum…",
+            }
+        }
+    },
+    "settings": {
+        "mods.bfg.enabled": {
+            "title": "BFG9000",
+            "description": "Adds the BFG9000, a joke weapon. The /bignasty console command calls it in.",
+        }
+    },
+    "objects": {
+        "dash:bfg_ammo_item": {
+            "name": "Plasma Cells|plasma_cells|bfg_ammo",
+        },
+        "dash:bfg_ball": {
+            "name": "Plasma Ball|plasma_ball",
+        },
+        "dash:bfg_item": {
+            "name": "BFG9000|bfg|bfg9000",
+        }
+    }
+}

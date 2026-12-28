@@ -284,15 +284,6 @@
             "usage": "Uso: %s",
         },
         "cmd": {
-            "bignasty": {
-                "failure": "No hay espacio para esto en este nivel.",
-                "got": "Has conseguido el BFG9000.",
-                "greedy": "Ya lo tienes.",
-                "help": "Solicita una entrega especial.",
-                "success_1": "¡Entrega especial!",
-                "success_2": "¡Mira arriba!",
-                "success_3": "Las células zumban…",
-            },
             "braid": {
                 "help": "Alterna la trenza de Lara.",
             },

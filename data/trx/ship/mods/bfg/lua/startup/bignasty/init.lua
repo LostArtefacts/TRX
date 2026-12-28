@@ -553,12 +553,6 @@ trx.inject.declare(function()
   return { "bfg.bin" }
 end)
 
-trx.locale.declare({
-  ["objects/dash:bfg_item/name"] = "BFG9000|bfg|bfg9000",
-  ["objects/dash:bfg_ammo_item/name"] = "Plasma Cells|plasma_cells|bfg_ammo",
-  ["objects/dash:bfg_ball/name"] = "Plasma Ball|plasma_ball",
-})
-
 trx.objects[gun_item]:add_family("pickup")
 trx.objects[gun_item]:add_family("gun")
 trx.objects[gun_item]:add_family("inventory")
@@ -663,16 +657,6 @@ trx.events.after_control(function()
     color = GLOW_TINT,
   })
 end)
-
-trx.locale.declare({
-  ["console/cmd/bignasty/help"] = "Calls in a special delivery.",
-  ["console/cmd/bignasty/success_1"] = "Special delivery!",
-  ["console/cmd/bignasty/success_2"] = "Look up!",
-  ["console/cmd/bignasty/success_3"] = "The cells hum…",
-  ["console/cmd/bignasty/got"] = "You got the BFG9000.",
-  ["console/cmd/bignasty/greedy"] = "You already have it.",
-  ["console/cmd/bignasty/failure"] = "There is no room for it in this level.",
-})
 
 trx.console.register({
   name = "bignasty",

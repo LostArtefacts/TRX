@@ -178,6 +178,14 @@ static void M_SetSettings(GAME_MOD_SETTING *const settings, const int32_t count)
     settings[0].value = m_SettingValue;
 }
 
+static void M_SetGunSettings(
+    GAME_MOD_SETTING *const settings, const int32_t count)
+{
+    CHECK_EQ_INT(count, 1);
+    CHECK_EQ_STR(settings[0].key, "mods.gun.enabled");
+    settings[0].value = false;
+}
+
 static VFS *M_CreateGameVfs(void)
 {
     M_Write("game/images/title.webp", "shipped");
@@ -324,16 +332,20 @@ TEST(a_mod_mounts_only_while_its_switch_is_on)
     M_End();
 }
 
-TEST(a_mod_takes_the_name_in_the_players_language)
+TEST(a_mod_takes_the_name_in_the_players_language_while_switched_off)
 {
     M_Begin();
-    VFS *const vfs = M_CreateGameVfs();
+    M_Write("mods/gun/mod.txt", "");
     M_Write(
-        "mods/gun/mod.txt",
-        "name(\"Gun\")\n"
-        "name(\"Dzialo\", lang=\"pl\")\n"
-        "description(\"Shoots\")\n");
-    CHECK_EQ_INT(M_Mount(vfs, 1), 1);
+        "mods/gun/strings.json5",
+        "{\"settings\": {\"mods.gun.enabled\": "
+        "{\"title\": \"Gun\", \"description\": \"Shoots\"}}}");
+    M_Write(
+        "mods/gun/strings-pl.json5",
+        "{\"settings\": {\"mods.gun.enabled\": {\"title\": \"Dzialo\"}}}");
+    GameMods_SetSettingsFunc(M_SetGunSettings);
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 0);
 
     const struct {
         const char *lang;
@@ -345,9 +357,30 @@ TEST(a_mod_takes_the_name_in_the_players_language)
         { nullptr, "Gun" },
     };
     for (size_t i = 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
-        CHECK_EQ_STR(GameMods_GetName(0, cases[i].lang), cases[i].name);
+        char *const name = GameMods_GetName(0, cases[i].lang);
+        CHECK_EQ_STR(name, cases[i].name);
+        Memory_Free(name);
     }
-    CHECK_EQ_STR(GameMods_GetDescription(0, "de"), "Shoots");
+    char *const description = GameMods_GetDescription(0, "pl");
+    CHECK_EQ_STR(description, "Shoots");
+    Memory_Free(description);
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_mod_with_no_strings_is_named_by_its_id)
+{
+    M_Begin();
+    M_Write(
+        "mods/Old Gun/mod.txt",
+        "name(\"Gun\")\n"
+        "description(\"Shoots\")\n");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 1);
+    char *const name = GameMods_GetName(0, "en");
+    CHECK_EQ_STR(name, "old_gun");
+    Memory_Free(name);
+    CHECK(GameMods_GetDescription(0, "en") == nullptr);
     Vfs_Destroy(vfs);
     M_End();
 }

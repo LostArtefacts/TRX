@@ -284,15 +284,6 @@
             "usage": "Cleachdadh: %s",
         },
         "cmd": {
-            "bignasty": {
-                "failure": "Chan eil àite ann airson seo 's an ìre seo.",
-                "got": "Fhuair thu am BFG9000.",
-                "greedy": "Tha e agad mu thràth.",
-                "help": "Cuir fios air lìbhrigeadh sònraichte.",
-                "success_1": "Lìbhrigeadh sònraichte!",
-                "success_2": "Coimhead suas!",
-                "success_3": "Tha na ceallan a' dranndan…",
-            },
             "braid": {
                 "help": "Tionndaidheas feaman-fuilt Lara.",
             },

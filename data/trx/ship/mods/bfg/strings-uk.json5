@@ -1,0 +1,34 @@
+{
+    // For usage, refer to the documentation here:
+    // https://lostartefacts.dev/trx/docs/stable/game_strings
+    "console": {
+        "cmd": {
+            "bignasty": {
+                "failure": "На цьому рівні для неї немає місця.",
+                "got": "Ви отримали BFG9000.",
+                "greedy": "Вона у вас уже є.",
+                "help": "Викликає спеціальну доставку.",
+                "success_1": "Спеціальна доставка!",
+                "success_2": "Дивіться вгору!",
+                "success_3": "Енергетичні комірки гудуть…",
+            }
+        }
+    },
+    "settings": {
+        "mods.bfg.enabled": {
+            "title": "BFG9000",
+            "description": "\\{review}Додає BFG9000, жартівливу зброю. Консольна команда /bignasty викликає її.",
+        }
+    },
+    "objects": {
+        "dash:bfg_ammo_item": {
+            "name": "\\{review}Плазмові комірки|plasma_cells|bfg_ammo",
+        },
+        "dash:bfg_ball": {
+            "name": "\\{review}Плазмова куля|plasma_ball",
+        },
+        "dash:bfg_item": {
+            "name": "BFG9000|bfg|bfg9000",
+        }
+    }
+}

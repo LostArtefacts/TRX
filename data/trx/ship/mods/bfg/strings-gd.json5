@@ -1,0 +1,34 @@
+{
+    // For usage, refer to the documentation here:
+    // https://lostartefacts.dev/trx/docs/stable/game_strings
+    "console": {
+        "cmd": {
+            "bignasty": {
+                "failure": "Chan eil àite ann airson seo 's an ìre seo.",
+                "got": "Fhuair thu am BFG9000.",
+                "greedy": "Tha e agad mu thràth.",
+                "help": "Cuir fios air lìbhrigeadh sònraichte.",
+                "success_1": "Lìbhrigeadh sònraichte!",
+                "success_2": "Coimhead suas!",
+                "success_3": "Tha na ceallan a' dranndan…",
+            }
+        }
+    },
+    "settings": {
+        "mods.bfg.enabled": {
+            "title": "BFG9000",
+            "description": "\\{review}Cuiridh seo am BFG9000 ris, ball-airm fealla-dhà. Gairmidh an àithne consoil /bignasty e.",
+        }
+    },
+    "objects": {
+        "dash:bfg_ammo_item": {
+            "name": "\\{review}Ceallan plasma|plasma_cells|bfg_ammo",
+        },
+        "dash:bfg_ball": {
+            "name": "\\{review}Ball plasma|plasma_ball",
+        },
+        "dash:bfg_item": {
+            "name": "BFG9000|bfg|bfg9000",
+        }
+    }
+}

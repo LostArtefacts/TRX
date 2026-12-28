@@ -1,0 +1,34 @@
+{
+    // For usage, refer to the documentation here:
+    // https://lostartefacts.dev/trx/docs/stable/game_strings
+    "console": {
+        "cmd": {
+            "bignasty": {
+                "failure": "\\{review}В этом уровне для этого нет места.",
+                "got": "\\{review}Вы получили BFG9000.",
+                "greedy": "\\{review}У вас это уже есть.",
+                "help": "\\{review}Вызывает особую доставку.",
+                "success_1": "\\{review}Особая доставка!",
+                "success_2": "\\{review}Взгляните вверх!",
+                "success_3": "\\{review}Ячейки гудят…",
+            }
+        }
+    },
+    "settings": {
+        "mods.bfg.enabled": {
+            "title": "BFG9000",
+            "description": "\\{review}Добавляет BFG9000, шуточное оружие. Консольная команда /bignasty вызывает его.",
+        }
+    },
+    "objects": {
+        "dash:bfg_ammo_item": {
+            "name": "\\{review}Плазменные ячейки|plasma_cells|bfg_ammo",
+        },
+        "dash:bfg_ball": {
+            "name": "\\{review}Плазменный шар|plasma_ball",
+        },
+        "dash:bfg_item": {
+            "name": "BFG9000|bfg|bfg9000",
+        }
+    }
+}

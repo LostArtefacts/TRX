@@ -1,4 +1,0 @@
-name("BFG9000")
-name("Działo BFG9000", lang="pl")
-description("A joke weapon, called in with the /bignasty console command.")
-description("Żartobliwa broń, przywoływana komendą konsoli /bignasty.", lang="pl")
