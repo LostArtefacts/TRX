@@ -63,6 +63,16 @@ The engine looks for a file beside the script first. For example,
 `trx.inject.declare` naming `my.bin` finds `lua/startup/my_scripts/my.bin` before
 the game's own injections. The script does not need to name its directory.
 
+A mod keeps its scripts in its own `lua/startup/` folder. They run after the
+scripts above, mod by mod, and each script receives the mod as its one
+argument, the same object that `trx.mods.get` returns. Two mods can hold a
+script of the same name, and each runs on its own:
+
+```lua
+local mod = ...
+trx.log.info(mod.name .. " is on")
+```
+
 ### Sharing code between scripts
 
 A script can put what it has in common with another in a file of its own and

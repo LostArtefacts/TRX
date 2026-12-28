@@ -35,6 +35,12 @@ void LUA_FreeResult(LUA_RESULT *result);
 // Evaluate a Lua script file. Caller must free the result with LUA_FreeResult.
 LUA_RESULT LUA_EvalFile(const char *path);
 
+// Runs a script of a mod, as LUA_EvalFile does, with one argument: the Mod
+// object that trx.mods.get(mod_id) returns. name labels the script in
+// messages. Caller must free the result with LUA_FreeResult.
+LUA_RESULT LUA_EvalModScript(
+    const char *code, size_t size, const char *name, const char *mod_id);
+
 // Gives a game's scripts a require() of their own, in place of the one the
 // standard library ships, which is gone by then along with every other way a
 // script could reach the filesystem. A name carries the directory it lives in,

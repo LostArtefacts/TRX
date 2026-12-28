@@ -24,6 +24,9 @@ The mods the game found for the loaded game.
 
     A mod of the loaded game. Everything on it is read-only.
 
+    A script in the mod's `lua/startup/` folder receives its mod as the one
+    argument of the script, so `local mod = ...` gives it this object.
+
     The player switches each mod in the gameplay settings, and the switch
     applies at the next start. A mod reads its own options with
     [`trx.config.get`](CONFIG.md#config.get) and watches them with [`trx.signal.config`](SIGNAL.md#signal.config), like every

@@ -51,6 +51,8 @@ typedef struct {
     M_ENTRY entry;
     M_MANIFEST manifest;
     bool enabled;
+    // The mod alone, or nullptr while it is switched off.
+    VFS *vfs;
 } M_MOD;
 
 static VECTOR *m_Mods = nullptr;
@@ -274,6 +276,9 @@ static void M_FreeMod(M_MOD *const mod)
     Memory_Free(mod->setting_key);
     Memory_Free(mod->entry.name);
     Memory_Free(mod->entry.path);
+    if (mod->vfs != nullptr) {
+        Vfs_Destroy(mod->vfs);
+    }
     Memory_Free(mod);
 }
 
@@ -474,6 +479,11 @@ int32_t GameMods_Mount(
                 described);
             Memory_Free(described);
             mod->enabled = true;
+            mod->vfs = Vfs_Create();
+            if (!Result_Absorb(M_MountEntry(mod->vfs, entry, 0))) {
+                Vfs_Destroy(mod->vfs);
+                mod->vfs = nullptr;
+            }
             mounted++;
         }
     }
@@ -509,6 +519,12 @@ bool GameMods_IsEnabled(const int32_t index)
 {
     const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
     return mod->enabled;
+}
+
+VFS *GameMods_GetVfs(const int32_t index)
+{
+    const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
+    return mod->vfs;
 }
 
 char *GameMods_GetName(const int32_t index, const char *const lang)

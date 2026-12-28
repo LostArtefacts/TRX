@@ -811,6 +811,32 @@ unit_tests += {
   'deps': [dep_lua],
 }
 
+unit_tests += {
+  'name': 'trx/game/lua/startup',
+  'src': ['harness/stubs_result.c'],
+  'engine': [
+    'core/file.c',
+    'core/filesystem.c',
+    'core/json/base.c',
+    'core/json/parse.c',
+    'core/json/util/file.c',
+    'core/json/write.c',
+    'core/memory.c',
+    'core/result.c',
+    'core/strings/case_funcs.c',
+    'core/strings/common.c',
+    'core/vector.c',
+    'core/vfs.c',
+    'core/vfs/dir.c',
+    'core/vfs/file.c',
+    'core/vfs/zip.c',
+    'game/lua/startup.c',
+    'game/mods.c',
+  ],
+  'deps': [dep_lua, dep_pcre2, dep_zlib],
+  'args': ['-DPCRE2_CODE_UNIT_WIDTH=8', '-D_DEFAULT_SOURCE'],
+}
+
 # The sandbox depends on nothing but Lua, so the wall the engine stands up at
 # boot stands up here against a bare state - no modules, no engine.
 unit_tests += {

@@ -49,6 +49,10 @@ const char *GameMods_GetId(int32_t index);
 const char *GameMods_GetSettingKey(int32_t index);
 bool GameMods_IsEnabled(int32_t index);
 
+// Returns a VFS that holds only the files of the mod, or nullptr while the mod
+// is switched off.
+VFS *GameMods_GetVfs(int32_t index);
+
 // Returns the name of a mod in the language with the code lang, for the
 // caller to free: the title of its switch, or the id where the strings files
 // of the mod give none. Reads the files of the mod, whether or not it is
