@@ -74,6 +74,11 @@ RE_LUA_SETTINGS_ROW = re.compile(r'^\s*"([a-z0-9_.]+)",\s*$', flags=re.M)
 RE_LUA_DECLARE_KEY = re.compile(
     r"""\[\s*(?:"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)')\s*\]\s*="""
 )
+# The key of a setting that a mod declares with trx.config.declare{}.
+RE_LUA_MOD_SETTING_KEY = re.compile(
+    r"""\bkey\s*=\s*["'](mods\.[a-z0-9_]+\.[a-z0-9_]+)["']"""
+)
+MODS_DIR = DATA_DIR / "trx" / "ship" / "mods"
 ROOT_SECTIONS = ("general", "console", "enums", "dynamic", "settings")
 
 # Lists the sections where Lua declarations may put keys. Scripts name minted
@@ -787,6 +792,22 @@ class RunContext:
             and SRC_DIR / "tests" not in path.parents
             and DATA_DIR / "te" not in path.parents
         ]
+        # A mod with a strings file keeps the strings of its scripts there, so
+        # its scripts declare nothing for the game's own files.
+        self.mods = {
+            path.name: GameStringSet(vfs, path)
+            for path in sorted(MODS_DIR.glob("*"))
+            if (path / "strings.json5").exists()
+        }
+        self.mod_lua_files = {
+            mod_id: [path for path in lua_files if MODS_DIR / mod_id in path.parents]
+            for mod_id in self.mods
+        }
+        lua_files = [
+            path
+            for path in lua_files
+            if not any(path in paths for paths in self.mod_lua_files.values())
+        ]
         self.enum_value_types = get_enum_value_types(source_files)
         self.config_aliases = get_config_aliases(CommonPaths.src_dir / "config/map.def")
         self.game_strings_def_path = (
@@ -832,7 +853,7 @@ class RunContext:
 
     @property
     def all_files(self) -> Iterable[GameStringFile]:
-        for gs in (self.base, *self.games.values()):
+        for gs in (self.base, *self.games.values(), *self.mods.values()):
             yield gs.main
             yield from gs.translations.values()
 
@@ -1130,10 +1151,62 @@ def sync_base_strings(ctx: RunContext) -> None:
                                 trans_obj["description"] = REVIEW_MARKER
 
 
+def get_mod_keys(gs: GameStringSet) -> set[str]:
+    keys = set(root_flatten(gs.main.data))
+    for name, obj in gs.main.data.get("objects", {}).items():
+        if isinstance(obj, dict):
+            keys.update(f"objects/{name}/{field}" for field in obj)
+    return keys
+
+
+@step
+def check_mod_strings(ctx: RunContext) -> None:
+    """Check that each mod with a strings file holds the strings it needs, in
+    every language the game ships.
+    """
+    base_keys = set(root_flatten(ctx.base.main.data))
+    langs = {lang for lang, file in ctx.base.translations.items() if not file.extends}
+    errors: list[str] = []
+    for mod_id, gs in ctx.mods.items():
+        mod_dir = MODS_DIR / mod_id
+        own = get_mod_keys(gs)
+        needed = {
+            f"settings/mods.{mod_id}.enabled/title",
+            f"settings/mods.{mod_id}.enabled/description",
+        }
+        for path in ctx.mod_lua_files[mod_id]:
+            needed.update(key for _, key in get_used_lua_strings(path))
+            needed.update(key for _, key, _ in get_declared_lua_strings(path))
+            source = strip_lua_noncode(path.read_text())
+            for match in RE_LUA_MOD_SETTING_KEY.finditer(source):
+                needed.add(f"settings/{match.group(1)}/title")
+                needed.add(f"settings/{match.group(1)}/description")
+        for key in sorted(needed - own - base_keys):
+            errors.append(f"{mod_dir.relative_to(REPO_DIR)}: {key} is missing")
+        for key in sorted(own & base_keys):
+            errors.append(
+                f"{mod_dir.relative_to(REPO_DIR)}: {key} is also in the game's "
+                "base strings"
+            )
+        for lang in sorted(set(gs.translations) - langs):
+            errors.append(
+                f"{mod_dir.relative_to(REPO_DIR)}: the game has no language {lang}"
+            )
+        for lang in sorted(langs - set(gs.translations)):
+            gs.translations[lang] = GameStringFile(
+                mod_dir / f"strings-{lang}.json5", {}
+            )
+    if errors:
+        sys.exit(
+            "Error: bad mod strings:\n"
+            + "\n".join(f"  - {error}" for error in errors)
+        )
+
+
 @step
 def resolve_missing_translations(ctx: RunContext) -> None:
-    """Fill missing translations from base and games."""
-    for gs in (ctx.base, *ctx.games.values()):
+    """Fill missing translations from base, games and mods."""
+    for gs in (ctx.base, *ctx.games.values(), *ctx.mods.values()):
         base_file = gs.main
         for lang, trans_file in gs.translations.items():
             if ctx.args.fill:
@@ -1172,7 +1245,7 @@ def remove_extra_translation_strings(ctx: RunContext) -> None:
     """Remove translation keys that aren't present in the base files.
     Applies both to game strings and object names.
     """
-    for gs in (ctx.base, *ctx.games.values()):
+    for gs in (ctx.base, *ctx.games.values(), *ctx.mods.values()):
         base_data = gs.main.data
         for file in gs.translations.values():
             gs_trans = root_flatten(file.data)
