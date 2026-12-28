@@ -2,7 +2,12 @@
 import argparse
 import os
 import shutil
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from shared.packaging import list_mod_dirs, zip_mod
 
 
 def parse_args() -> argparse.Namespace:
@@ -11,11 +16,20 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--source", required=True)
     parser.add_argument("--dest", required=True)
+    parser.add_argument(
+        "--zip-mods",
+        action="store_true",
+        help="Ship each folder of mods/ as mods/<id>.zip.",
+    )
     return parser.parse_args()
 
 
-def copy_tree(src: Path, dst: Path, active_dirs: set[Path]) -> None:
+def copy_tree(
+    src: Path, dst: Path, active_dirs: set[Path], skip: set[Path]
+) -> None:
     resolved_src = src.resolve()
+    if resolved_src in skip:
+        return
 
     if resolved_src.is_dir():
         if resolved_src in active_dirs:
@@ -24,7 +38,7 @@ def copy_tree(src: Path, dst: Path, active_dirs: set[Path]) -> None:
         active_dirs.add(resolved_src)
         dst.mkdir(parents=True, exist_ok=True)
         for child in sorted(resolved_src.iterdir()):
-            copy_tree(child, dst / child.name, active_dirs)
+            copy_tree(child, dst / child.name, active_dirs, skip)
         active_dirs.remove(resolved_src)
         return
 
@@ -39,7 +53,10 @@ def main() -> None:
     source = Path(args.source)
     dest = Path(destdir_prefix) / args.dest
 
-    copy_tree(source, dest, set())
+    mod_dirs = list_mod_dirs(source) if args.zip_mods else []
+    copy_tree(source, dest, set(), {path.resolve() for path in mod_dirs})
+    for mod_dir in mod_dirs:
+        zip_mod(mod_dir, dest / "mods" / f"{mod_dir.name}.zip")
 
 
 if __name__ == "__main__":

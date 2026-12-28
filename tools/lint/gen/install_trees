@@ -10,6 +10,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from shared.packaging import list_mod_dirs
 from shared.paths import DATA_DIR, DOCS_DIR, REPO_DIR
 from shared.vfs import VirtualFilesystem
 
@@ -373,6 +374,16 @@ def collect(root_dir: Path) -> Iterable[Path]:
     return sorted(paths)
 
 
+def collect_ship_paths() -> Iterable[Path]:
+    ship_dir = DATA_DIR / "trx/ship"
+    mod_dirs = {path.relative_to(ship_dir) for path in list_mod_dirs(ship_dir)}
+    for path in collect(ship_dir):
+        if not any(path.is_relative_to(mod_dir) for mod_dir in mod_dirs):
+            yield path
+    for mod_dir in sorted(mod_dirs):
+        yield mod_dir.with_name(mod_dir.name + ".zip")
+
+
 def remap_og_path(path: Path, game: str) -> Path | None:
     override = OG_FILE_OVERRIDES.get(game, {}).get(path)
     if override is not None:
@@ -403,7 +414,7 @@ def build_trx_win_paths() -> Iterable[Path]:
     yield Path("cfg/TR1X.json5*")
     yield Path("cfg/TR2X.json5*")
     yield Path("cfg/TR3X.json5*")
-    yield from collect(DATA_DIR / "trx/ship")
+    yield from collect_ship_paths()
     yield from iter_trx_image_paths()
     for group_name in OG_FILE_GROUPS:
         yield from remap_og_paths(OG_FILE_GROUPS[group_name], group_name)

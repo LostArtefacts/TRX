@@ -4,6 +4,7 @@
 - Added mods: each folder or zip archive in `mods/` with a `mod.txt` applies over the games, or only over the one game that `game(tr1)` names
 - Added a switch for each mod to the gameplay settings, with the name of the mod in the language of the player
 - Changed the BFG9000 to be a mod, which the gameplay settings can switch off
+- Changed the mods that come with TRX to be zip files in `mods/`, so that a player can delete or replace each one
 - Changed config presets of a mod to add to the presets of the game, instead of replacing them
 - Changed the game flow to also accept the path of a file in the game folder, such as `levels/gym.phd`, and removed the path tokens
 - Changed the game folders to hold their files at the same paths as the engine, so that a game replaces any file of the `cfg` folder, such as a shader or a JSON5 table; the log names each file that is replaced
