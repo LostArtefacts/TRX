@@ -5,11 +5,11 @@
 #include <trx/core/strings.h>
 #include <trx/game/shell.h>
 #include <trx/game/viewport.h>
+#include <trx/gl/api.h>
 #include <trx/gl/renderer.h>
 #include <trx/gl/screenshot.h>
 #include <trx/gl/utils.h>
 
-#include <GL/glew.h>
 #include <SDL2/SDL_video.h>
 #include <stdint.h>
 #include <string.h>

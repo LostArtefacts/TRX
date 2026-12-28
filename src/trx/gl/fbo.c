@@ -4,14 +4,13 @@
 #include <trx/core/utils.h>
 #include <trx/debug.h>
 #include <trx/game/viewport.h>
+#include <trx/gl/api.h>
 #include <trx/gl/buffer.h>
 #include <trx/gl/context.h>
 #include <trx/gl/program.h>
 #include <trx/gl/texture.h>
 #include <trx/gl/utils.h>
 #include <trx/gl/vertex_array.h>
-
-#include <GL/glew.h>
 
 static int32_t M_ClampSamples(const int32_t samples)
 {
