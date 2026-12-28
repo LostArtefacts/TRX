@@ -1719,22 +1719,7 @@ If you install everything correctly, your game directory should look more or les
 │       ├── weather.lua
 │       └── zones.lua
 ├── mods
-│   └── bfg
-│       ├── lua
-│       │   └── startup
-│       │       └── bignasty
-│       │           ├── bfg.bin
-│       │           └── init.lua
-│       ├── mod.txt
-│       ├── strings-de.json5
-│       ├── strings-es.json5
-│       ├── strings-fr.json5
-│       ├── strings-gd.json5
-│       ├── strings-it.json5
-│       ├── strings-pl.json5
-│       ├── strings-ru.json5
-│       ├── strings-uk.json5
-│       └── strings.json5
+│   └── bfg.zip
 ├── TRX.exe
 └── TRX.log</code></pre>
 </details>
@@ -3480,22 +3465,7 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │       ├── weather.lua
     │   │       └── zones.lua
     │   ├── mods
-    │   │   └── bfg
-    │   │       ├── lua
-    │   │       │   └── startup
-    │   │       │       └── bignasty
-    │   │       │           ├── bfg.bin
-    │   │       │           └── init.lua
-    │   │       ├── mod.txt
-    │   │       ├── strings-de.json5
-    │   │       ├── strings-es.json5
-    │   │       ├── strings-fr.json5
-    │   │       ├── strings-gd.json5
-    │   │       ├── strings-it.json5
-    │   │       ├── strings-pl.json5
-    │   │       ├── strings-ru.json5
-    │   │       ├── strings-uk.json5
-    │   │       └── strings.json5
+    │   │   └── bfg.zip
     │   ├── icon.icns
     │   └── TRX.log
     ├── _CodeSignature

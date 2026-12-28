@@ -7,7 +7,7 @@ from pathlib import Path
 from subprocess import check_call, run
 from typing import Any, Self
 
-from shared.packaging import create_zip
+from shared.packaging import create_zip, list_mod_dirs, zip_mod
 from shared.paths import REPO_DIR, TOOLS_DIR
 from shared.tombstones import TOMBSTONES_PATH, write_tombstones
 from shared.versioning import generate_package_name, generate_version
@@ -204,6 +204,8 @@ def run_package(
                     real = item.resolve(strict=True)
                 except FileNotFoundError:
                     continue  # broken link, ignore
+                if real.is_dir() and item.parent == ship_dir / "mods":
+                    continue  # each mod ships as a zip, added below
                 if real.is_file():
                     source_files.append((real, str(item.relative_to(ship_dir))))
                 elif real.is_dir():
@@ -213,6 +215,14 @@ def run_package(
         source_files.append(path)
 
     with tempfile.TemporaryDirectory(prefix="trx-tombstones-") as tmp_dir:
+        for ship_dir in options.ship_dirs:
+            for mod_dir in list_mod_dirs(ship_dir):
+                zip_path_in_tmp = Path(tmp_dir) / "mods" / f"{mod_dir.name}.zip"
+                zip_mod(mod_dir, zip_path_in_tmp)
+                source_files.append(
+                    (zip_path_in_tmp, f"mods/{mod_dir.name}.zip")
+                )
+
         for ship_dir in options.ship_dirs:
             tombstones_path = Path(tmp_dir) / TOMBSTONES_PATH
             write_tombstones(REPO_DIR, ship_dir, tombstones_path)

@@ -1146,7 +1146,7 @@ executable(
 if host_machine.system() == 'darwin'
   mac_install_tree = files('../tools/shared/mac/install_tree')
 
-  meson.add_install_script(mac_install_tree, '--source', '../data/trx/ship', '--dest', 'Contents/Resources', install_tag: 'trx')
+  meson.add_install_script(mac_install_tree, '--source', '../data/trx/ship', '--dest', 'Contents/Resources', '--zip-mods', install_tag: 'trx')
   install_data('../data/trx/mac/icon.icns', install_dir: 'Contents/Resources', install_tag: 'trx')
   install_data('../data/trx/mac/Info.plist', install_dir: 'Contents', install_tag: 'trx')
   meson.add_install_script('../tools/shared/mac/bundle_dylibs', '-a', 'TRX', install_tag: 'trx')
