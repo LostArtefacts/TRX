@@ -766,7 +766,7 @@ static bool M_EnsurePatternUploaded(M_PRIV *const p)
         .height = TEXTURE_PAGE_HEIGHT,
         .bit_count = 32,
         .tex_format = GL_RGBA,
-        .tex_type = GL_UNSIGNED_INT_8_8_8_8_REV,
+        .tex_type = GL_UNSIGNED_BYTE,
         .uv = {
             {
                 texture->uv[0].u / 256.0f / TEXTURE_PAGE_WIDTH,

@@ -52,8 +52,8 @@ static OUTPUT_QUAD_SURFACE_DESC M_MakeSurfaceDesc(
         .width = width,
         .height = height,
         .bit_count = 32,
-        .tex_format = GL_BGRA,
-        .tex_type = GL_UNSIGNED_INT_8_8_8_8_REV,
+        .tex_format = GL_RGBA,
+        .tex_type = GL_UNSIGNED_BYTE,
         .uv = {
             { .u = 0.0f, .v = 0.0f },
             { .u = 1.0f, .v = 0.0f },
@@ -207,7 +207,7 @@ static RESULT M_Play(const char *const file_name)
     Video_SetSurfaceLockFunc(video, M_LockSurface, nullptr);
     Video_SetSurfaceUnlockFunc(video, M_UnlockSurface, nullptr);
     Video_SetSurfaceUploadFunc(video, M_UploadSurface, &render_ctx);
-    Video_SetSurfacePixelFormat(video, AV_PIX_FMT_BGRA);
+    Video_SetSurfacePixelFormat(video, AV_PIX_FMT_RGBA);
     Video_SetAudioEnabled(video, false);
 
     const int32_t audio_id = M_OpenAudioStream(file_name);
