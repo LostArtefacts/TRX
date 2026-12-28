@@ -46,3 +46,9 @@ RESULT ConfigFile_Write(
 void ConfigFile_DumpOptions(JSON_OBJECT *const root_obj)
 {
 }
+
+JSON_VALUE *ConfigFile_FindValue(
+    const JSON_OBJECT *const root, const char *const name, const bool nested)
+{
+    return nullptr;
+}

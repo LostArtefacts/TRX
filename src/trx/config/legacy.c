@@ -1,9 +1,12 @@
 #include <trx/config/legacy.h>
 
 #include <trx/config/common.h>
+#include <trx/config/file.h>
 #include <trx/config/option.h>
 #include <trx/config/registry.h>
 #include <trx/config/vars.h>
+#include <trx/core/memory.h>
+#include <trx/core/strings.h>
 
 #include <string.h>
 
@@ -148,10 +151,59 @@ static const M_MIGRATION m_Migrations[] = {
     {}, // sentinel
 };
 
+static void M_LoadFlatKeys(const JSON_OBJECT *const parent_obj)
+{
+    for (CONFIG_OPTION *const *opt = Config_GetOptions(); *opt != nullptr;
+         opt++) {
+        CONFIG_OPTION *const option = *opt;
+        if ((option->flags & CONFIG_OPTION_NESTED) == 0
+            || option->value.type != TVT_BOOL
+            || ConfigFile_FindValue(parent_obj, option->name, true)
+                != nullptr) {
+            continue;
+        }
+        char *const key = ConfigLegacy_GetFlatKey(option->name);
+        const JSON_VALUE *const value = JSON_ObjectGetValue(parent_obj, key);
+        Memory_Free(key);
+        if (JSON_ValueIsTrue(value) || JSON_ValueIsFalse(value)) {
+            Config_Option_Write(
+                option,
+                &(TRX_VALUE) {
+                    .type = TVT_BOOL,
+                    .as_bool = JSON_ValueIsTrue(value),
+                });
+        }
+    }
+}
+
+char *ConfigLegacy_GetFlatKey(const char *const name)
+{
+    const char *const dot = strchr(name, '.');
+    char *const key = Memory_DupStr(dot != nullptr ? dot + 1 : name);
+    for (char *c = key; *c != '\0'; c++) {
+        if (*c == '.') {
+            *c = '_';
+        }
+    }
+    return key;
+}
+
 bool ConfigLegacy_IsKey(const char *const name)
 {
     if (name == nullptr) {
         return false;
+    }
+    for (CONFIG_OPTION *const *opt = Config_GetOptions(); *opt != nullptr;
+         opt++) {
+        if (((*opt)->flags & CONFIG_OPTION_NESTED) == 0) {
+            continue;
+        }
+        char *const key = ConfigLegacy_GetFlatKey((*opt)->name);
+        const bool match = strcmp(key, name) == 0;
+        Memory_Free(key);
+        if (match) {
+            return true;
+        }
     }
     for (const M_MIGRATION *m = m_Migrations; m->old_key != nullptr; m++) {
         if (strcmp(m->old_key, name) == 0) {
@@ -168,6 +220,8 @@ void ConfigLegacy_Load(JSON_OBJECT *const parent_obj)
             m->apply(JSON_ObjectGetValue(parent_obj, m->old_key));
         }
     }
+
+    M_LoadFlatKeys(parent_obj);
 
     if (g_Config.config_version >= 0
         && g_Config.config_version < M_CONFIG_VERSION_CURRENT) {

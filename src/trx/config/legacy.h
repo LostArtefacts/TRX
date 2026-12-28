@@ -14,6 +14,11 @@
 // options this build has. What it finds it writes straight to g_Config.
 void ConfigLegacy_Load(JSON_OBJECT *root_obj);
 
+// Returns the top-level key an older release saved a nested option under,
+// for the caller to free: the path without its first segment, joined with
+// underscores.
+char *ConfigLegacy_GetFlatKey(const char *name);
+
 // Whether a key is one a migration reads, and so one no build writes any more.
 // config/file.c carries a key it cannot place over to the new file, and this is
 // what it asks to tell a setting belonging to another mod from one a migration

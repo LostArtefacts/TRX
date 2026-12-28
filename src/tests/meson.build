@@ -725,6 +725,24 @@ unit_tests += {
   ],
 }
 
+# How the settings file carries the options that sit at their whole path. The
+# registry, the sections and the file reader are stood up by the test.
+unit_tests += {
+  'name': 'trx/config/file',
+  'bundles': [b_value],
+  'engine': [
+    'config/file.c',
+    'config/option.c',
+    'core/json/base.c',
+    'core/json/parse.c',
+    'core/json/util/value.c',
+    'core/json/write.c',
+    'core/result.c',
+    'core/subsystem.c',
+  ],
+  'src': ['harness/stubs_result.c'],
+}
+
 # The name<->value registry the Lua enum bridge reflects, and the dynamic
 # registry keyed on an opaque token. Both are narrower than b_value, so they
 # stand up only the half they are named for.

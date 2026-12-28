@@ -1,6 +1,8 @@
 #include <trx/game/mods/settings.h>
 
 #include <trx/config/common.h>
+#include <trx/config/file.h>
+#include <trx/config/legacy.h>
 #include <trx/config/option.h>
 #include <trx/config/registry.h>
 #include <trx/core/json.h>
@@ -36,16 +38,18 @@ static void M_DeclareSettings(
         if (Config_FindOption(setting->key) == nullptr
             && Config_Register(&(CONFIG_OPTION_DESC) {
                    .name = setting->key,
-                   .default_value = {
-                       .type = TVT_BOOL,
-                       .as_bool = setting->default_value,
-                   },
-               }) == nullptr) {
+                   .nested = true,
+                   .default_value = { .type = TVT_BOOL, .as_bool = true },
+               })
+                == nullptr) {
             continue;
         }
-        const JSON_VALUE *const value = obj != nullptr
-            ? JSON_ObjectGetValue(obj, Config_ResolveOptionName(setting->key))
-            : nullptr;
+        const JSON_VALUE *value = ConfigFile_FindValue(obj, setting->key, true);
+        if (value == nullptr && obj != nullptr) {
+            char *const flat_key = ConfigLegacy_GetFlatKey(setting->key);
+            value = JSON_ObjectGetValue(obj, flat_key);
+            Memory_Free(flat_key);
+        }
         if (JSON_ValueIsTrue(value)) {
             setting->value = true;
         } else if (JSON_ValueIsFalse(value)) {
@@ -67,19 +71,17 @@ static void M_Override(const char *const key, const char *const text)
 static void M_HandleStringsChange(const EVENT *const event, void *const data)
 {
     const char *const lang = Locale_GetCode(LOCALE_ROLE_TEXT);
-    for (int32_t i = 0; i < GameMods_GetSettingCount(); i++) {
+    for (int32_t i = 0; i < GameMods_GetCount(); i++) {
         const char *const setting_key = GameMods_GetSettingKey(i);
 
         char *const title_key = String_Format("settings/%s/title", setting_key);
-        char *const title = GameMods_GetSettingTitle(i, lang);
-        M_Override(title_key, title);
-        Memory_Free(title);
+        M_Override(title_key, GameMods_GetName(i, lang));
         Memory_Free(title_key);
 
         char *const description_key =
             String_Format("settings/%s/description", setting_key);
         const char *const note = GS("settings/mods/next_start");
-        const char *const description = GameMods_GetSettingDescription(i, lang);
+        const char *const description = GameMods_GetDescription(i, lang);
         char *const text = description != nullptr
             ? String_Format("%s\n\n%s", description, note)
             : Memory_DupStr(note);

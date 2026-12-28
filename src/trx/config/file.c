@@ -58,10 +58,56 @@ static void M_ReadValue(
     }
 }
 
+// Gets the object that holds the value of a nested option, creating the
+// objects on the way.
+static JSON_OBJECT *M_GetNestedParent(
+    JSON_OBJECT *const root, const char *const name, const char **const leaf)
+{
+    JSON_OBJECT *obj = root;
+    const char *segment = name;
+    for (const char *dot = strchr(segment, '.'); dot != nullptr;
+         dot = strchr(segment, '.')) {
+        char *const key = Memory_DupStr(segment);
+        key[dot - segment] = '\0';
+        JSON_OBJECT *child = JSON_ObjectGetObject(obj, key);
+        if (child == nullptr) {
+            child = JSON_ObjectNew();
+            JSON_ObjectAppendObject(obj, key, child);
+        }
+        Memory_Free(key);
+        obj = child;
+        segment = dot + 1;
+    }
+    *leaf = segment;
+    return obj;
+}
+
+// Adds what the old document held under the objects of the new one, down to
+// the values. An object holds the options of every game that declared one, and
+// this build only wrote its own.
+static void M_MergeOldObject(
+    JSON_OBJECT *const new_obj, const JSON_OBJECT *const old_obj)
+{
+    for (const JSON_OBJECT_ELEMENT *elem = old_obj->start; elem != nullptr;
+         elem = elem->next) {
+        const char *const name = elem->name->string;
+        JSON_VALUE *const existing = JSON_ObjectGetValue(new_obj, name);
+        if (existing == nullptr) {
+            JSON_ObjectAppend(new_obj, name, JSON_ValueCopy(elem->value));
+        } else if (
+            JSON_ValueAsObject(existing) != nullptr
+            && JSON_ValueAsObject(elem->value) != nullptr) {
+            M_MergeOldObject(
+                JSON_ValueAsObject(existing), JSON_ValueAsObject(elem->value));
+        }
+    }
+}
+
 static bool M_IsNamed(const CONFIG_OPTION *const option, const char *const name)
 {
     return strcmp(option->name, name) == 0
-        || strcmp(Config_ResolveOptionName(option->name), name) == 0;
+        || ((option->flags & CONFIG_OPTION_NESTED) == 0
+            && strcmp(Config_ResolveOptionName(option->name), name) == 0);
 }
 
 // Everything the file already held that this build had nothing to say about.
@@ -89,14 +135,48 @@ static void M_CarryOverUnwrittenKeys(
         for (const JSON_OBJECT_ELEMENT *elem = old_obj->start; elem != nullptr;
              elem = elem->next) {
             const char *const name = elem->name->string;
-            if (JSON_ObjectGetValue(root_obj, name) == nullptr
-                && Config_FindOption(name) == nullptr
+            JSON_VALUE *const written = JSON_ObjectGetValue(root_obj, name);
+            if (written != nullptr && JSON_ValueAsObject(written) != nullptr
+                && JSON_ValueAsObject(elem->value) != nullptr
+                && !Config_Section_OwnsKey(name)) {
+                M_MergeOldObject(
+                    JSON_ValueAsObject(written),
+                    JSON_ValueAsObject(elem->value));
+            } else if (
+                written == nullptr && Config_FindOption(name) == nullptr
                 && !Config_Section_OwnsKey(name) && !ConfigLegacy_IsKey(name)) {
                 JSON_ObjectAppend(root_obj, name, JSON_ValueCopy(elem->value));
             }
         }
     }
     JSON_ValueFree(old_root);
+}
+
+// Finds the value an option has in a settings document: at its whole dotted
+// path where it is nested, under its last segment otherwise.
+JSON_VALUE *ConfigFile_FindValue(
+    const JSON_OBJECT *const root, const char *const name, const bool nested)
+{
+    if (root == nullptr) {
+        return nullptr;
+    }
+    if (!nested) {
+        return JSON_ObjectGetValue(root, Config_ResolveOptionName(name));
+    }
+    const JSON_OBJECT *obj = root;
+    const char *segment = name;
+    for (const char *dot = strchr(segment, '.'); dot != nullptr;
+         dot = strchr(segment, '.')) {
+        char *const key = Memory_DupStr(segment);
+        key[dot - segment] = '\0';
+        obj = JSON_ObjectGetObject(obj, key);
+        Memory_Free(key);
+        if (obj == nullptr) {
+            return nullptr;
+        }
+        segment = dot + 1;
+    }
+    return JSON_ObjectGetValue(obj, segment);
 }
 
 void ConfigFile_Forget(void)
@@ -141,9 +221,8 @@ void ConfigFile_ApplyFileValueTo(CONFIG_OPTION *const option)
     ASSERT(option != nullptr);
 
     const JSON_OBJECT *const cfg_obj = JSON_ValueAsObject(m_CfgRoot);
-    const JSON_VALUE *const json = cfg_obj != nullptr
-        ? JSON_ObjectGetValue(cfg_obj, Config_ResolveOptionName(option->name))
-        : nullptr;
+    const JSON_VALUE *const json = ConfigFile_FindValue(
+        cfg_obj, option->name, (option->flags & CONFIG_OPTION_NESTED) != 0);
 
     TRX_VALUE value = option->default_value;
     if (json != nullptr) {
@@ -227,9 +306,18 @@ void ConfigFile_DumpOptions(JSON_OBJECT *const root_obj)
             && value->as_str == nullptr) {
             continue;
         }
-        JSONValue_Write(
-            root_obj, Config_ResolveOptionName(option->name), value->type,
-            Config_Option_GetEnumKey(option), value);
+        if ((option->flags & CONFIG_OPTION_NESTED) != 0) {
+            const char *leaf = nullptr;
+            JSON_OBJECT *const parent =
+                M_GetNestedParent(root_obj, option->name, &leaf);
+            JSONValue_Write(
+                parent, leaf, value->type, Config_Option_GetEnumKey(option),
+                value);
+        } else {
+            JSONValue_Write(
+                root_obj, Config_ResolveOptionName(option->name), value->type,
+                Config_Option_GetEnumKey(option), value);
+        }
     }
 }
 

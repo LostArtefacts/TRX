@@ -2,7 +2,7 @@
 **Level and game data**
 - Added the `TRX_LOG_DIR` environment variable, which sets the folder of the log file
 - Added mods: each folder or zip archive in `mods/` with a `mod.txt` applies over the games, or only over the one game that `game(tr1)` names
-- Added mod settings: options that a `mod.txt` declares show in the gameplay settings, with the name of the mod in the language of the player, and can switch the mod on or off
+- Added a switch for each mod to the gameplay settings, with the name of the mod in the language of the player
 - Changed the BFG9000 to be a mod, which the gameplay settings can switch off
 - Changed config presets of a mod to add to the presets of the game, instead of replacing them
 - Changed the game flow to also accept the path of a file in the game folder, such as `levels/gym.phd`, and removed the path tokens
