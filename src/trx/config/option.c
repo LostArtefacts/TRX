@@ -132,7 +132,8 @@ void Config_Option_Init(
     option->bounds = desc->bounds != nullptr
         ? Memory_Dup(desc->bounds, sizeof(CONFIG_OPTION_BOUNDS))
         : nullptr;
-    option->flags = desc->percent ? CONFIG_OPTION_PERCENT : 0;
+    option->flags = (desc->percent ? CONFIG_OPTION_PERCENT : 0)
+        | (desc->nested ? CONFIG_OPTION_NESTED : 0);
     M_CopyValue(&option->default_value, &desc->default_value);
     M_NarrowValue(&option->default_value);
     // The value starts as the default, written properly so that g_Config comes

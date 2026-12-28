@@ -42,13 +42,15 @@ static void M_RebuildView(void)
 // of its name and so does a lookup by path, so a second option taking
 // `visuals.fov`'s last segment would read and write that option's value out of
 // the file, and stand between it and the console.
-static bool M_IsNameTaken(const char *const name)
+// A nested option is keyed by its whole path, so it takes no part in that.
+static bool M_IsNameTaken(const char *const name, const bool nested)
 {
     const char *const leaf = Config_ResolveOptionName(name);
     for (int32_t i = 0; m_Options != nullptr && i < m_Options->count; i++) {
         const CONFIG_OPTION *const other = M_Get(i);
         if (strcmp(other->name, name) == 0
-            || strcmp(Config_ResolveOptionName(other->name), leaf) == 0) {
+            || (!nested && (other->flags & CONFIG_OPTION_NESTED) == 0
+                && strcmp(Config_ResolveOptionName(other->name), leaf) == 0)) {
             return true;
         }
     }
@@ -92,7 +94,7 @@ CONFIG_OPTION *Config_Register(const CONFIG_OPTION_DESC *const desc)
     ASSERT(desc != nullptr);
     ASSERT(desc->name != nullptr);
 
-    if (M_IsNameTaken(desc->name)) {
+    if (M_IsNameTaken(desc->name, desc->nested)) {
         LOG_WARNING("Config option '%s' already exists", desc->name);
         return nullptr;
     }
@@ -130,7 +132,8 @@ CONFIG_OPTION *Config_FindOption(const char *const path)
     for (int32_t i = 0; i < m_Options->count; i++) {
         CONFIG_OPTION *const option = M_Get(i);
         if (strcmp(option->name, path) == 0
-            || strcmp(Config_ResolveOptionName(option->name), path) == 0) {
+            || ((option->flags & CONFIG_OPTION_NESTED) == 0
+                && strcmp(Config_ResolveOptionName(option->name), path) == 0)) {
             return option;
         }
     }

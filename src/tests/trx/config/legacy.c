@@ -8,11 +8,14 @@
 #include <harness/harness.h>
 
 #include <trx/config/common.h>
+#include <trx/config/file.h>
 #include <trx/config/legacy.h>
 #include <trx/config/option.h>
 #include <trx/config/registry.h>
 #include <trx/config/vars.h>
 #include <trx/version.h>
+
+#include <trx/core/memory.h>
 
 #include <string.h>
 
@@ -26,6 +29,15 @@ static CONFIG_OPTION m_GammaOption;
 static bool m_HasLightingCurve;
 static bool m_BrightnessRestored;
 static bool m_GammaRestored;
+
+// A nested option the way a mod declares one, and what a migration wrote to it.
+static CONFIG_OPTION m_ModOption = {
+    .name = "mods.bfg.enabled",
+    .flags = CONFIG_OPTION_NESTED,
+    .value = { .type = TVT_BOOL },
+};
+static CONFIG_OPTION *m_Options[] = { &m_ModOption, nullptr };
+static bool m_ModWritten;
 
 // A migration writes through the option that owns the setting. Standing one up
 // would mean the registry and the settings file behind it, and neither is what
@@ -70,6 +82,28 @@ bool Config_Option_RestoreDefault(CONFIG_OPTION *const option, const bool force)
     m_BrightnessRestored |= option == &m_BrightnessOption;
     m_GammaRestored |= option == &m_GammaOption;
     return true;
+}
+
+CONFIG_OPTION *const *Config_GetOptions(void)
+{
+    return m_Options;
+}
+
+void Config_Option_Write(CONFIG_OPTION *const option, const TRX_VALUE *value)
+{
+    CHECK(option == &m_ModOption);
+    m_ModOption.value.as_bool = value->as_bool;
+    m_ModWritten = true;
+}
+
+// The settings document is not read here, so this walks the one path the test
+// options sit at.
+JSON_VALUE *ConfigFile_FindValue(
+    const JSON_OBJECT *const root, const char *const name, const bool nested)
+{
+    const JSON_OBJECT *const mods = JSON_ObjectGetObject(root, "mods");
+    const JSON_OBJECT *const bfg = JSON_ObjectGetObject(mods, "bfg");
+    return JSON_ObjectGetValue(bfg, "enabled");
 }
 
 TEST(a_legacy_key_is_read_while_the_option_that_replaced_it_is_absent)
@@ -232,4 +266,33 @@ TEST(braid_booleans_migrate_to_mode)
     g_ConfigStorage.visuals.braid_status = BRAID_STATUS_ON;
     M_Load("{\"enable_braid\":false}");
     CHECK_EQ_INT(g_Config.visuals.braid_status, BRAID_STATUS_OFF);
+}
+
+TEST(a_flat_mod_option_moves_into_the_nested_option)
+{
+    m_ModWritten = false;
+    m_ModOption.value.as_bool = true;
+    M_Load("{\"bfg_enabled\":false}");
+    CHECK(m_ModWritten);
+    CHECK(!m_ModOption.value.as_bool);
+}
+
+TEST(a_nested_mod_option_in_the_file_wins_over_the_flat_one)
+{
+    m_ModWritten = false;
+    M_Load("{\"bfg_enabled\":false,\"mods\":{\"bfg\":{\"enabled\":true}}}");
+    CHECK(!m_ModWritten);
+}
+
+TEST(a_flat_key_of_a_declared_mod_option_is_a_legacy_key)
+{
+    CHECK(ConfigLegacy_IsKey("bfg_enabled"));
+    CHECK(!ConfigLegacy_IsKey("bfg_other"));
+}
+
+TEST(the_flat_key_drops_the_first_segment)
+{
+    char *const key = ConfigLegacy_GetFlatKey("mods.big_gun.fast");
+    CHECK_EQ_STR(key, "big_gun_fast");
+    Memory_Free(key);
 }

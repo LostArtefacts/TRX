@@ -33,11 +33,6 @@ typedef struct {
     char *text;
 } M_TEXT;
 
-typedef struct {
-    char *name;
-    bool default_value;
-} M_OPTION;
-
 // One line of mod.txt, such as game(tr1). The verb and the arguments point
 // into buffer.
 typedef struct {
@@ -53,24 +48,16 @@ typedef struct {
     int32_t games;
     VECTOR *names;
     VECTOR *descriptions;
-    VECTOR *options;
-    // The names of the options that all have to be on for the mod to mount.
-    VECTOR *conditions;
 } M_MANIFEST;
 
 typedef struct {
     char *id;
+    char *setting_key;
     M_MANIFEST manifest;
+    bool enabled;
 } M_MOD;
 
-typedef struct {
-    const M_MOD *mod;
-    int32_t option;
-    char *key;
-} M_SETTING;
-
 static VECTOR *m_Mods = nullptr;
-static VECTOR *m_Settings = nullptr;
 static GAME_MODS_SETTINGS_FUNC m_SettingsFunc = nullptr;
 
 static int M_CompareEntries(const void *const a, const void *const b)
@@ -266,20 +253,6 @@ static const char *M_GetKeyword(const M_CALL *const call, const char *const key)
     return nullptr;
 }
 
-static bool M_IsIdentifier(const char *const name)
-{
-    if (name == nullptr || *name == '\0') {
-        return false;
-    }
-    for (const char *c = name; *c != '\0'; c++) {
-        if (!islower((unsigned char)*c) && !isdigit((unsigned char)*c)
-            && *c != '_') {
-            return false;
-        }
-    }
-    return true;
-}
-
 static void M_AddText(VECTOR *const texts, const M_CALL *const call)
 {
     const char *const text = M_GetArg(call, 0);
@@ -294,46 +267,12 @@ static void M_AddText(VECTOR *const texts, const M_CALL *const call)
     Vector_Add(texts, (void *)&entry);
 }
 
-static void M_AddOption(
-    M_MANIFEST *const manifest, const M_CALL *const call,
-    const char *const mod_name)
-{
-    const char *const name = M_GetArg(call, 0);
-    const char *const default_text = M_GetKeyword(call, "default");
-    M_OPTION option = {};
-    if (!M_IsIdentifier(name)) {
-        LOG_WARNING(
-            "Mod %s: an option name takes lowercase letters, digits and "
-            "underscores only",
-            mod_name);
-        return;
-    }
-    if (default_text != nullptr
-        && !String_ParseBool(default_text, &option.default_value)) {
-        LOG_WARNING(
-            "Mod %s: the default of option %s is not true or false", mod_name,
-            name);
-        return;
-    }
-    option.name = Memory_DupStr(name);
-    Vector_Add(manifest->options, &option);
-}
-
-static void M_ApplyCall(
-    const M_CALL *const call, M_MANIFEST *const manifest,
-    const char *const mod_name)
+static void M_ApplyCall(const M_CALL *const call, M_MANIFEST *const manifest)
 {
     if (strcmp(call->verb, "name") == 0) {
         M_AddText(manifest->names, call);
     } else if (strcmp(call->verb, "description") == 0) {
         M_AddText(manifest->descriptions, call);
-    } else if (strcmp(call->verb, "option") == 0) {
-        M_AddOption(manifest, call, mod_name);
-    } else if (strcmp(call->verb, "when") == 0) {
-        for (int32_t i = 0; M_GetArg(call, i) != nullptr; i++) {
-            char *const name = Memory_DupStr(M_GetArg(call, i));
-            Vector_Add(manifest->conditions, &name);
-        }
     } else if (strcmp(call->verb, "game") == 0) {
         const char *const name = M_GetArg(call, 0);
         if (name != nullptr && strlen(name) == 3 && strncmp(name, "tr", 2) == 0
@@ -345,14 +284,11 @@ static void M_ApplyCall(
 
 // Reads mod.txt, one call per line. A call that this build does not know is
 // left out, so that a mod written for a later build still loads.
-static M_MANIFEST M_ReadManifest(
-    const char *const text, const char *const mod_name)
+static M_MANIFEST M_ReadManifest(const char *const text)
 {
     M_MANIFEST manifest = {
         .names = Vector_Create(sizeof(M_TEXT)),
         .descriptions = Vector_Create(sizeof(M_TEXT)),
-        .options = Vector_Create(sizeof(M_OPTION)),
-        .conditions = Vector_Create(sizeof(char *)),
     };
     const char *line = text;
     while (*line != '\0') {
@@ -361,7 +297,7 @@ static M_MANIFEST M_ReadManifest(
             eol != nullptr ? (size_t)(eol - line) : strlen(line);
         M_CALL call;
         if (M_ParseCall(line, length, &call)) {
-            M_ApplyCall(&call, &manifest, mod_name);
+            M_ApplyCall(&call, &manifest);
             Memory_Free(call.buffer);
         }
         line += length + (eol != nullptr ? 1 : 0);
@@ -383,32 +319,20 @@ static void M_FreeManifest(M_MANIFEST *const manifest)
 {
     M_FreeTexts(manifest->names);
     M_FreeTexts(manifest->descriptions);
-    for (int32_t i = 0; i < manifest->options->count; i++) {
-        M_OPTION *const option = Vector_Get(manifest->options, i);
-        Memory_Free(option->name);
-    }
-    Vector_Free(manifest->options);
-    for (int32_t i = 0; i < manifest->conditions->count; i++) {
-        Memory_Free(*(char **)Vector_Get(manifest->conditions, i));
-    }
-    Vector_Free(manifest->conditions);
+}
+
+static void M_FreeMod(M_MOD *const mod)
+{
+    Memory_Free(mod->id);
+    Memory_Free(mod->setting_key);
+    M_FreeManifest(&mod->manifest);
+    Memory_Free(mod);
 }
 
 static void M_FreeMods(void)
 {
-    for (int32_t i = 0; m_Settings != nullptr && i < m_Settings->count; i++) {
-        M_SETTING *const setting = Vector_Get(m_Settings, i);
-        Memory_Free(setting->key);
-    }
     for (int32_t i = 0; m_Mods != nullptr && i < m_Mods->count; i++) {
-        M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, i);
-        Memory_Free(mod->id);
-        M_FreeManifest(&mod->manifest);
-        Memory_Free(mod);
-    }
-    if (m_Settings != nullptr) {
-        Vector_Free(m_Settings);
-        m_Settings = nullptr;
+        M_FreeMod(*(M_MOD **)Vector_Get(m_Mods, i));
     }
     if (m_Mods != nullptr) {
         Vector_Free(m_Mods);
@@ -449,41 +373,6 @@ static char *M_MakeId(const char *const name)
             isalnum((unsigned char)*c) ? (char)tolower((unsigned char)*c) : '_';
     }
     return id;
-}
-
-static const M_SETTING *M_FindSetting(
-    const M_MOD *const mod, const char *const option_name)
-{
-    for (int32_t i = 0; i < m_Settings->count; i++) {
-        const M_SETTING *const setting = Vector_Get(m_Settings, i);
-        const M_OPTION *const option =
-            Vector_Get(setting->mod->manifest.options, setting->option);
-        if (setting->mod == mod && strcmp(option->name, option_name) == 0) {
-            return setting;
-        }
-    }
-    return nullptr;
-}
-
-// Returns whether every option that when(...) names is on.
-static bool M_IsSwitchedOn(
-    const M_MOD *const mod, const GAME_MOD_SETTING *const values)
-{
-    const VECTOR *const conditions = mod->manifest.conditions;
-    for (int32_t i = 0; i < conditions->count; i++) {
-        const char *const name = *(char **)Vector_Get(conditions, i);
-        const M_SETTING *const setting = M_FindSetting(mod, name);
-        if (setting == nullptr) {
-            LOG_WARNING("Mod %s: when() names no option %s", mod->id, name);
-            return false;
-        }
-        const int32_t index =
-            (int32_t)(setting - (const M_SETTING *)Vector_GetData(m_Settings));
-        if (!values[index].value) {
-            return false;
-        }
-    }
-    return true;
 }
 
 static char *M_DescribeGames(const int32_t mask)
@@ -546,7 +435,6 @@ int32_t GameMods_Mount(
 
     M_FreeMods();
     m_Mods = Vector_Create(sizeof(M_MOD *));
-    m_Settings = Vector_Create(sizeof(M_SETTING));
     VECTOR *const mod_entries = Vector_Create(sizeof(M_ENTRY *));
     for (int32_t i = 0; i < entries->count; i++) {
         M_ENTRY *const entry = Vector_Get(entries, i);
@@ -557,53 +445,39 @@ int32_t GameMods_Mount(
         }
         M_MOD *const mod = Memory_Alloc(sizeof(M_MOD));
         mod->id = M_MakeId(entry->name);
-        mod->manifest = M_ReadManifest(text, entry->name);
+        mod->setting_key = String_Format("mods.%s.enabled", mod->id);
+        mod->manifest = M_ReadManifest(text);
         Memory_Free(text);
         const int32_t games = mod->manifest.games;
         if (games != 0 && (games & (1 << (engine_version - 1))) == 0) {
             char *const described = M_DescribeGames(games);
             LOG_INFO("Mod %s is for %s only", entry->name, described);
             Memory_Free(described);
-            Memory_Free(mod->id);
-            M_FreeManifest(&mod->manifest);
-            Memory_Free(mod);
+            M_FreeMod(mod);
             continue;
         }
         Vector_Add(m_Mods, &mod);
         Vector_Add(mod_entries, &entry);
-        for (int32_t j = 0; j < mod->manifest.options->count; j++) {
-            const M_OPTION *const option = Vector_Get(mod->manifest.options, j);
-            const M_SETTING setting = {
-                .mod = mod,
-                .option = j,
-                .key = String_Format("mods.%s_%s", mod->id, option->name),
-            };
-            Vector_Add(m_Settings, (void *)&setting);
-        }
     }
 
     GAME_MOD_SETTING *const values = Memory_Alloc(
-        sizeof(GAME_MOD_SETTING)
-        * (m_Settings->count > 0 ? m_Settings->count : 1));
-    for (int32_t i = 0; i < m_Settings->count; i++) {
-        const M_SETTING *const setting = Vector_Get(m_Settings, i);
-        const M_OPTION *const option =
-            Vector_Get(setting->mod->manifest.options, setting->option);
+        sizeof(GAME_MOD_SETTING) * (m_Mods->count > 0 ? m_Mods->count : 1));
+    for (int32_t i = 0; i < m_Mods->count; i++) {
+        const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, i);
         values[i] = (GAME_MOD_SETTING) {
-            .key = setting->key,
-            .default_value = option->default_value,
-            .value = option->default_value,
+            .key = mod->setting_key,
+            .value = true,
         };
     }
-    if (m_SettingsFunc != nullptr && m_Settings->count > 0) {
-        m_SettingsFunc(values, m_Settings->count);
+    if (m_SettingsFunc != nullptr && m_Mods->count > 0) {
+        m_SettingsFunc(values, m_Mods->count);
     }
 
     int32_t mounted = 0;
     for (int32_t i = 0; i < m_Mods->count; i++) {
-        const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, i);
+        M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, i);
         const M_ENTRY *const entry = *(M_ENTRY **)Vector_Get(mod_entries, i);
-        if (!M_IsSwitchedOn(mod, values)) {
+        if (!values[i].value) {
             LOG_INFO("Mod %s is switched off in the settings", entry->name);
             continue;
         }
@@ -613,6 +487,7 @@ int32_t GameMods_Mount(
                 "Mod %s (%s) applies to %s", entry->name, entry->path,
                 described);
             Memory_Free(described);
+            mod->enabled = true;
             mounted++;
         }
     }
@@ -627,38 +502,40 @@ void GameMods_SetSettingsFunc(const GAME_MODS_SETTINGS_FUNC func)
     m_SettingsFunc = func;
 }
 
-int32_t GameMods_GetSettingCount(void)
+int32_t GameMods_GetCount(void)
 {
-    return m_Settings != nullptr ? m_Settings->count : 0;
+    return m_Mods != nullptr ? m_Mods->count : 0;
+}
+
+const char *GameMods_GetId(const int32_t index)
+{
+    const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
+    return mod->id;
 }
 
 const char *GameMods_GetSettingKey(const int32_t index)
 {
-    const M_SETTING *const setting = Vector_Get(m_Settings, index);
-    return setting->key;
+    const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
+    return mod->setting_key;
 }
 
-char *GameMods_GetSettingTitle(const int32_t index, const char *const lang)
+bool GameMods_IsEnabled(const int32_t index)
 {
-    const M_SETTING *const setting = Vector_Get(m_Settings, index);
-    const M_MANIFEST *const manifest = &setting->mod->manifest;
-    const char *name = M_PickText(manifest->names, lang);
-    if (name == nullptr) {
-        name = setting->mod->id;
-    }
-    if (manifest->options->count == 1) {
-        return Memory_DupStr(name);
-    }
-    const M_OPTION *const option =
-        Vector_Get(manifest->options, setting->option);
-    return String_Format("%s: %s", name, option->name);
+    const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
+    return mod->enabled;
 }
 
-const char *GameMods_GetSettingDescription(
-    const int32_t index, const char *const lang)
+const char *GameMods_GetName(const int32_t index, const char *const lang)
 {
-    const M_SETTING *const setting = Vector_Get(m_Settings, index);
-    return M_PickText(setting->mod->manifest.descriptions, lang);
+    const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
+    const char *const name = M_PickText(mod->manifest.names, lang);
+    return name != nullptr ? name : mod->id;
+}
+
+const char *GameMods_GetDescription(const int32_t index, const char *const lang)
+{
+    const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
+    return M_PickText(mod->manifest.descriptions, lang);
 }
 
 void GameMods_Shutdown(void)

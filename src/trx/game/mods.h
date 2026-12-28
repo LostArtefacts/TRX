@@ -9,22 +9,20 @@
 //   name("BFG9000", lang="pl")      the same, in one language
 //   description("...")              what the settings say about the mod; also
 //                                   takes lang
-//   option(enabled, default=true)   a setting of the mod, on or off
-//   when(enabled)                   mounts the mod only while the options
-//                                   named are all on
 //   game(tr1)                       limits the mod to the games named
 //
 // A mod applies to every game, unless a game(...) call names the games it is
 // for. A call that this build does not know is left out.
+//
+// Each mod has one setting, mods.<id>.enabled, that switches it on or off and
+// is on by default. A mod that is switched off is not mounted.
 
 typedef struct {
     const char *key;
-    bool default_value;
     bool value;
 } GAME_MOD_SETTING;
 
-// Declares the settings of the mods and fills in the value of each. The
-// value starts as the default.
+// Fills in the value of the switch of each mod. The value starts as on.
 typedef void (*GAME_MODS_SETTINGS_FUNC)(
     GAME_MOD_SETTING *settings, int32_t count);
 
@@ -39,23 +37,26 @@ int32_t GameMods_Mount(
     int32_t engine_version, int32_t first_priority);
 
 // Sets the function that GameMods_Mount calls once, before it mounts
-// anything, with the settings of the mods that apply to the game. Without
-// one, every setting takes its default.
+// anything, with the switches of the mods that apply to the game. Without
+// one, every mod is on.
 void GameMods_SetSettingsFunc(GAME_MODS_SETTINGS_FUNC func);
 
-// The settings of the mods that the last GameMods_Mount found for the game,
-// in mount order. A setting's key is mods.<mod>_<option>, the mod being its
-// folder or archive name in lowercase.
-int32_t GameMods_GetSettingCount(void);
+// The mods that the last GameMods_Mount found for the game, in mount order,
+// whether or not they are switched on. A mod's id is its folder or archive
+// name in lowercase. GameMods_GetSettingKey returns the key of the switch,
+// mods.<id>.enabled, and GameMods_IsEnabled returns whether the mod is
+// mounted.
+int32_t GameMods_GetCount(void);
+const char *GameMods_GetId(int32_t index);
 const char *GameMods_GetSettingKey(int32_t index);
+bool GameMods_IsEnabled(int32_t index);
 
-// Returns the title of a setting in the language with the code lang, for the
-// caller to free: the mod's name, followed by the option's name where the mod
-// has more than one option.
-char *GameMods_GetSettingTitle(int32_t index, const char *lang);
+// Returns the name of a mod in the language with the code lang, or the id
+// where mod.txt gives no name.
+const char *GameMods_GetName(int32_t index, const char *lang);
 
-// Returns the description of a setting's mod in the language with the code
-// lang, or nullptr if mod.txt gives none.
-const char *GameMods_GetSettingDescription(int32_t index, const char *lang);
+// Returns the description of a mod in the language with the code lang, or
+// nullptr if mod.txt gives none.
+const char *GameMods_GetDescription(int32_t index, const char *lang);
 
 void GameMods_Shutdown(void);

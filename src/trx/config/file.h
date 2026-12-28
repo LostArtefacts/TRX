@@ -34,6 +34,12 @@ JSON_OBJECT *ConfigFile_GetRoot(void);
 // option holds rather than only the ones it mentions.
 void ConfigFile_ApplyFileValueTo(CONFIG_OPTION *option);
 
+// Returns what a settings document holds for the option with this name, or
+// nullptr where it holds nothing. A nested option sits at its whole dotted path
+// in the document, any other under the last segment of its name.
+JSON_VALUE *ConfigFile_FindValue(
+    const JSON_OBJECT *root, const char *name, bool nested);
+
 // Applies what the game flow hides or enforces. Kept apart from the value pass
 // because a write on a held option lands on the hold: anything that still has
 // the player's own value to set has to have set it by now.

@@ -21,6 +21,10 @@ typedef enum {
     // The game flow asked for this option to be absent from the settings
     // dialogs. Not the same as being held, which leaves the row in place.
     CONFIG_OPTION_HIDDEN = 1 << 1,
+    // The settings file carries the option at its whole dotted path, as nested
+    // objects, instead of under the last segment. Such an option answers to
+    // its whole path only.
+    CONFIG_OPTION_NESTED = 1 << 2,
 } CONFIG_OPTION_FLAGS;
 
 // What an option accepts, for the numeric types. Held in the units the value is
@@ -96,6 +100,7 @@ typedef struct {
     const char *enum_map;
     const CONFIG_OPTION_BOUNDS *bounds;
     bool percent;
+    bool nested;
 } CONFIG_OPTION_DESC;
 
 // What moved, reported to whoever asked to hear about it.

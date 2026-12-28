@@ -173,8 +173,7 @@ static void M_SetSettings(GAME_MOD_SETTING *const settings, const int32_t count)
 {
     m_SettingCalls++;
     CHECK_EQ_INT(count, 1);
-    CHECK_EQ_STR(settings[0].key, "mods.big_gun_enabled");
-    CHECK(settings[0].default_value);
+    CHECK_EQ_STR(settings[0].key, "mods.big_gun.enabled");
     CHECK(settings[0].value);
     settings[0].value = m_SettingValue;
 }
@@ -296,13 +295,10 @@ TEST(mod_txt_takes_quoted_names_comments_and_unknown_calls)
     M_End();
 }
 
-TEST(a_mod_mounts_only_while_its_when_options_are_on)
+TEST(a_mod_mounts_only_while_its_switch_is_on)
 {
     M_Begin();
-    M_Write(
-        "mods/Big Gun/mod.txt",
-        "option(enabled, default=true)\n"
-        "when(enabled)\n");
+    M_Write("mods/Big Gun/mod.txt", "");
     M_Write("mods/Big Gun/images/title.webp", "modded");
     GameMods_SetSettingsFunc(M_SetSettings);
     m_SettingCalls = 0;
@@ -311,31 +307,24 @@ TEST(a_mod_mounts_only_while_its_when_options_are_on)
     VFS *const vfs = M_CreateGameVfs();
     CHECK_EQ_INT(M_Mount(vfs, 1), 0);
     M_CheckContent(vfs, "images/title.webp", "shipped");
+    CHECK(!GameMods_IsEnabled(0));
     Vfs_Destroy(vfs);
 
     m_SettingValue = true;
     VFS *const vfs2 = M_CreateGameVfs();
     CHECK_EQ_INT(M_Mount(vfs2, 1), 1);
     M_CheckContent(vfs2, "images/title.webp", "modded");
+    CHECK(GameMods_IsEnabled(0));
     Vfs_Destroy(vfs2);
 
     CHECK_EQ_INT(m_SettingCalls, 2);
-    CHECK_EQ_INT(GameMods_GetSettingCount(), 1);
-    CHECK_EQ_STR(GameMods_GetSettingKey(0), "mods.big_gun_enabled");
+    CHECK_EQ_INT(GameMods_GetCount(), 1);
+    CHECK_EQ_STR(GameMods_GetId(0), "big_gun");
+    CHECK_EQ_STR(GameMods_GetSettingKey(0), "mods.big_gun.enabled");
     M_End();
 }
 
-TEST(a_mod_whose_when_names_no_option_is_not_mounted)
-{
-    M_Begin();
-    VFS *const vfs = M_CreateGameVfs();
-    M_Write("mods/m/mod.txt", "when(missing)\n");
-    CHECK_EQ_INT(M_Mount(vfs, 1), 0);
-    Vfs_Destroy(vfs);
-    M_End();
-}
-
-TEST(a_setting_takes_the_name_in_the_players_language)
+TEST(a_mod_takes_the_name_in_the_players_language)
 {
     M_Begin();
     VFS *const vfs = M_CreateGameVfs();
@@ -343,28 +332,22 @@ TEST(a_setting_takes_the_name_in_the_players_language)
         "mods/gun/mod.txt",
         "name(\"Gun\")\n"
         "name(\"Dzialo\", lang=\"pl\")\n"
-        "description(\"Shoots\")\n"
-        "option(enabled)\n"
-        "option(fast, default=false)\n");
+        "description(\"Shoots\")\n");
     CHECK_EQ_INT(M_Mount(vfs, 1), 1);
-    CHECK_EQ_INT(GameMods_GetSettingCount(), 2);
-    CHECK_EQ_STR(GameMods_GetSettingKey(1), "mods.gun_fast");
 
     const struct {
         const char *lang;
-        const char *title;
+        const char *name;
     } cases[] = {
-        { "pl", "Dzialo: enabled" },
-        { "pl-pl", "Dzialo: enabled" },
-        { "de", "Gun: enabled" },
-        { nullptr, "Gun: enabled" },
+        { "pl", "Dzialo" },
+        { "pl-pl", "Dzialo" },
+        { "de", "Gun" },
+        { nullptr, "Gun" },
     };
     for (size_t i = 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
-        char *const title = GameMods_GetSettingTitle(0, cases[i].lang);
-        CHECK_EQ_STR(title, cases[i].title);
-        Memory_Free(title);
+        CHECK_EQ_STR(GameMods_GetName(0, cases[i].lang), cases[i].name);
     }
-    CHECK_EQ_STR(GameMods_GetSettingDescription(1, "de"), "Shoots");
+    CHECK_EQ_STR(GameMods_GetDescription(0, "de"), "Shoots");
     Vfs_Destroy(vfs);
     M_End();
 }

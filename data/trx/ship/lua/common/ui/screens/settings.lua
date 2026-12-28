@@ -100,7 +100,7 @@ local function declared_by_tab()
   end
   local mod_keys = {}
   for key in pairs(trx.config.list()) do
-    if key:find("^mods%.") ~= nil then
+    if key:find("^mods%.[^.]+%.enabled$") ~= nil then
       table.insert(mod_keys, key)
     end
   end
