@@ -64,6 +64,10 @@ static uint16_t *m_PaletteMap = nullptr;
 // dropped after each load.
 static VECTOR *m_PayloadCache = nullptr;
 static SDL_mutex *m_PayloadCacheMutex = nullptr;
+
+// Serializes file lookups, as the virtual file system is not safe to use from
+// several threads at once.
+static SDL_mutex *m_VfsMutex = nullptr;
 static size_t m_PaletteMapSize = 0;
 
 static bool M_IsRelevant(
@@ -564,8 +568,10 @@ static void M_LoadFromFile(
     }
 
     TRX_FILE *file = nullptr;
-    if (!SHOULD(
-            Vfs_OpenInMemory(file_name, &file), "the injection is left out")) {
+    SDL_LockMutex(m_VfsMutex);
+    const RESULT opened = Vfs_OpenInMemory(file_name, &file);
+    SDL_UnlockMutex(m_VfsMutex);
+    if (!SHOULD(opened, "the injection is left out")) {
         return;
     }
 
@@ -646,6 +652,10 @@ static void M_Shutdown(void)
     if (m_PayloadCacheMutex != nullptr) {
         SDL_DestroyMutex(m_PayloadCacheMutex);
         m_PayloadCacheMutex = nullptr;
+    }
+    if (m_VfsMutex != nullptr) {
+        SDL_DestroyMutex(m_VfsMutex);
+        m_VfsMutex = nullptr;
     }
 }
 
@@ -741,6 +751,9 @@ void Inject_InitLevel(const GF_LEVEL *const level, const INJECTION_MODE mode)
 
     if (m_PayloadCacheMutex == nullptr) {
         m_PayloadCacheMutex = SDL_CreateMutex();
+    }
+    if (m_VfsMutex == nullptr) {
+        m_VfsMutex = SDL_CreateMutex();
     }
 
     BENCHMARK benchmark = Benchmark_Start();

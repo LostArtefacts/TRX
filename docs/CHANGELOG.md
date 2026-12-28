@@ -19,6 +19,7 @@
 - Fixed wrong sprites when a mod edits a sprite that a level does not have (TRX2147)
 - Fixed a crash on some older custom levels that used incorrect wall portals (#7379 / TRX2277)
 - Fixed potential crashes in older custom levels that have doors placed beyond their room's bounds (#7378 / TRX2276)
+- Fixed a random crash when starting a level that has more than one injection (TRX2299)
 
 **Controls**
 - Removed reading saved games from the top of the TRX folder and from the top of the `saves` folder. Each game reads its saved games from its own folder in `saves/`, such as `saves/tr1`
