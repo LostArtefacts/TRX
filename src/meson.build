@@ -1021,6 +1021,7 @@ common_sources = [
   'trx/game/shell/events.c',
   'trx/game/shell/flow.c',
   'trx/game/shell/game.c',
+  'trx/game/shell/host_generic.c',
   'trx/game/shell/input.c',
   'trx/game/shell/main.c',
   'trx/game/shell/platform.c',

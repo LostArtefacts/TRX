@@ -7,6 +7,7 @@
 #include <trx/game/input/combo.h>
 #include <trx/game/input/common.h>
 #include <trx/game/input/names.h>
+#include <trx/game/shell/host.h>
 #include <trx/game/ui/touch_overlay.h>
 
 #include <SDL2/SDL_events.h>
@@ -383,7 +384,9 @@ static void M_ProcessEvent(const SDL_Event *const event)
         && M_IsDirectDevice(event->tfinger.touchId)) {
         CONFIG_SET(g_Config.input.enable_touch_controls, true);
         TouchOverlay_SetVisible(true);
-        SHOULD(Config_Write());
+        if (SHOULD(Config_Write())) {
+            Shell_Host_SyncStorage();
+        }
     }
     TouchOverlay_ProcessEvent(event);
 }

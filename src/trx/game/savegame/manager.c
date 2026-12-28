@@ -11,6 +11,7 @@
 #include <trx/game/savegame.h>
 #include <trx/game/savegame/file.h>
 #include <trx/game/shell.h>
+#include <trx/game/shell/host.h>
 
 static SAVEGAME_INFO *m_NormalSavegameInfo = nullptr;
 static SAVEGAME_INFO *m_QuickSavegameInfo = nullptr;
@@ -491,6 +492,7 @@ bool SG_Manager_WriteSlot(const SAVEGAME_SLOT_REF slot)
     }
     if (result) {
         M_FillSlot(slot, full_path);
+        Shell_Host_SyncStorage();
     }
 
     Memory_FreePointer(&file_name);
@@ -526,6 +528,7 @@ bool SG_Manager_Delete(const SAVEGAME_SLOT_REF slot)
     if (!SHOULD(Vfs_Delete(savegame_info->full_path))) {
         return false;
     }
+    Shell_Host_SyncStorage();
 
     if (m_BoundSlot.pool == slot.pool && m_BoundSlot.index == slot.index) {
         m_BoundSlot = SG_Manager_InvalidSlot();
