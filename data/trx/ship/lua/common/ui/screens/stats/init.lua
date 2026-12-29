@@ -31,6 +31,7 @@ trx.locale.declare({
   ["general/stats/final_statistics"] = "Final Statistics",
   ["general/stats/bonus_statistics"] = "Bonus Statistics",
   ["general/stats/hub_statistics"] = "Hub Statistics",
+  ["general/stats/level_statistics"] = "Level Statistics",
   ["general/stats/assault_title"] = "BEST TIMES",
   ["general/stats/assault_no_times_set"] = "No Times Set",
   ["general/stats/assault_finish"] = "Finish",
@@ -448,15 +449,19 @@ end
 -- Returns the name of the level being played and the rows of its
 -- statistics as the screen lists them, or nil outside a level. A row names a
 -- counter in `key` and gives its value in `value`, or holds a line of `text`.
----@return trx.locale.Text?, table[]?
-function M.level_rows()
+-- In a hub, the rows add up the whole hub, or count the level alone when
+-- `level_only` is set. The third value tells whether the level is in a hub.
+---@param level_only boolean?
+---@return trx.locale.Text?, table[]?, boolean
+function M.level_rows(level_only)
   local level = trx.game.current_level
   if level == nil then
-    return nil, nil
+    return nil, nil, false
   end
-  local mode = level_mode(level)
+  local in_hub = counts.hub_of(level) ~= nil
+  local mode = (in_hub and not level_only) and Mode.HUB or Mode.LEVEL
   local state = new_state(level, mode, false, false)
-  return listing.title_of(state), state.rows
+  return listing.title_of(state), state.rows, in_hub
 end
 
 function M.setup()

@@ -1,8 +1,11 @@
 -- The statistics of the flat menu system, as the original TR4 prints them
 -- from its pause screen: the heading, the name of the level, and a line for
--- each counter with its value to the right of its name.
+-- each counter with its value to the right of its name. In a hub, left and
+-- right switch between the totals of the hub and those of the level.
 
 local accent = require("common.ui.accent")
+local arrows = require("common.ui.flat_menu.arrows")
+local sound = require("common.ui.flat_menu.sound").play
 local stats = require("common.ui.screens.stats")
 local TEXT_SCALE = require("common.ui.flat_menu.text").SCALE
 
@@ -32,20 +35,36 @@ local function line()
   return height + ROW_GAP
 end
 
+local function heading_key(in_hub, level_only)
+  if not in_hub then
+    return "general/flat_menu/statistics"
+  elseif level_only then
+    return "general/stats/level_statistics"
+  end
+  return "general/stats/hub_statistics"
+end
+
 -- Shows the statistics of the level being played over a screen, in the
 -- middle of it. Confirming or backing out closes them and runs `on_close`.
 ---@param ctx trx.ui.ScreenContext
 ---@param on_close fun()
 ---@return trx.ui.StackLayer?
 function M.push(ctx, on_close)
-  local title, rows = stats.level_rows()
+  local _, rows, in_hub = stats.level_rows()
   if rows == nil then
     return nil
   end
-  local heading = colored(
-    accent.Role.MENU_HEADING,
-    trx.locale.text("general/flat_menu/statistics")
-  )
+  local level_only = false
+  local title, heading
+
+  local function show()
+    title, rows = stats.level_rows(level_only)
+    heading = colored(
+      accent.Role.MENU_HEADING,
+      trx.locale.text(heading_key(in_hub, level_only))
+    )
+  end
+  show()
 
   local function paint()
     local primitive = trx.ui.primitive
@@ -72,6 +91,9 @@ function M.push(ctx, on_close)
     end
 
     centred(heading, top)
+    if in_hub then
+      arrows.sideways(top)
+    end
     centred(colored(accent.Role.MENU_ROW, title or ""), top + step * 2)
     for i, row in ipairs(rows) do
       local y = top + step * (i + 2)
@@ -108,6 +130,13 @@ function M.push(ctx, on_close)
       if keys:pressed(Role.MENU_CONFIRM) or keys:pressed(Role.MENU_BACK) then
         layer:close()
         on_close()
+      elseif
+        in_hub
+        and (keys:pressed(Role.MENU_LEFT) or keys:pressed(Role.MENU_RIGHT))
+      then
+        level_only = not level_only
+        show()
+        sound("select")
       end
     end,
   })

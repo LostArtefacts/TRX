@@ -212,4 +212,45 @@ test("the statistics of the flat pause screen show alone", function()
   finish()
 end)
 
+local function heading(key)
+  return accent.text(L(key), accent.Role.MENU_HEADING)
+end
+
+test("the statistics of the flat pause screen switch in a hub", function()
+  fake.set_hub_ends({})
+  pause()
+  press(Role.MENU_CONFIRM)
+  assert(
+    shows(heading("general/stats/hub_statistics")),
+    "the hub totals did not show first"
+  )
+  assert(shows("\\{button left}"), "no arrows showed")
+  press(Role.MENU_RIGHT)
+  assert(
+    shows(heading("general/stats/level_statistics")),
+    "right did not switch to the level"
+  )
+  press(Role.MENU_LEFT)
+  assert(
+    shows(heading("general/stats/hub_statistics")),
+    "left did not switch back to the hub"
+  )
+  press(Role.MENU_BACK)
+  fake.set_hub_ends(nil)
+  finish()
+end)
+
+test("the statistics of the flat pause screen stay outside a hub", function()
+  pause()
+  press(Role.MENU_CONFIRM)
+  assert(not shows("\\{button left}"), "arrows showed outside a hub")
+  press(Role.MENU_RIGHT)
+  assert(
+    shows(heading("general/flat_menu/statistics")),
+    "the heading changed outside a hub"
+  )
+  press(Role.MENU_BACK)
+  finish()
+end)
+
 return h.report()

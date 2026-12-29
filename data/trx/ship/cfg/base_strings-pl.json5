@@ -259,6 +259,7 @@
             "hub_statistics": "\\{review}Statystyki obszaru",
             "kills": "Zabójstwa",
             "level": "Poziom",
+            "level_statistics": "\\{review}Statystyki poziomu",
             "medipacks_used": "Zużyte apteczki",
             "none": "Brak",
             "pickups": "Przedmioty",

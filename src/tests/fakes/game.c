@@ -33,6 +33,7 @@ static double m_SimTime;
 // The levels a test has marked finished, one bit each by their place in the
 // table.
 static uint32_t m_CompletedLevels;
+static uint32_t m_HubEnds = UINT32_MAX;
 static const GF_LEVEL *m_CurrentLevel;
 static bool m_HasGym;
 static bool m_InCutscene;
@@ -299,6 +300,25 @@ static int M_L_SetGlobe(lua_State *const L)
             lua_pop(L, 3);
         }
         lua_pop(L, 2);
+    }
+    return 0;
+}
+
+// fake.set_hub_ends(nums) - the levels that end a hub; nil makes every level
+// end one, so that no level shares a hub.
+static int M_L_SetHubEnds(lua_State *const L)
+{
+    if (lua_isnoneornil(L, 1)) {
+        m_HubEnds = UINT32_MAX;
+        return 0;
+    }
+    luaL_checktype(L, 1, LUA_TTABLE);
+    m_HubEnds = 0;
+    const int32_t len = (int32_t)lua_rawlen(L, 1);
+    for (int32_t i = 1; i <= len; i++) {
+        lua_rawgeti(L, 1, i);
+        m_HubEnds |= 1u << luaL_checkinteger(L, -1);
+        lua_pop(L, 1);
     }
     return 0;
 }
@@ -624,7 +644,7 @@ bool Hub_HasLevel(const GF_LEVEL *const level)
 
 bool Hub_IsLastLevel(const GF_LEVEL *const level)
 {
-    return true;
+    return (m_HubEnds & (1u << level->num)) != 0;
 }
 
 void Hub_StoreLevel(const GF_LEVEL *const level)
@@ -794,6 +814,8 @@ void FakeGame_PushLua(lua_State *const L)
     lua_setfield(L, -2, "advance_sim_time");
     lua_pushcfunction(L, M_L_SetCompleted);
     lua_setfield(L, -2, "set_completed");
+    lua_pushcfunction(L, M_L_SetHubEnds);
+    lua_setfield(L, -2, "set_hub_ends");
     lua_pushcfunction(L, M_L_SetGlobe);
     lua_setfield(L, -2, "set_globe");
     lua_pushcfunction(L, M_L_Combined);
