@@ -221,8 +221,12 @@ void ConfigFile_ApplyFileValueTo(CONFIG_OPTION *const option)
     ASSERT(option != nullptr);
 
     const JSON_OBJECT *const cfg_obj = JSON_ValueAsObject(m_CfgRoot);
-    const JSON_VALUE *const json = ConfigFile_FindValue(
+    const JSON_VALUE *json = ConfigFile_FindValue(
         cfg_obj, option->name, (option->flags & CONFIG_OPTION_NESTED) != 0);
+    if (json == nullptr && cfg_obj != nullptr
+        && option->legacy_name != nullptr) {
+        json = JSON_ObjectGetValue(cfg_obj, option->legacy_name);
+    }
 
     TRX_VALUE value = option->default_value;
     if (json != nullptr) {
@@ -263,7 +267,10 @@ void ConfigFile_ApplyEnforcedTo(CONFIG_OPTION *const option)
     }
     for (const JSON_OBJECT_ELEMENT *elem = enforced->start; elem != nullptr;
          elem = elem->next) {
-        if (!M_IsNamed(option, elem->name->string)) {
+        const bool is_named = option->legacy_name != nullptr
+            ? strcmp(option->legacy_name, elem->name->string) == 0
+            : M_IsNamed(option, elem->name->string);
+        if (!is_named) {
             continue;
         }
         // The hold goes on top of what the file carried, so the player's own

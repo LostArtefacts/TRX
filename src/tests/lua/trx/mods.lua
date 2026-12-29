@@ -30,6 +30,15 @@ test("a mod says whether it applies", function()
   assert(trx.mods.get("gun").enabled == false)
 end)
 
+test("a mod says where its switch sits", function()
+  local bfg = trx.mods.get("bfg")
+  assert(bfg.tab == "gameplay_mods")
+  assert(bfg.after == nil)
+  local gun = trx.mods.get("gun")
+  assert(gun.tab == "sound_misc")
+  assert(gun.after == "audio.some_key")
+end)
+
 test("a mod has no writable members", function()
   local bfg = trx.mods.get("bfg")
   assert(not pcall(function()
@@ -37,6 +46,12 @@ test("a mod has no writable members", function()
   end))
   assert(not pcall(function()
     bfg.enabled = false
+  end))
+  assert(not pcall(function()
+    bfg.tab = "x"
+  end))
+  assert(not pcall(function()
+    bfg.after = "x"
   end))
 end)
 

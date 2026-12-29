@@ -631,6 +631,7 @@ common_sources = [
   'trx/game/matrix.c',
   'trx/game/mods.c',
   'trx/game/mods/settings.c',
+  'trx/game/mods/switch.c',
   'trx/game/music/backend_cdaudio.c',
   'trx/game/music/backend_cdaudio_wad.c',
   'trx/game/music/backend_files.c',

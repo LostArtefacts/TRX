@@ -3,6 +3,7 @@
 - Added the `TRX_LOG_DIR` environment variable, which sets the folder of the log file
 - Added mods: each folder or zip archive in `mods/` with a `mod.txt` applies over the games, or only over the one game that `game(tr1)` names
 - Added a switch for each mod to the gameplay settings, with the name of the mod in the language of the player
+- Added the `setting(tab=..., after=..., old=...)` call to `mod.txt`, which lets a mod place its switch on another settings tab and name the setting that the switch replaces
 - Changed the BFG9000 to be a mod, which the gameplay settings can switch off
 - Changed the mods that come with TRX to be zip files in `mods/`, so that a player can delete or replace each one
 - Changed config presets of a mod to add to the presets of the game, instead of replacing them

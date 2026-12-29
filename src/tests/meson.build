@@ -729,6 +729,16 @@ unit_tests += {
   ],
 }
 
+unit_tests += {
+  'name': 'trx/game/mods/switch',
+  'engine': [
+    'core/json/base.c',
+    'core/json/parse.c',
+    'core/memory.c',
+    'game/mods/switch.c',
+  ],
+}
+
 # How the settings file carries the options that sit at their whole path. The
 # registry, the sections and the file reader are stood up by the test.
 unit_tests += {
@@ -2323,8 +2333,8 @@ unit_tests += {
     b_matrix,
     b_screen_module,
   ],
-  'src': ['fakes/files.c', 'fakes/path.c'],
-  'engine': ['game/lua/capi/json.c', 'gl/enum.c'],
+  'src': ['fakes/files.c', 'fakes/mods.c', 'fakes/path.c'],
+  'engine': ['game/lua/capi/json.c', 'game/lua/capi/mods.c', 'gl/enum.c'],
   'stubs': false,
 }
 
@@ -2480,8 +2490,8 @@ unit_tests += {
     b_matrix,
     b_screen_module,
   ],
-  'src': ['fakes/path.c'],
-  'engine': ['game/lua/capi/json.c', 'gl/enum.c'],
+  'src': ['fakes/mods.c', 'fakes/path.c'],
+  'engine': ['game/lua/capi/json.c', 'game/lua/capi/mods.c', 'gl/enum.c'],
   'stubs': false,
 }
 

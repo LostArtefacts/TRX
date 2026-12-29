@@ -28,11 +28,13 @@ local M = h.module("mods")
 ---end
 ---```
 ---@class (exact) trx.mods.Mod
----@trx.readonly id, name, description, enabled
+---@trx.readonly id, name, description, enabled, tab, after
 ---@field id string The mod's identifier: its folder or archive name in lowercase.
 ---@field name string The mod's name in the player's language, as the settings show it. A mod with no name gives its identifier.
 ---@field description string? The mod's description in the player's language, or `nil` if it has none.
 ---@field enabled boolean Whether the mod applies in this session. The saved switch is the setting `mods.<id>.enabled`.
+---@field tab string The settings tab that holds the switch of the mod: `gameplay_mods` unless `mod.txt` names another in `setting(tab=...)`. <!--noref: mod.txt, gameplay_mods-->
+---@field after string? The setting that the switch sits below, from `setting(after=...)` in `mod.txt`, or `nil` if it has none. <!--noref: mod.txt-->
 local Mod = h.class("mods.Mod", {
   fields = {
     id = {
@@ -55,6 +57,16 @@ local Mod = h.class("mods.Mod", {
         return self._enabled
       end,
     },
+    tab = {
+      get = function(self)
+        return self._tab
+      end,
+    },
+    after = {
+      get = function(self)
+        return self._after
+      end,
+    },
   },
 })
 
@@ -63,6 +75,8 @@ local function wrap(index, info)
     _index = index,
     _id = info.id,
     _enabled = info.enabled,
+    _tab = info.tab,
+    _after = info.after,
   }, Mod) --[[@as trx.mods.Mod]]
 end
 

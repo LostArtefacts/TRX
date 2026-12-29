@@ -127,6 +127,7 @@ void Config_Option_Init(
     CONFIG_OPTION *const option, const CONFIG_OPTION_DESC *const desc)
 {
     option->name = Memory_DupStr(desc->name);
+    option->legacy_name = Memory_DupStr(desc->legacy_name);
     option->mirror = desc->mirror;
     option->enum_map = desc->enum_map;
     option->bounds = desc->bounds != nullptr
@@ -156,6 +157,7 @@ void Config_Option_Free(CONFIG_OPTION *const option)
     M_FreeValue(&option->default_value);
     Memory_Free((CONFIG_OPTION_BOUNDS *)option->bounds);
     Memory_Free((char *)option->name);
+    Memory_Free((char *)option->legacy_name);
 }
 
 void Config_Option_WriteAs(
