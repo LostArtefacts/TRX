@@ -1719,7 +1719,8 @@ If you install everything correctly, your game directory should look more or les
 │       └── zones.lua
 ├── mods
 │   ├── bfg.zip
-│   └── layered_secret_music.zip
+│   ├── layered_secret_music.zip
+│   └── water_colors.zip
 └── TRX.exe</code></pre>
 </details>
 
@@ -3464,7 +3465,8 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │       └── zones.lua
     │   ├── mods
     │   │   ├── bfg.zip
-    │   │   └── layered_secret_music.zip
+    │   │   ├── layered_secret_music.zip
+    │   │   └── water_colors.zip
     │   └── icon.icns
     ├── _CodeSignature
     ├── Frameworks

@@ -80,6 +80,7 @@ RE_LUA_MOD_SETTING_KEY = re.compile(
 )
 MODS_DIR = DATA_DIR / "trx" / "ship" / "mods"
 ROOT_SECTIONS = ("general", "console", "enums", "dynamic", "settings")
+RE_MOD_NO_SWITCH = re.compile(r"^\s*setting\([^)]*\bswitch\s*=\s*no\b", re.M)
 
 # Lists the sections where Lua declarations may put keys. Scripts name minted
 # objects under their own keys, so allow the generated "objects" section.
@@ -1159,6 +1160,16 @@ def get_mod_keys(gs: GameStringSet) -> set[str]:
     return keys
 
 
+def has_mod_switch(mod_dir: Path) -> bool:
+    """Say whether the manifest of the mod gives it a switch, as it does
+    unless it calls setting(switch=no).
+    """
+    manifest = mod_dir / "mod.txt"
+    if not manifest.exists():
+        return True
+    return RE_MOD_NO_SWITCH.search(manifest.read_text()) is None
+
+
 @step
 def check_mod_strings(ctx: RunContext) -> None:
     """Check that each mod with a strings file holds the strings it needs, in
@@ -1170,10 +1181,14 @@ def check_mod_strings(ctx: RunContext) -> None:
     for mod_id, gs in ctx.mods.items():
         mod_dir = MODS_DIR / mod_id
         own = get_mod_keys(gs)
-        needed = {
-            f"settings/mods.{mod_id}.enabled/title",
-            f"settings/mods.{mod_id}.enabled/description",
-        }
+        needed = set()
+        if has_mod_switch(mod_dir):
+            needed.update(
+                {
+                    f"settings/mods.{mod_id}.enabled/title",
+                    f"settings/mods.{mod_id}.enabled/description",
+                }
+            )
         for path in ctx.mod_lua_files[mod_id]:
             needed.update(key for _, key in get_used_lua_strings(path))
             needed.update(key for _, key, _ in get_declared_lua_strings(path))

@@ -8,6 +8,7 @@
 - Added support for a game flow to switch a mod on or off with `enforced_config`
 - Changed the BFG9000 to be a mod, which the gameplay settings can switch off
 - Changed the layered secret music setting to be a mod, in the same place in the sound settings
+- Changed the water color settings to be a mod, which stays in Graphic Options → Visuals
 - Changed the mods that come with TRX to be zip files in `mods/`, so that a player can delete or replace each one
 - Changed config presets of a mod to add to the presets of the game, instead of replacing them
 - Changed the game flow to also accept the path of a file in the game folder, such as `levels/gym.phd`, and removed the path tokens

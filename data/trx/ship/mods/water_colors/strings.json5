@@ -1,0 +1,23 @@
+{
+    // For usage, refer to the documentation here:
+    // https://lostartefacts.dev/trx/docs/stable/game_strings
+    "settings": {
+        "mods.water_colors.color": {
+            "title": "Water color",
+            "description": "Color of the water.",
+        },
+        "mods.water_colors.preset": {
+            "description": "Which release's underwater tint to use. Custom lets you pick the water color.",
+            "title": "Water color preset",
+            "values": {
+                "custom": "Custom",
+                "dos": "DOS",
+                "pc": "PC",
+                "pc_hardware": "PC (hardware)",
+                "pc_software": "PC (software)",
+                "ps1": "PS1",
+                "tombati": "TombATI",
+            }
+        }
+    }
+}

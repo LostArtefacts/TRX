@@ -1,0 +1,23 @@
+{
+    // For usage, refer to the documentation here:
+    // https://lostartefacts.dev/trx/docs/stable/game_strings
+    "settings": {
+        "mods.water_colors.color": {
+            "title": "Kolor wody",
+            "description": "Kolor wody.",
+        },
+        "mods.water_colors.preset": {
+            "description": "\\{review}Podwodny odcień, którego wydania użyć. Własny pozwala wybrać kolor wody.",
+            "title": "\\{review}Ustawienie koloru wody",
+            "values": {
+                "custom": "\\{review}Własny",
+                "dos": "\\{review}DOS",
+                "pc": "\\{review}PC",
+                "pc_hardware": "\\{review}PC (sprzętowy)",
+                "pc_software": "\\{review}PC (programowy)",
+                "ps1": "\\{review}PS1",
+                "tombati": "\\{review}TombATI",
+            }
+        }
+    }
+}

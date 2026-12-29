@@ -19,8 +19,8 @@ CONFIG_KEY_RE = re.compile(
 
 # A setting a shipped script declares, as trx.config.declare reads it. The key
 # is written either as a string or as a constant the same file spells out:
-#   trx.config.declare({ key = "visuals.water_color_mode", ... })
-#   local MODE_OPTION = "visuals.water_color_mode"
+#   trx.config.declare({ key = "mods.water_colors.preset", ... })
+#   local PRESET = "mods.water_colors.preset"
 # A key a script builds from pieces is not one a preset can name either, so
 # nothing is lost by passing over it.
 DECLARED_KEY_RE = re.compile(r"""\bkey\s*=\s*(?:["']([a-zA-Z0-9_.]+)["']|(\w+))""")
