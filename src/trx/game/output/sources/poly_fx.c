@@ -401,8 +401,6 @@ static void M_EndFxBuffer(M_PRIV *const p, const SCENE_PASS pass)
     GLint prev_active_texture = GL_TEXTURE0;
     glGetIntegerv(GL_ACTIVE_TEXTURE, &prev_active_texture);
     glActiveTexture(GL_TEXTURE0);
-    GLint prev_sampler = 0;
-    glGetIntegerv(GL_SAMPLER_BINDING, &prev_sampler);
     glBindSampler(0, 0);
     glBindTexture(GL_TEXTURE_2D, p->fx_fbo.texture.id);
 
@@ -427,7 +425,6 @@ static void M_EndFxBuffer(M_PRIV *const p, const SCENE_PASS pass)
     }
     glEnable(GL_DEPTH_TEST);
     glBindTexture(GL_TEXTURE_2D, 0);
-    glBindSampler(0, (GLuint)prev_sampler);
     glActiveTexture((GLenum)prev_active_texture);
     Output_MeshShader_Bind(p->shader);
     TRX_GL_CheckError();
