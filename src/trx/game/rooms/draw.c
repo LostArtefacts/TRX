@@ -332,6 +332,23 @@ static void M_DrawSkybox(void)
     }
 }
 
+static bool M_IsDoorwayFacingCamera(
+    const ITEM *const item, const int16_t draw_room_num)
+{
+    const ROOM *const room = Room_Get(item->room_num);
+    if (room->portals == nullptr) {
+        return false;
+    }
+    for (int32_t i = 0; i < room->portals->count; i++) {
+        const PORTAL *const portal = &room->portals->portal[i];
+        if (portal->room_num == draw_room_num
+            && M_PortalFacesCamera(room, portal)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 static void M_DrawRoomItem(const int16_t item_num, void *const ud)
 {
     ITEM *const item = Item_Get(item_num);
@@ -349,10 +366,30 @@ static void M_DrawRoomItem(const int16_t item_num, void *const ud)
     int32_t right = Viewport_GetMinX(VIEWPORT_GAME);
     int32_t bottom = Viewport_GetMinY(VIEWPORT_GAME);
     bool overlap = false;
+
+    // An item with a draw room is drawn from its own room only when the
+    // draw room is not drawn in this frame and the camera looks through the
+    // doorway from the own room's side.
+    const int16_t draw_room_num = obj->draw_room_num_func != nullptr
+        ? obj->draw_room_num_func(item)
+        : NO_ROOM;
+    bool is_draw_room_drawn = false;
+    for (int32_t i = 0; i < Room_DrawGetCount(); i++) {
+        if (draw_room_num != NO_ROOM && Room_DrawGetRoom(i) == draw_room_num) {
+            is_draw_room_drawn = true;
+        }
+    }
+
+    if (draw_room_num != NO_ROOM && !is_draw_room_drawn
+        && !M_IsDoorwayFacingCamera(item, draw_room_num)) {
+        return;
+    }
+
     for (int32_t i = 0; i < Room_DrawGetCount(); i++) {
         const int16_t room_num = Room_DrawGetRoom(i);
         const ROOM *const room = Room_Get(room_num);
-        if (!M_DrawSet_Has(&room->drawn_items, item_num)) {
+        if (!M_DrawSet_Has(&room->drawn_items, item_num)
+            || (is_draw_room_drawn && room_num != draw_room_num)) {
             continue;
         }
         const OUTPUT_ROOM_BIND *const room_bind = Output_Bind_GetRoom(room);
