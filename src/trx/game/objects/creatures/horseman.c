@@ -456,7 +456,9 @@ static void M_ControlMounted(
         if (info->distance < M_FAR_RANGE && info->bite
             && info->angle < M_AIM_CONE && info->angle > -M_AIM_CONE) {
             item->goal_anim_state = M_STATE_RIDING_REAR;
-            horse->goal_anim_state = M_STATE_HORSE_IDLE;
+            if (item->required_anim_state == 0) {
+                horse->goal_anim_state = M_STATE_HORSE_IDLE;
+            }
         } else if (
             info->bite && info->angle < -M_AIM_CONE
             && (info->distance < M_FAR_RANGE
