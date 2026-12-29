@@ -22,16 +22,6 @@ typedef struct {
     int16_t planet_nums[M_PLANET_COUNT];
 } M_PRIV;
 
-static int32_t M_GetOCB(const ITEM *const item)
-{
-    TRX_VALUE value = {};
-    if (!ObjectProperty_GetItemValue(item, "ocb", &value)
-        || value.type != TVT_S32) {
-        return 0;
-    }
-    return value.as_int;
-}
-
 static bool M_AreAllPlanetsActive(const M_PRIV *const p)
 {
     for (int32_t i = 0; i < M_PLANET_COUNT; i++) {
@@ -70,12 +60,12 @@ static void M_Initialise(const int16_t item_num)
     M_PRIV *const p = item->priv;
     item->mesh_bits = 0;
 
-    const int32_t ocb = M_GetOCB(item);
+    const int32_t ocb = Item_GetOCB(item);
     p->pushable_num = NO_ITEM;
     for (int32_t i = 0; i < Item_GetLevelCount(); i++) {
         const ITEM *const other = Item_Get(i);
         if (ObjectFamily_Has(other->object_id, OBJ_FAMILY_PUSHABLE_OBJECT)
-            && M_GetOCB(other) == ocb) {
+            && Item_GetOCB(other) == ocb) {
             p->pushable_num = i;
             break;
         }
@@ -93,7 +83,7 @@ static void M_Initialise(const int16_t item_num)
         if (i == item_num || other->object_id != item->object_id) {
             continue;
         }
-        const int32_t index = M_GetOCB(other) - M_FIRST_PLANET_OCB;
+        const int32_t index = Item_GetOCB(other) - M_FIRST_PLANET_OCB;
         if (index >= 0 && index < M_PLANET_COUNT
             && p->planet_nums[index] == NO_ITEM) {
             p->planet_nums[index] = i;
@@ -130,7 +120,7 @@ static void M_Control(const int16_t item_num)
     item->mesh_bits = 0xFF;
     Item_Animate(item);
 
-    if (M_GetOCB(item) != M_CENTRAL_OCB || !M_AreAllPlanetsActive(p)) {
+    if (Item_GetOCB(item) != M_CENTRAL_OCB || !M_AreAllPlanetsActive(p)) {
         return;
     }
 
