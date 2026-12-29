@@ -79,6 +79,8 @@ static void M_RenderSourcePass(const M_PRIV *const p, const SCENE_PASS pass)
             *(SCENE_SOURCE **)Vector_Get(p->sources, i);
         if (source->is_dirty != nullptr && source->is_dirty(source, pass)) {
             ASSERT(source->render_pass != nullptr);
+            // Sources that bind another sampler leave it bound.
+            glBindSampler(0, p->sampler_id);
             source->render_pass(source, pass);
         }
     }
