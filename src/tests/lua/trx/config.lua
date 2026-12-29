@@ -291,6 +291,30 @@ test("a game declares a setting of its own", function()
   assert(trx.config.get("mod.scanlines") == false, "the write did not take")
 end)
 
+test("a game declares a color of its own", function()
+  trx.config.declare({
+    key = "mod.tint",
+    kind = "color",
+    default = "80e0ff",
+  })
+  assert(trx.config.describe("mod.tint").kind == "color")
+  assert(
+    trx.config.get("mod.tint").hex == "80e0ff",
+    "the default did not take"
+  )
+  trx.config.set("mod.tint", trx.math.color(0, 255, 192))
+  assert(trx.config.get("mod.tint").hex == "00ffc0", "the write did not take")
+  trx.config.reset("mod.tint")
+  assert(trx.config.get("mod.tint").hex == "80e0ff", "the reset did not take")
+
+  trx.config.declare({
+    key = "mod.shade",
+    kind = "color",
+    default = trx.math.color(1, 2, 3),
+  })
+  assert(trx.config.get("mod.shade").hex == "010203")
+end)
+
 test("a setting of a mod is saved nested, one of a game is not", function()
   trx.config.declare({
     key = "mods.gun.loud",
@@ -378,6 +402,13 @@ test("a declaration that could hold nothing it allows raises", function()
       kind = "dynamic_enum",
       values = { "one", "two" },
       default = "three",
+    })
+  end)
+  raises(function()
+    trx.config.declare({
+      key = "mod.no_color",
+      kind = "color",
+      default = "not a color",
     })
   end)
   raises(function()

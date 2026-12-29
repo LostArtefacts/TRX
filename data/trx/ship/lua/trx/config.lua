@@ -40,7 +40,7 @@ trx.locale.declare({
 ---@trx.record
 ---@class trx.config.Shape
 ---@field key string Dotted path the setting answers to. The last segment is what the settings file keys it on, so it has to differ from every other setting's.
----@field kind string One of `boolean`, `integer`, `number`, `color`, `enum`, `dynamic_enum` or `string`. A declaration writes `boolean`, `integer` or `dynamic_enum`; the rest name storage the engine owns. <!--noref: color, enum, dynamic_enum-->
+---@field kind string One of `boolean`, `integer`, `number`, `color`, `enum`, `dynamic_enum` or `string`. A declaration writes `boolean`, `integer`, `color` or `dynamic_enum`; the rest name storage the engine owns. A `color` defaults to a `trx.math.Color` or the hex text one is written as. <!--noref: color, enum, dynamic_enum-->
 ---@field percent? boolean Marks a number stored 0-1 but entered and shown as a 0-100 percentage.
 ---@field default any What the setting holds until the player changes it, and what `trx.config.reset` puts back.
 ---@field values? (string|trx.config.Value)[] What the setting accepts, for the enum kinds. A declared `dynamic_enum` needs them, and they have to list the default. A value given as text takes the label `settings/<key>/values/<value>`. <!--noref: dynamic_enum-->
