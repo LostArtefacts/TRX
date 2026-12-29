@@ -179,6 +179,23 @@ JSON_VALUE *ConfigFile_FindValue(
     return JSON_ObjectGetValue(obj, segment);
 }
 
+const JSON_VALUE *ConfigFile_FindEnforced(
+    const JSON_OBJECT *const gameflow, const char *const name)
+{
+    const JSON_OBJECT *const enforced =
+        JSON_ObjectGetObject(gameflow, M_ENFORCED_KEY);
+    if (enforced == nullptr) {
+        return nullptr;
+    }
+    const JSON_VALUE *value = JSON_ObjectGetValue(enforced, name);
+    if (value == nullptr) {
+        char *const flat_key = ConfigLegacy_GetFlatKey(name);
+        value = JSON_ObjectGetValue(enforced, flat_key);
+        Memory_Free(flat_key);
+    }
+    return value;
+}
+
 void ConfigFile_Forget(void)
 {
     M_FreeRetained();
@@ -265,11 +282,16 @@ void ConfigFile_ApplyEnforcedTo(CONFIG_OPTION *const option)
     if (enforced == nullptr) {
         return;
     }
+    const bool nested = (option->flags & CONFIG_OPTION_NESTED) != 0;
+    char *const flat_key =
+        nested ? ConfigLegacy_GetFlatKey(option->name) : nullptr;
     for (const JSON_OBJECT_ELEMENT *elem = enforced->start; elem != nullptr;
          elem = elem->next) {
-        const bool is_named = option->legacy_name != nullptr
-            ? strcmp(option->legacy_name, elem->name->string) == 0
-            : M_IsNamed(option, elem->name->string);
+        const char *const key = elem->name->string;
+        const bool is_named = M_IsNamed(option, key)
+            || (option->legacy_name != nullptr
+                && strcmp(option->legacy_name, key) == 0)
+            || (nested && strcmp(key, flat_key) == 0);
         if (!is_named) {
             continue;
         }
@@ -282,6 +304,7 @@ void ConfigFile_ApplyEnforcedTo(CONFIG_OPTION *const option)
                 "Failed to enforce config option '%s'", elem->name->string);
         }
     }
+    Memory_Free(flat_key);
 }
 
 RESULT ConfigFile_Write(

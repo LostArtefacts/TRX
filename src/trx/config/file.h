@@ -40,6 +40,13 @@ void ConfigFile_ApplyFileValueTo(CONFIG_OPTION *option);
 JSON_VALUE *ConfigFile_FindValue(
     const JSON_OBJECT *root, const char *name, bool nested);
 
+// Returns what the enforced_config of a game flow document holds for the
+// option with this name, or nullptr where it holds nothing. The entry may sit
+// at the whole dotted name, at the flat key an older release saved the option
+// under, or at the key a migration renamed it from.
+const JSON_VALUE *ConfigFile_FindEnforced(
+    const JSON_OBJECT *gameflow, const char *name);
+
 // Applies what the game flow hides or enforces. Kept apart from the value pass
 // because a write on a held option lands on the hold: anything that still has
 // the player's own value to set has to have set it by now.

@@ -24,7 +24,8 @@
 static int32_t m_StringsListener = -1;
 
 // Reads the saved values from the settings file, because the mods mount
-// before the settings are read.
+// before the settings are read. What the game flow enforces wins over the
+// file.
 static void M_DeclareSettings(
     GAME_MOD_SETTING *const settings, const int32_t count)
 {
@@ -36,14 +37,9 @@ static void M_DeclareSettings(
     Memory_Free(path);
     const JSON_OBJECT *const obj = JSON_ValueAsObject(root);
 
-    // The game flow is read only when a mod names an older key to hold.
-    bool has_old_key = false;
-    for (int32_t i = 0; i < count; i++) {
-        has_old_key |= settings[i].old_key != nullptr;
-    }
     JSON_VALUE *flow_root = nullptr;
     const SHELL_ARGS *const args = Shell_GetArgs();
-    if (has_old_key && args != nullptr && args->startup.game != nullptr) {
+    if (args != nullptr && args->startup.game != nullptr) {
         const char *const flow_path = Shell_GetGameFlowPath(args->startup.game);
         if (flow_path != nullptr) {
             Result_Absorb(JSONFile_Read(flow_path, &flow_root));
@@ -68,6 +64,11 @@ static void M_DeclareSettings(
             char *const flat_key = ConfigLegacy_GetFlatKey(setting->key);
             value = JSON_ObjectGetValue(obj, flat_key);
             Memory_Free(flat_key);
+        }
+        const JSON_VALUE *const held =
+            ConfigFile_FindEnforced(flow_obj, setting->key);
+        if (held != nullptr) {
+            value = held;
         }
         setting->value = GameModSwitch_Resolve(
             value, obj, flow_obj, setting->old_key, setting->value);

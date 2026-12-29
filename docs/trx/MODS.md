@@ -61,6 +61,10 @@ hold the switch under its own name. It works in `mod.txt` and not in a script,
 because the switch shows while the mod is off and a script of the mod does
 not run then.
 
+A game flow can set the switch with `"mods.<id>.enabled"` in its
+`enforced_config`. The value then wins over the settings file, and the player
+cannot change the switch. The entry does nothing while the mod is not present.
+
 ## Strings
 
 A mod keeps its game strings in `strings.json5`, and the translations in

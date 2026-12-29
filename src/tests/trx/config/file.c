@@ -38,6 +38,15 @@ static const char *m_OldText;
 
 static JSON_VALUE *m_Written;
 
+static const JSON_VALUE *M_FindEnforced(
+    const char *const text, const char *const name)
+{
+    static JSON_VALUE *root = nullptr;
+    JSON_ValueFree(root);
+    root = JSON_Parse(text, strlen(text));
+    return ConfigFile_FindEnforced(JSON_ValueAsObject(root), name);
+}
+
 static void M_Dump(JSON_OBJECT *const root_obj)
 {
     ConfigFile_DumpOptions(root_obj);
@@ -88,6 +97,12 @@ bool ConfigLegacy_IsKey(const char *const name)
     return strcmp(name, "bfg_enabled") == 0;
 }
 
+char *ConfigLegacy_GetFlatKey(const char *const name)
+{
+    return Memory_DupStr(
+        strcmp(name, "mods.bfg.enabled") == 0 ? "bfg_enabled" : "x");
+}
+
 RESULT JSONFile_Read(const char *const path, JSON_VALUE **const out)
 {
     *out = m_OldText != nullptr ? JSON_Parse(m_OldText, strlen(m_OldText))
@@ -122,6 +137,50 @@ TEST(a_nested_option_is_found_at_its_whole_path)
             JSON_ValueAsObject(root), "mods.gun.enabled", false)
         == JSON_ObjectGetValue(JSON_ValueAsObject(root), "enabled"));
     JSON_ValueFree(root);
+}
+
+TEST(the_game_flow_enforces_a_switch_on_or_off)
+{
+    CHECK(JSON_ValueIsTrue(M_FindEnforced(
+        "{\"enforced_config\":{\"mods.bfg.enabled\":true}}",
+        "mods.bfg.enabled")));
+    CHECK(JSON_ValueIsFalse(M_FindEnforced(
+        "{\"enforced_config\":{\"mods.bfg.enabled\":false}}",
+        "mods.bfg.enabled")));
+}
+
+TEST(the_game_flow_enforces_a_switch_by_its_flat_key)
+{
+    CHECK(JSON_ValueIsFalse(M_FindEnforced(
+        "{\"enforced_config\":{\"bfg_enabled\":false}}", "mods.bfg.enabled")));
+}
+
+TEST(the_game_flow_says_nothing_of_a_switch_it_does_not_name)
+{
+    CHECK(
+        M_FindEnforced(
+            "{\"enforced_config\":{\"mods.bfg.enabled\":false}}",
+            "mods.gun.enabled")
+        == nullptr);
+    CHECK(M_FindEnforced("{\"other\":1}", "mods.bfg.enabled") == nullptr);
+}
+
+TEST(the_game_flow_holds_a_switch_by_its_dotted_or_flat_key)
+{
+    const char *const texts[] = {
+        "{\"enforced_config\":{\"mods.bfg.enabled\":true}}",
+        "{\"enforced_config\":{\"bfg_enabled\":true}}",
+    };
+    for (size_t i = 0; i < sizeof(texts) / sizeof(texts[0]); i++) {
+        m_Options[0].value.as_bool = false;
+        m_OldText = texts[i];
+        CHECK(IS_OK(ConfigFile_Read("settings.json5", "gameflow.json5")));
+        ConfigFile_ApplyEnforcedTo(&m_Options[0]);
+        CHECK(m_Options[0].value.as_bool);
+        Config_Option_ReleaseHolds(&m_Options[0]);
+        ConfigFile_Forget();
+    }
+    m_OldText = nullptr;
 }
 
 TEST(a_nested_option_is_dumped_as_nested_objects)
@@ -178,7 +237,7 @@ TEST(an_option_reads_the_file_under_its_legacy_name)
     m_OldText = nullptr;
 }
 
-TEST(the_enforced_config_holds_an_option_under_its_legacy_name_only)
+TEST(the_enforced_config_holds_an_option_under_its_name_or_legacy_name)
 {
     CONFIG_OPTION held = {
         .name = "mods.m.enabled",
@@ -188,7 +247,7 @@ TEST(the_enforced_config_holds_an_option_under_its_legacy_name_only)
         .base_value = { .type = TVT_BOOL, .as_bool = true },
         .default_value = { .type = TVT_BOOL, .as_bool = true },
     };
-    CONFIG_OPTION ignored = held;
+    CONFIG_OPTION also_held = held;
     m_OldText = "{\"enforced_config\": {\"old_flag\": false}}";
     CHECK(Result_Absorb(ConfigFile_Read("settings", "gameflow")));
     ConfigFile_ApplyEnforcedTo(&held);
@@ -197,8 +256,8 @@ TEST(the_enforced_config_holds_an_option_under_its_legacy_name_only)
 
     m_OldText = "{\"enforced_config\": {\"mods.m.enabled\": false}}";
     CHECK(Result_Absorb(ConfigFile_Read("settings", "gameflow")));
-    ConfigFile_ApplyEnforcedTo(&ignored);
-    CHECK(ignored.hold_depth == 0);
-    CHECK(ignored.value.as_bool);
+    ConfigFile_ApplyEnforcedTo(&also_held);
+    CHECK(also_held.hold_depth == 1);
+    CHECK(!also_held.value.as_bool);
     m_OldText = nullptr;
 }
