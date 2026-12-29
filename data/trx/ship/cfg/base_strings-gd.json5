@@ -2196,23 +2196,6 @@
             "title": "Soilleireachd EA",
             "description": "Cuiridh seo atharrachadh air soilleireachd na h-eadar-aghaidh.",
         },
-        "visuals.water_color": {
-            "title": "Dath an uisge",
-            "description": "Dath an uisge.",
-        },
-        "visuals.water_color_mode": {
-            "description": "Modh dath an uisge a thèid a chleachdadh. Nuair a tha ro-shuidheachadh air a thaghadh, cumaidh e dath an uisge gu h-ìosal; fàgaidh Gnàthaichte an dath sin agad fhèin.",
-            "title": "Ro-shuidheachadh dath an uisge",
-            "values": {
-                "custom": "Gnàthaichte",
-                "dos": "DOS",
-                "pc": "PC",
-                "pc_hardware": "PC (bathar-cruaidh)",
-                "pc_software": "PC (bathar-bog)",
-                "ps1": "PS1",
-                "tombati": "TombATI",
-            }
-        },
         "visuals.water_tint_mode": {
             "title": "Dath an uisge",
             "description": "Dè uiread de Lara a ghabhas dath an uisge fhad 's a tha i san uisge. Bidh Slàn a' dathadh a h-uile pàirt dhith, mar TR1 is TR2. Bidh A rèir mogail a' dathadh gach mogail a rèir far a bheil e, mar TR3 is TR4. Bidh Freagarrach ga gearradh aig uachdar an uisge, agus mar sin cha ghabh ach na tha fon uisge an dath.",

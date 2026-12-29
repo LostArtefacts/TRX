@@ -6,7 +6,7 @@
 --   local color_editor = require("common.ui.settings.color_editor")
 --   color_editor.open(function(settings)
 --     return ctx:push(settings)
---   end, "visuals.water_color")
+--   end, "visuals.fog_color")
 
 local metrics = require("common.ui.metrics")
 local scroll = require("common.ui.scroll")

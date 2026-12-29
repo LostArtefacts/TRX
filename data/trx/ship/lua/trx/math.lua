@@ -102,9 +102,9 @@ end
 ---read back as `191.25`.
 ---
 ---```lua
----local water = trx.config.get("visuals.water_color")
----trx.log.info(("water is %s, and %d parts red"):format(water.hex, water.r))
----trx.config.set("visuals.water_color", "33e5ff")
+---local fog = trx.config.get("visuals.fog_color")
+---trx.log.info(("fog is %s, and %d parts red"):format(fog.hex, fog.r))
+---trx.config.set("visuals.fog_color", "33e5ff")
 ---```
 ---@class (exact) trx.math.Color
 ---@operator concat(string): string

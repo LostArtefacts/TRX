@@ -118,7 +118,7 @@ typedef struct {
         bool is_present;                                                       \
         type_ value;                                                           \
     } field_;
-#define X_SETTING(name_, field_, type_, config_) M_SETTING(field_, type_)
+#define X_SETTING(name_, field_, type_, source_) M_SETTING(field_, type_)
 #define X_SETTING_ENUM(name_, field_, enum_, fallback_) M_SETTING(field_, int32_t)
 #include <trx/game/level/settings.def>
 #undef X_SETTING

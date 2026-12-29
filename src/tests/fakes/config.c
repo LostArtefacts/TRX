@@ -22,7 +22,7 @@ static bool m_EnableMusic;
 static int32_t m_Fov;
 static double m_Brightness;
 static double m_MasterVolume;
-static RGB_888 m_WaterColor;
+static RGB_888 m_FogColor;
 static int32_t m_ShadowType;
 static bool m_EnableSmoothBars;
 static bool m_EnableWraparound;
@@ -41,9 +41,9 @@ static const CONFIG_OPTION_DESC m_Descs[] = {
       .default_value = { .type = TVT_DOUBLE, .as_num = 1.0 },
       .mirror = &m_MasterVolume,
       .percent = true },
-    { .name = "visuals.water_color",
+    { .name = "visuals.fog_color",
       .default_value = { .type = TVT_RGB_888, .as_rgb = { 0xFF, 0x00, 0x00 } },
-      .mirror = &m_WaterColor },
+      .mirror = &m_FogColor },
     { .name = "visuals.shadow_type",
       .default_value = { .type = TVT_ENUM, .as_int = 0 },
       .mirror = &m_ShadowType,

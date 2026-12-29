@@ -88,6 +88,12 @@ rules("fx", { "rotate_debris" })
 M.music = h.namespace("rules.music")
 rules("music", { "layer_secret" })
 
+---@class (exact) trx.rules.water
+---@trx.implicit
+---@field color trx.math.Color The tint of the world seen underwater. A level's `water_color` in the game flow wins over it. TR1 starts from `72FFFF` and the other games from `80E0FF`; the shipped scripts set it as each level starts, from the water colors of the game. <!--noref: water_color, 72FFFF, 80E0FF-->
+M.water = h.namespace("rules.water")
+rules("water", { "color" })
+
 ---Every rule there is, as dotted `group.field` keys, in no particular order.
 ---<!--noref: group.field-->
 ---@return string[]

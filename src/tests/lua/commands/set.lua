@@ -18,7 +18,7 @@ test("a name that could be several options reports them", function()
   assert(set("visuals") == trx.console.Result.FAILURE)
   assert(
     fake.calls().log.message
-      == "Ambiguous input: visuals.fov, visuals.brightness, ..."
+      == "Ambiguous input: visuals.fov, visuals.fog-color, ..."
   )
 end)
 

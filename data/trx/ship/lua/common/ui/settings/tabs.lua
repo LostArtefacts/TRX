@@ -189,8 +189,6 @@ local TABS = {
     "visuals.fog_color",
     "visuals.enable_fog_bulbs",
 
-    "visuals.water_color",
-
     "visuals.camera_mode",
     "visuals.enable_glide_cameras",
     "visuals.enable_photo_mode_collision",

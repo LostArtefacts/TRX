@@ -104,7 +104,6 @@ typedef struct {
         bool fix_projectile_brightness;
 
         WATER_TINT_MODE water_tint_mode;
-        RGB_888 water_color;
         bool fog_transparency;
         RGB_888 fog_color;
         int32_t fog_start;

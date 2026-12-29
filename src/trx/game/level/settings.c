@@ -6,6 +6,7 @@
 #include <trx/game/game_flow.h>
 #include <trx/game/game_flow/vars.h>
 #include <trx/game/output.h>
+#include <trx/game/rules.h>
 
 #include <stddef.h>
 
@@ -15,27 +16,27 @@
     .declared_type =                                                           \
         Value_TypeOf(((GF_LEVEL_SETTINGS *)nullptr)->field_.value)
 
-// Describes each setting's type, declared storage, config source, and fallback.
+// Describes each setting's type, declared storage, engine source, and fallback.
 typedef struct {
     TRX_VALUE_TYPE type;
     size_t offset;
     size_t present_offset;
     TRX_VALUE_TYPE declared_type;
-    // Null if no config source exists.
-    const void *config_ptr;
-    TRX_VALUE_TYPE config_type;
+    // The config option or the rule, or null for none.
+    const void *source_ptr;
+    TRX_VALUE_TYPE source_type;
     // Used when no source supplies a value.
     TRX_VALUE fallback;
 } M_SETTING_INFO;
 
 // clang-format off
 static const M_SETTING_INFO m_Settings[LEVEL_SETTING_NUMBER_OF] = {
-#define X_SETTING(name_, field_, type_, config_)                               \
+#define X_SETTING(name_, field_, type_, source_)                               \
     [LEVEL_SETTING_##name_] = {                                                \
         .type = Value_TypeOf(((GF_LEVEL_SETTINGS *)nullptr)->field_.value),    \
         M_DECLARED(field_),                                                    \
-        .config_ptr = &g_Config.config_,                                       \
-        .config_type = Value_TypeOf(g_Config.config_),                         \
+        .source_ptr = &source_,                                                \
+        .source_type = Value_TypeOf(source_),                                  \
     },
 #define X_SETTING_ENUM(name_, field_, enum_, fallback_)                        \
     [LEVEL_SETTING_##name_] = {                                                \
@@ -116,8 +117,8 @@ static TRX_VALUE M_Resolve(const LEVEL_SETTING setting, const bool held)
         return value;
     }
 
-    if (info->config_ptr != nullptr) {
-        return M_Read(info, info->config_type, info->config_ptr);
+    if (info->source_ptr != nullptr) {
+        return M_Read(info, info->source_type, info->source_ptr);
     }
     return info->fallback;
 }

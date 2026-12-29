@@ -38,4 +38,3 @@ X_CFG_ENUM_RANGE(visuals.shadow_type,                SHADOW_TYPE_CIRCLE, SHADOW_
 X_CFG_FLOAT(flow.demo_delay,                         16.0f)
 X_CFG_INT32_RANGE(gameplay.maximum_quick_save_slots, 1, 0, 1000)
 X_CFG_INT32_RANGE(gameplay.maximum_save_slots,       25, 1, 1000)
-X_CFG_RGB888(visuals.water_color,                    0x72, 0xFF, 0xFF)

@@ -755,8 +755,8 @@ class TestLuaDocs(unittest.TestCase):
         """The marker waives the names it lists, and only those."""
         surface = copy.deepcopy(SURFACE)
         surface["functions"][0]["description"] = (
-            "Reads `visuals.water_color`, and `other_key` too. "
-            "<!--noref: visuals.water_color-->"
+            "Reads `visuals.fog_color`, and `other_key` too. "
+            "<!--noref: visuals.fog_color-->"
         )
         report = docs.unreferenced(surface)
         self.assertEqual(len(report), 1, report)
@@ -765,10 +765,10 @@ class TestLuaDocs(unittest.TestCase):
         # What the marker waives is the author's business, not the reader's,
         # so it comes off the page along with the space it sat in.
         surface["functions"][0]["description"] = (
-            "Reads `visuals.water_color`. <!--noref: visuals.water_color--> Once."
+            "Reads `visuals.fog_color`. <!--noref: visuals.fog_color--> Once."
         )
         page = rendered(surface)
-        self.assertIn("Reads `visuals.water_color`. Once.", page)
+        self.assertIn("Reads `visuals.fog_color`. Once.", page)
         self.assertNotIn("noref", page)
 
     def test_a_member_that_points_somewhere_is_documented(self):

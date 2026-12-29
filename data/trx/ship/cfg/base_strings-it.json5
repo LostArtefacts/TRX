@@ -2196,23 +2196,6 @@
             "title": "Luminosità interfaccia",
             "description": "Modifica la luminosità dell'interfaccia.",
         },
-        "visuals.water_color": {
-            "title": "Colore acqua",
-            "description": "Tonalità dell'acqua.",
-        },
-        "visuals.water_color_mode": {
-            "description": "Specifica la tonalità dell'acqua da utilizzare tra quelle disponibili. Selezionando un profilo, verrà utilizzata la tonalità dell'acqua prefissata indicata sotto; con Personalizzato, è possibile specificare un colore.",
-            "title": "Profilo colore acqua",
-            "values": {
-                "custom": "Personalizzato",
-                "dos": "DOS",
-                "pc": "PC",
-                "pc_hardware": "PC (hardware)",
-                "pc_software": "PC (software)",
-                "ps1": "PS1",
-                "tombati": "TombATI",
-            }
-        },
         "visuals.water_tint_mode": {
             "title": "Tinta da acqua",
             "description": "Determina in che misura Lara assume la colorazione dell'acqua quando vi è immersa. Con la modalità \"Intero\", viene colorato tutto il suo corpo, come avviene in TR1 e TR2. Con la modalità \"Per mesh\", viene colorata ciascuna delle sue componenti (mesh) in base alla posizione in cui si trova, come in TR3 e TR4. Con la modalità \"Accurato\", solo le parti di Lara che si trovano al di sotto della superficie dell'acqua assumono tale colorazione.",

@@ -57,3 +57,9 @@ X_GROUP_END(fx)
 X_GROUP_BEGIN(music)
 X_RULE(bool, music, layer_secret, false)
 X_GROUP_END(music)
+
+// The tint of the world seen underwater. TR1 has its own color, so the shipped
+// value is replaced with the game's own default in Rules_Reset.
+X_GROUP_BEGIN(water)
+X_RULE(RGB_888, water, color, RULE_RGB(0x80, 0xE0, 0xFF))
+X_GROUP_END(water)

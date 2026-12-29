@@ -143,7 +143,7 @@ static M_SEQUENCE_EVENT_HANDLER m_SequenceEventHandlers[] = {
 
 // clang-format off
 static const M_SETTING_KEY m_SettingKeys[] = {
-#define X_SETTING(name_, field_, type_, config_)                               \
+#define X_SETTING(name_, field_, type_, source_)                               \
     { .key = #field_,                                                          \
       .setting = LEVEL_SETTING_##name_,                                        \
       .json_type = Value_TypeOf(((GF_LEVEL_SETTINGS *)nullptr)->field_.value) },
