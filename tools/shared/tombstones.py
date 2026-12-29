@@ -1,5 +1,6 @@
 import json
 import subprocess
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 TOMBSTONES_PATH = "cfg/tombstones.json5"
@@ -8,6 +9,7 @@ FNV1A64_BASE = 14695981039346656037
 FNV1A64_PRIME = 1099511628211
 U64_MASK = (1 << 64) - 1
 NULL_BLOB = "0" * 40
+HASH_CHUNK_SIZE = 64
 
 
 def fnv1a64(data: bytes) -> int:
@@ -73,6 +75,11 @@ def _read_blobs(repo_dir: Path, blob_ids: list[str]) -> dict[str, bytes]:
     return contents
 
 
+def _hash_blobs(repo_dir: Path, blob_ids: list[str]) -> dict[str, int]:
+    contents = _read_blobs(repo_dir, blob_ids)
+    return {blob_id: fnv1a64(contents[blob_id]) for blob_id in blob_ids}
+
+
 def generate_tombstones(repo_dir: Path, ship_dir: Path) -> dict[str, list[str]]:
     if _git(repo_dir, "rev-parse", "--is-shallow-repository").strip() == b"true":
         raise RuntimeError(
@@ -89,13 +96,19 @@ def generate_tombstones(repo_dir: Path, ship_dir: Path) -> dict[str, list[str]]:
         for rel_path, blob_ids in _collect_blobs(repo_dir, ship_dir).items()
         if rel_path not in shipped
     }
-    contents = _read_blobs(
-        repo_dir, sorted({blob for blobs in removed.values() for blob in blobs})
-    )
+    blob_ids = sorted({blob for blobs in removed.values() for blob in blobs})
+    chunks = [
+        blob_ids[i : i + HASH_CHUNK_SIZE]
+        for i in range(0, len(blob_ids), HASH_CHUNK_SIZE)
+    ]
+    hashes: dict[str, int] = {}
+    with ProcessPoolExecutor() as executor:
+        for chunk_hashes in executor.map(
+            _hash_blobs, [repo_dir] * len(chunks), chunks
+        ):
+            hashes.update(chunk_hashes)
     return {
-        rel_path: sorted(
-            {f"{fnv1a64(contents[blob_id]):016x}" for blob_id in blob_ids}
-        )
+        rel_path: sorted({f"{hashes[blob_id]:016x}" for blob_id in blob_ids})
         for rel_path, blob_ids in sorted(removed.items())
     }
 
