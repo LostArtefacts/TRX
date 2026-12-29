@@ -28,6 +28,12 @@ typedef struct {
     int16_t draw_room_num;
     bool crowbar;
     bool lift;
+    // TR4 only: tells whether the door has opened its portals since it last
+    // shut them, so that each change is applied once.
+    bool is_opened;
+    // TR4 only: tells whether the door holds its portals open for Lara, who
+    // stands on its block tile while the door is shut.
+    bool is_forced_open;
     int32_t lift_count;
     int32_t lift_base_y;
 } M_PRIV;
@@ -130,22 +136,22 @@ static void M_CopySectorProperties(
     target_sector->portal_room.wall = source_sector->portal_room.wall;
 }
 
-static void M_SetBoxBlocked(const int16_t box_num, const bool blocked)
+static void M_SetBoxBlocked(
+    const int16_t box_num, const bool blocked, const bool clear_routes)
 {
     if (box_num == NO_BOX) {
         return;
     }
 
     BOX_INFO *const box = Box_GetBox(box_num);
-    const bool was_blocked = (box->overlap_index & BOX_BLOCKED) != 0;
     TOGGLE_BIT(box->overlap_index, BOX_BLOCKED, blocked);
 
-    if (g_TRVersion >= 4 && blocked != was_blocked) {
+    if (g_TRVersion >= 4 && clear_routes) {
         LOT_ClearRoutes();
     }
 }
 
-static void M_Open(M_DOOR_POS *const d)
+static void M_Open(M_DOOR_POS *const d, const bool clear_routes)
 {
     if (d->sector == nullptr) {
         return;
@@ -153,7 +159,34 @@ static void M_Open(M_DOOR_POS *const d)
 
     M_CopySectorProperties(&d->old_sector, d->sector);
 
-    M_SetBoxBlocked(d->box_num, false);
+    M_SetBoxBlocked(d->box_num, false, clear_routes);
+}
+
+static void M_Shut(M_DOOR_POS *const d, const bool clear_routes)
+{
+    if (d->sector == nullptr) {
+        return;
+    }
+
+    M_CopySectorProperties(&m_BlockedSector, d->sector);
+
+    M_SetBoxBlocked(d->box_num, true, clear_routes);
+}
+
+static void M_OpenAll(M_PRIV *const p, const bool clear_routes)
+{
+    M_Open(&p->d1, clear_routes);
+    M_Open(&p->d2, clear_routes);
+    M_Open(&p->d1flip, clear_routes);
+    M_Open(&p->d2flip, clear_routes);
+}
+
+static void M_ShutAll(M_PRIV *const p, const bool clear_routes)
+{
+    M_Shut(&p->d1, clear_routes);
+    M_Shut(&p->d2, clear_routes);
+    M_Shut(&p->d1flip, clear_routes);
+    M_Shut(&p->d2flip, clear_routes);
 }
 
 static void M_Check(ITEM *const item)
@@ -163,20 +196,26 @@ static void M_Check(ITEM *const item)
     // close right on her, or the player loads the game while standing on a
     // closed door's block tile. Both sides of the doorway are opened so that
     // she can cross it in one piece.
-    if (M_LaraDoorCollision(item->priv)) {
-        Door_OpenPortals(item);
-    }
-}
-
-static void M_Shut(M_DOOR_POS *const d)
-{
-    if (d->sector == nullptr) {
+    M_PRIV *const p = item->priv;
+    const bool is_blocking = M_LaraDoorCollision(p);
+    if (g_TRVersion < 4) {
+        if (is_blocking) {
+            Door_OpenPortals(item);
+        }
         return;
     }
 
-    M_CopySectorProperties(&m_BlockedSector, d->sector);
-
-    M_SetBoxBlocked(d->box_num, true);
+    if (is_blocking) {
+        if (!p->is_opened && !p->is_forced_open) {
+            p->is_forced_open = true;
+            M_OpenAll(p, false);
+        }
+    } else if (p->is_forced_open) {
+        p->is_forced_open = false;
+        if (!p->is_opened) {
+            M_ShutAll(p, false);
+        }
+    }
 }
 
 static void M_InitialisePortal(
@@ -250,19 +289,13 @@ static void M_Control(const int16_t item_num)
         if (item->current_anim_state == DOOR_STATE_CLOSED) {
             item->goal_anim_state = DOOR_STATE_OPEN;
         } else {
-            M_Open(&p->d1);
-            M_Open(&p->d2);
-            M_Open(&p->d1flip);
-            M_Open(&p->d2flip);
+            Door_OpenPortals(item);
         }
     } else {
         if (item->current_anim_state == DOOR_STATE_OPEN) {
             item->goal_anim_state = DOOR_STATE_CLOSED;
         } else {
-            M_Shut(&p->d1);
-            M_Shut(&p->d2);
-            M_Shut(&p->d1flip);
-            M_Shut(&p->d2flip);
+            Door_ShutPortals(item);
         }
     }
 
@@ -384,8 +417,8 @@ void Door_Initialise(const int16_t item_num)
         room_num = p->d1.sector->portal_room.wall;
     }
     p->draw_room_num = g_TRVersion >= 2 ? room_num : NO_ROOM;
-    M_Shut(&p->d1);
-    M_Shut(&p->d1flip);
+    M_Shut(&p->d1, false);
+    M_Shut(&p->d1flip, false);
 
     if (p->d1.sector == nullptr || room_num == NO_ROOM) {
         p->d2.sector = nullptr;
@@ -400,27 +433,34 @@ void Door_Initialise(const int16_t item_num)
             M_InitialisePortal(room, item, 0, 0, &p->d2flip);
         }
 
-        M_Shut(&p->d2);
-        M_Shut(&p->d2flip);
+        M_Shut(&p->d2, false);
+        M_Shut(&p->d2flip, false);
     }
 }
 
 void Door_OpenPortals(ITEM *const item)
 {
     M_PRIV *const p = item->priv;
-    M_Open(&p->d1);
-    M_Open(&p->d2);
-    M_Open(&p->d1flip);
-    M_Open(&p->d2flip);
+    if (g_TRVersion >= 4) {
+        if (p->is_opened) {
+            return;
+        }
+        p->is_opened = true;
+        p->is_forced_open = false;
+    }
+    M_OpenAll(p, true);
 }
 
 void Door_ShutPortals(ITEM *const item)
 {
     M_PRIV *const p = item->priv;
-    M_Shut(&p->d1);
-    M_Shut(&p->d2);
-    M_Shut(&p->d1flip);
-    M_Shut(&p->d2flip);
+    if (g_TRVersion >= 4) {
+        if (!p->is_opened) {
+            return;
+        }
+        p->is_opened = false;
+    }
+    M_ShutAll(p, true);
 }
 
 int16_t Door_GetDrawRoomNum(const ITEM *const item)
