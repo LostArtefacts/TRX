@@ -8,9 +8,13 @@
 #include <trx/debug.h>
 #include <trx/game/const.h>
 #include <trx/game/game_buf.h>
+#include <trx/game/game_flow/common.h>
+#include <trx/game/game_flow/util.h>
 #include <trx/game/items.h>
 #include <trx/game/level/finalize.h>
 #include <trx/game/objects.h>
+#include <trx/game/pathing/box.h>
+#include <trx/game/pathing/const.h>
 #include <trx/game/rooms.h>
 #include <trx/version.h>
 
@@ -24,6 +28,7 @@
 // TR4 sets aside static IDs 50-59 for scenery that breaks. A vehicle breaks
 // all ten, and gunfire breaks only the first eight.
 #define M_SHATTER_FIRST 50
+#define M_BURIAL_CHAMBERS 4
 #define M_SHATTER_IMPACT_LAST 59
 #define M_SHATTER_SHOT_LAST 57
 
@@ -355,11 +360,60 @@ static void M_MarkShatterableStatics(void)
     }
 }
 
+static bool M_IsStopperStatic(
+    const STATIC_MESH *const mesh, const SECTOR *const sector)
+{
+    const STATIC_OBJECT_3D *const obj = Object_Get3DStatic(mesh->static_num);
+    const BOUNDS_16 *const bounds = &obj->collision_bounds;
+    const int32_t floor_y = sector->floor.height;
+    if (floor_y > mesh->pos.y - bounds->max.y + STEP_L * 2
+        || floor_y >= mesh->pos.y - bounds->min.y) {
+        return false;
+    }
+
+    const bool has_empty_bound = bounds->max.x == 0 || bounds->min.x == 0
+        || bounds->max.z == 0 || bounds->min.z == 0;
+    const bool straddles_origin =
+        ((bounds->max.x ^ bounds->min.x) & 0x8000) != 0
+        && ((bounds->max.z ^ bounds->min.z) & 0x8000) != 0;
+    return has_empty_bound || straddles_origin;
+}
+
+static void M_MarkStatics(void)
+{
+    if (g_TRVersion != 4) {
+        return;
+    }
+
+    const bool is_burial = GF_BadGetLevelNum() == M_BURIAL_CHAMBERS;
+    for (int32_t i = 0; i < Room_GetCount(); i++) {
+        // The original game skips these rooms of Burial Chambers.
+        if (is_burial && (i == 16 || i == 19 || i == 23)) {
+            continue;
+        }
+        const ROOM *const room = Room_Get(i);
+        for (int32_t j = 0; j < room->num_static_meshes; j++) {
+            const STATIC_MESH *const mesh = &room->static_meshes[j];
+            SECTOR *const sector =
+                Room_GetWorldSector(room, mesh->pos.x, mesh->pos.z);
+            if (sector == nullptr || sector->box == NO_BOX) {
+                continue;
+            }
+            const BOX_INFO *const box = Box_GetBox(sector->box);
+            if ((box->overlap_index & BOX_BLOCKED) == 0
+                && M_IsStopperStatic(mesh, sector)) {
+                sector->stopper = true;
+            }
+        }
+    }
+}
+
 void Level_Finalize_LoadRooms(LEVEL_CONTEXT *const ctx)
 {
     M_ComputePortalBounds();
     M_FixStaticsCollision();
     M_MarkShatterableStatics();
+    M_MarkStatics();
     M_FixStaticsVisibility();
     Room_InitialiseOverlapMap();
     Item_InitialiseDrawQueues();
