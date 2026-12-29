@@ -46,6 +46,7 @@ trx.locale.declare({
 ---@field values? (string|trx.config.Value)[] What the setting accepts, for the enum kinds. A declared `dynamic_enum` needs them, and they have to list the default. A value given as text takes the label `settings/<key>/values/<value>`. <!--noref: dynamic_enum-->
 ---@field min? integer Lowest value a number takes. Absent, it takes as low a number as it can hold.
 ---@field max? integer Highest value a number takes. Absent, it takes as high a number as it can hold.
+---@field old? string Key that an older release saved the setting under, at the root of the settings file. The setting reads it while the file has no value under `key`, and a game flow can hold the setting with it in `enforced_config`. <!--noref: key, enforced_config-->
 ---@field ui? trx.config.Row The row a declared setting takes in the settings menu. Without one the setting has no row, and is the script's to read and write.
 
 ---The settings row a declared setting is shown on: where it sits, and what it

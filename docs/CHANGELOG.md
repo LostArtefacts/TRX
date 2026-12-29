@@ -40,6 +40,7 @@
 - Added `trx.game.Level.hub_title`, which names the hub that a level starts (TRX2269)
 - Added a `hub_title` field to the level entries of the game strings, which names the hub that the level starts (TRX2269)
 - Added the `color` kind to `trx.config.declare`, for a setting that holds a color
+- Added the `old` field to `trx.config.declare`, which names the key that an older release saved the setting under
 - Added `trx.rules.water.color`, which sets the underwater tint
 - Changed `trx.mod` to be `trx.games`, which lists the games and switches between them
 - Changed `trx.lara.head_rot` and `trx.lara.torso_rot` to be writable (TRX2152)
