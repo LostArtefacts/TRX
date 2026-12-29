@@ -2196,23 +2196,6 @@
             "title": "Luminosité de l'interface",
             "description": "Modifie la luminosité de l'interface.",
         },
-        "visuals.water_color": {
-            "title": "Couleur de l'eau",
-            "description": "\\{review}Couleur de l'eau.",
-        },
-        "visuals.water_color_mode": {
-            "description": "\\{review}Quelle teinte sous-marine utiliser. Tant qu'un préréglage est sélectionné, il maintient la couleur de l'eau ci-dessous ; Personnalisé vous laisse cette couleur.",
-            "title": "\\{review}Préréglage de la couleur de l'eau",
-            "values": {
-                "custom": "\\{review}Personnalisé",
-                "dos": "\\{review}DOS",
-                "pc": "\\{review}PC",
-                "pc_hardware": "\\{review}PC (matériel)",
-                "pc_software": "\\{review}PC (logiciel)",
-                "ps1": "\\{review}PS1",
-                "tombati": "\\{review}TombATI",
-            }
-        },
         "visuals.water_tint_mode": {
             "title": "\\{review}Teinte de l'eau",
             "description": "\\{review}Quelle partie de Lara prend la couleur de l'eau lorsqu'elle est dans l'eau. Entière la teinte en totalité, comme dans TR1 et TR2. Par maillage teinte chaque maillage selon sa position, comme dans TR3 et TR4. Adaptative la coupe à la surface de l'eau, de sorte que seule la partie immergée prend la couleur.",

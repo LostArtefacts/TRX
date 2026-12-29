@@ -68,9 +68,9 @@ trx.events.before_control(function()
   if lara.room_num ~= last_room then
     last_room = lara.room_num
     if lara.room_num == 15 then
-      trx.config.set("visuals.water_color", "ff0000")
+      trx.rules.water.color = "ff0000"
     else
-      trx.config.set("visuals.water_color", "0000ff")
+      trx.rules.water.color = "0000ff"
     end
   end
 end)

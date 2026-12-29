@@ -38,7 +38,7 @@ static const CONFIG_OPTION_DESC m_Descs[] = {
     { .name = "visuals.fov",
       .default_value = { .type = TVT_S32, .as_int = 80 },
       .mirror = &m_Fov },
-    { .name = "visuals.water_color",
+    { .name = "visuals.fog_color",
       .default_value = { .type = TVT_STRING, .as_str = "ffffff" },
       .mirror = &m_WaterColor },
     { .name = "visuals.lara_outfit",
@@ -71,7 +71,7 @@ static void M_SetUp(void)
         M_Option("visuals.fov"),
         &(TRX_VALUE) { .type = TVT_S32, .as_int = 65 });
     Config_Option_Write(
-        M_Option("visuals.water_color"),
+        M_Option("visuals.fog_color"),
         &(TRX_VALUE) { .type = TVT_STRING, .as_str = "ff0000" });
 }
 
@@ -193,7 +193,7 @@ TEST(a_string_option_is_restored_by_value_not_by_pointer)
     // The only type that owns memory. The value underneath has to be a copy: if
     // it pointed at the option's own buffer, writing the option would overwrite
     // the value meant to be put back.
-    CONFIG_OPTION *const color = M_Option("visuals.water_color");
+    CONFIG_OPTION *const color = M_Option("visuals.fog_color");
 
     M_Hold(
         color, (TRX_VALUE) { .type = TVT_STRING, .as_str = "0080ff" },

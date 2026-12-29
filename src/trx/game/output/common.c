@@ -174,6 +174,9 @@ void Output_BeginScene(void)
     TRX_GL_Context_SetWireframeMode(g_Config.rendering.enable_wireframe);
     SceneCompositor_BeginScene();
     Output_Lights_BeginScene();
+    // Reads the water color for each frame, because a script can change its
+    // rule at any time.
+    Output_SetWaterColor(Level_GetWaterColor());
 }
 
 void Output_EndScene(void)

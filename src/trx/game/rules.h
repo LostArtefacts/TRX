@@ -1,5 +1,6 @@
 #pragma once
 
+#include <trx/core/colors.h>
 #include <trx/core/value.h>
 #include <trx/game/const.h>
 
@@ -12,6 +13,10 @@
 //
 // A rule is one row in rules.def. Engine code reads it off g_Rules by name;
 // the console and Lua reach it through the map below.
+
+// Writes the default of a color rule, which a row of rules.def cannot spell
+// with bare braces.
+#define RULE_RGB(r_, g_, b_) { .r = (r_), .g = (g_), .b = (b_) }
 
 // clang-format off
 typedef struct {

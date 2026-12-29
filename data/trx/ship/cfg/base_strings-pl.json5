@@ -2196,23 +2196,6 @@
             "title": "Jasność interfejsu",
             "description": "Zmienia jasność interfejsu.",
         },
-        "visuals.water_color": {
-            "title": "Kolor wody",
-            "description": "Kolor wody.",
-        },
-        "visuals.water_color_mode": {
-            "description": "\\{review}Który podwodny odcień ma zostać użyty. Dopóki ustawienie jest wybrane, utrzymuje kolor wody poniżej; Własny pozostawia ten kolor tobie.",
-            "title": "\\{review}Ustawienie koloru wody",
-            "values": {
-                "custom": "\\{review}Własny",
-                "dos": "\\{review}DOS",
-                "pc": "\\{review}PC",
-                "pc_hardware": "\\{review}PC (sprzętowy)",
-                "pc_software": "\\{review}PC (programowy)",
-                "ps1": "\\{review}PS1",
-                "tombati": "\\{review}TombATI",
-            }
-        },
         "visuals.water_tint_mode": {
             "title": "\\{review}Zabarwienie wodą",
             "description": "\\{review}Jak duża część Lary przyjmuje kolor wody, gdy jest ona w wodzie. Cała barwi ją w całości, jak w TR1 i TR2. Na siatkę barwi każdą siatkę wedle jej położenia, jak w TR3 i TR4. Reaktywna tnie ją na powierzchni wody, więc kolor przyjmuje tylko to, co jest pod wodą.",

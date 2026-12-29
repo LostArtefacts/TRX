@@ -76,7 +76,7 @@ trx.locale.declare({
 ---  trx.music.play(trx.catalog.music.SECRET)
 ---end
 ---```
----@param key string Dotted path, e.g. `visuals.water_color`. <!--noref: visuals.water_color-->
+---@param key string Dotted path, e.g. `visuals.fog_color`. <!--noref: visuals.fog_color-->
 ---@return any # Raises if no option has that key.
 ---@type fun(key: string): any
 M.get = raw.get
@@ -212,9 +212,9 @@ M.reset = raw.reset
 ---enforces cannot be overridden.
 ---
 ---```lua
----trx.config.override("visuals.water_color", "0080ff")
+---trx.config.override("visuals.fog_color", "0080ff")
 ----- ... and when the level is done with it:
----trx.config.restore("visuals.water_color")
+---trx.config.restore("visuals.fog_color")
 ---```
 ---@param key string Dotted path.
 ---@param value any As for `trx.config.set`.
@@ -332,13 +332,13 @@ end
 ---
 ---```lua
 ---trx.config.declare({
----  key = "mod.water_color_mode",
+---  key = "mods.water_colors.preset",
 ---  kind = "dynamic_enum",
 ---  values = { "tombati", "dos", "custom" },
----  default = "custom",
+---  default = "tombati",
 ---  ui = {
 ---    tab = "graphic_visuals",
----    before = "visuals.water_color",
+---    before = "visuals.water_tint_mode",
 ---  },
 ---})
 ---```

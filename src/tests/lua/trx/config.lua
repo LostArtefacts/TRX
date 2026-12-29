@@ -22,10 +22,10 @@ test("a value reads back as the type the option is declared with", function()
     "a double option must read as a number"
   )
   assert(
-    trx.config.get("visuals.water_color") == trx.math.color("ff0000"),
+    trx.config.get("visuals.fog_color") == trx.math.color("ff0000"),
     "a color reads as a color"
   )
-  assert(trx.config.get("visuals.water_color").hex == "ff0000")
+  assert(trx.config.get("visuals.fog_color").hex == "ff0000")
 end)
 
 test("a value is written as the type it is, not as a string", function()
@@ -40,11 +40,11 @@ test("a value is written as the type it is, not as a string", function()
 end)
 
 test("a color is written as hex text or as a color", function()
-  trx.config.set("visuals.water_color", "0080ff")
-  assert(trx.config.get("visuals.water_color").hex == "0080ff")
+  trx.config.set("visuals.fog_color", "0080ff")
+  assert(trx.config.get("visuals.fog_color").hex == "0080ff")
 
-  trx.config.set("visuals.water_color", trx.math.color(0, 255, 192))
-  assert(trx.config.get("visuals.water_color").hex == "00ffc0")
+  trx.config.set("visuals.fog_color", trx.math.color(0, 255, 192))
+  assert(trx.config.get("visuals.fog_color").hex == "00ffc0")
 end)
 
 test("an unknown option raises rather than reading nil", function()
@@ -138,12 +138,12 @@ test("overrides stack, and each restore lifts one", function()
 end)
 
 test("a color option is given back by value", function()
-  trx.config.override("visuals.water_color", "0080ff")
-  assert(trx.config.get("visuals.water_color").hex == "0080ff")
+  trx.config.override("visuals.fog_color", "0080ff")
+  assert(trx.config.get("visuals.fog_color").hex == "0080ff")
 
-  trx.config.restore("visuals.water_color")
+  trx.config.restore("visuals.fog_color")
   assert(
-    trx.config.get("visuals.water_color").hex == "ff0000",
+    trx.config.get("visuals.fog_color").hex == "ff0000",
     "the player's color did not come back"
   )
 end)
@@ -215,7 +215,7 @@ end)
 test("describe tells the shape of a setting", function()
   assert(trx.config.describe("audio.enable_music").kind == "boolean")
   assert(trx.config.describe("visuals.fov").kind == "integer")
-  assert(trx.config.describe("visuals.water_color").kind == "color")
+  assert(trx.config.describe("visuals.fog_color").kind == "color")
 
   local brightness = trx.config.describe("visuals.brightness")
   assert(brightness.kind == "number")
@@ -241,7 +241,7 @@ test("format_value spells a value the way the console prints it", function()
   assert(trx.config.format_value("visuals.fov") == "65")
   assert(trx.config.format_value("visuals.brightness") == "1.50")
   assert(trx.config.format_value("audio.master_volume") == "100%")
-  assert(trx.config.format_value("visuals.water_color") == "ff0000")
+  assert(trx.config.format_value("visuals.fog_color") == "ff0000")
 
   trx.config.set("visuals.shadow_type", "extra_dark")
   assert(trx.config.format_value("visuals.shadow_type") == "extra-dark")
@@ -254,7 +254,7 @@ test("accepted_values says what a setting takes", function()
   assert(trx.config.accepted_values("visuals.fov") == "[integer]")
   assert(trx.config.accepted_values("visuals.brightness") == "[decimal]")
   assert(trx.config.accepted_values("audio.master_volume") == "[integer]")
-  assert(trx.config.accepted_values("visuals.water_color") == nil)
+  assert(trx.config.accepted_values("visuals.fog_color") == nil)
 
   local values = trx.config.accepted_values("visuals.shadow_type")
   assert(values:find("circle", 1, true), values)
@@ -266,7 +266,7 @@ test("list gives every setting, typed", function()
   local all = trx.config.list()
   assert(all["audio.enable_music"] == true, "a bool must be listed as a bool")
   assert(all["visuals.fov"] == 65)
-  assert(all["visuals.water_color"].hex == "ff0000")
+  assert(all["visuals.fog_color"].hex == "ff0000")
 end)
 
 test("describe hands back the shape a declaration takes", function()
@@ -275,7 +275,7 @@ test("describe hands back the shape a declaration takes", function()
   assert(shape.kind == "integer")
   assert(shape.default == 65, "the default must come back with the shape")
 
-  local color = trx.config.describe("visuals.water_color")
+  local color = trx.config.describe("visuals.fog_color")
   assert(color.default.hex == "ff0000")
 end)
 

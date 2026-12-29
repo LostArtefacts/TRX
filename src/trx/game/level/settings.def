@@ -2,15 +2,15 @@
 // reading, and level/settings.c resolution all use these rows. Player-facing
 // behavior is documented in docs/gameflow.schema.json.
 //
-// Names the game flow key, the game flow storage type, and the matching config
-// option. Use X_SETTING_ENUM for settings without a config source, with the
-// final argument as the fallback.
+// Names the game flow key, the game flow storage type, and the engine storage
+// that the setting falls back on: a config option or a rule. Use X_SETTING_ENUM
+// for settings without such storage, with the final argument as the fallback.
 
-X_SETTING(FOG_START,        fog_start,        float,   visuals.fog_start)
-X_SETTING(FOG_END,          fog_end,          float,   visuals.fog_end)
-X_SETTING(FOG_TRANSPARENCY, fog_transparency, bool,    visuals.fog_transparency)
-X_SETTING(FOG_COLOR,        fog_color,        RGB_888, visuals.fog_color)
-X_SETTING(FOG_BULBS,        fog_bulbs,        bool,    visuals.enable_fog_bulbs)
-X_SETTING(WATER_COLOR,      water_color,      RGB_888, visuals.water_color)
+X_SETTING(FOG_START,        fog_start,        float,   g_Config.visuals.fog_start)
+X_SETTING(FOG_END,          fog_end,          float,   g_Config.visuals.fog_end)
+X_SETTING(FOG_TRANSPARENCY, fog_transparency, bool,    g_Config.visuals.fog_transparency)
+X_SETTING(FOG_COLOR,        fog_color,        RGB_888, g_Config.visuals.fog_color)
+X_SETTING(FOG_BULBS,        fog_bulbs,        bool,    g_Config.visuals.enable_fog_bulbs)
+X_SETTING(WATER_COLOR,      water_color,      RGB_888, g_Rules.water.color)
 
 X_SETTING_ENUM(DEATH_TILE,  death_tile,       GF_DEATH_TILE, GF_DEATH_TILE_LAVA)

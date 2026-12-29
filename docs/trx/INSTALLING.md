@@ -1640,7 +1640,6 @@ If you install everything correctly, your game directory should look more or les
 │   │   ├── ngplus.lua
 │   │   ├── save_crystal.lua
 │   │   ├── timer.lua
-│   │   ├── water_color.lua
 │   │   └── weapons.lua
 │   ├── startup
 │   │   ├── ammo_cycle.lua
@@ -3386,7 +3385,6 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   ├── ngplus.lua
     │   │   │   ├── save_crystal.lua
     │   │   │   ├── timer.lua
-    │   │   │   ├── water_color.lua
     │   │   │   └── weapons.lua
     │   │   ├── startup
     │   │   │   ├── ammo_cycle.lua

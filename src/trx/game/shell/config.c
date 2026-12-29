@@ -215,8 +215,8 @@ void Shell_HandleConfigChange(const CONFIG_CHANGE *const change)
     }
 
     if (L_CHANGED(visuals.fog_start) || L_CHANGED(visuals.fog_end)
-        || L_CHANGED(visuals.fog_color) || L_CHANGED(visuals.fog_transparency)
-        || L_CHANGED(visuals.water_color)) {
+        || L_CHANGED(visuals.fog_color)
+        || L_CHANGED(visuals.fog_transparency)) {
         Output_ApplyLevelSettings();
     }
 

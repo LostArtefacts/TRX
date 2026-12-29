@@ -2196,23 +2196,6 @@
             "title": "UI-Helligkeit",
             "description": "Ändert die Helligkeit der Benutzeroberfläche.",
         },
-        "visuals.water_color": {
-            "title": "Wasser-Farbe",
-            "description": "Farbe des Wassers.",
-        },
-        "visuals.water_color_mode": {
-            "description": "\\{review}Welcher Unterwasser-Farbton verwendet wird. Solange eine Vorgabe gewählt ist, hält sie die Wasserfarbe unten fest; Benutzerdefiniert überlässt diese Farbe Ihnen.",
-            "title": "\\{review}Wasserfarbvorgabe",
-            "values": {
-                "custom": "\\{review}Benutzerdefiniert",
-                "dos": "\\{review}DOS",
-                "pc": "\\{review}PC",
-                "pc_hardware": "\\{review}PC (Hardware)",
-                "pc_software": "\\{review}PC (Software)",
-                "ps1": "\\{review}PS1",
-                "tombati": "\\{review}TombATI",
-            }
-        },
         "visuals.water_tint_mode": {
             "title": "\\{review}Wasserfärbung",
             "description": "\\{review}Wie viel von Lara die Wasserfarbe annimmt, während sie im Wasser ist. Ganz färbt sie vollständig, wie in TR1 und TR2. Pro Mesh färbt jedes Mesh danach, wo es sitzt, wie in TR3 und TR4. Reaktiv schneidet sie an der Wasseroberfläche, sodass nur der Teil unter Wasser die Farbe annimmt.",

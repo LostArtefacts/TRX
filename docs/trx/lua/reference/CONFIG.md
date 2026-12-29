@@ -122,7 +122,7 @@ belongs to that game and goes when it does.
   [`trx.math.Color`](MATH.md#math.Color). Enums read as strings.
 
   Parameters:
-  - <a id="config.get.key" name="config.get.key"></a>**`key`** (string). Dotted path, e.g. `visuals.water_color`.
+  - <a id="config.get.key" name="config.get.key"></a>**`key`** (string). Dotted path, e.g. `visuals.fog_color`.
 
   Returns: any. Raises if no option has that key.
 
@@ -214,9 +214,9 @@ belongs to that game and goes when it does.
 
   Example:
   ```lua
-  trx.config.override("visuals.water_color", "0080ff")
+  trx.config.override("visuals.fog_color", "0080ff")
   -- ... and when the level is done with it:
-  trx.config.restore("visuals.water_color")
+  trx.config.restore("visuals.fog_color")
   ```
 
 - <a id="config.restore" name="config.restore"></a>[lua]`trx.config.restore(key)`  
@@ -309,13 +309,13 @@ belongs to that game and goes when it does.
   Example:
   ```lua
   trx.config.declare({
-    key = "mod.water_color_mode",
+    key = "mods.water_colors.preset",
     kind = "dynamic_enum",
     values = { "tombati", "dos", "custom" },
-    default = "custom",
+    default = "tombati",
     ui = {
       tab = "graphic_visuals",
-      before = "visuals.water_color",
+      before = "visuals.water_tint_mode",
     },
   })
   ```

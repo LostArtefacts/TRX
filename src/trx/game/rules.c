@@ -46,6 +46,9 @@ static void M_ApplyGameDefaults(void)
     m_Defaults.carrier.snap_to_sector = g_TRVersion >= 3;
     m_Defaults.carrier.inherit_facing = g_TRVersion < 3;
     m_Defaults.inventory.keep_plot_items = g_TRVersion >= 4;
+    m_Defaults.water.color = g_TRVersion == 1
+        ? (RGB_888) { .r = 0x72, .g = 0xFF, .b = 0xFF }
+        : (RGB_888) { .r = 0x80, .g = 0xE0, .b = 0xFF };
 }
 
 const RULE *Rules_GetMap(void)

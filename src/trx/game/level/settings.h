@@ -10,7 +10,7 @@
 // config, then built-in default.
 // clang-format off
 typedef enum {
-#define X_SETTING(name_, field_, type_, config_) LEVEL_SETTING_##name_,
+#define X_SETTING(name_, field_, type_, source_) LEVEL_SETTING_##name_,
 #define X_SETTING_ENUM(name_, field_, enum_, fallback_) LEVEL_SETTING_##name_,
 #include <trx/game/level/settings.def>
 #undef X_SETTING

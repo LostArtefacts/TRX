@@ -2196,23 +2196,6 @@
             "title": "Brillo de la interfaz (UI)",
             "description": "Cambia el brillo de la interfaz de usuario.",
         },
-        "visuals.water_color": {
-            "title": "Color del agua",
-            "description": "Color del agua.",
-        },
-        "visuals.water_color_mode": {
-            "description": "Determina el tono subacuático de qué versión utilizar. Mientras se elija un ajuste predefinido, este mantendrá el color del agua indicado abajo; Personalizado te deja ese color a tu elección.",
-            "title": "Ajuste predefinido de color del agua",
-            "values": {
-                "custom": "Personalizado",
-                "dos": "DOS",
-                "pc": "PC",
-                "pc_hardware": "PC (hardware)",
-                "pc_software": "PC (software)",
-                "ps1": "PS1",
-                "tombati": "TombATI",
-            }
-        },
         "visuals.water_tint_mode": {
             "title": "Tinte del agua",
             "description": "Determina qué parte de Lara se ve afectada por el color del agua mientras está en ella. Completo la tiñe por entero, como hacen TR1 y TR2. Por malla tiñe cada una de sus mallas según donde se sitúe, como hacen TR3 y TR4. Receptivo la corta en la superficie del agua, de modo que solo la parte que queda bajo el agua adopta el color.",

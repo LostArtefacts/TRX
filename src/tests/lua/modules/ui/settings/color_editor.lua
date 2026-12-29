@@ -6,7 +6,7 @@ local test = h.test
 local Role = trx.input.Role
 local color_editor = require("common.ui.settings.color_editor")
 
-local KEY = "visuals.water_color"
+local KEY = "visuals.fog_color"
 
 local function press(role)
   fake.release_all()

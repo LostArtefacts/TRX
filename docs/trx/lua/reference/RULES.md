@@ -38,6 +38,7 @@ that wants the defaults back asks for them.
 - <a id="rules.health.scale" name="rules.health.scale"></a>**`trx.rules.health.scale`** (number). How much health every item but Lara has, as a factor of the `max_hit_points` its object declares. An item at full health stays at full health when this changes, and a hurt one stays hurt by as much. A new game plus sets it to `2`.
 - <a id="rules.fx.rotate_debris" name="rules.fx.rotate_debris"></a>**`trx.rules.fx.rotate_debris`** (boolean). Whether debris pieces generated from shattered meshes should rotate in yaw and pitch while they are active. The original TR4 did not apply rotation.
 - <a id="rules.music.layer_secret" name="rules.music.layer_secret"></a>**`trx.rules.music.layer_secret`** (boolean). Whether the music a secret plays layers over the music of the level, rather than stopping it as in the original games.
+- <a id="rules.water.color" name="rules.water.color"></a>**`trx.rules.water.color`** ([trx.math.Color](MATH.md#math.Color)). The tint of the world seen underwater. A level's `water_color` in the game flow wins over it. TR1 starts from `72FFFF` and the other games from `80E0FF`; the shipped scripts set it as each level starts, from the water colors of the game.
 
 ### Functions
 

@@ -95,9 +95,9 @@ test("a row greys out with the setting it follows", function()
 end)
 
 test("a color row prints its value as hex", function()
-  local text = rows.value_text("visuals.water_color")
+  local text = rows.value_text("visuals.fog_color")
   assert(text:match("^#%x%x%x%x%x%x$"), text)
-  assert(not rows.can_change("visuals.water_color", 1))
+  assert(not rows.can_change("visuals.fog_color", 1))
 end)
 
 test("a bar color row names its bar", function()
