@@ -42,6 +42,12 @@ typedef struct {
 typedef struct {
     // A bit mask of the engine versions the mod is for, 0 for all.
     int32_t games;
+    // The settings tab of the switch, or nullptr for the mods tab.
+    char *tab;
+    // The setting that the switch sits below, or nullptr.
+    char *after;
+    // The key that an older release saved the switch under, or nullptr.
+    char *old_key;
 } M_MANIFEST;
 
 typedef struct {
@@ -247,6 +253,25 @@ static void M_ApplyCall(const M_CALL *const call, M_MANIFEST *const manifest)
             && name[2] >= '1' && name[2] <= '0' + M_MAX_ENGINES) {
             manifest->games |= 1 << (name[2] - '1');
         }
+    } else if (strcmp(call->verb, "setting") == 0) {
+        for (int32_t i = 0; i < call->arg_count; i++) {
+            const M_ARG *const arg = &call->args[i];
+            if (arg->key == nullptr) {
+                continue;
+            }
+            char **target = nullptr;
+            if (strcmp(arg->key, "tab") == 0) {
+                target = &manifest->tab;
+            } else if (strcmp(arg->key, "after") == 0) {
+                target = &manifest->after;
+            } else if (strcmp(arg->key, "old") == 0) {
+                target = &manifest->old_key;
+            }
+            if (target != nullptr) {
+                Memory_FreePointer(target);
+                *target = Memory_DupStr(arg->value);
+            }
+        }
     }
 }
 
@@ -274,6 +299,9 @@ static void M_FreeMod(M_MOD *const mod)
 {
     Memory_Free(mod->id);
     Memory_Free(mod->setting_key);
+    Memory_Free(mod->manifest.tab);
+    Memory_Free(mod->manifest.after);
+    Memory_Free(mod->manifest.old_key);
     Memory_Free(mod->entry.name);
     Memory_Free(mod->entry.path);
     if (mod->vfs != nullptr) {
@@ -457,6 +485,7 @@ int32_t GameMods_Mount(
         const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, i);
         values[i] = (GAME_MOD_SETTING) {
             .key = mod->setting_key,
+            .old_key = mod->manifest.old_key,
             .value = true,
         };
     }
@@ -513,6 +542,18 @@ const char *GameMods_GetSettingKey(const int32_t index)
 {
     const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
     return mod->setting_key;
+}
+
+const char *GameMods_GetTab(const int32_t index)
+{
+    const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
+    return mod->manifest.tab != nullptr ? mod->manifest.tab : "gameplay_mods";
+}
+
+const char *GameMods_GetAfter(const int32_t index)
+{
+    const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
+    return mod->manifest.after;
 }
 
 bool GameMods_IsEnabled(const int32_t index)

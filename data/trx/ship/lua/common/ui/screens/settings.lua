@@ -98,16 +98,20 @@ local function declared_by_tab()
       })
     end
   end
-  local mod_keys = {}
-  for key in pairs(trx.config.list()) do
-    if key:find("^mods%.[^.]+%.enabled$") ~= nil then
-      table.insert(mod_keys, key)
-    end
-  end
-  table.sort(mod_keys)
   result.gameplay_mods = result.gameplay_mods or {}
-  for _, key in ipairs(mod_keys) do
-    table.insert(result.gameplay_mods, { key = key })
+  for _, mod in ipairs(trx.mods.list) do
+    local tab = mod.tab
+    if not tabs.exists(tab) then
+      trx.log.warn(
+        ("the mod %s names no settings tab: %s"):format(mod.id, tab)
+      )
+      tab = "gameplay_mods"
+    end
+    result[tab] = result[tab] or {}
+    table.insert(result[tab], {
+      key = ("mods.%s.enabled"):format(mod.id),
+      after = mod.after,
+    })
   end
   return result
 end

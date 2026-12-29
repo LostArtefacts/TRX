@@ -155,3 +155,50 @@ TEST(the_write_keeps_what_another_game_saved_under_the_same_object)
     JSON_ValueFree(m_Written);
     m_Written = nullptr;
 }
+
+TEST(an_option_reads_the_file_under_its_legacy_name)
+{
+    CONFIG_OPTION option = {
+        .name = "mods.m.enabled",
+        .legacy_name = "old_flag",
+        .flags = CONFIG_OPTION_NESTED,
+        .value = { .type = TVT_BOOL, .as_bool = true },
+        .base_value = { .type = TVT_BOOL, .as_bool = true },
+        .default_value = { .type = TVT_BOOL, .as_bool = true },
+    };
+    m_OldText = "{\"old_flag\": false}";
+    CHECK(Result_Absorb(ConfigFile_Read("settings", nullptr)));
+    ConfigFile_ApplyFileValueTo(&option);
+    CHECK(!option.value.as_bool);
+
+    m_OldText = "{\"old_flag\": false, \"mods\": {\"m\": {\"enabled\": true}}}";
+    CHECK(Result_Absorb(ConfigFile_Read("settings", nullptr)));
+    ConfigFile_ApplyFileValueTo(&option);
+    CHECK(option.value.as_bool);
+    m_OldText = nullptr;
+}
+
+TEST(the_enforced_config_holds_an_option_under_its_legacy_name_only)
+{
+    CONFIG_OPTION held = {
+        .name = "mods.m.enabled",
+        .legacy_name = "old_flag",
+        .flags = CONFIG_OPTION_NESTED,
+        .value = { .type = TVT_BOOL, .as_bool = true },
+        .base_value = { .type = TVT_BOOL, .as_bool = true },
+        .default_value = { .type = TVT_BOOL, .as_bool = true },
+    };
+    CONFIG_OPTION ignored = held;
+    m_OldText = "{\"enforced_config\": {\"old_flag\": false}}";
+    CHECK(Result_Absorb(ConfigFile_Read("settings", "gameflow")));
+    ConfigFile_ApplyEnforcedTo(&held);
+    CHECK(held.hold_depth == 1);
+    CHECK(!held.value.as_bool);
+
+    m_OldText = "{\"enforced_config\": {\"mods.m.enabled\": false}}";
+    CHECK(Result_Absorb(ConfigFile_Read("settings", "gameflow")));
+    ConfigFile_ApplyEnforcedTo(&ignored);
+    CHECK(ignored.hold_depth == 0);
+    CHECK(ignored.value.as_bool);
+    m_OldText = nullptr;
+}

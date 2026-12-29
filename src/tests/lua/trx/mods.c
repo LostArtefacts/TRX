@@ -12,11 +12,13 @@ typedef struct {
     const char *name;
     const char *description;
     bool enabled;
+    const char *tab;
+    const char *after;
 } M_MOD;
 
 static const M_MOD m_Mods[] = {
-    { "bfg", "BFG9000", "Adds a joke weapon.", true },
-    { "gun", nullptr, nullptr, false },
+    { "bfg", "BFG9000", "Adds a joke weapon.", true, nullptr, nullptr },
+    { "gun", nullptr, nullptr, false, "sound_misc", "audio.some_key" },
 };
 
 static int M_FakeReset(lua_State *const L)
@@ -38,6 +40,17 @@ const char *GameMods_GetId(const int32_t index)
 bool GameMods_IsEnabled(const int32_t index)
 {
     return m_Mods[index].enabled;
+}
+
+const char *GameMods_GetTab(const int32_t index)
+{
+    const char *const tab = m_Mods[index].tab;
+    return tab != nullptr ? tab : "gameplay_mods";
+}
+
+const char *GameMods_GetAfter(const int32_t index)
+{
+    return m_Mods[index].after;
 }
 
 char *GameMods_GetName(const int32_t index, const char *const lang)

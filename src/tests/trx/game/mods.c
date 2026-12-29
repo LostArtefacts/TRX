@@ -23,6 +23,7 @@ typedef struct {
 } M_ITEM;
 
 static bool m_SettingValue = false;
+static const char *m_OldKey = nullptr;
 static int32_t m_SettingCalls = 0;
 
 static char m_RunDir[] = "mods_run_XXXXXX";
@@ -184,6 +185,14 @@ static void M_SetGunSettings(
     CHECK_EQ_INT(count, 1);
     CHECK_EQ_STR(settings[0].key, "mods.gun.enabled");
     settings[0].value = false;
+}
+
+static void M_CaptureOldKey(
+    GAME_MOD_SETTING *const settings, const int32_t count)
+{
+    CHECK_EQ_INT(count, 2);
+    m_OldKey = settings[0].old_key;
+    CHECK(settings[1].old_key == nullptr);
 }
 
 static VFS *M_CreateGameVfs(void)
@@ -381,6 +390,43 @@ TEST(a_mod_with_no_strings_is_named_by_its_id)
     CHECK_EQ_STR(name, "old_gun");
     Memory_Free(name);
     CHECK(GameMods_GetDescription(0, "en") == nullptr);
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_mod_names_the_old_key_of_its_switch)
+{
+    M_Begin();
+    M_Write("mods/a/mod.txt", "setting(tab=sound_misc, old=old_flag)\n");
+    M_Write("mods/b/mod.txt", "setting(tab=sound_misc)\n");
+    GameMods_SetSettingsFunc(M_CaptureOldKey);
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 2);
+    CHECK_EQ_STR(m_OldKey, "old_flag");
+    Vfs_Destroy(vfs);
+    GameMods_SetSettingsFunc(nullptr);
+    M_End();
+}
+
+TEST(a_mod_places_its_switch_with_setting)
+{
+    M_Begin();
+    M_Write(
+        "mods/placed/mod.txt",
+        "setting(tab=sound_misc, after=audio.some_key, other=1, 5)\n");
+    M_Write("mods/plain/mod.txt", "setting()\n");
+    M_Write("mods/half/mod.txt", "setting(after=\"a.b\")\n");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 3);
+    CHECK_EQ_STR(GameMods_GetId(0), "half");
+    CHECK_EQ_STR(GameMods_GetTab(0), "gameplay_mods");
+    CHECK_EQ_STR(GameMods_GetAfter(0), "a.b");
+    CHECK_EQ_STR(GameMods_GetId(1), "placed");
+    CHECK_EQ_STR(GameMods_GetTab(1), "sound_misc");
+    CHECK_EQ_STR(GameMods_GetAfter(1), "audio.some_key");
+    CHECK_EQ_STR(GameMods_GetId(2), "plain");
+    CHECK_EQ_STR(GameMods_GetTab(2), "gameplay_mods");
+    CHECK(GameMods_GetAfter(2) == nullptr);
     Vfs_Destroy(vfs);
     M_End();
 }

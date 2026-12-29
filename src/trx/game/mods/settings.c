@@ -15,7 +15,10 @@
 #include <trx/game/game_strings/manager.h>
 #include <trx/game/locale/common.h>
 #include <trx/game/mods.h>
+#include <trx/game/mods/switch.h>
 #include <trx/game/paths.h>
+#include <trx/game/shell/common.h>
+#include <trx/game/shell/game.h>
 #include <trx/version.h>
 
 static int32_t m_StringsListener = -1;
@@ -33,11 +36,27 @@ static void M_DeclareSettings(
     Memory_Free(path);
     const JSON_OBJECT *const obj = JSON_ValueAsObject(root);
 
+    // The game flow is read only when a mod names an older key to hold.
+    bool has_old_key = false;
+    for (int32_t i = 0; i < count; i++) {
+        has_old_key |= settings[i].old_key != nullptr;
+    }
+    JSON_VALUE *flow_root = nullptr;
+    const SHELL_ARGS *const args = Shell_GetArgs();
+    if (has_old_key && args != nullptr && args->startup.game != nullptr) {
+        const char *const flow_path = Shell_GetGameFlowPath(args->startup.game);
+        if (flow_path != nullptr) {
+            Result_Absorb(JSONFile_Read(flow_path, &flow_root));
+        }
+    }
+    const JSON_OBJECT *const flow_obj = JSON_ValueAsObject(flow_root);
+
     for (int32_t i = 0; i < count; i++) {
         GAME_MOD_SETTING *const setting = &settings[i];
         if (Config_FindOption(setting->key) == nullptr
             && Config_Register(&(CONFIG_OPTION_DESC) {
                    .name = setting->key,
+                   .legacy_name = setting->old_key,
                    .nested = true,
                    .default_value = { .type = TVT_BOOL, .as_bool = true },
                })
@@ -50,12 +69,10 @@ static void M_DeclareSettings(
             value = JSON_ObjectGetValue(obj, flat_key);
             Memory_Free(flat_key);
         }
-        if (JSON_ValueIsTrue(value)) {
-            setting->value = true;
-        } else if (JSON_ValueIsFalse(value)) {
-            setting->value = false;
-        }
+        setting->value = GameModSwitch_Resolve(
+            value, obj, flow_obj, setting->old_key, setting->value);
     }
+    JSON_ValueFree(flow_root);
     JSON_ValueFree(root);
 }
 

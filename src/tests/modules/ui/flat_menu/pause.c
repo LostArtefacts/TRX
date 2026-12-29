@@ -5,7 +5,7 @@
 
 int main(void)
 {
-    static const char *const deps[] = { "objects", "stats", "strings",
-                                        "weapons", nullptr };
+    static const char *const deps[] = { "mods",    "objects", "stats",
+                                        "strings", "weapons", nullptr };
     return ScreenModule_RunWith("modules/ui/flat_menu/pause", deps);
 }

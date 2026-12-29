@@ -6,6 +6,10 @@
 // root. mod.txt holds one call per line:
 //
 //   game(tr1)                       limits the mod to the games named
+//   setting(tab=sound_misc,         places the switch on a settings tab,
+//           after=audio.some_key,   below a setting of that tab
+//           old=some_key)           and names the key that an older release
+//                                   saved the setting under
 //
 // A mod applies to every game, unless a game(...) call names the games it is
 // for. A call that this build does not know is left out.
@@ -13,10 +17,15 @@
 // Each mod has one setting, mods.<id>.enabled, that switches it on or off and
 // is on by default. A mod that is switched off is not mounted. The title and
 // the description of the switch come from the strings files of the mod, as
-// settings/mods.<id>.enabled/title and description.
+// settings/mods.<id>.enabled/title and description. The switch sits in the
+// gameplay_mods tab, unless a setting(...) call names another tab and the
+// setting to sit below.
 
 typedef struct {
     const char *key;
+    // The key at the root of the settings file that an older release saved the
+    // setting under, or nullptr.
+    const char *old_key;
     bool value;
 } GAME_MOD_SETTING;
 
@@ -48,6 +57,11 @@ int32_t GameMods_GetCount(void);
 const char *GameMods_GetId(int32_t index);
 const char *GameMods_GetSettingKey(int32_t index);
 bool GameMods_IsEnabled(int32_t index);
+
+// Returns the settings tab of the switch of a mod, gameplay_mods by default,
+// and the setting that the switch sits below, or nullptr for none.
+const char *GameMods_GetTab(int32_t index);
+const char *GameMods_GetAfter(int32_t index);
 
 // Returns a VFS that holds only the files of the mod, or nullptr while the mod
 // is switched off.

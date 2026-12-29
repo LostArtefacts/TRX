@@ -60,6 +60,11 @@ typedef struct CONFIG_OPTION {
     // Both the dotted path the option answers to and, by its last segment, the
     // key the settings file carries it under.
     const char *name;
+    // The key at the root of the settings file that an older release saved the
+    // option under, or nullptr. The file is read under this key while it has
+    // none for the option, and the game flow's enforced_config holds the option
+    // under this key only, never under its name.
+    const char *legacy_name;
     uint32_t flags;
 
     // The value in force. Its type is the option's type; there is no separate
@@ -95,6 +100,7 @@ typedef struct CONFIG_OPTION {
 // what is holding it, what the file had for it - registration works out.
 typedef struct {
     const char *name;
+    const char *legacy_name;
     TRX_VALUE default_value;
     void *mirror;
     const char *enum_map;
