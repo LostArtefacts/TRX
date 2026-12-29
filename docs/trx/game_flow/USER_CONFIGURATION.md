@@ -32,6 +32,10 @@ You can add as many settings within the `enforced_config` section as needed.
 Refer to the key names within `cfg/TR1X.json5`, `cfg/TR2X.json5`, and
 `cfg/TR3X.json5` for reference.
 
+A mod switch is a setting too: `"mods.<id>.enabled": false` switches the mod
+off at the start of the game. The entry does nothing while the mod is not
+installed.
+
 Note that you do not need to ship a full configuration with your level, and
 indeed it is not recommended to do so if you have, for example, your own custom
 keyboard or controller layouts defined.
