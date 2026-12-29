@@ -259,6 +259,7 @@
             "hub_statistics": "\\{review}Statistik des Areals",
             "kills": "Besiegte Gegner",
             "level": "Level",
+            "level_statistics": "\\{review}Statistik des Levels",
             "medipacks_used": "Benötigte Medi-Packs",
             "none": "None",
             "pickups": "Pickups",

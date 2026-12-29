@@ -259,6 +259,7 @@
             "hub_statistics": "\\{review}Estadísticas de la zona",
             "kills": "Bajas",
             "level": "Nivel",
+            "level_statistics": "\\{review}Estadísticas del nivel",
             "medipacks_used": "Botiquines usados",
             "none": "Ninguno",
             "pickups": "Objetos recogidos",

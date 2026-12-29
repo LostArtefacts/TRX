@@ -259,6 +259,7 @@
             "hub_statistics": "\\{review}Статистика области",
             "kills": "Убито",
             "level": "Уровень",
+            "level_statistics": "\\{review}Статистика уровня",
             "medipacks_used": "Использовано аптечек",
             "none": "\\{review}Нет",
             "pickups": "Предметы",

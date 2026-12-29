@@ -259,6 +259,7 @@
             "hub_statistics": "\\{review}Statistiques de la zone",
             "kills": "Ennemis Tués",
             "level": "\\{review}Niveau",
+            "level_statistics": "\\{review}Statistiques du niveau",
             "medipacks_used": "Trousses de soin utilisées",
             "none": "\\{review}Aucun",
             "pickups": "Objets ramassés",

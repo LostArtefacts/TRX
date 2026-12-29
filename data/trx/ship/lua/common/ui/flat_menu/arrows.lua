@@ -1,5 +1,6 @@
--- The arrows that say a list of the flat menu system goes on past the room it
--- has, as the original TR4 prints them beside its list of levels.
+-- The arrows of the flat menu system: up and down where a list goes on past
+-- the room it has, as the original TR4 prints them beside its list of levels,
+-- and left and right where a page switches to another.
 
 local accent = require("common.ui.accent")
 
@@ -13,6 +14,8 @@ local RIGHT_X = 592
 
 M.UP = "\\{button up}"
 M.DOWN = "\\{button down}"
+M.LEFT = "\\{button left}"
+M.RIGHT = "\\{button right}"
 
 local function colored(glyph)
   return accent.text(glyph, accent.Role.MENU_ACCENT)
@@ -31,6 +34,14 @@ function M.beside(glyph, y)
   local text = colored(glyph)
   trx.ui.primitive.text(text, across(LEFT_X), y, TEXT_SCALE)
   trx.ui.primitive.text(text, across(RIGHT_X), y, TEXT_SCALE)
+end
+
+-- Draws a left arrow at the left side of the screen and a right arrow at the
+-- right side, on the line that starts at `y`.
+---@param y number
+function M.sideways(y)
+  trx.ui.primitive.text(colored(M.LEFT), across(LEFT_X), y, TEXT_SCALE)
+  trx.ui.primitive.text(colored(M.RIGHT), across(RIGHT_X), y, TEXT_SCALE)
 end
 
 -- Draws an arrow in the middle of the screen, on the line that starts at `y`.

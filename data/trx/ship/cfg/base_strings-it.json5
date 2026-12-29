@@ -259,6 +259,7 @@
             "hub_statistics": "\\{review}Statistiche della zona",
             "kills": "Uccisioni",
             "level": "Livello",
+            "level_statistics": "\\{review}Statistiche del livello",
             "medipacks_used": "Kit Medici Usati",
             "none": "Nessuno",
             "pickups": "Oggetti",
