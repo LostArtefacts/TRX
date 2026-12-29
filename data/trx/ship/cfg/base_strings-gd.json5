@@ -1025,10 +1025,6 @@
             "title": "Càraich fuaim bloca slabhraidh",
             "description": "Cuiridh seo casg air fuaim dìomhaireachd a chluich gu ceàrr nuair a thèid an iuchair òir a chleachdadh ann an Uaigh Tihocan ann an TR1.",
         },
-        "audio.fix_secrets_killing_music": {
-            "title": "Ceòl dìomhaireachd ioma-fhilleadh",
-            "description": "Cuiridh seo ceartachadh air far a bheil ceòl dìomhaireachd a' stad an slighe-ciùil a tha a' cluich.",
-        },
         "audio.fix_sliding_sfx": {
             "title": "SFX sleamhnachaidh",
             "description": "Ceartaichidh seo SFX sleamhnachaidh Lara a' leantainn air adhart nuair nach eil i ann an staid sleamhnachaidh dhligheach tuilleadh (stoidhle TR3+). Ma thèid seo a chur dheth, leigidh e leis na SFX crìochnachadh mar as àbhaist, ge bith dè an staid anns a bheil Lara (stoidhle TR1/2).",

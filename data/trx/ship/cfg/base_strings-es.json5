@@ -1025,10 +1025,6 @@
             "title": "Corregir sonido de bloque de cadena",
             "description": "Evita que el sonido de secreto se reproduzca incorrectamente al usar la llave de oro en la Tumba de Tihocan de TR1.",
         },
-        "audio.fix_secrets_killing_music": {
-            "title": "Música de secreto superpuesta",
-            "description": "Corrige el error por el cual el sonido al recoger un secreto detenía la pista de música activa.",
-        },
         "audio.fix_sliding_sfx": {
             "title": "Corregir efecto de deslizamiento",
             "description": "Corrige el efecto de sonido de deslizamiento de Lara para que deje de sonar cuando ya no está en una pendiente (estilo TR3+). Si se desactiva, el efecto terminará de reproducirse normalmente sin importar dónde esté Lara (estilo TR1/2).",

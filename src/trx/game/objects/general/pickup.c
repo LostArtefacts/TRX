@@ -13,6 +13,7 @@
 #include <trx/game/inventory.h>
 #include <trx/game/lara.h>
 #include <trx/game/lua.h>
+#include <trx/game/music.h>
 #include <trx/game/objects/families.h>
 #include <trx/game/objects/general/burning_torch.h>
 #include <trx/game/objects/general/flare_item.h>
@@ -20,6 +21,7 @@
 #include <trx/game/output.h>
 #include <trx/game/random.h>
 #include <trx/game/rooms.h>
+#include <trx/game/rules.h>
 #include <trx/game/savegame.h>
 #include <trx/game/sparks.h>
 #include <trx/game/stats.h>
@@ -489,6 +491,8 @@ static void M_DoPickup(const int16_t item_num)
     UI_ShowPickup(item->object_id);
     if (ObjectFamily_Has(item->object_id, OBJ_FAMILY_SECRET)) {
         Stats_MarkSecretCollected(item);
+        Music_Play(
+            MX_SECRET, g_Rules.music.layer_secret ? MPM_OVERLAY : MPM_ONCE);
         if (Stats_CheckAllLevelSecretsCollected()) {
             GF_InventoryModifier_Apply(Game_GetCurrentLevel(), GF_INV_SECRET);
         }

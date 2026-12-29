@@ -153,7 +153,6 @@ typedef struct {
         float fmv_volume;
 
         bool fix_chainblock_secret_sound;
-        bool fix_secrets_killing_music;
         bool fix_speeches_killing_music;
         bool fix_sliding_sfx;
         bool enable_lara_mic;

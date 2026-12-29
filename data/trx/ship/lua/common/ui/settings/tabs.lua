@@ -352,7 +352,6 @@ local TABS = {
   sound_misc = {
     "audio.media_language",
     "audio.enable_music_in_menu",
-    "audio.fix_secrets_killing_music",
     "audio.fix_speeches_killing_music",
     "audio.load_music_triggers",
     "audio.enable_ambient_crossfade",
