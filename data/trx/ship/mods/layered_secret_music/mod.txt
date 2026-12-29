@@ -1,0 +1,1 @@
+setting(tab=sound_misc, after=audio.enable_music_in_menu, old=fix_secrets_killing_music)

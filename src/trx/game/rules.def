@@ -51,3 +51,9 @@ X_GROUP_END(health)
 X_GROUP_BEGIN(fx)
 X_RULE(bool, fx, rotate_debris, true)
 X_GROUP_END(fx)
+
+// Whether the music a secret plays layers over the level music, rather than
+// stopping it as the original games do.
+X_GROUP_BEGIN(music)
+X_RULE(bool, music, layer_secret, false)
+X_GROUP_END(music)

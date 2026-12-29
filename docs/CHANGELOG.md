@@ -5,6 +5,7 @@
 - Added a switch for each mod to the gameplay settings, with the name of the mod in the language of the player
 - Added the `setting(tab=..., after=..., old=...)` call to `mod.txt`, which lets a mod place its switch on another settings tab and name the setting that the switch replaces
 - Changed the BFG9000 to be a mod, which the gameplay settings can switch off
+- Changed the layered secret music setting to be a mod, in the same place in the sound settings
 - Changed the mods that come with TRX to be zip files in `mods/`, so that a player can delete or replace each one
 - Changed config presets of a mod to add to the presets of the game, instead of replacing them
 - Changed the game flow to also accept the path of a file in the game folder, such as `levels/gym.phd`, and removed the path tokens
@@ -29,6 +30,7 @@
 **Lua**
 - Added `trx.files`, which reads the game files and lists a folder from the mod, the games it builds on and the configuration directory together, and writes files in the folders that the game writes to
 - Added `trx.mods`, which lists the mods
+- Added the `trx.rules.music.layer_secret` rule, which makes the secret music play over the level music
 - Added `trx.items.Item.include_in_kill_stats`, for leaving a spawned enemy out of the level kill statistics (TRX2206)
 - Added `trx.events.on_fmv_end`, which happens once a movie has finished or been skipped (TRX2152)
 - Added `trx.events.on_secret_found`, which happens when Lara finds a secret she did not have

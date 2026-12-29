@@ -1025,10 +1025,6 @@
             "title": "Napraw dźwięku blokady łańcucha",
             "description": "\\{review}Zapobiega nieprawidłowemu odtwarzaniu dźwięku sekretu po użyciu złotego klucza w Grobowcu Tihocana w TR1.",
         },
-        "audio.fix_secrets_killing_music": {
-            "title": "Warstwowe dźwięki sekretów",
-            "description": "Sprawia, że podnoszenie sekretów nie zatrzymuje aktualnie odtwarzanej muzyki.",
-        },
         "audio.fix_sliding_sfx": {
             "title": "\\{review}Napraw odgłosy ślizgania",
             "description": "\\{review}Naprawia dalsze odtwarzanie odgłosów ślizgania Lary, gdy nie znajduje się już ona w prawidłowym stanie ślizgania (styl TR3+). Wyłączenie tej opcji pozwala odgłosom zakończyć odtwarzanie normalnie, niezależnie od stanu Lary (styl TR1/2).",

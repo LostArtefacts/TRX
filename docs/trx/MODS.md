@@ -10,7 +10,8 @@ the file at the same path in the game, such as a level, a picture or a
 `cfg/` file, and a new file adds to the game. Mods go in name order, and a
 later mod replaces the files of an earlier one.
 
-TRX ships the `bfg` mod.
+TRX ships two mods: `bfg` and `layered_secret_music`. To keep players from
+changing a rule that a shipped mod exposes, ship the game without that mod.
 
 ## Folder layout
 

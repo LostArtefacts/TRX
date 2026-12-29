@@ -1639,14 +1639,12 @@ If you install everything correctly, your game directory should look more or les
 │   │   ├── inv_ring.lua
 │   │   ├── ngplus.lua
 │   │   ├── save_crystal.lua
-│   │   ├── secret_music.lua
 │   │   ├── timer.lua
 │   │   ├── water_color.lua
 │   │   └── weapons.lua
 │   ├── startup
 │   │   ├── ammo_cycle.lua
 │   │   ├── inv_ring.lua
-│   │   ├── secret_music.lua
 │   │   ├── ui.lua
 │   │   └── weapons.lua
 │   └── trx
@@ -1721,7 +1719,8 @@ If you install everything correctly, your game directory should look more or les
 │       ├── weather.lua
 │       └── zones.lua
 ├── mods
-│   └── bfg.zip
+│   ├── bfg.zip
+│   └── layered_secret_music.zip
 └── TRX.exe</code></pre>
 </details>
 
@@ -3386,14 +3385,12 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   ├── inv_ring.lua
     │   │   │   ├── ngplus.lua
     │   │   │   ├── save_crystal.lua
-    │   │   │   ├── secret_music.lua
     │   │   │   ├── timer.lua
     │   │   │   ├── water_color.lua
     │   │   │   └── weapons.lua
     │   │   ├── startup
     │   │   │   ├── ammo_cycle.lua
     │   │   │   ├── inv_ring.lua
-    │   │   │   ├── secret_music.lua
     │   │   │   ├── ui.lua
     │   │   │   └── weapons.lua
     │   │   └── trx
@@ -3468,7 +3465,8 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │       ├── weather.lua
     │   │       └── zones.lua
     │   ├── mods
-    │   │   └── bfg.zip
+    │   │   ├── bfg.zip
+    │   │   └── layered_secret_music.zip
     │   └── icon.icns
     ├── _CodeSignature
     ├── Frameworks

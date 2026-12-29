@@ -1025,10 +1025,6 @@
             "title": "Correggi suono dei segreti",
             "description": "Impedisce la riproduzione errata del suono dei segreti quando si utilizza la chiave d'oro nella Tomba di Tihocan, in TR1.",
         },
-        "audio.fix_secrets_killing_music": {
-            "title": "Musica segreti in polifonia",
-            "description": "Risolve il problema per cui il suono riprodotto dalla scoperta di un segreto interrompe la traccia musicale attiva.",
-        },
         "audio.fix_sliding_sfx": {
             "title": "Correggi suono scivolamento",
             "description": "Risolve il problema per cui l'effetto sonoro di scivolamento continua ad essere riprodotto anche quando Lara non si trova più su una pendenza (come in TR3+). Disattivando questa opzione, l'effetto sonoro terminerà normalmente, indipendentemente dalla posizione di Lara (come in TR1/2).",

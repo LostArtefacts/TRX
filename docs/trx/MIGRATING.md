@@ -219,6 +219,14 @@ order: 3
     - `trx.mod.Mod` → `trx.games.Game`
     - `trx.mod.Type` → `trx.games.GameType`
 
+14. **Layered secret music is a rule and a mod**
+    The `fix_secrets_killing_music` setting is gone. The rule
+    `trx.rules.music.layer_secret` replaces it. The shipped
+    `layered_secret_music` mod sets the rule, and the player switches the
+    mod in the sound settings. A saved `fix_secrets_killing_music` and a
+    game flow that holds it in `enforced_config` still switch the mod on or
+    off. To keep players from changing the rule, ship without that mod.
+
 ### Version 1.12 to 1.13
 
 1. **`trx.weapons.all` lists the TR4 torch**

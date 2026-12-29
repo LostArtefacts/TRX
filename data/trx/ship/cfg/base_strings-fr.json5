@@ -1025,10 +1025,6 @@
             "title": "Corriger le son de chaîne des blocs",
             "description": "\\{review}Corrige le fait que le son du secret se joue par erreur lors de l'utilisation de la Clé en Or dans la Tombe de Tihocan, dans TR1.",
         },
-        "audio.fix_secrets_killing_music": {
-            "title": "Superposer le son du secret",
-            "description": "Corrige le fait que la musique est coupée à la découverte d'un secret.",
-        },
         "audio.fix_sliding_sfx": {
             "title": "\\{review}Corriger les SFX de glissade",
             "description": "\\{review}Corrige les SFX de glissade de Lara qui continuent à jouer lorsqu'elle n'est plus dans un état de glissade valide (style TR3+). Désactiver cette option laisse les SFX terminer leur lecture normalement, quel que soit l'état de Lara (style TR1/2).",

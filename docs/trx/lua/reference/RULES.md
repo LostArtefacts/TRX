@@ -37,6 +37,7 @@ that wants the defaults back asks for them.
 - <a id="rules.inventory.keep_plot_items" name="rules.inventory.keep_plot_items"></a>**`trx.rules.inventory.keep_plot_items`** (boolean). Whether the items a level owns - keys, puzzle items, pickup items and what Lara examines - travel with her to the next level, rather than being left behind at the end of the one she found them in. TR4 keeps them and clears them where its game flow declares a `reset_hub` ; the other games leave them behind every time.
 - <a id="rules.health.scale" name="rules.health.scale"></a>**`trx.rules.health.scale`** (number). How much health every item but Lara has, as a factor of the `max_hit_points` its object declares. An item at full health stays at full health when this changes, and a hurt one stays hurt by as much. A new game plus sets it to `2`.
 - <a id="rules.fx.rotate_debris" name="rules.fx.rotate_debris"></a>**`trx.rules.fx.rotate_debris`** (boolean). Whether debris pieces generated from shattered meshes should rotate in yaw and pitch while they are active. The original TR4 did not apply rotation.
+- <a id="rules.music.layer_secret" name="rules.music.layer_secret"></a>**`trx.rules.music.layer_secret`** (boolean). Whether the music a secret plays layers over the music of the level, rather than stopping it as in the original games.
 
 ### Functions
 

@@ -82,6 +82,12 @@ rules("health", { "scale" })
 M.fx = h.namespace("rules.fx")
 rules("fx", { "rotate_debris" })
 
+---@class (exact) trx.rules.music
+---@trx.implicit
+---@field layer_secret boolean Whether the music a secret plays layers over the music of the level, rather than stopping it as in the original games.
+M.music = h.namespace("rules.music")
+rules("music", { "layer_secret" })
+
 ---Every rule there is, as dotted `group.field` keys, in no particular order.
 ---<!--noref: group.field-->
 ---@return string[]
