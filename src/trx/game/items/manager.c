@@ -179,6 +179,7 @@ static void M_AddToDrawQueues(const int16_t item_num, const int16_t room_num)
     const int16_t draw_room_num = M_GetDrawRoomNum(item);
     if (draw_room_num != NO_ROOM) {
         Room_AddDrawnItem(draw_room_num, item_num);
+        Room_AddDrawnItem(room_num, item_num);
         return;
     }
 
@@ -679,6 +680,9 @@ void Item_Initialise(const int16_t item_num)
         Room_AddDrawnItem(
             draw_room_num != NO_ROOM ? draw_room_num : item->room_num,
             item_num);
+        if (draw_room_num != NO_ROOM) {
+            Room_AddDrawnItem(item->room_num, item_num);
+        }
     }
 
     // The gate keeps the level's starting cast quiet: only an item initialised
