@@ -26,6 +26,7 @@
 // declaration half of which was refused would leave an option nobody asked for.
 typedef struct {
     const char *key;
+    const char *legacy_name;
     TRX_VALUE default_value;
     CONFIG_OPTION_BOUNDS bounds;
     bool has_bounds;
@@ -439,6 +440,7 @@ static M_DECLARATION M_ReadDeclaration(lua_State *const L)
     luaL_checktype(L, 1, LUA_TTABLE);
     M_DECLARATION spec = {};
     spec.key = M_StrField(L, 1, "key", true);
+    spec.legacy_name = M_StrField(L, 1, "old", false);
     const TRX_VALUE_TYPE type = M_ReadKind(L, M_StrField(L, 1, "kind", true));
 
     lua_getfield(L, 1, "default");
@@ -560,6 +562,7 @@ static int M_L_ConfigDeclare(lua_State *const L)
     const M_DECLARATION spec = M_ReadDeclaration(L);
     CONFIG_OPTION *const option = Config_Register(&(CONFIG_OPTION_DESC) {
         .name = spec.key,
+        .legacy_name = spec.legacy_name,
         .nested = strncmp(spec.key, "mods.", 5) == 0,
         .default_value = spec.default_value,
         .bounds = spec.has_bounds ? &spec.bounds : nullptr,

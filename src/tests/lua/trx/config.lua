@@ -473,6 +473,24 @@ test("a declaration names its fields with strings", function()
   end)
 end)
 
+test("a declaration names its old key with a string", function()
+  raises(function()
+    trx.config.declare({
+      key = "mod.old_scanlines",
+      kind = "boolean",
+      default = true,
+      old = 42,
+    })
+  end)
+  trx.config.declare({
+    key = "mod.renamed_scanlines",
+    kind = "boolean",
+    default = true,
+    old = "scanlines",
+  })
+  assert(trx.config.get("mod.renamed_scanlines") == true)
+end)
+
 test(
   "a watcher hears the value it is attached to, and the ones after",
   function()
