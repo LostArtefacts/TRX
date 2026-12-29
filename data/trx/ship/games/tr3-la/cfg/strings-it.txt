@@ -1,0 +1,35 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+objects/quest_item_1/name = Mano di Rathmore
+objects/quest_item_1/description =
+
+levels/0/title = Casa di Lara
+levels/0/objects/key_item_1/name = Chiave del Circuito
+
+levels/1/title = Balzo nell'Altopiano
+levels/1/objects/puzzle_item_1/name = Piede di Porco
+levels/1/objects/puzzle_item_2/name = Gemma del Cardo
+
+levels/2/title = Nascondiglio di Willard
+levels/2/objects/key_item_1/name = Chiave del Tumulo
+levels/2/objects/puzzle_item_1/name = Piede di Porco
+
+levels/3/title = Scogliera di Shakespeare
+levels/3/objects/key_item_1/name = Scheda di Attivazione della Trivella
+levels/3/objects/puzzle_item_1/name = Disco di Accesso alla Pompa
+
+levels/4/title = Dormire con i Pesci
+levels/4/objects/orca/name = Delfino
+levels/4/objects/puzzle_item_1/name = Lampadina
+levels/4/objects/puzzle_item_2/name = Campione Mutante
+levels/4/objects/puzzle_item_3/name = Campione Mutante
+levels/4/objects/puzzle_item_4/name = Lampadina
+
+levels/5/title = È un Manicomio!
+levels/5/objects/key_item_1/name = Chiave dello Zoo
+levels/5/objects/key_item_4/name = Chiave della Voliera
+levels/5/objects/puzzle_item_1/name = Mano di Rathmore
+
+levels/6/title = Riunione
+levels/6/objects/puzzle_item_1/name = Mano di Rathmore

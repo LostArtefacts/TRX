@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 from helper import load
+from shared.strings_file import StringsFileError, format_strings, parse_strings
 
 
 class TestGameStrings(unittest.TestCase):
@@ -90,7 +91,7 @@ class TestGameStrings(unittest.TestCase):
 class TestLuaDeclarations(unittest.TestCase):
     """trx.locale.declare() is where a Lua script's own text lives.
 
-    The scanner is what carries it into cfg/base_strings.json5, so a declaration
+    The scanner is what carries it into cfg/strings.txt, so a declaration
     it cannot read is a string the game ships without and the translators never
     see.
     """
@@ -193,6 +194,81 @@ class TestLuaDeclarations(unittest.TestCase):
             "})\n"
         )
         self.assertEqual(found, [(3, "test/a", "A"), (4, "test/b", "B")])
+
+
+class TestStringsFile(unittest.TestCase):
+    """The strings files are the text the game shows, so the tools must write
+    back every value exactly as they read it.
+    """
+
+    def setUp(self):
+        self.strings = load("lint/gen/game_strings")
+
+    def round_trip(self, value: str) -> str:
+        return parse_strings(format_strings([[("a", value)]]))["a"]
+
+    def test_values_survive_a_round_trip(self):
+        for value in [
+            "plain",
+            "",
+            " padded ",
+            "line\nbreak",
+            "page\fbreak",
+            "literal \\f",
+            "one\ntwo",
+            "\\{review}marked",
+            "back\\",
+            "\\n",
+            "\\\\",
+            '"quoted"',
+            'Key "B"',
+            '"',
+            "a = b",
+            "# not a comment",
+        ]:
+            with self.subTest(value=value):
+                self.assertEqual(self.round_trip(value), value)
+
+    def test_review_marker_is_written_as_it_is(self):
+        text = format_strings([[("a", "\\{review}Text")]])
+        self.assertIn("a = \\{review}Text\n", text)
+
+    def test_a_line_without_a_key_is_an_error(self):
+        with self.assertRaises(StringsFileError):
+            parse_strings("no equals sign\n")
+
+    def test_levels_are_read_by_number(self):
+        data = self.strings.load_strings_file(
+            "levels/2/title = Two\nlevels/2/objects/key_1/name = Key\n", "t"
+        )
+        self.assertEqual(
+            data, {"levels": {"2": {"title": "Two", "objects": {"key_1": {"name": "Key"}}}}}
+        )
+
+    def test_a_file_is_written_in_section_order(self):
+        text = self.strings.format_strings_file(
+            {
+                "levels": {"10": {"title": "Ten"}, "2": {"objects": {"k": {"name": "K"}}, "title": "Two"}},
+                "general": {"b": "B", "a": "A"},
+                "language_name": "English",
+            }
+        )
+        body = [line for line in text.splitlines() if not line.startswith("#")]
+        self.assertEqual(
+            body,
+            [
+                "",
+                "language_name = English",
+                "",
+                "general/a = A",
+                "general/b = B",
+                "",
+                "levels/2/title = Two",
+                "levels/2/objects/k/name = K",
+                "",
+                "levels/10/title = Ten",
+            ],
+        )
 
 
 if __name__ == "__main__":

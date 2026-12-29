@@ -1,0 +1,365 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+enums/input_role/equip_grenade_launcher = Equip Grenade Gun
+enums/input_role/equip_uzis = Equip Uzi
+
+objects/crossbow_ammo_1_item/name = Crossbow Normal Ammo
+objects/crossbow_ammo_2_item/name = Crossbow Poison Ammo
+objects/crossbow_ammo_2_option = $objects/crossbow_ammo_2_item
+objects/crossbow_ammo_3_item/name = Crossbow Explosive Ammo
+objects/crossbow_ammo_3_option = $objects/crossbow_ammo_3_item
+objects/flare_item/name = Flares
+objects/grenade_ammo_2_item/name = Grenade Gun Super Ammo
+objects/grenade_ammo_2_option = $objects/grenade_ammo_2_item
+objects/grenade_ammo_3_item/name = Grenade Gun Flash Ammo
+objects/grenade_ammo_3_option = $objects/grenade_ammo_3_item
+objects/grenade_ammo_item/name = Grenade Gun Normal Ammo
+objects/grenade_gun_item/name = Grenade Gun
+objects/pistols_ammo_item/name = Pistol Ammo
+objects/quest_item_1/name = Amulet of Horus
+objects/shotgun_ammo_2_item/name = Shotgun Wideshot Ammo
+objects/shotgun_ammo_2_option = $objects/shotgun_ammo_2_item
+objects/shotgun_ammo_item/name = Shotgun Normal Ammo
+objects/uzis_ammo_item/name = Uzi Ammo
+objects/uzis_item/name = Uzi
+
+levels/0/title = Angkor Wat
+levels/0/hub_title = Cambodia
+levels/0/general/legend = Cambodia, 1984
+levels/0/objects/puzzle_item_1/name = Golden Skull
+
+levels/1/title = Race for the Iris
+levels/1/objects/puzzle_item_1/name = Golden Skull
+
+levels/2/title = The Tomb of Seth
+levels/2/general/legend = Egypt, present day
+levels/2/objects/puzzle_item_1/name = Eye of Horus
+levels/2/objects/puzzle_item_1_combo_1/name = Eye Piece
+levels/2/objects/puzzle_item_1_combo_2/name = Eye Piece
+levels/2/objects/puzzle_item_2/name = The Timeless Sands
+
+levels/3/title = Burial Chambers
+levels/3/objects/puzzle_item_1/name = The Hand of Orion
+levels/3/objects/puzzle_item_2/name = The Hand of Sirius
+levels/3/objects/puzzle_item_3/name = Scarab Talisman
+levels/3/objects/puzzle_item_4/name = The Golden Serpent
+
+levels/4/title = Valley of the Kings
+levels/4/hub_title = Valley of the Kings
+levels/4/objects/puzzle_item_1/name = Ignition Key
+
+levels/5/title = KV5
+levels/5/objects/puzzle_item_1/name = Ignition Key
+
+levels/6/title = Temple of Karnak
+levels/6/hub_title = Karnak
+levels/6/objects/key_item_2/name = Hypostyle Key
+levels/6/objects/puzzle_item_1/name = Sun Talisman
+levels/6/objects/puzzle_item_1_combo_1/name = Sun Disk
+levels/6/objects/puzzle_item_1_combo_2/name = Sun Goddess
+levels/6/objects/puzzle_item_2/name = Canopic Jar 1
+levels/6/objects/puzzle_item_3/name = Canopic Jar 2
+
+levels/7/title = The Great Hypostyle Hall
+levels/7/objects/key_item_2/name = Hypostyle Key
+levels/7/objects/puzzle_item_1/name = Sun Talisman
+levels/7/objects/puzzle_item_1_combo_1/name = Sun Disk
+levels/7/objects/puzzle_item_1_combo_2/name = Sun Goddess
+levels/7/objects/puzzle_item_2/name = Canopic Jar 1
+levels/7/objects/puzzle_item_3/name = Canopic Jar 2
+
+levels/8/title = Sacred Lake
+levels/8/objects/key_item_2/name = Hypostyle Key
+levels/8/objects/puzzle_item_1/name = Sun Talisman
+levels/8/objects/puzzle_item_1_combo_1/name = Sun Disk
+levels/8/objects/puzzle_item_1_combo_2/name = Sun Goddess
+levels/8/objects/puzzle_item_2/name = Canopic Jar 1
+levels/8/objects/puzzle_item_3/name = Canopic Jar 2
+
+levels/9/title = Lake 2
+
+levels/10/title = Tomb of Semerkhet
+levels/10/objects/examine_item_2/name = The Rules of Senet
+levels/10/objects/examine_item_2/description = To win the game, get all your pieces off the board by landing them on the final ankh square. On your turn spin the sticks. Your throw is the number of white sides showing.\n\nIf no white sides show, your throw is a six. If you throw a six or land on an ankh square you get an extra turn. If you land on an opponent's piece, it is returned to the start.
+levels/10/objects/puzzle_item_4/name = Ba Cartouche
+levels/10/objects/puzzle_item_4_combo_1/name = Cartouche Piece 1
+levels/10/objects/puzzle_item_4_combo_2/name = Cartouche Piece 2
+levels/10/objects/puzzle_item_5/name = Ra Cartouche
+
+levels/11/title = Guardian of Semerkhet
+levels/11/objects/puzzle_item_6/name = Golden Vraeus
+levels/11/objects/puzzle_item_7/name = Guardian Key
+
+levels/12/title = Desert Railroad
+
+levels/13/title = Alexandria
+levels/13/hub_title = Alexandria
+levels/13/objects/key_item_1/name = Token
+levels/13/objects/key_item_10/name = Gate Key
+levels/13/objects/pickup_item_1/name = Broken Beetle
+levels/13/objects/pickup_item_2/name = Broken Glasses
+levels/13/objects/puzzle_item_1/name = Trident
+levels/13/objects/puzzle_item_2/name = Music Scroll
+levels/13/objects/puzzle_item_3/name = Golden Star
+levels/13/objects/puzzle_item_4/name = Hook and Pole
+levels/13/objects/puzzle_item_4_combo_1/name = Wall Hook
+levels/13/objects/puzzle_item_4_combo_2/name = Broken Handle
+levels/13/objects/puzzle_item_5/name = Portal Guardian
+levels/13/objects/puzzle_item_5_combo_1/name = Ornate Handle
+levels/13/objects/puzzle_item_5_combo_2/name = Hathor Effigy
+levels/13/objects/puzzle_item_6/name = Horseman's Gem
+levels/13/objects/puzzle_item_10/name = Pharos Knot
+levels/13/objects/puzzle_item_11/name = Pharos Pillar
+levels/13/objects/puzzle_item_12/name = Black Beetle
+
+levels/14/title = Coastal Ruins
+levels/14/objects/key_item_1/name = Token
+levels/14/objects/key_item_10/name = Gate Key
+levels/14/objects/pickup_item_1/name = Broken Beetle
+levels/14/objects/pickup_item_2/name = Broken Glasses
+levels/14/objects/puzzle_item_1/name = Trident
+levels/14/objects/puzzle_item_2/name = Music Scroll
+levels/14/objects/puzzle_item_3/name = Golden Star
+levels/14/objects/puzzle_item_4/name = Hook and Pole
+levels/14/objects/puzzle_item_4_combo_1/name = Wall Hook
+levels/14/objects/puzzle_item_4_combo_2/name = Broken Handle
+levels/14/objects/puzzle_item_5/name = Portal Guardian
+levels/14/objects/puzzle_item_5_combo_1/name = Ornate Handle
+levels/14/objects/puzzle_item_5_combo_2/name = Hathor Effigy
+levels/14/objects/puzzle_item_6/name = Horseman's Gem
+levels/14/objects/puzzle_item_10/name = Pharos Knot
+levels/14/objects/puzzle_item_11/name = Pharos Pillar
+levels/14/objects/puzzle_item_12/name = Black Beetle
+
+levels/15/title = Pharos, Temple of Isis
+levels/15/objects/key_item_1/name = Token
+levels/15/objects/key_item_10/name = Gate Key
+levels/15/objects/pickup_item_1/name = Broken Beetle
+levels/15/objects/pickup_item_2/name = Broken Glasses
+levels/15/objects/puzzle_item_1/name = Trident
+levels/15/objects/puzzle_item_2/name = Music Scroll
+levels/15/objects/puzzle_item_3/name = Golden Star
+levels/15/objects/puzzle_item_4/name = Hook and Pole
+levels/15/objects/puzzle_item_4_combo_1/name = Wall Hook
+levels/15/objects/puzzle_item_4_combo_2/name = Broken Handle
+levels/15/objects/puzzle_item_5/name = Portal Guardian
+levels/15/objects/puzzle_item_5_combo_1/name = Ornate Handle
+levels/15/objects/puzzle_item_5_combo_2/name = Hathor Effigy
+levels/15/objects/puzzle_item_6/name = Horseman's Gem
+levels/15/objects/puzzle_item_10/name = Pharos Knot
+levels/15/objects/puzzle_item_11/name = Pharos Pillar
+levels/15/objects/puzzle_item_12/name = Black Beetle
+
+levels/16/title = Cleopatra's Palaces
+levels/16/objects/pickup_item_1/name = Broken Beetle
+levels/16/objects/pickup_item_2/name = Broken Glasses
+levels/16/objects/puzzle_item_5/name = Portal Guardian
+levels/16/objects/puzzle_item_5_combo_1/name = Ornate Handle
+levels/16/objects/puzzle_item_5_combo_2/name = Hathor Effigy
+levels/16/objects/puzzle_item_11/name = Pharos Pillar
+levels/16/objects/puzzle_item_12/name = Black Beetle
+
+levels/17/title = Catacombs
+levels/17/objects/key_item_1/name = Token
+levels/17/objects/key_item_10/name = Gate Key
+levels/17/objects/pickup_item_1/name = Broken Beetle
+levels/17/objects/pickup_item_2/name = Broken Glasses
+levels/17/objects/puzzle_item_1/name = Trident
+levels/17/objects/puzzle_item_2/name = Music Scroll
+levels/17/objects/puzzle_item_3/name = Golden Star
+levels/17/objects/puzzle_item_4/name = Hook and Pole
+levels/17/objects/puzzle_item_5/name = Portal Guardian
+levels/17/objects/puzzle_item_5_combo_1/name = Ornate Handle
+levels/17/objects/puzzle_item_5_combo_2/name = Hathor Effigy
+levels/17/objects/puzzle_item_6/name = Horseman's Gem
+levels/17/objects/puzzle_item_10/name = Pharos Knot
+levels/17/objects/puzzle_item_11/name = Pharos Pillar
+levels/17/objects/puzzle_item_12/name = Black Beetle
+
+levels/18/title = Temple of Poseidon
+levels/18/objects/pickup_item_1/name = Broken Beetle
+levels/18/objects/pickup_item_2/name = Broken Glasses
+levels/18/objects/puzzle_item_1/name = Trident
+levels/18/objects/puzzle_item_2/name = Music Scroll
+levels/18/objects/puzzle_item_3/name = Golden Star
+levels/18/objects/puzzle_item_5/name = Portal Guardian
+levels/18/objects/puzzle_item_5_combo_1/name = Ornate Handle
+levels/18/objects/puzzle_item_5_combo_2/name = Hathor Effigy
+levels/18/objects/puzzle_item_6/name = Horseman's Gem
+levels/18/objects/puzzle_item_10/name = Pharos Knot
+levels/18/objects/puzzle_item_11/name = Pharos Pillar
+levels/18/objects/puzzle_item_12/name = Black Beetle
+
+levels/19/title = The Lost Library
+levels/19/objects/examine_item_3/name = Fire Circle Scroll
+levels/19/objects/examine_item_3/description = For the serpents to live, all must first be stilled. Provoke each in turn, and the circle will burn complete.
+levels/19/objects/pickup_item_1/name = Broken Beetle
+levels/19/objects/pickup_item_2/name = Broken Glasses
+levels/19/objects/puzzle_item_2/name = Music Scroll
+levels/19/objects/puzzle_item_3/name = Golden Star
+levels/19/objects/puzzle_item_5/name = Portal Guardian
+levels/19/objects/puzzle_item_5_combo_1/name = Ornate Handle
+levels/19/objects/puzzle_item_5_combo_2/name = Hathor Effigy
+levels/19/objects/puzzle_item_6/name = Horseman's Gem
+levels/19/objects/puzzle_item_10/name = Pharos Knot
+levels/19/objects/puzzle_item_11/name = Pharos Pillar
+levels/19/objects/puzzle_item_12/name = Black Beetle
+
+levels/20/title = Hall of Demetrius
+levels/20/objects/pickup_item_1/name = Broken Beetle
+levels/20/objects/pickup_item_2/name = Broken Glasses
+levels/20/objects/puzzle_item_5/name = Portal Guardian
+levels/20/objects/puzzle_item_5_combo_1/name = Ornate Handle
+levels/20/objects/puzzle_item_5_combo_2/name = Hathor Effigy
+levels/20/objects/puzzle_item_10/name = Pharos Knot
+levels/20/objects/puzzle_item_11/name = Pharos Pillar
+levels/20/objects/puzzle_item_12/name = Black Beetle
+
+levels/21/title = City of the Dead
+levels/21/objects/puzzle_item_1/name = Nitrous Oxide Feeder
+levels/21/objects/puzzle_item_1_combo_1/name = Valve Pipe
+levels/21/objects/puzzle_item_1_combo_2/name = Nitrous Oxide Cannister
+levels/21/objects/puzzle_item_2/name = Car-Jack
+levels/21/objects/puzzle_item_2_combo_1/name = Car-Jack Body
+levels/21/objects/puzzle_item_2_combo_2/name = Handle
+levels/21/objects/puzzle_item_4/name = Roof Key
+levels/21/objects/puzzle_item_5/name = Weapon Code Key
+levels/21/objects/puzzle_item_8/name = Mine Detonator
+levels/21/objects/puzzle_item_8_combo_1/name = Mine Detonator Body
+levels/21/objects/puzzle_item_8_combo_2/name = Mine Position Data
+
+levels/22/title = Trenches
+levels/22/objects/puzzle_item_1/name = Nitrous Oxide Feeder
+levels/22/objects/puzzle_item_1_combo_1/name = Valve Pipe
+levels/22/objects/puzzle_item_1_combo_2/name = Nitrous Oxide Cannister
+levels/22/objects/puzzle_item_2/name = Car-Jack
+levels/22/objects/puzzle_item_2_combo_1/name = Car-Jack Body
+levels/22/objects/puzzle_item_2_combo_2/name = Handle
+levels/22/objects/puzzle_item_4/name = Roof Key
+levels/22/objects/puzzle_item_5/name = Weapon Code Key
+levels/22/objects/puzzle_item_8/name = Mine Detonator
+levels/22/objects/puzzle_item_8_combo_1/name = Mine Detonator Body
+levels/22/objects/puzzle_item_8_combo_2/name = Mine Position Data
+
+levels/23/title = Chambers of Tulun
+levels/23/objects/puzzle_item_1/name = Nitrous Oxide Feeder
+levels/23/objects/puzzle_item_1_combo_1/name = Valve Pipe
+levels/23/objects/puzzle_item_1_combo_2/name = Nitrous Oxide Cannister
+levels/23/objects/puzzle_item_2/name = Car-Jack
+levels/23/objects/puzzle_item_2_combo_1/name = Car-Jack Body
+levels/23/objects/puzzle_item_2_combo_2/name = Handle
+levels/23/objects/puzzle_item_4/name = Roof Key
+levels/23/objects/puzzle_item_5/name = Weapon Code Key
+levels/23/objects/puzzle_item_8/name = Mine Detonator
+levels/23/objects/puzzle_item_8_combo_1/name = Mine Detonator Body
+levels/23/objects/puzzle_item_8_combo_2/name = Mine Position Data
+
+levels/24/title = Street Bazaar
+levels/24/objects/puzzle_item_1/name = Nitrous Oxide Feeder
+levels/24/objects/puzzle_item_1_combo_1/name = Valve Pipe
+levels/24/objects/puzzle_item_1_combo_2/name = Nitrous Oxide Cannister
+levels/24/objects/puzzle_item_2/name = Car-Jack
+levels/24/objects/puzzle_item_2_combo_1/name = Car-Jack Body
+levels/24/objects/puzzle_item_2_combo_2/name = Handle
+levels/24/objects/puzzle_item_4/name = Roof Key
+levels/24/objects/puzzle_item_5/name = Weapon Code Key
+levels/24/objects/puzzle_item_8/name = Mine Detonator
+levels/24/objects/puzzle_item_8_combo_1/name = Mine Detonator Body
+levels/24/objects/puzzle_item_8_combo_2/name = Mine Position Data
+
+levels/25/title = Citadel Gate
+levels/25/objects/puzzle_item_1/name = Nitrous Oxide Feeder
+levels/25/objects/puzzle_item_1_combo_1/name = Valve Pipe
+levels/25/objects/puzzle_item_1_combo_2/name = Nitrous Oxide Cannister
+levels/25/objects/puzzle_item_2/name = Car-Jack
+levels/25/objects/puzzle_item_2_combo_1/name = Car-Jack Body
+levels/25/objects/puzzle_item_2_combo_2/name = Handle
+levels/25/objects/puzzle_item_4/name = Roof Key
+levels/25/objects/puzzle_item_5/name = Weapon Code Key
+levels/25/objects/puzzle_item_8/name = Mine Detonator
+levels/25/objects/puzzle_item_8_combo_1/name = Mine Detonator Body
+levels/25/objects/puzzle_item_8_combo_2/name = Mine Position Data
+
+levels/26/title = Citadel
+
+levels/27/title = The Sphinx Complex
+levels/27/objects/key_item_1/name = Silver Key
+levels/27/objects/key_item_11/name = Armoury Key
+levels/27/objects/key_item_12/name = The Guards Keys
+levels/27/objects/puzzle_item_1/name = Shovel
+levels/27/objects/puzzle_item_1_combo_1/name = Metal Blade
+levels/27/objects/puzzle_item_1_combo_2/name = Wooden Handle
+levels/27/objects/puzzle_item_5/name = Holy Scripture
+levels/27/objects/puzzle_item_6/name = Western Shaft Key
+
+levels/28/title = The Valley Temple
+
+levels/29/title = Underneath the Sphinx
+levels/29/objects/examine_item_1/name = Scrap of Paper
+levels/29/objects/examine_item_1/description =
+levels/29/objects/key_item_11/name = Armoury Key
+levels/29/objects/key_item_12/name = The Guards Keys
+levels/29/objects/puzzle_item_1/name = Stone of Maat
+levels/29/objects/puzzle_item_2/name = Stone of Khepri
+levels/29/objects/puzzle_item_3/name = Stone of Atum
+levels/29/objects/puzzle_item_4/name = Stone of Re
+levels/29/objects/puzzle_item_5/name = Holy Scripture
+levels/29/objects/puzzle_item_6/name = Western Shaft Key
+
+levels/30/title = Menkaure's Pyramid
+levels/30/objects/key_item_11/name = Armoury Key
+levels/30/objects/key_item_12/name = The Guards Keys
+levels/30/objects/puzzle_item_5/name = Holy Scripture
+levels/30/objects/puzzle_item_6/name = Western Shaft Key
+
+levels/31/title = Inside Menkaure's Pyramid
+levels/31/objects/key_item_11/name = Armoury Key
+levels/31/objects/key_item_12/name = The Guards Keys
+levels/31/objects/puzzle_item_5/name = Holy Scripture
+levels/31/objects/puzzle_item_6/name = Western Shaft Key
+
+levels/32/title = The Mastabas
+levels/32/objects/key_item_11/name = Armoury Key
+levels/32/objects/key_item_12/name = The Guards Keys
+levels/32/objects/pickup_item_1/name = Bag of Sand
+levels/32/objects/pickup_item_2/name = Jerrycan
+levels/32/objects/puzzle_item_5/name = Holy Scripture
+levels/32/objects/puzzle_item_6/name = Western Shaft Key
+levels/32/objects/puzzle_item_7/name = Northern Shaft Key
+levels/32/objects/puzzle_item_8/name = Southern Shaft Key
+
+levels/33/title = The Great Pyramid
+levels/33/objects/key_item_11/name = Armoury Key
+levels/33/objects/key_item_12/name = The Guards Keys
+levels/33/objects/puzzle_item_5/name = Holy Scripture
+levels/33/objects/puzzle_item_6/name = Western Shaft Key
+levels/33/objects/puzzle_item_7/name = Northern Shaft Key
+levels/33/objects/puzzle_item_8/name = Southern Shaft Key
+
+levels/34/title = Khufu's Queens Pyramids
+levels/34/objects/key_item_11/name = Armoury Key
+levels/34/objects/key_item_12/name = The Guards Keys
+levels/34/objects/puzzle_item_5/name = Holy Scripture
+levels/34/objects/puzzle_item_6/name = Western Shaft Key
+levels/34/objects/puzzle_item_7/name = Northern Shaft Key
+levels/34/objects/puzzle_item_8/name = Southern Shaft Key
+levels/34/objects/puzzle_item_9/name = Eastern Shaft Key
+
+levels/35/title = Inside the Great Pyramid
+levels/35/objects/key_item_11/name = Armoury Key
+levels/35/objects/key_item_12/name = The Guards Keys
+levels/35/objects/puzzle_item_5/name = Holy Scripture
+levels/35/objects/puzzle_item_6/name = Western Shaft Key
+levels/35/objects/puzzle_item_7/name = Northern Shaft Key
+levels/35/objects/puzzle_item_8/name = Southern Shaft Key
+levels/35/objects/puzzle_item_9/name = Eastern Shaft Key
+
+levels/36/title = Temple of Horus
+levels/36/objects/key_item_11/name = Armoury Key
+levels/36/objects/key_item_12/name = The Guards Keys
+levels/36/objects/puzzle_item_5/name = Holy Scripture
+
+levels/37/title = Temple of Horus
+levels/37/objects/key_item_11/name = Armoury Key
+levels/37/objects/key_item_12/name = The Guards Keys

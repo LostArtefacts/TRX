@@ -1,0 +1,125 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+settings/gameplay.fix_bear_ai/description = Naprawia atak niedźwiedzia w dodatku Złota Maska, aby nie chybiał Lary.
+settings/visuals.fix_animated_sprites/description = Przywraca brakującą animację glonów w podwodnych poziomach.
+
+objects/large_medipack_item/name = Duża apteczka
+objects/small_medipack_item/name = Mała apteczka
+
+cutscenes/0/title = Przerywnik 1
+
+cutscenes/1/title = Przerywnik 2
+
+cutscenes/2/title = Przerywnik 3
+
+cutscenes/3/title = Przerywnik 4
+
+levels/0/title = Dom Lary
+
+levels/1/title = Wielki Mur
+levels/1/objects/key_item_1/name = Klucz do strażnicy
+levels/1/objects/key_item_2/name = Zardzewiały klucz
+
+levels/2/title = Wenecja
+levels/2/objects/key_item_1/name = Klucz do hangaru łodzi
+levels/2/objects/key_item_2/name = Stalowy klucz
+levels/2/objects/key_item_3/name = Żelazny klucz
+
+levels/3/title = Kryjówka Bartoliego
+levels/3/objects/key_item_1/name = Klucz do biblioteki
+levels/3/objects/key_item_2/name = Klucz do detonatora
+
+levels/4/title = Opera
+levels/4/objects/key_item_1/name = Ozdobny klucz
+levels/4/objects/puzzle_item_1/name = Skrzynka przekaźnikowa
+levels/4/objects/puzzle_item_2/name = Układ elektroniczny
+
+levels/5/title = Platforma wiertnicza
+levels/5/objects/key_item_1/name = Czerwona karta dostępu
+levels/5/objects/key_item_2/name = Żółta karta dostępu
+levels/5/objects/key_item_3/name = Zielona karta dostępu
+
+levels/6/title = Strefa nurkowania
+levels/6/objects/key_item_1/name = Czerwona karta dostępu
+levels/6/objects/key_item_4/name = Niebieska karta dostępu
+levels/6/objects/puzzle_item_1/name = Chip maszynowy
+
+levels/7/title = 40 sążni
+
+levels/8/title = Wrak statku Maria Doria
+levels/8/objects/key_item_1/name = Klucz do łazienki
+levels/8/objects/key_item_2/name = Zardzewiały klucz
+levels/8/objects/key_item_3/name = Klucz do kajuty
+levels/8/objects/puzzle_item_1/name = Wyłącznik obwodu
+
+levels/9/title = Strefa pasażerska
+levels/9/objects/key_item_1/name = Klucz do teatru
+levels/9/objects/key_item_2/name = Zardzewiały klucz
+
+levels/10/title = Pokład
+levels/10/objects/key_item_2/name = Klucz do zamka rufowego
+levels/10/objects/key_item_3/name = Klucz do magazynu
+levels/10/objects/key_item_4/name = Klucz do kajuty
+levels/10/objects/puzzle_item_4/name = Seraf
+
+levels/11/title = Pogórze Tybetu
+levels/11/objects/key_item_1/name = Klucz do zwodzonego mostu
+levels/11/objects/key_item_2/name = Klucz do chaty
+levels/11/objects/puzzle_item_4/name = Seraf
+levels/11/objects/tiger/name = Lampart śnieżny
+
+levels/12/title = Klasztor Barkhang
+levels/12/objects/key_item_1/name = Klucz do skarbca
+levels/12/objects/key_item_2/name = Klucz do zapadni
+levels/12/objects/key_item_3/name = Klucz do wyjścia na dach
+levels/12/objects/key_item_4/name = Klucz do głównej sali
+levels/12/objects/puzzle_item_1/name = Młynek modlitewny
+levels/12/objects/puzzle_item_2/name = Kamień szlachetny
+levels/12/objects/puzzle_item_4/name = Seraf
+
+levels/13/title = Katakumby Talionu
+levels/13/objects/pickup_item_1/name = Pałka do gongu
+levels/13/objects/puzzle_item_1/name = Tybetańska maska
+levels/13/objects/tiger/name = Śnieżny lampart
+
+levels/14/title = Pałac lodowy
+levels/14/objects/key_item_2/name = Pałka do gongu
+levels/14/objects/pickup_item_2/name = Talion
+levels/14/objects/puzzle_item_1/name = Tybetańska maska
+levels/14/objects/tiger/name = Biały tygrys
+
+levels/15/title = Świątynia Xian
+levels/15/objects/key_item_2/name = Złoty klucz
+levels/15/objects/key_item_3/name = Srebrny klucz
+levels/15/objects/key_item_4/name = Klucz do głównej komnaty
+levels/15/objects/puzzle_item_1/name = Smocza pieczęć
+
+levels/16/title = Podniebne wyspy
+levels/16/objects/puzzle_item_1/name = Mistyczna tabliczka
+levels/16/objects/puzzle_item_2/name = Mistyczna tabliczka
+
+levels/17/title = Legowisko smoka
+levels/17/objects/puzzle_item_1/name = Mistyczna tabliczka
+levels/17/objects/puzzle_item_2/name = Sztylet Xian
+
+levels/18/title = Dom, słodki dom
+levels/18/objects/key_item_1/name = Klucz do szafki na broń
+levels/18/objects/puzzle_item_1/name = Sztylet Xian
+
+demos/0/title = Wenecja
+demos/0/objects/key_item_1/name = Klucz do hangaru łodzi
+demos/0/objects/key_item_2/name = Stalowy klucz
+demos/0/objects/key_item_3/name = Żelazny klucz
+
+demos/1/title = Wrak statku Maria Doria
+demos/1/objects/key_item_1/name = Klucz do łazienki
+demos/1/objects/key_item_2/name = Zardzewiały klucz
+demos/1/objects/key_item_3/name = Klucz do kajuty
+demos/1/objects/puzzle_item_1/name = Wyłącznik obwodu
+
+demos/2/title = Pogórze Tybetu
+demos/2/objects/key_item_1/name = Klucz do zwodzonego mostu
+demos/2/objects/key_item_2/name = Klucz do chaty
+demos/2/objects/puzzle_item_4/name = Seraf
+demos/2/objects/tiger/name = Lampart śnieżny

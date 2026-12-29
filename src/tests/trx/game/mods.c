@@ -346,12 +346,12 @@ TEST(a_mod_takes_the_name_in_the_players_language_while_switched_off)
     M_Begin();
     M_Write("mods/gun/mod.txt", "");
     M_Write(
-        "mods/gun/strings.json5",
-        "{\"settings\": {\"mods.gun.enabled\": "
-        "{\"title\": \"Gun\", \"description\": \"Shoots\"}}}");
+        "mods/gun/cfg/strings.txt",
+        "settings/mods.gun.enabled/title = Gun\n"
+        "settings/mods.gun.enabled/description = Shoots\n");
     M_Write(
-        "mods/gun/strings-pl.json5",
-        "{\"settings\": {\"mods.gun.enabled\": {\"title\": \"Dzialo\"}}}");
+        "mods/gun/cfg/strings-pl.txt",
+        "settings/mods.gun.enabled/title = Dzialo\n");
     GameMods_SetSettingsFunc(M_SetGunSettings);
     VFS *const vfs = M_CreateGameVfs();
     CHECK_EQ_INT(M_Mount(vfs, 1), 0);

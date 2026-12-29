@@ -1,0 +1,14 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+settings/mods.water_colors.color/title = Цвет воды
+settings/mods.water_colors.color/description = Цвет воды.
+settings/mods.water_colors.preset/description = \{review}Какой подводный оттенок использовать. «Свой» позволяет выбрать цвет воды.
+settings/mods.water_colors.preset/title = \{review}Пресет цвета воды
+settings/mods.water_colors.preset/values/custom = \{review}Свой
+settings/mods.water_colors.preset/values/dos = \{review}DOS
+settings/mods.water_colors.preset/values/pc = \{review}PC
+settings/mods.water_colors.preset/values/pc_hardware = \{review}PC (аппаратный)
+settings/mods.water_colors.preset/values/pc_software = \{review}PC (программный)
+settings/mods.water_colors.preset/values/ps1 = \{review}PS1
+settings/mods.water_colors.preset/values/tombati = \{review}TombATI

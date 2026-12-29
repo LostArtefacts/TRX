@@ -1,0 +1,5 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+settings/mods.layered_secret_music.enabled/title = Superposer le son du secret
+settings/mods.layered_secret_music.enabled/description = \{review}Joue la musique du secret par-dessus celle du niveau, au lieu de l'interrompre.

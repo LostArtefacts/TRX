@@ -1,0 +1,96 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+general/misc/empty_slot_fmt = - SLOT FALAMH %d -
+general/stats/secrets = Dìomhaireachdan
+
+settings/visuals.enable_gun_lighting/description = Cuiridh seo solais fiùghantach ri losgadh armachd is spreadhaidhean, coltach ri TR2+.
+settings/visuals.fix_animated_sprites/description = Càraichidh bugan san t-Siasarn is Uaigh Tihocan far nach gluais planntrais anns an uisge.
+
+objects/large_medipack_item/name = Pasgan Mòr Slàinte
+objects/small_medipack_item/name = Pasgan Beag Slàinte
+
+cutscenes/0/title = Sealladh-film 1
+
+cutscenes/1/title = Sealladh-film 2
+
+cutscenes/2/title = Sealladh-film 3
+
+cutscenes/3/title = Sealladh-film 4
+
+levels/0/title = Dachaigh Lara
+
+levels/1/title = Uaimhean
+
+levels/2/title = Baile Vilcabamba
+levels/2/objects/key_item_1/name = Iuchair Airgid
+levels/2/objects/puzzle_item_1/name = Ìomhaigh Òir
+
+levels/3/title = Gleann Caillte
+levels/3/objects/puzzle_item_1/name = Gèar Inneil
+
+levels/4/title = Uaigh Qualopec
+
+levels/5/title = Gòraiche Naoimh Frang
+levels/5/objects/key_item_1/name = Iuchair Neaptain
+levels/5/objects/key_item_2/name = Iuchair Atlas
+levels/5/objects/key_item_3/name = Iuchair Damocles
+levels/5/objects/key_item_4/name = Iuchair Thor
+
+levels/6/title = Colasaem
+levels/6/objects/key_item_1/name = Iuchair Meirgeach
+
+levels/7/title = Lùchairt Mìdas
+levels/7/objects/puzzle_item_1/name = Bàr Òir
+
+levels/8/title = An t-Siasarn
+levels/8/objects/key_item_1/name = Iuchair Òir
+levels/8/objects/key_item_2/name = Iuchair Airgid
+levels/8/objects/key_item_3/name = Iuchair Meirgeach
+
+levels/9/title = Uaigh Tihocan
+levels/9/objects/key_item_1/name = Iuchair Òir
+levels/9/objects/key_item_2/name = Iuchair Meirgeach
+levels/9/objects/key_item_3/name = Iuchair Meirgeach
+
+levels/10/title = Baile Khamoon
+levels/10/objects/key_item_1/name = Iuchair Saoirbheir
+
+levels/11/title = Obelisk Khamoon
+levels/11/objects/key_item_1/name = Iuchair Saoirbheir
+levels/11/objects/puzzle_item_1/name = Sùil Horus
+levels/11/objects/puzzle_item_2/name = Sgarab
+levels/11/objects/puzzle_item_3/name = Ròn Anubis
+levels/11/objects/puzzle_item_4/name = Ankh
+
+levels/12/title = Naomh-chomhnaidh an Scion
+levels/12/objects/key_item_1/name = Iuchair Òir
+levels/12/objects/puzzle_item_1/name = Ankh
+levels/12/objects/puzzle_item_2/name = Sgarab
+
+levels/13/title = Mèinnean Natla
+levels/13/objects/puzzle_item_1/name = Tadhail
+levels/13/objects/puzzle_item_2/name = Iuchair Pioramaid
+
+levels/14/title = Atlantais
+
+levels/15/title = Am Pioramaid Mhòr
+
+levels/16/title = Neach-àite
+
+levels/17/title = Neach-àite
+
+levels/18/title = Neach-àite
+
+levels/19/title = Neach-àite
+
+levels/20/title = Tiotal
+
+levels/21/title = Ionad Làithreach
+
+demos/0/title = Baile Vilcabamba
+demos/0/objects/key_item_1/name = Iuchair Airgid
+demos/0/objects/puzzle_item_1/name = Ìomhaigh Òir
+
+demos/1/title = Gleann Caillte
+demos/1/objects/puzzle_item_1/name = Fiaclan Inneil

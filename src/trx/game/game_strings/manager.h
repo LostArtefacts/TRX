@@ -8,8 +8,8 @@
 #include <trx/game/game_flow/types.h>
 #include <trx/game/shell/game.h>
 
-// Point the manager at the files the given game takes its strings from - the
-// common file, the base game's where it has one, and the game's own - and load
+// Point the manager at the strings files of every layer of the tree - the
+// engine, each game in the chain of the given game, and each mod - and load
 // the configured language.
 RESULT GameStringManager_LoadForGame(const SHELL_GAME *game);
 
@@ -19,7 +19,7 @@ RESULT GameStringManager_LoadForGame(const SHELL_GAME *game);
 VECTOR *GameStringManager_GetAvailableLanguages(void);
 
 // Get the display name for a language code as defined by "language_name"
-// in the strings JSON file. Returns nullptr if unavailable.
+// in the strings file. Returns nullptr if unavailable.
 // The returned pointer is owned by the manager; do not free.
 const char *GameStringManager_GetLanguageName(const char *code);
 

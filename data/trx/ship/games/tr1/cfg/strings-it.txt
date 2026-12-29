@@ -1,0 +1,96 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+general/misc/empty_slot_fmt = - SLOT VUOTO %d -
+general/stats/secrets = Segreti
+
+settings/visuals.enable_gun_lighting/description = Abilita l'illuminazione dinamica per spari ed esplosioni, simile a TR2+.
+settings/visuals.fix_animated_sprites/description = Risolve i problemi preesistenti nei livelli "Cisterna" e "Tomba di Tihocan" per cui le animazioni degli sprite delle piante nelle aree acquatiche non funzionano.
+
+objects/large_medipack_item/name = Kit Medico Grande
+objects/small_medipack_item/name = Kit Medico Piccolo
+
+cutscenes/0/title = Intermezzo 1
+
+cutscenes/1/title = Intermezzo 2
+
+cutscenes/2/title = Intermezzo 3
+
+cutscenes/3/title = Intermezzo 4
+
+levels/0/title = Casa di Lara
+
+levels/1/title = Caverne
+
+levels/2/title = Città di Vilcabamba
+levels/2/objects/key_item_1/name = Chiave d'Argento
+levels/2/objects/puzzle_item_1/name = Idolo d'Oro
+
+levels/3/title = Valle Perduta
+levels/3/objects/puzzle_item_1/name = Ruota Dentata
+
+levels/4/title = Tomba di Qualopec
+
+levels/5/title = Rovine di St. Francis
+levels/5/objects/key_item_1/name = Chiave di Nettuno
+levels/5/objects/key_item_2/name = Chiave di Atlante
+levels/5/objects/key_item_3/name = Chiave di Damocle
+levels/5/objects/key_item_4/name = Chiave di Thor
+
+levels/6/title = Colosseo
+levels/6/objects/key_item_1/name = Chiave Arrugginita
+
+levels/7/title = Palazzo di Mida
+levels/7/objects/puzzle_item_1/name = Lingotto d'Oro
+
+levels/8/title = Cisterna
+levels/8/objects/key_item_1/name = Chiave d'Oro
+levels/8/objects/key_item_2/name = Chiave d'Argento
+levels/8/objects/key_item_3/name = Chiave Arrugginita
+
+levels/9/title = Tomba di Tihocan
+levels/9/objects/key_item_1/name = Chiave d'Oro
+levels/9/objects/key_item_2/name = Chiave Arrugginita
+levels/9/objects/key_item_3/name = Chiave Arrugginita
+
+levels/10/title = Città di Khamoon
+levels/10/objects/key_item_1/name = Chiave di Zaffiro
+
+levels/11/title = Obelisco di Khamoon
+levels/11/objects/key_item_1/name = Chiave di Zaffiro
+levels/11/objects/puzzle_item_1/name = Occhio di Horus
+levels/11/objects/puzzle_item_2/name = Scarabeo
+levels/11/objects/puzzle_item_3/name = Sigillo di Anubi
+levels/11/objects/puzzle_item_4/name = Ankh
+
+levels/12/title = Santuario dello Scion
+levels/12/objects/key_item_1/name = Chiave d'Oro
+levels/12/objects/puzzle_item_1/name = Ankh
+levels/12/objects/puzzle_item_2/name = Scarabeo
+
+levels/13/title = Miniere di Natla
+levels/13/objects/puzzle_item_1/name = Fusibile
+levels/13/objects/puzzle_item_2/name = Chiave della Piramide
+
+levels/14/title = Atlantide
+
+levels/15/title = La Grande Piramide
+
+levels/16/title = Vuoto
+
+levels/17/title = Vuoto
+
+levels/18/title = Vuoto
+
+levels/19/title = Vuoto
+
+levels/20/title = Titoli
+
+levels/21/title = Posizione Attuale
+
+demos/0/title = Città di Vilcabamba
+demos/0/objects/key_item_1/name = Chiave d'Argento
+demos/0/objects/puzzle_item_1/name = Idolo d'Oro
+
+demos/1/title = Valle Perduta
+demos/1/objects/puzzle_item_1/name = Ruota Dentata

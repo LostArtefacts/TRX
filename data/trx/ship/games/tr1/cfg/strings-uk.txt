@@ -1,0 +1,96 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+general/misc/empty_slot_fmt = - ПУСТИЙ СЛОТ %d -
+general/stats/secrets = Секрети
+
+settings/visuals.enable_gun_lighting/description = \{review}Вмикає динамічне освітлення від пострілів і вибухів, як у TR2+.
+settings/visuals.fix_animated_sprites/description = \{review}Виправляє оригінальну проблему в рівнях «Цистерна» і «Гробниця Тіхокана», де спрайти рослин у воді не анімуються.
+
+objects/large_medipack_item/name = Велика аптечка
+objects/small_medipack_item/name = Мала аптечка
+
+cutscenes/0/title = Кат-сцена 1
+
+cutscenes/1/title = Кат-сцена 2
+
+cutscenes/2/title = Кат-сцена 3
+
+cutscenes/3/title = Кат-сцена 4
+
+levels/0/title = Маєток Лари
+
+levels/1/title = Печери
+
+levels/2/title = Місто Вількабамба
+levels/2/objects/key_item_1/name = Срібний ключ
+levels/2/objects/puzzle_item_1/name = Золотий ідол
+
+levels/3/title = Загублена долина
+levels/3/objects/puzzle_item_1/name = Шестерня механізму
+
+levels/4/title = Гробниця Куалопека
+
+levels/5/title = Палац святого Франциска
+levels/5/objects/key_item_1/name = Ключ Нептуна
+levels/5/objects/key_item_2/name = Ключ Атласа
+levels/5/objects/key_item_3/name = Ключ Дамокла
+levels/5/objects/key_item_4/name = Ключ Тора
+
+levels/6/title = Колізей
+levels/6/objects/key_item_1/name = Іржавий ключ
+
+levels/7/title = Палац Мідаса
+levels/7/objects/puzzle_item_1/name = Золотий злиток
+
+levels/8/title = Цистерна
+levels/8/objects/key_item_1/name = Золотий ключ
+levels/8/objects/key_item_2/name = Срібний ключ
+levels/8/objects/key_item_3/name = Іржавий ключ
+
+levels/9/title = Гробниця Тіхокана
+levels/9/objects/key_item_1/name = Золотий ключ
+levels/9/objects/key_item_2/name = Іржавий ключ
+levels/9/objects/key_item_3/name = Іржавий ключ
+
+levels/10/title = Місто Хамун
+levels/10/objects/key_item_1/name = Сапфіровий ключ
+
+levels/11/title = Обеліск Хамуна
+levels/11/objects/key_item_1/name = Сапфіровий ключ
+levels/11/objects/puzzle_item_1/name = Око Гора
+levels/11/objects/puzzle_item_2/name = Скарабей
+levels/11/objects/puzzle_item_3/name = Печатка Анубіса
+levels/11/objects/puzzle_item_4/name = Анх
+
+levels/12/title = Святилище Сціона
+levels/12/objects/key_item_1/name = Золотий ключ
+levels/12/objects/puzzle_item_1/name = Анх
+levels/12/objects/puzzle_item_2/name = Скарабей
+
+levels/13/title = Шахти Натли
+levels/13/objects/puzzle_item_1/name = Запобіжник
+levels/13/objects/puzzle_item_2/name = Пірамідальний ключ
+
+levels/14/title = Атлантида
+
+levels/15/title = Велика піраміда
+
+levels/16/title = Заглушка
+
+levels/17/title = Заглушка
+
+levels/18/title = Заглушка
+
+levels/19/title = Заглушка
+
+levels/20/title = Головний екран
+
+levels/21/title = Поточна позиція
+
+demos/0/title = Місто Вількабамба
+demos/0/objects/key_item_1/name = Срібний ключ
+demos/0/objects/puzzle_item_1/name = Золотий ідол
+
+demos/1/title = Загублена долина
+demos/1/objects/puzzle_item_1/name = Шестерня механізму

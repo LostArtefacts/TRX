@@ -1,0 +1,35 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+objects/quest_item_1/name = Main de Rathmore
+objects/quest_item_1/description =
+
+levels/0/title = La demeure de Lara
+levels/0/objects/key_item_1/name = Clé de la piste de course
+
+levels/1/title = La gigue des Highlands
+levels/1/objects/puzzle_item_1/name = Pied-de-biche
+levels/1/objects/puzzle_item_2/name = Pierre de chardon
+
+levels/2/title = Le repaire de Willard
+levels/2/objects/key_item_1/name = Clé du tumulus
+levels/2/objects/puzzle_item_1/name = Pied-de-biche
+
+levels/3/title = La falaise de Shakespeare
+levels/3/objects/key_item_1/name = Carte d'activation de la foreuse
+levels/3/objects/puzzle_item_1/name = Disque d'accès à la pompe
+
+levels/4/title = Danse avec les loups de mer
+levels/4/objects/orca/name = \{review}Dauphin
+levels/4/objects/puzzle_item_1/name = Ampoule témoin
+levels/4/objects/puzzle_item_2/name = Échantillon de mutant
+levels/4/objects/puzzle_item_3/name = Échantillon de mutant
+levels/4/objects/puzzle_item_4/name = Ampoule témoin
+
+levels/5/title = C'est une maison de fous !
+levels/5/objects/key_item_1/name = Clé du zoo
+levels/5/objects/key_item_4/name = Clé de la volière
+levels/5/objects/puzzle_item_1/name = Main de Rathmore
+
+levels/6/title = La réunion
+levels/6/objects/puzzle_item_1/name = Main de Rathmore

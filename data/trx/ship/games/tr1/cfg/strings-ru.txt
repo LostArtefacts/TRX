@@ -1,0 +1,96 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+general/misc/empty_slot_fmt = - ПУСТОЙ СЛОТ %d -
+general/stats/secrets = \{review}Секреты
+
+settings/visuals.enable_gun_lighting/description = Позволяет генерировать динамическое освещение для выстрелов и взрывов, аналогично TR2+.
+settings/visuals.fix_animated_sprites/description = Исправляет изначальные проблемы в Цистерне и Гробнице Тихокана, из-за которых спрайты растений в водных зонах не анимировались.
+
+objects/large_medipack_item/name = Большая аптечка
+objects/small_medipack_item/name = Маленькая аптечка
+
+cutscenes/0/title = Cutscene 1
+
+cutscenes/1/title = Cutscene 2
+
+cutscenes/2/title = Cutscene 3
+
+cutscenes/3/title = Cutscene 4
+
+levels/0/title = Дом Лары
+
+levels/1/title = Пещеры
+
+levels/2/title = Город Вилкабамба
+levels/2/objects/key_item_1/name = Серебряный ключ
+levels/2/objects/puzzle_item_1/name = Золотой идол
+
+levels/3/title = Затерянная долина
+levels/3/objects/puzzle_item_1/name = Шестерёнка
+
+levels/4/title = Гробница Куалопека
+
+levels/5/title = Монастырь св. Франциска
+levels/5/objects/key_item_1/name = Ключ Нептуна
+levels/5/objects/key_item_2/name = Ключ Атласа
+levels/5/objects/key_item_3/name = Ключ Дамокла
+levels/5/objects/key_item_4/name = Ключ Тора
+
+levels/6/title = Колизей
+levels/6/objects/key_item_1/name = Ржавый ключ
+
+levels/7/title = Дворец Мидаса
+levels/7/objects/puzzle_item_1/name = Золотой слиток
+
+levels/8/title = Цистерна
+levels/8/objects/key_item_1/name = Золотой ключ
+levels/8/objects/key_item_2/name = Серебряный ключ
+levels/8/objects/key_item_3/name = Ржавый ключ
+
+levels/9/title = Гробница Тихокана
+levels/9/objects/key_item_1/name = Золотой ключ
+levels/9/objects/key_item_2/name = Ржавый ключ
+levels/9/objects/key_item_3/name = Ржавый ключ
+
+levels/10/title = Город Хамун
+levels/10/objects/key_item_1/name = Сапфировый ключ
+
+levels/11/title = Обелиск Хамун
+levels/11/objects/key_item_1/name = Сапфировый ключ
+levels/11/objects/puzzle_item_1/name = Глаз Гора
+levels/11/objects/puzzle_item_2/name = Скарабей
+levels/11/objects/puzzle_item_3/name = Печать Анубиса
+levels/11/objects/puzzle_item_4/name = Анк
+
+levels/12/title = Святилище Наследия
+levels/12/objects/key_item_1/name = Золотой ключ
+levels/12/objects/puzzle_item_1/name = Анк
+levels/12/objects/puzzle_item_2/name = Скарабей
+
+levels/13/title = Раскопки Натлы
+levels/13/objects/puzzle_item_1/name = Предохранитель
+levels/13/objects/puzzle_item_2/name = Ключ к пирамиде
+
+levels/14/title = Атлантида
+
+levels/15/title = Великая пирамида
+
+levels/16/title = Dummy
+
+levels/17/title = Dummy
+
+levels/18/title = Dummy
+
+levels/19/title = Dummy
+
+levels/20/title = Title
+
+levels/21/title = Current Position
+
+demos/0/title = Город Вилкабамба
+demos/0/objects/key_item_1/name = Серебряный ключ
+demos/0/objects/puzzle_item_1/name = Золотой идол
+
+demos/1/title = Затерянная долина
+demos/1/objects/puzzle_item_1/name = Шестерёнка

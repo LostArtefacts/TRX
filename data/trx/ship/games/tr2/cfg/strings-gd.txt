@@ -1,0 +1,125 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+settings/gameplay.fix_bear_ai/description = Càraichidh ionnsaigh a' mhathain anns a' Mhasg Òir gus nach caill e Lara.
+settings/visuals.fix_animated_sprites/description = Càraichidh bugan ann an 40 Famhair, Long-bhriste na Maria Doria agus An Deic far nach gluais planntrais anns an uisge.
+
+objects/large_medipack_item/name = Pasgan Mòr Slàinte
+objects/small_medipack_item/name = Pasgan Beag Slàinte
+
+cutscenes/0/title = Sealladh-film 1
+
+cutscenes/1/title = Sealladh-film 2
+
+cutscenes/2/title = Sealladh-film 3
+
+cutscenes/3/title = Sealladh-film 4
+
+levels/0/title = Dachaigh Lara
+
+levels/1/title = Am Balla Mòr
+levels/1/objects/key_item_1/name = Iuchair an Gheàrd-taighe
+levels/1/objects/key_item_2/name = Iuchair Meirgeach
+
+levels/2/title = Venise
+levels/2/objects/key_item_1/name = Iuchair an Taigh-bàta
+levels/2/objects/key_item_2/name = Iuchair Stàilinn
+levels/2/objects/key_item_3/name = Iuchair Iarainn
+
+levels/3/title = Taigh-falaich Bartoli
+levels/3/objects/key_item_1/name = Iuchair an Leabharlainn
+levels/3/objects/key_item_2/name = Iuchair an Spreadhaichear
+
+levels/4/title = Taigh na h-Opera
+levels/4/objects/key_item_1/name = Iuchair Grinn
+levels/4/objects/puzzle_item_1/name = Bogsa-iomlaid
+levels/4/objects/puzzle_item_2/name = Bòrd-chuairt
+
+levels/5/title = Inneal-ola Farraige
+levels/5/objects/key_item_1/name = Cairt-pasa Dearg
+levels/5/objects/key_item_2/name = Cairt-pasa Buidhe
+levels/5/objects/key_item_3/name = Cairt-pasa Uaine
+
+levels/6/title = Roinn Dàibheadh
+levels/6/objects/key_item_1/name = Cairt-pasa Dearg
+levels/6/objects/key_item_4/name = Cairt-pasa Gorm
+levels/6/objects/puzzle_item_1/name = Sgealb
+
+levels/7/title = 40 Famhair
+
+levels/8/title = Long-bhriste na Maria Doria
+levels/8/objects/key_item_1/name = Iuchair an t-Seòmair Fois
+levels/8/objects/key_item_2/name = Iuchair Meirgeach
+levels/8/objects/key_item_3/name = Iuchair a' Chaibine
+levels/8/objects/puzzle_item_1/name = Briseadair-cuairt
+
+levels/9/title = Na Còmhnaidhean
+levels/9/objects/key_item_1/name = Iuchair an Taigh-cluiche
+levels/9/objects/key_item_2/name = Iuchair Meirgeach
+
+levels/10/title = An Deic
+levels/10/objects/key_item_2/name = Iuchair an Stìùir
+levels/10/objects/key_item_3/name = Iuchair an Stòrais
+levels/10/objects/key_item_4/name = Iuchair a' Chaibine
+levels/10/objects/puzzle_item_4/name = An t-Seraph
+
+levels/11/title = Bràighean Tìbeata
+levels/11/objects/key_item_1/name = Iuchair an Drochaid-tarraing
+levels/11/objects/key_item_2/name = Iuchair na Bothain
+levels/11/objects/puzzle_item_4/name = An t-Seraph
+levels/11/objects/tiger/name = Lìopaird-shneachda
+
+levels/12/title = Manachainn Barkhang
+levels/12/objects/key_item_1/name = Iuchair an t-Seòmair Làidir
+levels/12/objects/key_item_2/name = Iuchair an Làr-lùbte
+levels/12/objects/key_item_3/name = Iuchair nam Mullaichean
+levels/12/objects/key_item_4/name = Iuchair na Prìomh Thalla
+levels/12/objects/puzzle_item_1/name = Cuibhlichean-ùrnaigh
+levels/12/objects/puzzle_item_2/name = Clachan-luaidh
+levels/12/objects/puzzle_item_4/name = An t-Seraph
+
+levels/13/title = Uaimhean an Talion
+levels/13/objects/pickup_item_1/name = Òrd a' Ghong
+levels/13/objects/puzzle_item_1/name = Masg Tìbeata
+levels/13/objects/tiger/name = Lìopaird-shneachda
+
+levels/14/title = Lùchairt Deighe
+levels/14/objects/key_item_2/name = Òrd a' Ghong
+levels/14/objects/pickup_item_2/name = An Talion
+levels/14/objects/puzzle_item_1/name = Masg Tìbeata
+levels/14/objects/tiger/name = Tìgear Geal
+
+levels/15/title = Teampall Xian
+levels/15/objects/key_item_2/name = Iuchair Òir
+levels/15/objects/key_item_3/name = Iuchair Airgid
+levels/15/objects/key_item_4/name = Iuchair na Prìomh Sheòmair
+levels/15/objects/puzzle_item_1/name = Ròn an Dràgon
+
+levels/16/title = Eileanan Fleòdraidh
+levels/16/objects/puzzle_item_1/name = Plaic Dhìomhair
+levels/16/objects/puzzle_item_2/name = Plaic Dhìomhair
+
+levels/17/title = Uaimh an Dràgon
+levels/17/objects/puzzle_item_1/name = Plaic Dhìomhair
+levels/17/objects/puzzle_item_2/name = Biodag Xian
+
+levels/18/title = Dachaigh, mo Ghràdh
+levels/18/objects/key_item_1/name = Iuchair an Clòsaid-armachd
+levels/18/objects/puzzle_item_1/name = Biodag Xian
+
+demos/0/title = Venise
+demos/0/objects/key_item_1/name = Iuchair an Taigh-bàta
+demos/0/objects/key_item_2/name = Iuchair Stàilinn
+demos/0/objects/key_item_3/name = Iuchair Iarainn
+
+demos/1/title = Long-bhriste na Maria Doria
+demos/1/objects/key_item_1/name = Iuchair an t-Seòmair Fois
+demos/1/objects/key_item_2/name = Iuchair Meirgeach
+demos/1/objects/key_item_3/name = Iuchair a' Chaibine
+demos/1/objects/puzzle_item_1/name = Briseadair-cuairt
+
+demos/2/title = Bràighean Tìbeata
+demos/2/objects/key_item_1/name = Iuchair an Drochaid-tarraing
+demos/2/objects/key_item_2/name = Iuchair na Bothain
+demos/2/objects/puzzle_item_4/name = An t-Seraph
+demos/2/objects/tiger/name = Lìopaird-shneachda

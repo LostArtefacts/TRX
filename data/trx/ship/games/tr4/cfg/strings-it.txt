@@ -1,0 +1,360 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+enums/input_role/equip_grenade_launcher = Equipaggia Lanciagranate
+enums/input_role/equip_uzis = Equipaggia Uzi
+
+objects/crossbow_ammo_1_item/name = Dardi Normali per Balestra
+objects/crossbow_ammo_2_item/name = Dardi Avvelenati per Balestra
+objects/crossbow_ammo_3_item/name = Dardi Esplosivi per Balestra
+objects/flare_item/name = Razzi di Segnalazione
+objects/grenade_ammo_2_item/name = Granate Potenziate per Lanciagranate
+objects/grenade_ammo_3_item/name = Granate Accecanti per Lanciagranate
+objects/grenade_ammo_item/name = Granate Normali per Lanciagranate
+objects/grenade_gun_item/name = Lanciagranate
+objects/pistols_ammo_item/name = Caricatori per Pistole
+objects/quest_item_1/name = Amuleto di Horus
+objects/shotgun_ammo_2_item/name = Cartucce a Rosata Ampia per Fucile a Pompa
+objects/shotgun_ammo_item/name = Cartucce Normali per Fucile a Pompa
+objects/uzis_ammo_item/name = Caricatori per Uzi
+objects/uzis_item/name = Uzi
+
+levels/0/title = Angkor Wat
+levels/0/hub_title = Cambogia
+levels/0/general/legend = Cambogia, 1984
+levels/0/objects/puzzle_item_1/name = Teschio Dorato
+
+levels/1/title = Corsa verso l'Iride
+levels/1/objects/puzzle_item_1/name = Teschio Dorato
+
+levels/2/title = Tomba di Seth
+levels/2/general/legend = Egitto, presente
+levels/2/objects/puzzle_item_1/name = Occhio di Horus
+levels/2/objects/puzzle_item_1_combo_1/name = Pezzo d'Occhio
+levels/2/objects/puzzle_item_1_combo_2/name = Pezzo d'Occhio
+levels/2/objects/puzzle_item_2/name = Sabbie Perpetue
+
+levels/3/title = Camere Sepolcrali
+levels/3/objects/puzzle_item_1/name = Mano di Orione
+levels/3/objects/puzzle_item_2/name = Mano di Sirio
+levels/3/objects/puzzle_item_3/name = Talismano dello Scarabeo
+levels/3/objects/puzzle_item_4/name = Serpente Dorato
+
+levels/4/title = Valle dei Re
+levels/4/hub_title = Valle dei Re
+levels/4/objects/puzzle_item_1/name = Chiave di Accensione
+
+levels/5/title = KV5
+levels/5/objects/puzzle_item_1/name = Chiave di Accensione
+
+levels/6/title = Tempio di Karnak
+levels/6/hub_title = \{review}Karnak
+levels/6/objects/key_item_2/name = Chiave dell'Ipostilo
+levels/6/objects/puzzle_item_1/name = Talismano del Sole
+levels/6/objects/puzzle_item_1_combo_1/name = Disco del Sole
+levels/6/objects/puzzle_item_1_combo_2/name = Dea del Sole
+levels/6/objects/puzzle_item_2/name = Vaso Canopo n. 1
+levels/6/objects/puzzle_item_3/name = Vaso Canopo n. 2
+
+levels/7/title = Grande Sala Ipostila
+levels/7/objects/key_item_2/name = Chiave dell'Ipostilo
+levels/7/objects/puzzle_item_1/name = Talismano del Sole
+levels/7/objects/puzzle_item_1_combo_1/name = Disco del Sole
+levels/7/objects/puzzle_item_1_combo_2/name = Dea del Sole
+levels/7/objects/puzzle_item_2/name = Vaso Canopo n. 1
+levels/7/objects/puzzle_item_3/name = Vaso Canopo n. 2
+
+levels/8/title = Lago Sacro
+levels/8/objects/key_item_2/name = Chiave dell'Ipostilo
+levels/8/objects/puzzle_item_1/name = Talismano del Sole
+levels/8/objects/puzzle_item_1_combo_1/name = Disco del Sole
+levels/8/objects/puzzle_item_1_combo_2/name = Dea del Sole
+levels/8/objects/puzzle_item_2/name = Vaso Canopo n. 1
+levels/8/objects/puzzle_item_3/name = Vaso Canopo n. 2
+
+levels/9/title = Lago 2
+
+levels/10/title = Tomba di Semerkhet
+levels/10/objects/examine_item_2/name = Regole del Senet
+levels/10/objects/examine_item_2/description = Per vincere la partita, togli tutti i tuoi pezzi dalla scacchiera, facendoli arrivare sul riquadro ankh finale. Al tuo turno, fai girare i bastoncini. Il tuo lancio corrisponde al numero di facce bianche visibili.\n\nSe non vedi alcuna faccia bianca, il tuo lancio è un sei. In questo caso, o se finisci su una casella ankh, ottieni un turno extra. Se ti sposti su un pezzo avversario, quest'ultimo verrà riposto nella sua posizione iniziale.
+levels/10/objects/puzzle_item_4/name = Cartiglio di Ba
+levels/10/objects/puzzle_item_4_combo_1/name = Pezzo di Cartiglio n. 1
+levels/10/objects/puzzle_item_4_combo_2/name = Pezzo di Cartiglio n. 2
+levels/10/objects/puzzle_item_5/name = Cartiglio di Ra
+
+levels/11/title = Guardiano di Semerkhet
+levels/11/objects/puzzle_item_6/name = Ureo Dorato
+levels/11/objects/puzzle_item_7/name = Chiave del Guardiano
+
+levels/12/title = Ferrovia nel Deserto
+
+levels/13/title = Alessandria
+levels/13/hub_title = Alessandria
+levels/13/objects/key_item_1/name = Gettone
+levels/13/objects/key_item_10/name = Chiave del Cancello
+levels/13/objects/pickup_item_1/name = Scarabeo Rotto
+levels/13/objects/pickup_item_2/name = Occhiali Rotti
+levels/13/objects/puzzle_item_1/name = Tridente
+levels/13/objects/puzzle_item_2/name = Pergamena con Spartito
+levels/13/objects/puzzle_item_3/name = Stella Dorata
+levels/13/objects/puzzle_item_4/name = Asta con Gancio
+levels/13/objects/puzzle_item_4_combo_1/name = Gancio
+levels/13/objects/puzzle_item_4_combo_2/name = Manico Rotto
+levels/13/objects/puzzle_item_5/name = Guardiano del Portale
+levels/13/objects/puzzle_item_5_combo_1/name = Manico Ornato
+levels/13/objects/puzzle_item_5_combo_2/name = Effigie di Hathor
+levels/13/objects/puzzle_item_6/name = Gemma del Cavaliere
+levels/13/objects/puzzle_item_10/name = Nodo di Faro
+levels/13/objects/puzzle_item_11/name = Pilastro di Faro
+levels/13/objects/puzzle_item_12/name = Scarabeo Nero
+
+levels/14/title = Rovine Costiere
+levels/14/objects/key_item_1/name = Gettone
+levels/14/objects/key_item_10/name = Chiave del Cancello
+levels/14/objects/pickup_item_1/name = Scarabeo Rotto
+levels/14/objects/pickup_item_2/name = Occhiali Rotti
+levels/14/objects/puzzle_item_1/name = Tridente
+levels/14/objects/puzzle_item_2/name = Pergamena con Spartito
+levels/14/objects/puzzle_item_3/name = Stella Dorata
+levels/14/objects/puzzle_item_4/name = Asta con Gancio
+levels/14/objects/puzzle_item_4_combo_1/name = Gancio
+levels/14/objects/puzzle_item_4_combo_2/name = Manico Rotto
+levels/14/objects/puzzle_item_5/name = Guardiano del Portale
+levels/14/objects/puzzle_item_5_combo_1/name = Manico Ornato
+levels/14/objects/puzzle_item_5_combo_2/name = Effigie di Hathor
+levels/14/objects/puzzle_item_6/name = Gemma del Cavaliere
+levels/14/objects/puzzle_item_10/name = Nodo di Faro
+levels/14/objects/puzzle_item_11/name = Pilastro di Faro
+levels/14/objects/puzzle_item_12/name = Scarabeo Nero
+
+levels/15/title = Faro, Tempio di Iside
+levels/15/objects/key_item_1/name = Gettone
+levels/15/objects/key_item_10/name = Chiave del Cancello
+levels/15/objects/pickup_item_1/name = Scarabeo Rotto
+levels/15/objects/pickup_item_2/name = Occhiali Rotti
+levels/15/objects/puzzle_item_1/name = Tridente
+levels/15/objects/puzzle_item_2/name = Pergamena con Spartito
+levels/15/objects/puzzle_item_3/name = Stella Dorata
+levels/15/objects/puzzle_item_4/name = Asta con Gancio
+levels/15/objects/puzzle_item_4_combo_1/name = Gancio
+levels/15/objects/puzzle_item_4_combo_2/name = Manico Rotto
+levels/15/objects/puzzle_item_5/name = Guardiano del Portale
+levels/15/objects/puzzle_item_5_combo_1/name = Manico Ornato
+levels/15/objects/puzzle_item_5_combo_2/name = Effigie di Hathor
+levels/15/objects/puzzle_item_6/name = Gemma del Cavaliere
+levels/15/objects/puzzle_item_10/name = Nodo di Faro
+levels/15/objects/puzzle_item_11/name = Pilastro di Faro
+levels/15/objects/puzzle_item_12/name = Scarabeo Nero
+
+levels/16/title = Palazzo di Cleopatra
+levels/16/objects/pickup_item_1/name = Scarabeo Rotto
+levels/16/objects/pickup_item_2/name = Occhiali Rotti
+levels/16/objects/puzzle_item_5/name = Guardiano del Portale
+levels/16/objects/puzzle_item_5_combo_1/name = Manico Ornato
+levels/16/objects/puzzle_item_5_combo_2/name = Effigie di Hathor
+levels/16/objects/puzzle_item_11/name = Pilastro di Faro
+levels/16/objects/puzzle_item_12/name = Scarabeo Nero
+
+levels/17/title = Catacombe
+levels/17/objects/key_item_1/name = Gettone
+levels/17/objects/key_item_10/name = Chiave del Cancello
+levels/17/objects/pickup_item_1/name = Scarabeo Rotto
+levels/17/objects/pickup_item_2/name = Occhiali Rotti
+levels/17/objects/puzzle_item_1/name = Tridente
+levels/17/objects/puzzle_item_2/name = Pergamena con Spartito
+levels/17/objects/puzzle_item_3/name = Stella Dorata
+levels/17/objects/puzzle_item_4/name = Asta con Gancio
+levels/17/objects/puzzle_item_5/name = Guardiano del Portale
+levels/17/objects/puzzle_item_5_combo_1/name = Manico Ornato
+levels/17/objects/puzzle_item_5_combo_2/name = Effigie di Hathor
+levels/17/objects/puzzle_item_6/name = Gemma del Cavaliere
+levels/17/objects/puzzle_item_10/name = Nodo di Faro
+levels/17/objects/puzzle_item_11/name = Pilastro di Faro
+levels/17/objects/puzzle_item_12/name = Scarabeo Nero
+
+levels/18/title = Tempio di Poseidone
+levels/18/objects/pickup_item_1/name = Scarabeo Rotto
+levels/18/objects/pickup_item_2/name = Occhiali Rotti
+levels/18/objects/puzzle_item_1/name = Tridente
+levels/18/objects/puzzle_item_2/name = Pergamena con Spartito
+levels/18/objects/puzzle_item_3/name = Stella Dorata
+levels/18/objects/puzzle_item_5/name = Guardiano del Portale
+levels/18/objects/puzzle_item_5_combo_1/name = Manico Ornato
+levels/18/objects/puzzle_item_5_combo_2/name = Effigie di Hathor
+levels/18/objects/puzzle_item_6/name = Gemma del Cavaliere
+levels/18/objects/puzzle_item_10/name = Nodo di Faro
+levels/18/objects/puzzle_item_11/name = Pilastro di Faro
+levels/18/objects/puzzle_item_12/name = Scarabeo Nero
+
+levels/19/title = Biblioteca Perduta
+levels/19/objects/examine_item_3/name = Pergamena del Cerchio di Fuoco
+levels/19/objects/examine_item_3/description = Affinché i serpenti possano vivere, prima tutti devono essere placati. Provocali uno alla volta e il cerchio sarà completo.
+levels/19/objects/pickup_item_1/name = Scarabeo Rotto
+levels/19/objects/pickup_item_2/name = Occhiali Rotti
+levels/19/objects/puzzle_item_2/name = Pergamena con Spartito
+levels/19/objects/puzzle_item_3/name = Stella Dorata
+levels/19/objects/puzzle_item_5/name = Guardiano del Portale
+levels/19/objects/puzzle_item_5_combo_1/name = Manico Ornato
+levels/19/objects/puzzle_item_5_combo_2/name = Effigie di Hathor
+levels/19/objects/puzzle_item_6/name = Gemma del Cavaliere
+levels/19/objects/puzzle_item_10/name = Nodo di Faro
+levels/19/objects/puzzle_item_11/name = Pilastro di Faro
+levels/19/objects/puzzle_item_12/name = Scarabeo Nero
+
+levels/20/title = Sala di Demetrio
+levels/20/objects/pickup_item_1/name = Scarabeo Rotto
+levels/20/objects/pickup_item_2/name = Occhiali Rotti
+levels/20/objects/puzzle_item_5/name = Guardiano del Portale
+levels/20/objects/puzzle_item_5_combo_1/name = Manico Ornato
+levels/20/objects/puzzle_item_5_combo_2/name = Effigie di Hathor
+levels/20/objects/puzzle_item_10/name = Nodo di Faro
+levels/20/objects/puzzle_item_11/name = Pilastro di Faro
+levels/20/objects/puzzle_item_12/name = Scarabeo Nero
+
+levels/21/title = Città dei Morti
+levels/21/objects/puzzle_item_1/name = Dosatore di Protossido di Azoto
+levels/21/objects/puzzle_item_1_combo_1/name = Tubo con Valvola
+levels/21/objects/puzzle_item_1_combo_2/name = Bomboletta di Protossido di Azoto
+levels/21/objects/puzzle_item_2/name = Cric
+levels/21/objects/puzzle_item_2_combo_1/name = Corpo del Cric
+levels/21/objects/puzzle_item_2_combo_2/name = Manico
+levels/21/objects/puzzle_item_4/name = Chiave del tetto
+levels/21/objects/puzzle_item_5/name = Codice del Detonatore
+levels/21/objects/puzzle_item_8/name = Detonatore di Mine
+levels/21/objects/puzzle_item_8_combo_1/name = Corpo del Detonatore di Mine
+levels/21/objects/puzzle_item_8_combo_2/name = Dati Posizione delle Mine
+
+levels/22/title = Trincee
+levels/22/objects/puzzle_item_1/name = Dosatore di Protossido di Azoto
+levels/22/objects/puzzle_item_1_combo_1/name = Tubo con Valvola
+levels/22/objects/puzzle_item_1_combo_2/name = Bomboletta di Protossido di Azoto
+levels/22/objects/puzzle_item_2/name = Cric
+levels/22/objects/puzzle_item_2_combo_1/name = Corpo del Cric
+levels/22/objects/puzzle_item_2_combo_2/name = Manico
+levels/22/objects/puzzle_item_4/name = Chiave del Tetto
+levels/22/objects/puzzle_item_5/name = Codice del Detonatore
+levels/22/objects/puzzle_item_8/name = Detonatore di Mine
+levels/22/objects/puzzle_item_8_combo_1/name = Corpo del Detonatore di Mine
+levels/22/objects/puzzle_item_8_combo_2/name = Dati Posizione delle Mine
+
+levels/23/title = Moschea di Tulun
+levels/23/objects/puzzle_item_1/name = Dosatore di Protossido di Azoto
+levels/23/objects/puzzle_item_1_combo_1/name = Tubo con Valvola
+levels/23/objects/puzzle_item_1_combo_2/name = Bomboletta di Protossido di Azoto
+levels/23/objects/puzzle_item_2/name = Cric
+levels/23/objects/puzzle_item_2_combo_1/name = Corpo del Cric
+levels/23/objects/puzzle_item_2_combo_2/name = Manico
+levels/23/objects/puzzle_item_4/name = Chiave del Tetto
+levels/23/objects/puzzle_item_5/name = Codice del Detonatore
+levels/23/objects/puzzle_item_8/name = Detonatore di Mine
+levels/23/objects/puzzle_item_8_combo_1/name = Corpo del Detonatore di Mine
+levels/23/objects/puzzle_item_8_combo_2/name = Dati Posizione delle Mine
+
+levels/24/title = Bazar
+levels/24/objects/puzzle_item_1/name = Dosatore di Protossido di Azoto
+levels/24/objects/puzzle_item_1_combo_1/name = Tubo con Valvola
+levels/24/objects/puzzle_item_1_combo_2/name = Bomboletta di Protossido di Azoto
+levels/24/objects/puzzle_item_2/name = Cric
+levels/24/objects/puzzle_item_2_combo_1/name = Corpo del Cric
+levels/24/objects/puzzle_item_2_combo_2/name = Manico
+levels/24/objects/puzzle_item_4/name = Chiave del Tetto
+levels/24/objects/puzzle_item_5/name = Codice del Detonatore
+levels/24/objects/puzzle_item_8/name = Detonatore di Mine
+levels/24/objects/puzzle_item_8_combo_1/name = Corpo del Detonatore di Mine
+levels/24/objects/puzzle_item_8_combo_2/name = Dati Posizione delle Mine
+
+levels/25/title = Ingresso alla Cittadella
+levels/25/objects/puzzle_item_1/name = Dosatore di Protossido di Azoto
+levels/25/objects/puzzle_item_1_combo_1/name = Tubo con Valvola
+levels/25/objects/puzzle_item_1_combo_2/name = Bomboletta di Protossido di Azoto
+levels/25/objects/puzzle_item_2/name = Cric
+levels/25/objects/puzzle_item_2_combo_1/name = Corpo del Cric
+levels/25/objects/puzzle_item_2_combo_2/name = Manico
+levels/25/objects/puzzle_item_4/name = Chiave del Tetto
+levels/25/objects/puzzle_item_5/name = Codice del Detonatore
+levels/25/objects/puzzle_item_8/name = Detonatore di Mine
+levels/25/objects/puzzle_item_8_combo_1/name = Corpo del Detonatore di Mine
+levels/25/objects/puzzle_item_8_combo_2/name = Dati Posizione delle Mine
+
+levels/26/title = Cittadella
+
+levels/27/title = Complesso della Sfinge
+levels/27/objects/key_item_1/name = Chiave d'Argento
+levels/27/objects/key_item_11/name = Chiave dell'Armeria
+levels/27/objects/key_item_12/name = Chiavi delle Guardie
+levels/27/objects/puzzle_item_1/name = Pala
+levels/27/objects/puzzle_item_1_combo_1/name = Lama di metallo
+levels/27/objects/puzzle_item_1_combo_2/name = Manico di legno
+levels/27/objects/puzzle_item_5/name = Sacra Scrittura
+levels/27/objects/puzzle_item_6/name = Chiave del Raggio Ovest
+
+levels/28/title = Il Tempio della Valle
+
+levels/29/title = Sotterranei della Sfinge
+levels/29/objects/examine_item_1/name = Pezzo di carta
+levels/29/objects/examine_item_1/description =
+levels/29/objects/key_item_11/name = Chiave dell'Armeria
+levels/29/objects/key_item_12/name = Chiavi delle Guardie
+levels/29/objects/puzzle_item_1/name = Pietra di Maat
+levels/29/objects/puzzle_item_2/name = Pietra di Khepri
+levels/29/objects/puzzle_item_3/name = Pietra di Atum
+levels/29/objects/puzzle_item_4/name = Pietra di Ra
+levels/29/objects/puzzle_item_5/name = Sacra Scrittura
+levels/29/objects/puzzle_item_6/name = Chiave del Raggio Ovest
+
+levels/30/title = Piramide di Micerino
+levels/30/objects/key_item_11/name = Chiave dell'Armeria
+levels/30/objects/key_item_12/name = Chiavi delle Guardie
+levels/30/objects/puzzle_item_5/name = Sacra Scrittura
+levels/30/objects/puzzle_item_6/name = Chiave del Raggio Ovest
+
+levels/31/title = Dentro la Piramide di Micerino
+levels/31/objects/key_item_11/name = Chiave dell'Armeria
+levels/31/objects/key_item_12/name = Chiavi delle Guardie
+levels/31/objects/puzzle_item_5/name = Sacra Scrittura
+levels/31/objects/puzzle_item_6/name = Chiave del Raggio Ovest
+
+levels/32/title = Mastabe
+levels/32/objects/key_item_11/name = Chiave dell'Armeria
+levels/32/objects/key_item_12/name = Chiavi delle Guardie
+levels/32/objects/pickup_item_1/name = Sacco di Sabbia
+levels/32/objects/pickup_item_2/name = Tanica
+levels/32/objects/puzzle_item_5/name = Sacra Scrittura
+levels/32/objects/puzzle_item_6/name = Chiave del Raggio Ovest
+levels/32/objects/puzzle_item_7/name = Chiave del Raggio Nord
+levels/32/objects/puzzle_item_8/name = Chiave del Raggio Sud
+
+levels/33/title = La Grande Piramide
+levels/33/objects/key_item_11/name = Chiave dell'Armeria
+levels/33/objects/key_item_12/name = Chiavi delle Guardie
+levels/33/objects/puzzle_item_5/name = Sacra Scrittura
+levels/33/objects/puzzle_item_6/name = Chiave del Raggio Ovest
+levels/33/objects/puzzle_item_7/name = Chiave del Raggio Nord
+levels/33/objects/puzzle_item_8/name = Chiave del Raggio Sud
+
+levels/34/title = Piramidi delle Regine di Cheope
+levels/34/objects/key_item_11/name = Chiave dell'Armeria
+levels/34/objects/key_item_12/name = Chiavi delle Guardie
+levels/34/objects/puzzle_item_5/name = Sacra Scrittura
+levels/34/objects/puzzle_item_6/name = Chiave del Raggio Ovest
+levels/34/objects/puzzle_item_7/name = Chiave del Raggio Nord
+levels/34/objects/puzzle_item_8/name = Chiave del Raggio Sud
+levels/34/objects/puzzle_item_9/name = Chiave del Raggio Est
+
+levels/35/title = Dentro la Grande Piramide
+levels/35/objects/key_item_11/name = Chiave dell'Armeria
+levels/35/objects/key_item_12/name = Chiavi delle Guardie
+levels/35/objects/puzzle_item_5/name = Sacra Scrittura
+levels/35/objects/puzzle_item_6/name = Chiave del Raggio Ovest
+levels/35/objects/puzzle_item_7/name = Chiave del Raggio Nord
+levels/35/objects/puzzle_item_8/name = Chiave del Raggio Sud
+levels/35/objects/puzzle_item_9/name = Chiave del Raggio Est
+
+levels/36/title = Tempio di Horus
+levels/36/objects/key_item_11/name = Chiave dell'Armeria
+levels/36/objects/key_item_12/name = Chiavi delle Guardie
+levels/36/objects/puzzle_item_5/name = Sacra Scrittura
+
+levels/37/title = Tempio di Horus
+levels/37/objects/key_item_11/name = Chiave dell'Armeria
+levels/37/objects/key_item_12/name = Chiavi delle Guardie

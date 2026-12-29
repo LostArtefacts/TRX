@@ -15,8 +15,8 @@ typedef struct {
 } GAME_STRING_LAYER_FILE;
 
 // Finds the string files that belong to the strings file at path in the
-// virtual filesystem, such as "strings.json5" for strings.json5 and
-// strings-de.json5. Returns a vector of GAME_STRING_LAYER_FILE with one entry
+// virtual filesystem, such as cfg/strings.txt and cfg/strings-de.txt for
+// "cfg/strings.txt". Returns a vector of GAME_STRING_LAYER_FILE with one entry
 // for each layer that has such a file. Entries of one file come lowest layer
 // first. game_dir is the tree path of a game folder, such as games/tr1, or
 // nullptr. The caller releases the vector with GameStringLayers_Free.

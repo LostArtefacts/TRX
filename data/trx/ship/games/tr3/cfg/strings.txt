@@ -1,0 +1,144 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+general/globe_select/area_1 = India
+general/globe_select/area_2 = South Pacific Islands
+general/globe_select/area_3 = Nevada
+general/globe_select/area_4 = " "
+general/globe_select/area_5 = London
+general/globe_select/area_6 = Antarctica
+general/misc/empty_slot_fmt = - Empty Slot -
+
+objects/large_medipack_item/name = Large Medi Pack
+objects/quest_item_1/name = Infada Stone
+objects/quest_item_1/description =
+objects/quest_item_2/name = Element 115
+objects/quest_item_2/description =
+objects/quest_item_3/name = Eye of Isis
+objects/quest_item_3/description =
+objects/quest_item_4/name = Ora Dagger
+objects/quest_item_4/description =
+objects/small_medipack_item/name = Small Medi Pack
+
+cutscenes/0/title = Cutscene 1
+
+cutscenes/1/title = Cutscene 2
+
+cutscenes/2/title = Cutscene 3
+
+cutscenes/3/title = Cutscene 4
+
+cutscenes/4/title = Cutscene 5
+
+cutscenes/5/title = Cutscene 6
+
+cutscenes/6/title = Cutscene 7
+
+cutscenes/7/title = Cutscene 8
+
+cutscenes/8/title = Cutscene 9
+
+cutscenes/9/title = Cutscene 10
+
+cutscenes/10/title = Cutscene 11
+
+levels/0/title = Lara's Home
+levels/0/objects/key_item_1/name = Racetrack Key
+
+levels/1/title = Jungle
+levels/1/objects/key_item_4/name = Indra Key
+
+levels/2/title = Temple Ruins
+levels/2/objects/key_item_1/name = Key of Ganesha
+levels/2/objects/puzzle_item_1/name = Scimitar
+levels/2/objects/puzzle_item_2/name = Scimitar
+
+levels/3/title = The River Ganges
+levels/3/objects/key_item_1/name = Gate Key
+
+levels/4/title = Caves of Kaliya
+
+levels/5/title = Coastal Village
+levels/5/objects/key_item_1/name = Smuggler's Key
+levels/5/objects/puzzle_item_1/name = Serpent Stone
+
+levels/6/title = Crash Site
+levels/6/objects/key_item_1/name = Commander Bishop's Key
+levels/6/objects/key_item_2/name = Lt. Tuckerman's Key
+levels/6/objects/pickup_item_1/name = Swamp Map
+levels/6/objects/pickup_item_1/description =
+
+levels/7/title = Madubu Gorge
+
+levels/8/title = Temple of Puna
+
+levels/9/title = Thames Wharf
+levels/9/objects/key_item_1/name = Flue Room Key
+levels/9/objects/key_item_2/name = Cathedral Key
+
+levels/10/title = Aldwych
+levels/10/objects/key_item_1/name = Maintenance Key
+levels/10/objects/key_item_2/name = Solomon's Key
+levels/10/objects/key_item_3/name = Solomon's Key
+levels/10/objects/puzzle_item_1/name = Old Penny
+levels/10/objects/puzzle_item_2/name = Ticket
+levels/10/objects/puzzle_item_3/name = Masonic Mallet
+levels/10/objects/puzzle_item_4/name = Ornate Star
+
+levels/11/title = Lud's Gate
+levels/11/objects/key_item_1/name = Boiler Room Key
+levels/11/objects/puzzle_item_1/name = Embalming Fluid
+
+levels/12/title = City
+
+levels/13/title = Nevada Desert
+levels/13/objects/key_item_1/name = Generator Access
+levels/13/objects/key_item_2/name = Detonator Switch
+
+levels/14/title = High Security Compound
+levels/14/objects/key_item_1/name = Keycard Type A
+levels/14/objects/key_item_2/name = Keycard Type B
+levels/14/objects/puzzle_item_1/name = Blue Security Pass
+levels/14/objects/puzzle_item_2/name = Yellow Security Pass
+
+levels/15/title = Area 51
+levels/15/objects/key_item_1/name = Launch Code Pass
+levels/15/objects/puzzle_item_1/name = Tower Access Key
+levels/15/objects/puzzle_item_2/name = Code Clearance Disk
+levels/15/objects/puzzle_item_3/name = Code Clearance Disk
+levels/15/objects/puzzle_item_4/name = Hanger Access Key
+
+levels/16/title = Antarctica
+levels/16/objects/key_item_1/name = Hut Key
+levels/16/objects/puzzle_item_1/name = Crowbar
+levels/16/objects/puzzle_item_2/name = Gate Control Key
+
+levels/17/title = RX-Tech Mines
+levels/17/objects/puzzle_item_1/name = Crowbar
+levels/17/objects/puzzle_item_2/name = Lead Acid Battery
+levels/17/objects/puzzle_item_3/name = Winch Starter
+
+levels/18/title = Lost City of Tinnos
+levels/18/objects/key_item_1/name = Uli Key
+levels/18/objects/puzzle_item_1/name = Oceanic Mask
+
+levels/19/title = Meteorite Cavern
+
+levels/20/title = All Hallows
+levels/20/objects/key_item_1/name = Vault Key
+
+demos/0/title = Aldwych
+demos/0/objects/key_item_1/name = Maintenance Key
+demos/0/objects/key_item_2/name = Solomon's Key
+demos/0/objects/key_item_3/name = Solomon's Key
+demos/0/objects/puzzle_item_1/name = Old Penny
+demos/0/objects/puzzle_item_2/name = Ticket
+demos/0/objects/puzzle_item_3/name = Masonic Mallet
+demos/0/objects/puzzle_item_4/name = Ornate Star
+
+demos/1/title = The River Ganges
+demos/1/objects/key_item_1/name = Gate Key
+
+demos/2/title = Nevada Desert
+demos/2/objects/key_item_1/name = Generator Access
+demos/2/objects/key_item_2/name = Detonator Switch

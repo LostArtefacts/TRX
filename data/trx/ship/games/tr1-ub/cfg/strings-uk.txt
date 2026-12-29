@@ -1,0 +1,16 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+levels/0/title = Повернення до Єгипту
+levels/0/objects/key_item_1/name = Золотий ключ
+
+levels/1/title = Храм Кішки
+levels/1/objects/key_item_1/name = Різьблений ключ
+
+levels/2/title = Цитадель Атлантиди
+
+levels/3/title = Вулик
+
+levels/4/title = Головний екран
+
+levels/5/title = Поточна позиція

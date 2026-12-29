@@ -425,6 +425,7 @@ common_sources = [
   'trx/game/game_strings/table/common.c',
   'trx/game/game_strings/table/priv.c',
   'trx/game/game_strings/table/reader.c',
+  'trx/game/game_strings/text.c',
   'trx/game/gun/common.c',
   'trx/game/gun/control.c',
   'trx/game/gun/flare.c',

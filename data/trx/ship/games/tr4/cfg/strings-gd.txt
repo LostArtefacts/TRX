@@ -1,0 +1,360 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+enums/input_role/equip_grenade_launcher = Uidheamaich Lannsair Grenèad
+enums/input_role/equip_uzis = Uidheamaich Uzi
+
+objects/crossbow_ammo_1_item/name = Saighdean àbhaisteach a' bhogha-fhèich
+objects/crossbow_ammo_2_item/name = Saighdean puinnseanta a' bhogha-fhèich
+objects/crossbow_ammo_3_item/name = Saighdean-spreadhaidh a' bhogha-fhèich
+objects/flare_item/name = Lòchrain chomharran
+objects/grenade_ammo_2_item/name = Armachd chumhachdach an lannsair-ghrenàd
+objects/grenade_ammo_3_item/name = Armachd-dallachaidh an lannsair-ghrenàd
+objects/grenade_ammo_item/name = Armachd àbhaisteach an lannsair-ghrenàd
+objects/grenade_gun_item/name = Lannsair-ghrenàd
+objects/pistols_ammo_item/name = Armachd a' phiostail
+objects/quest_item_1/name = Amulet Horus
+objects/shotgun_ammo_2_item/name = Armachd leathann an ghunna-shaighead
+objects/shotgun_ammo_item/name = Armachd àbhaisteach an ghunna-shaighead
+objects/uzis_ammo_item/name = Armachd an Uzi
+objects/uzis_item/name = Uzi
+
+levels/0/title = Angkor Wat
+levels/0/hub_title = Cambòid
+levels/0/general/legend = Cambòid, 1984
+levels/0/objects/puzzle_item_1/name = Claigeann Òir
+
+levels/1/title = Rèis an Iris
+levels/1/objects/puzzle_item_1/name = Claigeann Òir
+
+levels/2/title = Uaigh Shèth
+levels/2/general/legend = An Èiphit, an latha an-diugh
+levels/2/objects/puzzle_item_1/name = Sùil Horus
+levels/2/objects/puzzle_item_1_combo_1/name = Pìos Sùla
+levels/2/objects/puzzle_item_1_combo_2/name = Pìos Sùla
+levels/2/objects/puzzle_item_2/name = Gaineamh gun Ùine
+
+levels/3/title = Seòmraichean-adhlacaidh
+levels/3/objects/puzzle_item_1/name = Làmh Orion
+levels/3/objects/puzzle_item_2/name = Làmh Sirius
+levels/3/objects/puzzle_item_3/name = Talaisman an Sgarab
+levels/3/objects/puzzle_item_4/name = An Nathair Òir
+
+levels/4/title = Gleann nan Rìghean
+levels/4/hub_title = Gleann nan Rìghean
+levels/4/objects/puzzle_item_1/name = Iuchair an Jeep
+
+levels/5/title = KV5
+levels/5/objects/puzzle_item_1/name = Iuchair an Jeep
+
+levels/6/title = Teampall Karnak
+levels/6/hub_title = \{review}Karnak
+levels/6/objects/key_item_2/name = Iuchair an Talla Hypostyle
+levels/6/objects/puzzle_item_1/name = Talaisman na Grèine
+levels/6/objects/puzzle_item_1_combo_1/name = Diosg na Grèine
+levels/6/objects/puzzle_item_1_combo_2/name = Ban-dia na Grèine
+levels/6/objects/puzzle_item_2/name = Soitheach Canopic 1
+levels/6/objects/puzzle_item_3/name = Soitheach Canopic 2
+
+levels/7/title = An Talla Mhòr Hypostyle
+levels/7/objects/key_item_2/name = Iuchair an Talla Hypostyle
+levels/7/objects/puzzle_item_1/name = Talaisman na Grèine
+levels/7/objects/puzzle_item_1_combo_1/name = Diosg na Grèine
+levels/7/objects/puzzle_item_1_combo_2/name = Ban-dia na Grèine
+levels/7/objects/puzzle_item_2/name = Soitheach Canopic 1
+levels/7/objects/puzzle_item_3/name = Soitheach Canopic 2
+
+levels/8/title = Loch Naomh
+levels/8/objects/key_item_2/name = Iuchair an Talla Hypostyle
+levels/8/objects/puzzle_item_1/name = Talaisman na Grèine
+levels/8/objects/puzzle_item_1_combo_1/name = Diosg na Grèine
+levels/8/objects/puzzle_item_1_combo_2/name = Ban-dia na Grèine
+levels/8/objects/puzzle_item_2/name = Soitheach Canopic 1
+levels/8/objects/puzzle_item_3/name = Soitheach Canopic 2
+
+levels/9/title = Loch 2
+
+levels/10/title = Uaigh Semerkhet
+levels/10/objects/examine_item_2/name = Riaghailtean Senet
+levels/10/objects/examine_item_2/description = Gus an geama a bhuannachadh, thoir na pìosan agad uile far a' bhùird le bhith gan cur air a' cheàrnag ankh mu dheireadh. Nuair a thig do chothrom, tilg na maidean. 'S e an àireamh de thaobhan geala a tha a' sealltainn an sgòr agad-sa.\n\nMura h-eil taobh geal sam bith a' sealltainn, 's e sia an sgòr a th' agad. Ma gheibheas tu sia no ma thig thu air ceàrnag ankh, gheibh thu cothrom eile as asgaidh. Ma thig thu air pìos neach-dùbhlain, thèid am pìos sin a thilleadh chun an àite-tòiseachaidh.
+levels/10/objects/puzzle_item_4/name = Cartùs Ba
+levels/10/objects/puzzle_item_4_combo_1/name = Pìos Cartùis 1
+levels/10/objects/puzzle_item_4_combo_2/name = Pìos Cartùis 2
+levels/10/objects/puzzle_item_5/name = Cartùs Ra
+
+levels/11/title = Neach-dìon Semerkhet
+levels/11/objects/puzzle_item_6/name = Vraeus Òir
+levels/11/objects/puzzle_item_7/name = Iuchair an Neach-dìona
+
+levels/12/title = Rèile an Fhàsaich
+
+levels/13/title = Alexandria
+levels/13/hub_title = Alexandria
+levels/13/objects/key_item_1/name = Comharra
+levels/13/objects/key_item_10/name = Iuchair a' Gheata
+levels/13/objects/pickup_item_1/name = Daolag Bhriste
+levels/13/objects/pickup_item_2/name = Speuclairean Briste
+levels/13/objects/puzzle_item_1/name = Trì-fhiacail
+levels/13/objects/puzzle_item_2/name = Sgrola Ciùil
+levels/13/objects/puzzle_item_3/name = Rionnag Òir
+levels/13/objects/puzzle_item_4/name = Dubhan is Slat
+levels/13/objects/puzzle_item_4_combo_1/name = Dubhan Balla
+levels/13/objects/puzzle_item_4_combo_2/name = Làmh bhriste
+levels/13/objects/puzzle_item_5/name = Neach-dìon a' Phortail
+levels/13/objects/puzzle_item_5_combo_1/name = Làmh Sgeadaichte
+levels/13/objects/puzzle_item_5_combo_2/name = Ìomhaigh Hathor
+levels/13/objects/puzzle_item_6/name = Seud an Eachraidh
+levels/13/objects/puzzle_item_10/name = Snaidhm Pharos
+levels/13/objects/puzzle_item_11/name = Colbh Pharos
+levels/13/objects/puzzle_item_12/name = Daolag Dhubh
+
+levels/14/title = Tobhtaichean na Cladaich
+levels/14/objects/key_item_1/name = Comharra
+levels/14/objects/key_item_10/name = Iuchair a' Gheata
+levels/14/objects/pickup_item_1/name = Daolag Bhriste
+levels/14/objects/pickup_item_2/name = Speuclairean Briste
+levels/14/objects/puzzle_item_1/name = Trì-fhiacail
+levels/14/objects/puzzle_item_2/name = Sgrola Ciùil
+levels/14/objects/puzzle_item_3/name = Rionnag Òir
+levels/14/objects/puzzle_item_4/name = Dubhan is Slat
+levels/14/objects/puzzle_item_4_combo_1/name = Dubhan Balla
+levels/14/objects/puzzle_item_4_combo_2/name = Làmh bhriste
+levels/14/objects/puzzle_item_5/name = Neach-dìon a' Phortail
+levels/14/objects/puzzle_item_5_combo_1/name = Làmh Sgeadaichte
+levels/14/objects/puzzle_item_5_combo_2/name = Ìomhaigh Hathor
+levels/14/objects/puzzle_item_6/name = Seud an Eachraidh
+levels/14/objects/puzzle_item_10/name = Snaidhm Pharos
+levels/14/objects/puzzle_item_11/name = Colbh Pharos
+levels/14/objects/puzzle_item_12/name = Daolag Dhubh
+
+levels/15/title = Pharos, Teampall Isis
+levels/15/objects/key_item_1/name = Comharra
+levels/15/objects/key_item_10/name = Iuchair a' Gheata
+levels/15/objects/pickup_item_1/name = Daolag Bhriste
+levels/15/objects/pickup_item_2/name = Speuclairean Briste
+levels/15/objects/puzzle_item_1/name = Trì-fhiacail
+levels/15/objects/puzzle_item_2/name = Sgrola Ciùil
+levels/15/objects/puzzle_item_3/name = Rionnag Òir
+levels/15/objects/puzzle_item_4/name = Dubhan is Slat
+levels/15/objects/puzzle_item_4_combo_1/name = Dubhan Balla
+levels/15/objects/puzzle_item_4_combo_2/name = Làmh bhriste
+levels/15/objects/puzzle_item_5/name = Neach-dìon a' Phortail
+levels/15/objects/puzzle_item_5_combo_1/name = Làmh Sgeadaichte
+levels/15/objects/puzzle_item_5_combo_2/name = Ìomhaigh Hathor
+levels/15/objects/puzzle_item_6/name = Seud an Eachraidh
+levels/15/objects/puzzle_item_10/name = Snaidhm Pharos
+levels/15/objects/puzzle_item_11/name = Colbh Pharos
+levels/15/objects/puzzle_item_12/name = Daolag Dhubh
+
+levels/16/title = Lùchairtean Cleopatra
+levels/16/objects/pickup_item_1/name = Daolag Bhriste
+levels/16/objects/pickup_item_2/name = Speuclairean Briste
+levels/16/objects/puzzle_item_5/name = Neach-dìon a' Phortail
+levels/16/objects/puzzle_item_5_combo_1/name = Làmh Sgeadaichte
+levels/16/objects/puzzle_item_5_combo_2/name = Ìomhaigh Hathor
+levels/16/objects/puzzle_item_11/name = Colbh Pharos
+levels/16/objects/puzzle_item_12/name = Daolag Dhubh
+
+levels/17/title = Catacomaichean
+levels/17/objects/key_item_1/name = Comharra
+levels/17/objects/key_item_10/name = Iuchair a' Gheata
+levels/17/objects/pickup_item_1/name = Daolag Bhriste
+levels/17/objects/pickup_item_2/name = Speuclairean Briste
+levels/17/objects/puzzle_item_1/name = Trì-fhiacail
+levels/17/objects/puzzle_item_2/name = Sgrola Ciùil
+levels/17/objects/puzzle_item_3/name = Rionnag Òir
+levels/17/objects/puzzle_item_4/name = Dubhan is Slat
+levels/17/objects/puzzle_item_5/name = Neach-dìon a' Phortail
+levels/17/objects/puzzle_item_5_combo_1/name = Làmh Sgeadaichte
+levels/17/objects/puzzle_item_5_combo_2/name = Ìomhaigh Hathor
+levels/17/objects/puzzle_item_6/name = Seud an Eachraidh
+levels/17/objects/puzzle_item_10/name = Snaidhm Pharos
+levels/17/objects/puzzle_item_11/name = Colbh Pharos
+levels/17/objects/puzzle_item_12/name = Daolag Dhubh
+
+levels/18/title = Teampall Poseidon
+levels/18/objects/pickup_item_1/name = Daolag Bhriste
+levels/18/objects/pickup_item_2/name = Speuclairean Briste
+levels/18/objects/puzzle_item_1/name = Trì-fhiacail
+levels/18/objects/puzzle_item_2/name = Sgrola Ciùil
+levels/18/objects/puzzle_item_3/name = Rionnag Òir
+levels/18/objects/puzzle_item_5/name = Neach-dìon a' Phortail
+levels/18/objects/puzzle_item_5_combo_1/name = Làmh Sgeadaichte
+levels/18/objects/puzzle_item_5_combo_2/name = Ìomhaigh Hathor
+levels/18/objects/puzzle_item_6/name = Seud an Eachraidh
+levels/18/objects/puzzle_item_10/name = Snaidhm Pharos
+levels/18/objects/puzzle_item_11/name = Colbh Pharos
+levels/18/objects/puzzle_item_12/name = Daolag Dhubh
+
+levels/19/title = An Leabharlann Caillte
+levels/19/objects/examine_item_3/name = Sgrola Cearcall an Teine
+levels/19/objects/examine_item_3/description = Gus am bi na nathraichean beò, feumaidh iad uile a bhith sàmhach an toiseach. Brosnaich iad aon às dèidh a chèile, agus lasaidh an cearcall gu lèir.
+levels/19/objects/pickup_item_1/name = Daolag Bhriste
+levels/19/objects/pickup_item_2/name = Speuclairean Briste
+levels/19/objects/puzzle_item_2/name = Sgrola Ciùil
+levels/19/objects/puzzle_item_3/name = Rionnag Òir
+levels/19/objects/puzzle_item_5/name = Neach-dìon a' Phortail
+levels/19/objects/puzzle_item_5_combo_1/name = Làmh Sgeadaichte
+levels/19/objects/puzzle_item_5_combo_2/name = Ìomhaigh Hathor
+levels/19/objects/puzzle_item_6/name = Seud an Eachraidh
+levels/19/objects/puzzle_item_10/name = Snaidhm Pharos
+levels/19/objects/puzzle_item_11/name = Colbh Pharos
+levels/19/objects/puzzle_item_12/name = Daolag Dhubh
+
+levels/20/title = Talla Demetrius
+levels/20/objects/pickup_item_1/name = Daolag Bhriste
+levels/20/objects/pickup_item_2/name = Speuclairean Briste
+levels/20/objects/puzzle_item_5/name = Neach-dìon a' Phortail
+levels/20/objects/puzzle_item_5_combo_1/name = Làmh Sgeadaichte
+levels/20/objects/puzzle_item_5_combo_2/name = Ìomhaigh Hathor
+levels/20/objects/puzzle_item_10/name = Snaidhm Pharos
+levels/20/objects/puzzle_item_11/name = Colbh Pharos
+levels/20/objects/puzzle_item_12/name = Daolag Dhubh
+
+levels/21/title = Baile nam Marbh
+levels/21/objects/puzzle_item_1/name = Inneal-solair Nitrous Oxide
+levels/21/objects/puzzle_item_1_combo_1/name = Pìob na Bhalbha
+levels/21/objects/puzzle_item_1_combo_2/name = Soitheach Nitrous Oxide
+levels/21/objects/puzzle_item_2/name = Seaca Càr
+levels/21/objects/puzzle_item_2_combo_1/name = Corp an t-Seaca Càir
+levels/21/objects/puzzle_item_2_combo_2/name = Làmh
+levels/21/objects/puzzle_item_4/name = Iuchair a' Mhullaich
+levels/21/objects/puzzle_item_5/name = Iuchair Còd an Airm
+levels/21/objects/puzzle_item_8/name = Inneal-spreadhaidh a' Mhèinn
+levels/21/objects/puzzle_item_8_combo_1/name = Corp Inneal-spreadhaidh na Mèinne
+levels/21/objects/puzzle_item_8_combo_2/name = Dàta Suidheachaidh na Mèinne
+
+levels/22/title = Na Trainnsichean
+levels/22/objects/puzzle_item_1/name = Inneal-solair Nitrous Oxide
+levels/22/objects/puzzle_item_1_combo_1/name = Pìob na Bhalbha
+levels/22/objects/puzzle_item_1_combo_2/name = Soitheach Nitrous Oxide
+levels/22/objects/puzzle_item_2/name = Seaca Càr
+levels/22/objects/puzzle_item_2_combo_1/name = Corp an t-Seaca Càir
+levels/22/objects/puzzle_item_2_combo_2/name = Làmh
+levels/22/objects/puzzle_item_4/name = Iuchair a' Mhullaich
+levels/22/objects/puzzle_item_5/name = Iuchair Còd an Airm
+levels/22/objects/puzzle_item_8/name = Inneal-spreadhaidh a' Mhèinn
+levels/22/objects/puzzle_item_8_combo_1/name = Corp Inneal-spreadhaidh na Mèinne
+levels/22/objects/puzzle_item_8_combo_2/name = Dàta Suidheachaidh na Mèinne
+
+levels/23/title = Seòmraichean Tulun
+levels/23/objects/puzzle_item_1/name = Inneal-solair Nitrous Oxide
+levels/23/objects/puzzle_item_1_combo_1/name = Pìob na Bhalbha
+levels/23/objects/puzzle_item_1_combo_2/name = Soitheach Nitrous Oxide
+levels/23/objects/puzzle_item_2/name = Seaca Càr
+levels/23/objects/puzzle_item_2_combo_1/name = Corp an t-Seaca Càir
+levels/23/objects/puzzle_item_2_combo_2/name = Làmh
+levels/23/objects/puzzle_item_4/name = Iuchair a' Mhullaich
+levels/23/objects/puzzle_item_5/name = Iuchair Còd an Airm
+levels/23/objects/puzzle_item_8/name = Inneal-spreadhaidh a' Mhèinn
+levels/23/objects/puzzle_item_8_combo_1/name = Corp Inneal-spreadhaidh na Mèinne
+levels/23/objects/puzzle_item_8_combo_2/name = Dàta Suidheachaidh na Mèinne
+
+levels/24/title = Sràid a' Mhargaidh
+levels/24/objects/puzzle_item_1/name = Inneal-solair Nitrous Oxide
+levels/24/objects/puzzle_item_1_combo_1/name = Pìob na Bhalbha
+levels/24/objects/puzzle_item_1_combo_2/name = Soitheach Nitrous Oxide
+levels/24/objects/puzzle_item_2/name = Seaca Càr
+levels/24/objects/puzzle_item_2_combo_1/name = Corp an t-Seaca Càir
+levels/24/objects/puzzle_item_2_combo_2/name = Làmh
+levels/24/objects/puzzle_item_4/name = Iuchair a' Mhullaich
+levels/24/objects/puzzle_item_5/name = Iuchair Còd an Airm
+levels/24/objects/puzzle_item_8/name = Inneal-spreadhaidh a' Mhèinn
+levels/24/objects/puzzle_item_8_combo_1/name = Corp Inneal-spreadhaidh na Mèinne
+levels/24/objects/puzzle_item_8_combo_2/name = Dàta Suidheachaidh na Mèinne
+
+levels/25/title = Geata na Daingnich
+levels/25/objects/puzzle_item_1/name = Inneal-solair Nitrous Oxide
+levels/25/objects/puzzle_item_1_combo_1/name = Pìob na Bhalbha
+levels/25/objects/puzzle_item_1_combo_2/name = Soitheach Nitrous Oxide
+levels/25/objects/puzzle_item_2/name = Seaca Càr
+levels/25/objects/puzzle_item_2_combo_1/name = Corp an t-Seaca Càir
+levels/25/objects/puzzle_item_2_combo_2/name = Làmh
+levels/25/objects/puzzle_item_4/name = Iuchair a' Mhullaich
+levels/25/objects/puzzle_item_5/name = Iuchair Còd an Airm
+levels/25/objects/puzzle_item_8/name = Inneal-spreadhaidh a' Mhèinn
+levels/25/objects/puzzle_item_8_combo_1/name = Corp Inneal-spreadhaidh na Mèinne
+levels/25/objects/puzzle_item_8_combo_2/name = Dàta Suidheachaidh na Mèinne
+
+levels/26/title = An Daingneach
+
+levels/27/title = Ionad na Sphinx
+levels/27/objects/key_item_1/name = Iuchair Airgid
+levels/27/objects/key_item_11/name = Iuchair an Armachd-thaigh
+levels/27/objects/key_item_12/name = Iuchraichean nan Geàrdan
+levels/27/objects/puzzle_item_1/name = Sluasaid
+levels/27/objects/puzzle_item_1_combo_1/name = Lann Meatailt
+levels/27/objects/puzzle_item_1_combo_2/name = Làmh-fhiodha
+levels/27/objects/puzzle_item_5/name = Sgriobtar Naomh
+levels/27/objects/puzzle_item_6/name = Iuchair Slat an Iar
+
+levels/28/title = Teampall a' Ghlinne
+
+levels/29/title = Fo na Sphinx
+levels/29/objects/examine_item_1/name = Pìos Pàipeir
+levels/29/objects/examine_item_1/description =
+levels/29/objects/key_item_11/name = Iuchair an Armachd-thaigh
+levels/29/objects/key_item_12/name = Iuchraichean nan Geàrdan
+levels/29/objects/puzzle_item_1/name = Clach Maat
+levels/29/objects/puzzle_item_2/name = Clach Khepri
+levels/29/objects/puzzle_item_3/name = Clach Atum
+levels/29/objects/puzzle_item_4/name = Clach Re
+levels/29/objects/puzzle_item_5/name = Sgriobtar Naomh
+levels/29/objects/puzzle_item_6/name = Iuchair Slat an Iar
+
+levels/30/title = Pioramaid Menkaure
+levels/30/objects/key_item_11/name = Iuchair an Armachd-thaigh
+levels/30/objects/key_item_12/name = Iuchraichean nan Geàrdan
+levels/30/objects/puzzle_item_5/name = Sgriobtar Naomh
+levels/30/objects/puzzle_item_6/name = Iuchair Slat an Iar
+
+levels/31/title = Taobh a-staigh Pioramaid Menkaure
+levels/31/objects/key_item_11/name = Iuchair an Armachd-thaigh
+levels/31/objects/key_item_12/name = Iuchraichean nan Geàrdan
+levels/31/objects/puzzle_item_5/name = Sgriobtar Naomh
+levels/31/objects/puzzle_item_6/name = Iuchair Slat an Iar
+
+levels/32/title = Na Mastabas
+levels/32/objects/key_item_11/name = Iuchair an Armachd-thaigh
+levels/32/objects/key_item_12/name = Iuchraichean nan Geàrdan
+levels/32/objects/pickup_item_1/name = Poca Gaineimh
+levels/32/objects/pickup_item_2/name = Canastair Peatrail
+levels/32/objects/puzzle_item_5/name = Sgriobtar Naomh
+levels/32/objects/puzzle_item_6/name = Iuchair Slat an Iar
+levels/32/objects/puzzle_item_7/name = Iuchair Slat a Tuath
+levels/32/objects/puzzle_item_8/name = Iuchair Slat a Deas
+
+levels/33/title = Am Pioramaid Mòr
+levels/33/objects/key_item_11/name = Iuchair an Armachd-thaigh
+levels/33/objects/key_item_12/name = Iuchraichean nan Geàrdan
+levels/33/objects/puzzle_item_5/name = Sgriobtar Naomh
+levels/33/objects/puzzle_item_6/name = Iuchair Slat an Iar
+levels/33/objects/puzzle_item_7/name = Iuchair Slat a Tuath
+levels/33/objects/puzzle_item_8/name = Iuchair Slat a Deas
+
+levels/34/title = Pioramaidean Banrighrean Khufu
+levels/34/objects/key_item_11/name = Iuchair an Armachd-thaigh
+levels/34/objects/key_item_12/name = Iuchraichean nan Geàrdan
+levels/34/objects/puzzle_item_5/name = Sgriobtar Naomh
+levels/34/objects/puzzle_item_6/name = Iuchair Slat an Iar
+levels/34/objects/puzzle_item_7/name = Iuchair Slat a Tuath
+levels/34/objects/puzzle_item_8/name = Iuchair Slat a Deas
+levels/34/objects/puzzle_item_9/name = Iuchair Slat an Ear
+
+levels/35/title = Taobh a-staigh a' Phioramaid Mhòir
+levels/35/objects/key_item_11/name = Iuchair an Armachd-thaigh
+levels/35/objects/key_item_12/name = Iuchraichean nan Geàrdan
+levels/35/objects/puzzle_item_5/name = Sgriobtar Naomh
+levels/35/objects/puzzle_item_6/name = Iuchair Slat an Iar
+levels/35/objects/puzzle_item_7/name = Iuchair Slat a Tuath
+levels/35/objects/puzzle_item_8/name = Iuchair Slat a Deas
+levels/35/objects/puzzle_item_9/name = Iuchair Slat an Ear
+
+levels/36/title = Teampall Horus
+levels/36/objects/key_item_11/name = Iuchair an Armachd-thaigh
+levels/36/objects/key_item_12/name = Iuchraichean nan Geàrdan
+levels/36/objects/puzzle_item_5/name = Sgriobtar Naomh
+
+levels/37/title = Teampall Horus
+levels/37/objects/key_item_11/name = Iuchair an Armachd-thaigh
+levels/37/objects/key_item_12/name = Iuchraichean nan Geàrdan

@@ -1,0 +1,4 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+levels/0/title = Livello di Prova

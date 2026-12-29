@@ -1,0 +1,360 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+enums/input_role/equip_grenade_launcher = \{review}Granatenwerfer ausrüsten
+enums/input_role/equip_uzis = \{review}Uzi ausrüsten
+
+objects/crossbow_ammo_1_item/name = \{review}Normale Armbrustbolzen
+objects/crossbow_ammo_2_item/name = \{review}Giftbolzen
+objects/crossbow_ammo_3_item/name = \{review}Explosivbolzen
+objects/flare_item/name = Fackeln
+objects/grenade_ammo_2_item/name = \{review}Supergranaten
+objects/grenade_ammo_3_item/name = \{review}Blendgranaten
+objects/grenade_ammo_item/name = \{review}Normale Granaten
+objects/grenade_gun_item/name = Granatenwerfer
+objects/pistols_ammo_item/name = \{review}Pistolenmunition
+objects/quest_item_1/name = \{review}Amulett des Horus
+objects/shotgun_ammo_2_item/name = \{review}Streuschuss-Patronen
+objects/shotgun_ammo_item/name = \{review}Normale Schrotpatronen
+objects/uzis_ammo_item/name = \{review}Uzi-Munition
+objects/uzis_item/name = \{review}Uzi
+
+levels/0/title = Angkor Wat
+levels/0/hub_title = Kambodscha
+levels/0/general/legend = Kambodscha, 1984
+levels/0/objects/puzzle_item_1/name = Der goldene Totenschädel
+
+levels/1/title = Die Jagt nach der Iris
+levels/1/objects/puzzle_item_1/name = Der goldene Totenschädel
+
+levels/2/title = Das Grabmal des Seth
+levels/2/general/legend = Ägypten, heute
+levels/2/objects/puzzle_item_1/name = Auge des Horus
+levels/2/objects/puzzle_item_1_combo_1/name = Okular
+levels/2/objects/puzzle_item_1_combo_2/name = Okular
+levels/2/objects/puzzle_item_2/name = Zeitloser Sand
+
+levels/3/title = Die Grabkammer
+levels/3/objects/puzzle_item_1/name = Die Hand des Orion
+levels/3/objects/puzzle_item_2/name = Die Hand des Sirius
+levels/3/objects/puzzle_item_3/name = Skarabäus Talisman
+levels/3/objects/puzzle_item_4/name = Die goldene Schlange
+
+levels/4/title = Im Tal der Könige
+levels/4/hub_title = Im Tal der Könige
+levels/4/objects/puzzle_item_1/name = Zündschlüssel
+
+levels/5/title = Das fünfte Grabmal im Tal der Könige
+levels/5/objects/puzzle_item_1/name = Zündschlüssel
+
+levels/6/title = Der Tempel von Karnak
+levels/6/hub_title = \{review}Karnak
+levels/6/objects/key_item_2/name = Hypostelschlüssel
+levels/6/objects/puzzle_item_1/name = Sonnentalisman
+levels/6/objects/puzzle_item_1_combo_1/name = Sonnenscheibe
+levels/6/objects/puzzle_item_1_combo_2/name = Sonnenkönigin
+levels/6/objects/puzzle_item_2/name = Vase 1
+levels/6/objects/puzzle_item_3/name = Vase 2
+
+levels/7/title = Die große Hypostyle Halle
+levels/7/objects/key_item_2/name = Hypostelschlüssel
+levels/7/objects/puzzle_item_1/name = Sonnentalisman
+levels/7/objects/puzzle_item_1_combo_1/name = Sonnenscheibe
+levels/7/objects/puzzle_item_1_combo_2/name = Sonnenkönigin
+levels/7/objects/puzzle_item_2/name = Vase 1
+levels/7/objects/puzzle_item_3/name = Vase 2
+
+levels/8/title = Der heilige See
+levels/8/objects/key_item_2/name = Hypostelschlüssel
+levels/8/objects/puzzle_item_1/name = Sonnentalisman
+levels/8/objects/puzzle_item_1_combo_1/name = Sonnenscheibe
+levels/8/objects/puzzle_item_1_combo_2/name = Sonnenkönigin
+levels/8/objects/puzzle_item_2/name = Vase 1
+levels/8/objects/puzzle_item_3/name = Vase 2
+
+levels/9/title = See 2
+
+levels/10/title = Das Grabmal Semerkhet
+levels/10/objects/examine_item_2/name = Die Gesetze des Senet
+levels/10/objects/examine_item_2/description = Sie gewinnen das Spiel, wenn Sie jeden Ihrer Brettsteine auf dem letzten Ankhfeld positionieren. Drehen Sie die Sticks, wenn Sie an der Reihe sind. Die Anzahl der weissen Flächen zeigt Ihre Wurfanzahl.\n\nWerden keine weissen Flächen gezeigt, haben Sie eine Sechs geworfen. Wenn Sie eine Sechs werfen, oder auf einem Ankhfeld landen, sind Sie nochmals am Zug. Landen Sie auf einem gegnerischen Stein, wird Ihrer an den Anfang zurückgesetzt.
+levels/10/objects/puzzle_item_4/name = Ba Kartusche
+levels/10/objects/puzzle_item_4_combo_1/name = Kartusche Stück 1
+levels/10/objects/puzzle_item_4_combo_2/name = Kartusche Stück 2
+levels/10/objects/puzzle_item_5/name = Ra Kartusche
+
+levels/11/title = Der Wächter des Semerkhet
+levels/11/objects/puzzle_item_6/name = Goldener Vraeus
+levels/11/objects/puzzle_item_7/name = Schlüssel des Wächters
+
+levels/12/title = Ein Zug in der Wüste
+
+levels/13/title = Alexandria
+levels/13/hub_title = Alexandria
+levels/13/objects/key_item_1/name = Münze
+levels/13/objects/key_item_10/name = Torschlüssel
+levels/13/objects/pickup_item_1/name = Zerbrochener Käfer
+levels/13/objects/pickup_item_2/name = Zerbrochene Brille
+levels/13/objects/puzzle_item_1/name = Dreizack
+levels/13/objects/puzzle_item_2/name = Musikrolle
+levels/13/objects/puzzle_item_3/name = Goldener Stern
+levels/13/objects/puzzle_item_4/name = Haken und Stab
+levels/13/objects/puzzle_item_4_combo_1/name = Wandhaken
+levels/13/objects/puzzle_item_4_combo_2/name = Defekter Griff
+levels/13/objects/puzzle_item_5/name = Portalwächter
+levels/13/objects/puzzle_item_5_combo_1/name = Verzierter Griff
+levels/13/objects/puzzle_item_5_combo_2/name = Hathorbildnis
+levels/13/objects/puzzle_item_6/name = Reiter Juwel
+levels/13/objects/puzzle_item_10/name = Pharo's Knoten
+levels/13/objects/puzzle_item_11/name = Pharo's Säule
+levels/13/objects/puzzle_item_12/name = Schwarzer Käfer
+
+levels/14/title = Die Küstenruinen
+levels/14/objects/key_item_1/name = Münze
+levels/14/objects/key_item_10/name = Torschlüssel
+levels/14/objects/pickup_item_1/name = Zerbrochener Käfer
+levels/14/objects/pickup_item_2/name = Zerbrochene Brille
+levels/14/objects/puzzle_item_1/name = Dreizack
+levels/14/objects/puzzle_item_2/name = Musikrolle
+levels/14/objects/puzzle_item_3/name = Goldener Stern
+levels/14/objects/puzzle_item_4/name = Haken und Stab
+levels/14/objects/puzzle_item_4_combo_1/name = Wandhaken
+levels/14/objects/puzzle_item_4_combo_2/name = Defekter Griff
+levels/14/objects/puzzle_item_5/name = Portalwächter
+levels/14/objects/puzzle_item_5_combo_1/name = Verzierter Griff
+levels/14/objects/puzzle_item_5_combo_2/name = Hathorbildnis
+levels/14/objects/puzzle_item_6/name = Reiter Juwel
+levels/14/objects/puzzle_item_10/name = Pharo's Knoten
+levels/14/objects/puzzle_item_11/name = Pharo's Säule
+levels/14/objects/puzzle_item_12/name = Schwarzer Käfer
+
+levels/15/title = Der Isistempel von Pharos
+levels/15/objects/key_item_1/name = Münze
+levels/15/objects/key_item_10/name = Torschlüssel
+levels/15/objects/pickup_item_1/name = Zerbrochener Käfer
+levels/15/objects/pickup_item_2/name = Zerbrochene Brille
+levels/15/objects/puzzle_item_1/name = Dreizack
+levels/15/objects/puzzle_item_2/name = Musikrolle
+levels/15/objects/puzzle_item_3/name = Goldener Stern
+levels/15/objects/puzzle_item_4/name = Haken und Stab
+levels/15/objects/puzzle_item_4_combo_1/name = Wandhaken
+levels/15/objects/puzzle_item_4_combo_2/name = Defekter Griff
+levels/15/objects/puzzle_item_5/name = Portalwächter
+levels/15/objects/puzzle_item_5_combo_1/name = Verzierter Griff
+levels/15/objects/puzzle_item_5_combo_2/name = Hathorbildnis
+levels/15/objects/puzzle_item_6/name = Reiter Juwel
+levels/15/objects/puzzle_item_10/name = Pharo's Knoten
+levels/15/objects/puzzle_item_11/name = Pharo's Säule
+levels/15/objects/puzzle_item_12/name = Schwarzer Käfer
+
+levels/16/title = Der Palast der Kleopatra
+levels/16/objects/pickup_item_1/name = Zerbrochener Käfer
+levels/16/objects/pickup_item_2/name = Zerbrochene Brille
+levels/16/objects/puzzle_item_5/name = Portalwächter
+levels/16/objects/puzzle_item_5_combo_1/name = Verzierter Griff
+levels/16/objects/puzzle_item_5_combo_2/name = Hathorbildnis
+levels/16/objects/puzzle_item_11/name = Pharo's Säule
+levels/16/objects/puzzle_item_12/name = Schwarzer Käfer
+
+levels/17/title = Die Katakomben
+levels/17/objects/key_item_1/name = Münze
+levels/17/objects/key_item_10/name = Torschlüssel
+levels/17/objects/pickup_item_1/name = Zerbrochener Käfer
+levels/17/objects/pickup_item_2/name = Zerbrochene Brille
+levels/17/objects/puzzle_item_1/name = Dreizack
+levels/17/objects/puzzle_item_2/name = Musikrolle
+levels/17/objects/puzzle_item_3/name = Goldener Stern
+levels/17/objects/puzzle_item_4/name = Haken und Stab
+levels/17/objects/puzzle_item_5/name = Portalwächter
+levels/17/objects/puzzle_item_5_combo_1/name = Verzierter Griff
+levels/17/objects/puzzle_item_5_combo_2/name = Hathorbildnis
+levels/17/objects/puzzle_item_6/name = Reiter Juwel
+levels/17/objects/puzzle_item_10/name = Pharo's Knoten
+levels/17/objects/puzzle_item_11/name = Pharo's Säule
+levels/17/objects/puzzle_item_12/name = Schwarzer Käfer
+
+levels/18/title = Der Poseidontempel
+levels/18/objects/pickup_item_1/name = Zerbrochener Käfer
+levels/18/objects/pickup_item_2/name = Zerbrochene Brille
+levels/18/objects/puzzle_item_1/name = Dreizack
+levels/18/objects/puzzle_item_2/name = Musikrolle
+levels/18/objects/puzzle_item_3/name = Goldener Stern
+levels/18/objects/puzzle_item_5/name = Portalwächter
+levels/18/objects/puzzle_item_5_combo_1/name = Verzierter Griff
+levels/18/objects/puzzle_item_5_combo_2/name = Hathorbildnis
+levels/18/objects/puzzle_item_6/name = Reiter Juwel
+levels/18/objects/puzzle_item_10/name = Pharo's Knoten
+levels/18/objects/puzzle_item_11/name = Pharo's Säule
+levels/18/objects/puzzle_item_12/name = Schwarzer Käfer
+
+levels/19/title = Die verschwundene Bibliothek
+levels/19/objects/examine_item_3/name = Feuerzirkelrolle
+levels/19/objects/examine_item_3/description = Damit die Schlangen leben können, muss ihr Hunger zuerst gestillt werden. Reize sie nacheinander, und der Kreis wird gänzlich brennen.
+levels/19/objects/pickup_item_1/name = Zerbrochener Käfer
+levels/19/objects/pickup_item_2/name = Zerbrochene Brille
+levels/19/objects/puzzle_item_2/name = Musikrolle
+levels/19/objects/puzzle_item_3/name = Goldener Stern
+levels/19/objects/puzzle_item_5/name = Portalwächter
+levels/19/objects/puzzle_item_5_combo_1/name = Verzierter Griff
+levels/19/objects/puzzle_item_5_combo_2/name = Hathorbildnis
+levels/19/objects/puzzle_item_6/name = Reiter Juwel
+levels/19/objects/puzzle_item_10/name = Pharo's Knoten
+levels/19/objects/puzzle_item_11/name = Pharo's Säule
+levels/19/objects/puzzle_item_12/name = Schwarzer Käfer
+
+levels/20/title = Die Hallen des Demetrius
+levels/20/objects/pickup_item_1/name = Zerbrochener Käfer
+levels/20/objects/pickup_item_2/name = Zerbrochene Brille
+levels/20/objects/puzzle_item_5/name = Portalwächter
+levels/20/objects/puzzle_item_5_combo_1/name = Verzierter Griff
+levels/20/objects/puzzle_item_5_combo_2/name = Hathorbildnis
+levels/20/objects/puzzle_item_10/name = Pharo's Knoten
+levels/20/objects/puzzle_item_11/name = Pharo's Säule
+levels/20/objects/puzzle_item_12/name = Schwarzer Käfer
+
+levels/21/title = Die Stadt der Toten
+levels/21/objects/puzzle_item_1/name = Verteiler Spezialbenzin
+levels/21/objects/puzzle_item_1_combo_1/name = Druckventil
+levels/21/objects/puzzle_item_1_combo_2/name = Spezialbenzin Kanister
+levels/21/objects/puzzle_item_2/name = Wagenheber
+levels/21/objects/puzzle_item_2_combo_1/name = Defekter Wagenheber
+levels/21/objects/puzzle_item_2_combo_2/name = Kurbel
+levels/21/objects/puzzle_item_4/name = Dachbodenschlüssel
+levels/21/objects/puzzle_item_5/name = Waffencodeschlüssel
+levels/21/objects/puzzle_item_8/name = Minendetonator
+levels/21/objects/puzzle_item_8_combo_1/name = Gehäuse Minendetonator
+levels/21/objects/puzzle_item_8_combo_2/name = Minenpositionsdaten
+
+levels/22/title = Die Gräben
+levels/22/objects/puzzle_item_1/name = Verteiler Spezialbenzin
+levels/22/objects/puzzle_item_1_combo_1/name = Druckventil
+levels/22/objects/puzzle_item_1_combo_2/name = Spezialbenzin Kanister
+levels/22/objects/puzzle_item_2/name = Wagenheber
+levels/22/objects/puzzle_item_2_combo_1/name = Defekter Wagenheber
+levels/22/objects/puzzle_item_2_combo_2/name = Kurbel
+levels/22/objects/puzzle_item_4/name = Dachbodenschlüssel
+levels/22/objects/puzzle_item_5/name = Waffencodeschlüssel
+levels/22/objects/puzzle_item_8/name = Minendetonator
+levels/22/objects/puzzle_item_8_combo_1/name = Gehäuse Minendetonator
+levels/22/objects/puzzle_item_8_combo_2/name = Minenpositionsdaten
+
+levels/23/title = Die Tulun Moschee
+levels/23/objects/puzzle_item_1/name = Verteiler Spezialbenzin
+levels/23/objects/puzzle_item_1_combo_1/name = Druckventil
+levels/23/objects/puzzle_item_1_combo_2/name = Spezialbenzin Kanister
+levels/23/objects/puzzle_item_2/name = Wagenheber
+levels/23/objects/puzzle_item_2_combo_1/name = Defekter Wagenheber
+levels/23/objects/puzzle_item_2_combo_2/name = Kurbel
+levels/23/objects/puzzle_item_4/name = Dachbodenschlüssel
+levels/23/objects/puzzle_item_5/name = Waffencodeschlüssel
+levels/23/objects/puzzle_item_8/name = Minendetonator
+levels/23/objects/puzzle_item_8_combo_1/name = Gehäuse Minendetonator
+levels/23/objects/puzzle_item_8_combo_2/name = Minenpositionsdaten
+
+levels/24/title = Der Straßenbasar
+levels/24/objects/puzzle_item_1/name = Verteiler Spezialbenzin
+levels/24/objects/puzzle_item_1_combo_1/name = Druckventil
+levels/24/objects/puzzle_item_1_combo_2/name = Spezialbenzin Kanister
+levels/24/objects/puzzle_item_2/name = Wagenheber
+levels/24/objects/puzzle_item_2_combo_1/name = Defekter Wagenheber
+levels/24/objects/puzzle_item_2_combo_2/name = Kurbel
+levels/24/objects/puzzle_item_4/name = Dachbodenschlüssel
+levels/24/objects/puzzle_item_5/name = Waffencodeschlüssel
+levels/24/objects/puzzle_item_8/name = Minendetonator
+levels/24/objects/puzzle_item_8_combo_1/name = Gehäuse Minendetonator
+levels/24/objects/puzzle_item_8_combo_2/name = Minenpositionsdaten
+
+levels/25/title = Das Tor zur Zitadelle
+levels/25/objects/puzzle_item_1/name = Verteiler Spezialbenzin
+levels/25/objects/puzzle_item_1_combo_1/name = Druckventil
+levels/25/objects/puzzle_item_1_combo_2/name = Spezialbenzin Kanister
+levels/25/objects/puzzle_item_2/name = Wagenheber
+levels/25/objects/puzzle_item_2_combo_1/name = Defekter Wagenheber
+levels/25/objects/puzzle_item_2_combo_2/name = Kurbel
+levels/25/objects/puzzle_item_4/name = Dachbodenschlüssel
+levels/25/objects/puzzle_item_5/name = Waffencodeschlüssel
+levels/25/objects/puzzle_item_8/name = Minendetonator
+levels/25/objects/puzzle_item_8_combo_1/name = Gehäuse Minendetonator
+levels/25/objects/puzzle_item_8_combo_2/name = Minenpositionsdaten
+
+levels/26/title = Die Zitadelle
+
+levels/27/title = Der Sphinx Komplex
+levels/27/objects/key_item_1/name = Silberschlüssel
+levels/27/objects/key_item_11/name = Waffenkammerschlüssel
+levels/27/objects/key_item_12/name = Schlüssel der Wachen
+levels/27/objects/puzzle_item_1/name = Schaufel
+levels/27/objects/puzzle_item_1_combo_1/name = Metallklinge
+levels/27/objects/puzzle_item_1_combo_2/name = Holzgriff
+levels/27/objects/puzzle_item_5/name = Heilige Schrift
+levels/27/objects/puzzle_item_6/name = Schlüssel zum Westschaft
+
+levels/28/title = Der Taltempel
+
+levels/29/title = Der Tempel im Tal
+levels/29/objects/examine_item_1/name = Papierfetzen
+levels/29/objects/examine_item_1/description =
+levels/29/objects/key_item_11/name = Waffenkammerschlüssel
+levels/29/objects/key_item_12/name = Schlüssel der Wachen
+levels/29/objects/puzzle_item_1/name = Stein des Maat
+levels/29/objects/puzzle_item_2/name = Stein des Khepri
+levels/29/objects/puzzle_item_3/name = Stein des Atum
+levels/29/objects/puzzle_item_4/name = Stein des Re
+levels/29/objects/puzzle_item_5/name = Heilige Schrift
+levels/29/objects/puzzle_item_6/name = Schlüssel zum Westschaft
+
+levels/30/title = Die Pyramide des Menkaure
+levels/30/objects/key_item_11/name = Waffenkammerschlüssel
+levels/30/objects/key_item_12/name = Schlüssel der Wachen
+levels/30/objects/puzzle_item_5/name = Heilige Schrift
+levels/30/objects/puzzle_item_6/name = Schlüssel zum Westschaft
+
+levels/31/title = In der Pyramide des Menkaure
+levels/31/objects/key_item_11/name = Waffenkammerschlüssel
+levels/31/objects/key_item_12/name = Schlüssel der Wachen
+levels/31/objects/puzzle_item_5/name = Heilige Schrift
+levels/31/objects/puzzle_item_6/name = Schlüssel zum Westschaft
+
+levels/32/title = Die Mastabas
+levels/32/objects/key_item_11/name = Waffenkammerschlüssel
+levels/32/objects/key_item_12/name = Schlüssel der Wachen
+levels/32/objects/pickup_item_1/name = Sandsack
+levels/32/objects/pickup_item_2/name = Kanister
+levels/32/objects/puzzle_item_5/name = Heilige Schrift
+levels/32/objects/puzzle_item_6/name = Schlüssel zum Westschaft
+levels/32/objects/puzzle_item_7/name = Schlüssel zum Nordschaft
+levels/32/objects/puzzle_item_8/name = Schlüssel zum Südschaft
+
+levels/33/title = Die Große Pyramide
+levels/33/objects/key_item_11/name = Waffenkammerschlüssel
+levels/33/objects/key_item_12/name = Schlüssel der Wachen
+levels/33/objects/puzzle_item_5/name = Heilige Schrift
+levels/33/objects/puzzle_item_6/name = Schlüssel zum Westschaft
+levels/33/objects/puzzle_item_7/name = Schlüssel zum Nordschaft
+levels/33/objects/puzzle_item_8/name = Schlüssel zum Südschaft
+
+levels/34/title = Die Königspyramiden von Khufu
+levels/34/objects/key_item_11/name = Waffenkammerschlüssel
+levels/34/objects/key_item_12/name = Schlüssel der Wachen
+levels/34/objects/puzzle_item_5/name = Heilige Schrift
+levels/34/objects/puzzle_item_6/name = Schlüssel zum Westschaft
+levels/34/objects/puzzle_item_7/name = Schlüssel zum Nordschaft
+levels/34/objects/puzzle_item_8/name = Schlüssel zum Südschaft
+levels/34/objects/puzzle_item_9/name = Schlüssel zum Ostschaft
+
+levels/35/title = In der großen Pyramide
+levels/35/objects/key_item_11/name = Waffenkammerschlüssel
+levels/35/objects/key_item_12/name = Schlüssel der Wachen
+levels/35/objects/puzzle_item_5/name = Heilige Schrift
+levels/35/objects/puzzle_item_6/name = Schlüssel zum Westschaft
+levels/35/objects/puzzle_item_7/name = Schlüssel zum Nordschaft
+levels/35/objects/puzzle_item_8/name = Schlüssel zum Südschaft
+levels/35/objects/puzzle_item_9/name = Schlüssel zum Ostschaft
+
+levels/36/title = Der Tempel des Horus
+levels/36/objects/key_item_11/name = Waffenkammerschlüssel
+levels/36/objects/key_item_12/name = Schlüssel der Wachen
+levels/36/objects/puzzle_item_5/name = Heilige Schrift
+
+levels/37/title = Der Tempel des Horus
+levels/37/objects/key_item_11/name = Waffenkammerschlüssel
+levels/37/objects/key_item_12/name = Schlüssel der Wachen

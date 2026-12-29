@@ -1,0 +1,144 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+general/globe_select/area_1 = India
+general/globe_select/area_2 = Isole del Sud Pacifico
+general/globe_select/area_3 = Nevada
+general/globe_select/area_4 = " "
+general/globe_select/area_5 = Londra
+general/globe_select/area_6 = Antartide
+general/misc/empty_slot_fmt = - Slot Vuoto -
+
+objects/large_medipack_item/name = Kit Medico Grande
+objects/quest_item_1/name = Pietra Infada
+objects/quest_item_1/description =
+objects/quest_item_2/name = Elemento 115
+objects/quest_item_2/description =
+objects/quest_item_3/name = Occhio di Iside
+objects/quest_item_3/description =
+objects/quest_item_4/name = Pugnale Ora
+objects/quest_item_4/description =
+objects/small_medipack_item/name = Kit Medico Piccolo
+
+cutscenes/0/title = Intermezzo 1
+
+cutscenes/1/title = Intermezzo 2
+
+cutscenes/2/title = Intermezzo 3
+
+cutscenes/3/title = Intermezzo 4
+
+cutscenes/4/title = Intermezzo 5
+
+cutscenes/5/title = Intermezzo 6
+
+cutscenes/6/title = Intermezzo 7
+
+cutscenes/7/title = Intermezzo 8
+
+cutscenes/8/title = Intermezzo 9
+
+cutscenes/9/title = Intermezzo 10
+
+cutscenes/10/title = Intermezzo 11
+
+levels/0/title = Casa di Lara
+levels/0/objects/key_item_1/name = Chiave del Circuito
+
+levels/1/title = Giungla
+levels/1/objects/key_item_4/name = Chiave di Indra
+
+levels/2/title = Rovine del Tempio
+levels/2/objects/key_item_1/name = Chiave di Ganesha
+levels/2/objects/puzzle_item_1/name = Scimitarra
+levels/2/objects/puzzle_item_2/name = Scimitarra
+
+levels/3/title = Il Fiume Gange
+levels/3/objects/key_item_1/name = Chiave del Cancello
+
+levels/4/title = Caverne di Kaliya
+
+levels/5/title = Villaggio Costiero
+levels/5/objects/key_item_1/name = Chiave del Contrabbandiere
+levels/5/objects/puzzle_item_1/name = Pietra del Serpente
+
+levels/6/title = Luogo dello Schianto
+levels/6/objects/key_item_1/name = Chiave del Comandante Bishop
+levels/6/objects/key_item_2/name = Chiave del Tenente Tuckerman
+levels/6/objects/pickup_item_1/name = Mappa della Palude
+levels/6/objects/pickup_item_1/description =
+
+levels/7/title = Gola di Madubu
+
+levels/8/title = Tempio di Puna
+
+levels/9/title = Molo sul Tamigi
+levels/9/objects/key_item_1/name = Chiave della Canna Fumaria
+levels/9/objects/key_item_2/name = Chiave della Cattedrale
+
+levels/10/title = Aldwych
+levels/10/objects/key_item_1/name = Chiave di Manutenzione
+levels/10/objects/key_item_2/name = Chiave di Salomone
+levels/10/objects/key_item_3/name = Chiave di Salomone
+levels/10/objects/puzzle_item_1/name = Vecchio Penny
+levels/10/objects/puzzle_item_2/name = Biglietto
+levels/10/objects/puzzle_item_3/name = Martello Massonico
+levels/10/objects/puzzle_item_4/name = Stella Ornata
+
+levels/11/title = Porta di Lud
+levels/11/objects/key_item_1/name = Chiave della Caldaia
+levels/11/objects/puzzle_item_1/name = Fluido di Imbalsamazione
+
+levels/12/title = Città di Londra
+
+levels/13/title = Deserto del Nevada
+levels/13/objects/key_item_1/name = Chiave d'Accesso al Generatore
+levels/13/objects/key_item_2/name = Chiave del Detonatore
+
+levels/14/title = Reparto di Massima Sicurezza
+levels/14/objects/key_item_1/name = Scheda Elettronica di Tipo A
+levels/14/objects/key_item_2/name = Scheda Elettronica di Tipo B
+levels/14/objects/puzzle_item_1/name = Chiave di Sicurezza Elettronica Blu
+levels/14/objects/puzzle_item_2/name = Chiave di Sicurezza Elettronica Gialla
+
+levels/15/title = Area 51
+levels/15/objects/key_item_1/name = Scheda Codice di Lancio
+levels/15/objects/puzzle_item_1/name = Chiave di Accesso alla Torre
+levels/15/objects/puzzle_item_2/name = Disco del Codice d'Accesso
+levels/15/objects/puzzle_item_3/name = Disco del Codice d'Accesso
+levels/15/objects/puzzle_item_4/name = Chiave di Accesso all'Hangar
+
+levels/16/title = Antartide
+levels/16/objects/key_item_1/name = Chiave della Capanna
+levels/16/objects/puzzle_item_1/name = Piede di Porco
+levels/16/objects/puzzle_item_2/name = Chiave di Controllo del Cancello
+
+levels/17/title = Miniere della RX-Tech
+levels/17/objects/puzzle_item_1/name = Piede di Porco
+levels/17/objects/puzzle_item_2/name = Batteria al Piombo
+levels/17/objects/puzzle_item_3/name = Avviamento dell'Argano
+
+levels/18/title = Città Perduta di Tinnos
+levels/18/objects/key_item_1/name = Chiave Uli
+levels/18/objects/puzzle_item_1/name = Maschera Oceaniana
+
+levels/19/title = Caverna del Meteorite
+
+levels/20/title = All Hallows
+levels/20/objects/key_item_1/name = Chiave della Cripta
+
+demos/0/title = Aldwych
+demos/0/objects/key_item_1/name = Chiave di Manutenzione
+demos/0/objects/key_item_2/name = Chiave di Salomone
+demos/0/objects/key_item_3/name = Chiave di Salomone
+demos/0/objects/puzzle_item_1/name = Vecchio Penny
+demos/0/objects/puzzle_item_2/name = Biglietto
+demos/0/objects/puzzle_item_3/name = Martello Massonico
+demos/0/objects/puzzle_item_4/name = Stella Ornata
+
+demos/1/title = Il Fiume Gange
+demos/1/objects/key_item_1/name = Chiave del Cancello
+
+demos/2/title = Deserto del Nevada
+demos/2/objects/key_item_1/name = Chiave d'Accesso al Generatore
+demos/2/objects/key_item_2/name = Chiave del Detonatore

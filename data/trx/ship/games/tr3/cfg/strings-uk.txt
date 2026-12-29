@@ -1,0 +1,144 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+general/globe_select/area_1 = Індія
+general/globe_select/area_2 = Острови Південної частини Тихого океану
+general/globe_select/area_3 = Невада
+general/globe_select/area_4 = " "
+general/globe_select/area_5 = Лондон
+general/globe_select/area_6 = Антарктида
+general/misc/empty_slot_fmt = - Пустий слот -
+
+objects/large_medipack_item/name = Велика аптечка
+objects/quest_item_1/name = Камінь Інфада
+objects/quest_item_1/description =
+objects/quest_item_2/name = Елемент 115
+objects/quest_item_2/description =
+objects/quest_item_3/name = Око Ісіди
+objects/quest_item_3/description =
+objects/quest_item_4/name = Кинджал Ора
+objects/quest_item_4/description =
+objects/small_medipack_item/name = Мала аптечка
+
+cutscenes/0/title = \{review}Кат-сцена 1
+
+cutscenes/1/title = \{review}Кат-сцена 2
+
+cutscenes/2/title = \{review}Кат-сцена 3
+
+cutscenes/3/title = \{review}Кат-сцена 4
+
+cutscenes/4/title = \{review}Кат-сцена 5
+
+cutscenes/5/title = \{review}Кат-сцена 6
+
+cutscenes/6/title = \{review}Кат-сцена 7
+
+cutscenes/7/title = \{review}Кат-сцена 8
+
+cutscenes/8/title = \{review}Кат-сцена 9
+
+cutscenes/9/title = \{review}Кат-сцена 10
+
+cutscenes/10/title = \{review}Кат-сцена 11
+
+levels/0/title = Маєток Лари
+levels/0/objects/key_item_1/name = Ключ від гоночної траси
+
+levels/1/title = Джунглі
+levels/1/objects/key_item_4/name = Ключ Індри
+
+levels/2/title = Руїни Храму
+levels/2/objects/key_item_1/name = Ключ Ганеші
+levels/2/objects/puzzle_item_1/name = Ятаган
+levels/2/objects/puzzle_item_2/name = Ятаган
+
+levels/3/title = Річка Ган
+levels/3/objects/key_item_1/name = Ключ від воріт
+
+levels/4/title = Печери Калії
+
+levels/5/title = Прибережне селище
+levels/5/objects/key_item_1/name = Ключ контрабандиста
+levels/5/objects/puzzle_item_1/name = Зміїний камінь
+
+levels/6/title = Місце аварії
+levels/6/objects/key_item_1/name = Ключ командира Бішопа
+levels/6/objects/key_item_2/name = Ключ лейтенанта Такермана
+levels/6/objects/pickup_item_1/name = Карта болота
+levels/6/objects/pickup_item_1/description =
+
+levels/7/title = Ущелина Мадубу
+
+levels/8/title = Храм Пуна
+
+levels/9/title = Причал Темзи
+levels/9/objects/key_item_1/name = Ключ від котельні
+levels/9/objects/key_item_2/name = Ключ від собору
+
+levels/10/title = Олдвіч
+levels/10/objects/key_item_1/name = Ключ від службових приміщень
+levels/10/objects/key_item_2/name = Ключ Соломона
+levels/10/objects/key_item_3/name = Ключ Соломона
+levels/10/objects/puzzle_item_1/name = Старий пенні
+levels/10/objects/puzzle_item_2/name = Квиток
+levels/10/objects/puzzle_item_3/name = Масонська киянка
+levels/10/objects/puzzle_item_4/name = Орнаментна зірка
+
+levels/11/title = Ворота Луда
+levels/11/objects/key_item_1/name = Ключ від бойлерної
+levels/11/objects/puzzle_item_1/name = Рідина для бальзамування
+
+levels/12/title = Сіті
+
+levels/13/title = Пустеля Невада
+levels/13/objects/key_item_1/name = Ключ доступу до генератора
+levels/13/objects/key_item_2/name = Пульт детонатора
+
+levels/14/title = Зона суворого режиму
+levels/14/objects/key_item_1/name = Електронна картка типу A
+levels/14/objects/key_item_2/name = Електронна картка типу B
+levels/14/objects/puzzle_item_1/name = Синя перепустка охорони
+levels/14/objects/puzzle_item_2/name = Жовта перепустка охорони
+
+levels/15/title = Зона 51
+levels/15/objects/key_item_1/name = Перепустка з кодом запуску
+levels/15/objects/puzzle_item_1/name = Ключ доступу до вежі
+levels/15/objects/puzzle_item_2/name = Диск авторизації доступу
+levels/15/objects/puzzle_item_3/name = Диск авторизації доступу
+levels/15/objects/puzzle_item_4/name = Ключ доступу до ангара
+
+levels/16/title = Антарктида
+levels/16/objects/key_item_1/name = Ключ від побутівки
+levels/16/objects/puzzle_item_1/name = Лом
+levels/16/objects/puzzle_item_2/name = Ключ керування воротами
+
+levels/17/title = Шахти RX-Tech
+levels/17/objects/puzzle_item_1/name = Лом
+levels/17/objects/puzzle_item_2/name = Свинцево-кислотний акумулятор
+levels/17/objects/puzzle_item_3/name = Стартер лебідки
+
+levels/18/title = Загублене місто Тіннос
+levels/18/objects/key_item_1/name = Ключ Улі
+levels/18/objects/puzzle_item_1/name = Океанічна маска
+
+levels/19/title = Печера метеорита
+
+levels/20/title = Всі Святі
+levels/20/objects/key_item_1/name = Ключ від сховища
+
+demos/0/title = Олдвіч
+demos/0/objects/key_item_1/name = Ключ від службових приміщень
+demos/0/objects/key_item_2/name = Ключ Соломона
+demos/0/objects/key_item_3/name = Ключ Соломона
+demos/0/objects/puzzle_item_1/name = Старий пенні
+demos/0/objects/puzzle_item_2/name = Квиток
+demos/0/objects/puzzle_item_3/name = Масонська киянка
+demos/0/objects/puzzle_item_4/name = Орнаментна зірка
+
+demos/1/title = Річка Ган
+demos/1/objects/key_item_1/name = Ключ від воріт
+
+demos/2/title = Пустеля Невада
+demos/2/objects/key_item_1/name = Ключ доступу до генератора
+demos/2/objects/key_item_2/name = Пульт детонатора

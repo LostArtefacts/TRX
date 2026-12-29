@@ -1,0 +1,35 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+objects/quest_item_1/name = \{review}Hand von Rathmore
+objects/quest_item_1/description =
+
+levels/0/title = Laras Anwesen
+levels/0/objects/key_item_1/name = Schlüssel zur Rennstrecke
+
+levels/1/title = Das Hochland
+levels/1/objects/puzzle_item_1/name = Brechstange
+levels/1/objects/puzzle_item_2/name = Distelstein
+
+levels/2/title = Willards Unterschlupf
+levels/2/objects/key_item_1/name = Steinhaufen-Schlüssel
+levels/2/objects/puzzle_item_1/name = Brechstange
+
+levels/3/title = Shakespeare-Klippe
+levels/3/objects/key_item_1/name = Bohrer-Aktivierungs-Karte
+levels/3/objects/puzzle_item_1/name = Pumoen-Zugangs-Disk
+
+levels/4/title = Mit den Fischen schlafen
+levels/4/objects/orca/name = \{review}Delfin
+levels/4/objects/puzzle_item_1/name = Blaue Stromkreis-Glühbirne
+levels/4/objects/puzzle_item_2/name = Mutant-Probe
+levels/4/objects/puzzle_item_3/name = Mutant-Probe
+levels/4/objects/puzzle_item_4/name = Gelbe Stromkreis-Glühbirne
+
+levels/5/title = Es ist ein Irrenhaus!
+levels/5/objects/key_item_1/name = Zoo-Schlüssel
+levels/5/objects/key_item_4/name = Vogelhaus-Schlüssel
+levels/5/objects/puzzle_item_1/name = Hand von Rathmore
+
+levels/6/title = Wiedervereinigung
+levels/6/objects/puzzle_item_1/name = Hand von Rathmore

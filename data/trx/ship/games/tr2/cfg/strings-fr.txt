@@ -1,0 +1,125 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+settings/gameplay.fix_bear_ai/description = \{review}Corrige l'attaque de patte d'ours dans The Golden Mask pour qu'elle ne manque pas Lara.
+settings/visuals.fix_animated_sprites/description = \{review}Corrige le fait que les sprites des végétations ne s'animent pas dans les zones aquatiques du 40 brasses, Épave du Maria Doria et Le Pont.
+
+objects/large_medipack_item/name = \{review}Grande trousse de soins
+objects/small_medipack_item/name = \{review}Petite trousse de soins
+
+cutscenes/0/title = \{review}Scène cinématique 1
+
+cutscenes/1/title = \{review}Scène cinématique 2
+
+cutscenes/2/title = \{review}Scène cinématique 3
+
+cutscenes/3/title = \{review}Scène cinématique 4
+
+levels/0/title = \{review}La demeure de Lara
+
+levels/1/title = \{review}La grande muraille
+levels/1/objects/key_item_1/name = \{review}Clé des gardes
+levels/1/objects/key_item_2/name = \{review}Clé rouillée
+
+levels/2/title = \{review}Venise
+levels/2/objects/key_item_1/name = \{review}Clé du hangar à bateaux
+levels/2/objects/key_item_2/name = \{review}Clé d'acier
+levels/2/objects/key_item_3/name = \{review}Clé de fer
+
+levels/3/title = \{review}La cache de Bartoli
+levels/3/objects/key_item_1/name = \{review}Clé de la bibliothèque
+levels/3/objects/key_item_2/name = \{review}Clé du détonateur
+
+levels/4/title = \{review}L’opéra
+levels/4/objects/key_item_1/name = \{review}Clé ornementée
+levels/4/objects/puzzle_item_1/name = \{review}Boîte de relais
+levels/4/objects/puzzle_item_2/name = \{review}Carte de circuits
+
+levels/5/title = \{review}La plate-forme pétrolière
+levels/5/objects/key_item_1/name = \{review}Carte d'accès rouge
+levels/5/objects/key_item_2/name = \{review}Carte d'accès jaune
+levels/5/objects/key_item_3/name = \{review}Carte d'accès verte
+
+levels/6/title = \{review}L'aire de plongeon
+levels/6/objects/key_item_1/name = \{review}Carte d'accès rouge
+levels/6/objects/key_item_4/name = \{review}Carte d'accès bleue
+levels/6/objects/puzzle_item_1/name = \{review}Pièce de machine
+
+levels/7/title = \{review}Par 40 brasses de fond
+
+levels/8/title = \{review}L'épave du Maria Doria
+levels/8/objects/key_item_1/name = \{review}Clé de la salle de repos
+levels/8/objects/key_item_2/name = \{review}Clé rouillée
+levels/8/objects/key_item_3/name = \{review}Clé de la cabine
+levels/8/objects/puzzle_item_1/name = \{review}Coupe-circuit
+
+levels/9/title = \{review}Les quartiers d'équipage
+levels/9/objects/key_item_1/name = \{review}Clé du théâtre
+levels/9/objects/key_item_2/name = \{review}Clé rouillée
+
+levels/10/title = \{review}Le pont
+levels/10/objects/key_item_2/name = \{review}Clé d'arrière
+levels/10/objects/key_item_3/name = \{review}Clé de l'entrepôt
+levels/10/objects/key_item_4/name = \{review}Clé de la cabine
+levels/10/objects/puzzle_item_4/name = \{review}Le Séraph
+
+levels/11/title = \{review}Les collines tibétaines
+levels/11/objects/key_item_1/name = \{review}Clé du pont-levis
+levels/11/objects/key_item_2/name = \{review}Clé de la cabane
+levels/11/objects/puzzle_item_4/name = \{review}Le Séraph
+levels/11/objects/tiger/name = \{review}Léopard des neiges
+
+levels/12/title = \{review}Le monastère de Barkhang
+levels/12/objects/key_item_1/name = \{review}Clé de chambre forte
+levels/12/objects/key_item_2/name = \{review}Clé de la trappe
+levels/12/objects/key_item_3/name = \{review}Clé des toits
+levels/12/objects/key_item_4/name = \{review}Clé du hall principal
+levels/12/objects/puzzle_item_1/name = \{review}Roue des prieurs
+levels/12/objects/puzzle_item_2/name = \{review}Pierres précieuses
+levels/12/objects/puzzle_item_4/name = \{review}Le Séraph
+
+levels/13/title = \{review}Les catacombes du Talion
+levels/13/objects/pickup_item_1/name = \{review}Marteau du gong
+levels/13/objects/puzzle_item_1/name = \{review}Masque tibétain
+levels/13/objects/tiger/name = \{review}Léopard des neiges
+
+levels/14/title = \{review}Le palais des glaces
+levels/14/objects/key_item_2/name = \{review}Marteau du gong
+levels/14/objects/pickup_item_2/name = \{review}Talion
+levels/14/objects/puzzle_item_1/name = \{review}Masque tibétain
+levels/14/objects/tiger/name = \{review}Tigre blanc
+
+levels/15/title = \{review}Le temple de Xian
+levels/15/objects/key_item_2/name = \{review}Clé en or
+levels/15/objects/key_item_3/name = \{review}Clé d'argent
+levels/15/objects/key_item_4/name = \{review}Clé de la chambre principale
+levels/15/objects/puzzle_item_1/name = \{review}Le sceau du dragon
+
+levels/16/title = \{review}Les îles du ciel
+levels/16/objects/puzzle_item_1/name = \{review}Plaque mystique
+levels/16/objects/puzzle_item_2/name = \{review}Plaque mystique
+
+levels/17/title = \{review}L’antre du dragon
+levels/17/objects/puzzle_item_1/name = \{review}Plaque mystique
+levels/17/objects/puzzle_item_2/name = \{review}La dague de Xian
+
+levels/18/title = \{review}Home Sweet Home
+levels/18/objects/key_item_1/name = \{review}Clé du râtelier d'armes
+levels/18/objects/puzzle_item_1/name = \{review}La dague de Xian
+
+demos/0/title = \{review}Venise
+demos/0/objects/key_item_1/name = \{review}Clé du bateau
+demos/0/objects/key_item_2/name = \{review}Clé d'acier
+demos/0/objects/key_item_3/name = \{review}Clé de fer
+
+demos/1/title = \{review}L'épave du Maria Doria
+demos/1/objects/key_item_1/name = \{review}Clé de la salle de repos
+demos/1/objects/key_item_2/name = \{review}Clé rouillée
+demos/1/objects/key_item_3/name = \{review}Clé de la cabane
+demos/1/objects/puzzle_item_1/name = \{review}Coupe-circuit
+
+demos/2/title = \{review}Les collines tibétaines
+demos/2/objects/key_item_1/name = \{review}Clé du pont-levis
+demos/2/objects/key_item_2/name = \{review}Clé de la cabane
+demos/2/objects/puzzle_item_4/name = \{review}Le Séraph
+demos/2/objects/tiger/name = \{review}Léopard des neiges

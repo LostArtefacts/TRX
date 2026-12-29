@@ -1,6 +1,5 @@
 #include <trx/game/game_strings/manager.h>
 
-#include <trx/core/json.h>
 #include <trx/core/memory.h>
 #include <trx/core/result.h>
 #include <trx/core/strings.h>
@@ -12,6 +11,7 @@
 #include <trx/game/game_flow/common.h>
 #include <trx/game/game_strings/layers.h>
 #include <trx/game/game_strings/table.h>
+#include <trx/game/game_strings/text.h>
 #include <trx/game/locale/common.h>
 #include <trx/game/paths.h>
 #include <trx/game/shell.h>
@@ -23,6 +23,10 @@
 // Names the source language for the string files. Other languages use it as
 // a fallback when they do not define a key.
 #define M_BASE_LANG "en"
+
+// Names the strings file in every layer of the tree: the engine, each game
+// and each mod. Its translations sit beside it, such as cfg/strings-de.txt.
+#define M_STRINGS_PATH MOUNT_CFG "/strings.txt"
 
 typedef struct {
     char *path;
@@ -38,7 +42,6 @@ typedef struct {
     char *extends;
 } M_LANG_ENTRY;
 
-static VECTOR *m_SourceFiles = nullptr;
 static VECTOR *m_LangEntries = nullptr;
 static EVENT_MANAGER *m_EventManager = nullptr;
 static int32_t m_LocaleListener = -1;
@@ -65,15 +68,6 @@ static void M_ClearLanguageEntries(void)
         }
         Vector_Free(m_LangEntries);
         m_LangEntries = nullptr;
-    }
-}
-
-static void M_ClearManager(void)
-{
-    M_ClearLanguageEntries();
-    if (m_SourceFiles != nullptr) {
-        M_ClearFileEntries(m_SourceFiles);
-        m_SourceFiles = nullptr;
     }
 }
 
@@ -123,28 +117,10 @@ static void M_LoadLanguageNames(void)
             continue;
         }
         const M_FILE_ENTRY *const file_entry = Vector_Get(lang_entry->files, 0);
-        JSON_PARSE_RESULT pr = { 0 };
-        JSON_VALUE *const root = JSON_ParseEx(
-            file_entry->data, file_entry->size, JSON_PARSE_FLAGS_ALLOW_JSON5,
-            nullptr, nullptr, &pr);
-        if (root != nullptr) {
-            JSON_OBJECT *const obj = JSON_ValueAsObject(root);
-            const char *const name =
-                JSON_ObjectGetString(obj, "language_name", JSON_INVALID_STRING);
-            if (name != JSON_INVALID_STRING) {
-                lang_entry->display_name = Memory_DupStr(name);
-            }
-            const char *const ext =
-                JSON_ObjectGetString(obj, "extends", JSON_INVALID_STRING);
-            if (ext != JSON_INVALID_STRING) {
-                lang_entry->extends = Memory_DupStr(ext);
-            }
-            JSON_ValueFree(root);
-        } else {
-            LOG_WARNING(
-                "failed to parse 'language_name' in %s: %s", file_entry->path,
-                JSON_GetErrorDescription(pr.error));
-        }
+        lang_entry->display_name = GS_Text_GetValue(
+            file_entry->data, file_entry->size, "language_name");
+        lang_entry->extends =
+            GS_Text_GetValue(file_entry->data, file_entry->size, "extends");
     }
 }
 
@@ -221,8 +197,7 @@ static RESULT M_ReloadLangRec(const char *const lang, VECTOR *const visited)
     }
     for (int32_t i = 0; i < entry->files->count; i++) {
         const M_FILE_ENTRY *const fe = Vector_Get(entry->files, i);
-        MUST(GameStringTable_Load(
-            fe->path, fe->data, fe->size, fe->load_levels));
+        GameStringTable_Load(fe->path, fe->data, fe->size, fe->load_levels);
     }
     return OK;
 }
@@ -242,8 +217,7 @@ static void M_Init(void)
         m_LocaleListener =
             Locale_SubscribeChanges(M_HandleLocaleChange, nullptr);
     }
-    M_ClearManager();
-    m_SourceFiles = Vector_Create(sizeof(M_FILE_ENTRY));
+    M_ClearLanguageEntries();
 }
 
 static void M_Shutdown(void)
@@ -257,52 +231,24 @@ static void M_Shutdown(void)
         m_EventManager = nullptr;
     }
     GameStringTable_Shutdown();
-    M_ClearManager();
+    M_ClearLanguageEntries();
 }
 
-// Clear all previously set source strings files.
-static void M_ClearSourceFiles(void)
-{
-    M_ClearManager();
-    m_SourceFiles = Vector_Create(sizeof(M_FILE_ENTRY));
-}
-
-// Add a source strings file for language discovery and loading.
-// base_path: path to a base strings JSON5 file.
-// load_levels: true to load level entries from this source; false otherwise.
-static void M_AddSourceFile(const char *const base_path, const bool load_levels)
-{
-    ASSERT(m_SourceFiles != nullptr);
-    if (base_path == nullptr) {
-        return;
-    }
-    const M_FILE_ENTRY fe = {
-        .path = Memory_DupStr(base_path),
-        .load_levels = load_levels,
-    };
-    Vector_Add(m_SourceFiles, &fe);
-}
-
+// Finds the strings files of every language in every layer. A file loads
+// its level entries only when it belongs to the game folder itself, because
+// the levels of another game in the chain do not match those of this game.
 static void M_DiscoverLanguages(const char *const game_dir)
 {
-    if (m_SourceFiles == nullptr) {
-        return;
-    }
     M_ClearLanguageEntries();
     m_LangEntries = Vector_Create(sizeof(M_LANG_ENTRY));
-
-    for (int32_t i = 0; i < m_SourceFiles->count; ++i) {
-        const M_FILE_ENTRY *const src = Vector_Get(m_SourceFiles, i);
-        VECTOR *const files = GameStringLayers_Find(
-            src->path, src->load_levels ? game_dir : nullptr);
-        for (int32_t j = 0; j < files->count; j++) {
-            GAME_STRING_LAYER_FILE *const file = Vector_Get(files, j);
-            M_AddFileForLang(file, file->in_game_dir);
-            file->path = nullptr;
-            file->data = nullptr;
-        }
-        GameStringLayers_Free(files);
+    VECTOR *const files = GameStringLayers_Find(M_STRINGS_PATH, game_dir);
+    for (int32_t i = 0; i < files->count; i++) {
+        GAME_STRING_LAYER_FILE *const file = Vector_Get(files, i);
+        M_AddFileForLang(file, file->in_game_dir);
+        file->path = nullptr;
+        file->data = nullptr;
     }
+    GameStringLayers_Free(files);
 
     M_LoadLanguageNames();
     M_ReorderLanguages();
@@ -310,16 +256,7 @@ static void M_DiscoverLanguages(const char *const game_dir)
 
 RESULT GameStringManager_LoadForGame(const SHELL_GAME *const game)
 {
-    M_ClearSourceFiles();
-    FAIL_IF(
-        !Vfs_Exists(MOUNT_CFG "/base_strings.json5"),
-        "Missing common strings file");
-    FAIL_IF(
-        !Vfs_Exists("strings.json5"),
-        "Missing strings file for selected game '%s'", game->name);
-    M_AddSourceFile(MOUNT_CFG "/base_strings.json5", false);
-    M_AddSourceFile("strings.json5", true);
-
+    FAIL_IF(!Vfs_Exists(M_STRINGS_PATH), "Missing strings file");
     char *const game_dir = String_Format(MOUNT_GAMES "/%s", game->name);
     M_DiscoverLanguages(game_dir);
     Memory_Free(game_dir);

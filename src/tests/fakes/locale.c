@@ -3,7 +3,7 @@
 // wrote a bare percent sign into - the style a caption takes, which leaves its
 // text as it is, plus the keys the scripts under test declare through
 // trx.locale.declare(). The real one starts from
-// game_strings/entries.def and has cfg/base_strings.json5 and its translations
+// game_strings/entries.def and has cfg/strings.txt and its translations
 // layered over it.
 
 #include <trx/core/event_manager.h>

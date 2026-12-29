@@ -1,0 +1,29 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+levels/0/title = \{review}Дом Лары
+
+levels/1/title = \{review}Холодная война
+levels/1/objects/key_item_1/name = \{review}Ключ от караульного помещения
+levels/1/objects/key_item_2/name = \{review}Ключ от шахты «B»
+levels/1/objects/tiger/name = \{review}Снежный барс
+
+levels/2/title = \{review}Золото дураков
+levels/2/objects/key_item_1/name = \{review}Ключ-карта 1
+levels/2/objects/key_item_4/name = \{review}Ключ-карта 2
+levels/2/objects/puzzle_item_1/name = \{review}Печатная плата
+
+levels/3/title = \{review}Горнило богов
+levels/3/objects/big_spider/name = \{review}Белый медведь
+levels/3/objects/puzzle_item_1/name = \{review}Маска Торнарсука
+levels/3/objects/puzzle_item_2/name = \{review}Золотой самородок
+levels/3/objects/spider/name = \{review}Волк
+
+levels/4/title = \{review}Королевство
+levels/4/objects/puzzle_item_1/name = \{review}Маска Торнарсука
+levels/4/objects/tiger/name = \{review}Снежный барс
+
+levels/5/title = \{review}Кошмар в Вегасе
+levels/5/objects/key_item_1/name = \{review}Ключ от отеля
+levels/5/objects/puzzle_item_1/name = \{review}Лифтовый узел
+levels/5/objects/puzzle_item_2/name = \{review}Схема двери

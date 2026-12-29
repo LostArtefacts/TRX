@@ -1,0 +1,16 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+levels/0/title = Regreso a Egipto
+levels/0/objects/key_item_1/name = Llave de oro
+
+levels/1/title = Templo del Gato
+levels/1/objects/key_item_1/name = Llave ornamentada
+
+levels/2/title = Fortaleza atlante
+
+levels/3/title = La Colmena
+
+levels/4/title = Título
+
+levels/5/title = Posición actual

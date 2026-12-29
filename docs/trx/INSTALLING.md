@@ -106,28 +106,39 @@ If you install everything correctly, your game directory should look more or les
 │   │   ├── meshes_tr12.glsl
 │   │   ├── ui.glsl
 │   │   └── vertex_id.glsl
-│   ├── base_strings-de.json5
-│   ├── base_strings-en-gb.json5
-│   ├── base_strings-es.json5
-│   ├── base_strings-fr.json5
-│   ├── base_strings-gd.json5
-│   ├── base_strings-it.json5
-│   ├── base_strings-pl.json5
-│   ├── base_strings-ru.json5
-│   ├── base_strings-uk.json5
-│   ├── base_strings.json5
 │   ├── object_combos.json5
 │   ├── object_families.json5
 │   ├── object_links.json5
 │   ├── outfits.json5
 │   ├── poses.json5
 │   ├── shell.json5*
+│   ├── strings-de.txt
+│   ├── strings-en-gb.txt
+│   ├── strings-es.txt
+│   ├── strings-fr.txt
+│   ├── strings-gd.txt
+│   ├── strings-it.txt
+│   ├── strings-pl.txt
+│   ├── strings-ru.txt
+│   ├── strings-uk.txt
+│   ├── strings.txt
 │   ├── TR1X.json5*
 │   ├── TR2X.json5*
 │   ├── TR3X.json5*
 │   └── ui.json5
 ├── games
 │   ├── tr1
+│   │   ├── cfg
+│   │   │   ├── strings-de.txt
+│   │   │   ├── strings-en-gb.txt
+│   │   │   ├── strings-es.txt
+│   │   │   ├── strings-fr.txt
+│   │   │   ├── strings-gd.txt
+│   │   │   ├── strings-it.txt
+│   │   │   ├── strings-pl.txt
+│   │   │   ├── strings-ru.txt
+│   │   │   ├── strings-uk.txt
+│   │   │   └── strings.txt
 │   │   ├── fmv
 │   │   │   ├── cafe.rpl
 │   │   │   ├── canyon.rpl
@@ -417,40 +428,42 @@ If you install everything correctly, your game directory should look more or les
 │   │   ├── catalog_samples.csv
 │   │   ├── gameflow.json5
 │   │   ├── inv_ring.json5
-│   │   ├── strings-de.json5
-│   │   ├── strings-en-gb.json5
-│   │   ├── strings-es.json5
-│   │   ├── strings-fr.json5
-│   │   ├── strings-gd.json5
-│   │   ├── strings-it.json5
-│   │   ├── strings-pl.json5
-│   │   ├── strings-ru.json5
-│   │   ├── strings-uk.json5
-│   │   ├── strings.json5
 │   │   └── weapons.json5
 │   ├── tr1-demo-pc
-│   │   ├── gameflow.json5
-│   │   ├── strings-de.json5
-│   │   ├── strings-es.json5
-│   │   ├── strings-fr.json5
-│   │   ├── strings-gd.json5
-│   │   ├── strings-it.json5
-│   │   ├── strings-pl.json5
-│   │   ├── strings-ru.json5
-│   │   ├── strings-uk.json5
-│   │   └── strings.json5
+│   │   ├── cfg
+│   │   │   ├── strings-de.txt
+│   │   │   ├── strings-es.txt
+│   │   │   ├── strings-fr.txt
+│   │   │   ├── strings-gd.txt
+│   │   │   ├── strings-it.txt
+│   │   │   ├── strings-pl.txt
+│   │   │   ├── strings-ru.txt
+│   │   │   ├── strings-uk.txt
+│   │   │   └── strings.txt
+│   │   └── gameflow.json5
 │   ├── tr1-level
-│   │   ├── gameflow.json5
-│   │   ├── strings-de.json5
-│   │   ├── strings-es.json5
-│   │   ├── strings-fr.json5
-│   │   ├── strings-gd.json5
-│   │   ├── strings-it.json5
-│   │   ├── strings-pl.json5
-│   │   ├── strings-ru.json5
-│   │   ├── strings-uk.json5
-│   │   └── strings.json5
+│   │   ├── cfg
+│   │   │   ├── strings-de.txt
+│   │   │   ├── strings-es.txt
+│   │   │   ├── strings-fr.txt
+│   │   │   ├── strings-gd.txt
+│   │   │   ├── strings-it.txt
+│   │   │   ├── strings-pl.txt
+│   │   │   ├── strings-ru.txt
+│   │   │   ├── strings-uk.txt
+│   │   │   └── strings.txt
+│   │   └── gameflow.json5
 │   ├── tr1-ub
+│   │   ├── cfg
+│   │   │   ├── strings-de.txt
+│   │   │   ├── strings-es.txt
+│   │   │   ├── strings-fr.txt
+│   │   │   ├── strings-gd.txt
+│   │   │   ├── strings-it.txt
+│   │   │   ├── strings-pl.txt
+│   │   │   ├── strings-ru.txt
+│   │   │   ├── strings-uk.txt
+│   │   │   └── strings.txt
 │   │   ├── images
 │   │   │   ├── og
 │   │   │   │   └── pc
@@ -467,17 +480,19 @@ If you install everything correctly, your game directory should look more or les
 │   │   │   └── end.phd
 │   │   ├── scripts
 │   │   │   └── _game.lua
-│   │   ├── gameflow.json5
-│   │   ├── strings-de.json5
-│   │   ├── strings-es.json5
-│   │   ├── strings-fr.json5
-│   │   ├── strings-gd.json5
-│   │   ├── strings-it.json5
-│   │   ├── strings-pl.json5
-│   │   ├── strings-ru.json5
-│   │   ├── strings-uk.json5
-│   │   └── strings.json5
+│   │   └── gameflow.json5
 │   ├── tr2
+│   │   ├── cfg
+│   │   │   ├── strings-de.txt
+│   │   │   ├── strings-en-gb.txt
+│   │   │   ├── strings-es.txt
+│   │   │   ├── strings-fr.txt
+│   │   │   ├── strings-gd.txt
+│   │   │   ├── strings-it.txt
+│   │   │   ├── strings-pl.txt
+│   │   │   ├── strings-ru.txt
+│   │   │   ├── strings-uk.txt
+│   │   │   └── strings.txt
 │   │   ├── fmv
 │   │   │   ├── ancient.rpl
 │   │   │   ├── crash.rpl
@@ -886,18 +901,18 @@ If you install everything correctly, your game directory should look more or les
 │   │   ├── gameflow.json5
 │   │   ├── inv_ring.json5
 │   │   ├── main.sfx
-│   │   ├── strings-de.json5
-│   │   ├── strings-en-gb.json5
-│   │   ├── strings-es.json5
-│   │   ├── strings-fr.json5
-│   │   ├── strings-gd.json5
-│   │   ├── strings-it.json5
-│   │   ├── strings-pl.json5
-│   │   ├── strings-ru.json5
-│   │   ├── strings-uk.json5
-│   │   ├── strings.json5
 │   │   └── weapons.json5
 │   ├── tr2-gm
+│   │   ├── cfg
+│   │   │   ├── strings-de.txt
+│   │   │   ├── strings-es.txt
+│   │   │   ├── strings-fr.txt
+│   │   │   ├── strings-gd.txt
+│   │   │   ├── strings-it.txt
+│   │   │   ├── strings-pl.txt
+│   │   │   ├── strings-ru.txt
+│   │   │   ├── strings-uk.txt
+│   │   │   └── strings.txt
 │   │   ├── images
 │   │   │   ├── 3x2
 │   │   │   │   ├── credit00_gm.webp
@@ -953,30 +968,32 @@ If you install everything correctly, your game directory should look more or les
 │   │   │   ├── level3.lua
 │   │   │   └── level4.lua
 │   │   ├── gameflow.json5
-│   │   ├── main.sfx
-│   │   ├── strings-de.json5
-│   │   ├── strings-es.json5
-│   │   ├── strings-fr.json5
-│   │   ├── strings-gd.json5
-│   │   ├── strings-it.json5
-│   │   ├── strings-pl.json5
-│   │   ├── strings-ru.json5
-│   │   ├── strings-uk.json5
-│   │   └── strings.json5
+│   │   └── main.sfx
 │   ├── tr2-level
-│   │   ├── gameflow.json5
-│   │   ├── strings-de.json5
-│   │   ├── strings-es.json5
-│   │   ├── strings-fr.json5
-│   │   ├── strings-gd.json5
-│   │   ├── strings-it.json5
-│   │   ├── strings-pl.json5
-│   │   ├── strings-ru.json5
-│   │   ├── strings-uk.json5
-│   │   └── strings.json5
+│   │   ├── cfg
+│   │   │   ├── strings-de.txt
+│   │   │   ├── strings-es.txt
+│   │   │   ├── strings-fr.txt
+│   │   │   ├── strings-gd.txt
+│   │   │   ├── strings-it.txt
+│   │   │   ├── strings-pl.txt
+│   │   │   ├── strings-ru.txt
+│   │   │   ├── strings-uk.txt
+│   │   │   └── strings.txt
+│   │   └── gameflow.json5
 │   ├── tr3
 │   │   ├── audio
 │   │   │   └── cdaudio.wad
+│   │   ├── cfg
+│   │   │   ├── strings-de.txt
+│   │   │   ├── strings-es.txt
+│   │   │   ├── strings-fr.txt
+│   │   │   ├── strings-gd.txt
+│   │   │   ├── strings-it.txt
+│   │   │   ├── strings-pl.txt
+│   │   │   ├── strings-ru.txt
+│   │   │   ├── strings-uk.txt
+│   │   │   └── strings.txt
 │   │   ├── cuts
 │   │   │   ├── cut1.tr2
 │   │   │   ├── cut2.tr2
@@ -1288,18 +1305,19 @@ If you install everything correctly, your game directory should look more or les
 │   │   ├── gameflow.json5
 │   │   ├── inv_ring.json5
 │   │   ├── main.sfx
-│   │   ├── strings-de.json5
-│   │   ├── strings-es.json5
-│   │   ├── strings-fr.json5
-│   │   ├── strings-gd.json5
-│   │   ├── strings-it.json5
-│   │   ├── strings-pl.json5
-│   │   ├── strings-ru.json5
-│   │   ├── strings-uk.json5
-│   │   ├── strings.json5
 │   │   ├── tombpc.dat
 │   │   └── weapons.json5
 │   ├── tr3-la
+│   │   ├── cfg
+│   │   │   ├── strings-de.txt
+│   │   │   ├── strings-es.txt
+│   │   │   ├── strings-fr.txt
+│   │   │   ├── strings-gd.txt
+│   │   │   ├── strings-it.txt
+│   │   │   ├── strings-pl.txt
+│   │   │   ├── strings-ru.txt
+│   │   │   ├── strings-uk.txt
+│   │   │   └── strings.txt
 │   │   ├── images
 │   │   │   ├── 3x2
 │   │   │   │   ├── chunnel.webp
@@ -1403,28 +1421,30 @@ If you install everything correctly, your game directory should look more or les
 │   │   │   ├── undersea.lua
 │   │   │   └── zoo.lua
 │   │   ├── gameflow.json5
-│   │   ├── main.sfx
-│   │   ├── strings-de.json5
-│   │   ├── strings-es.json5
-│   │   ├── strings-fr.json5
-│   │   ├── strings-gd.json5
-│   │   ├── strings-it.json5
-│   │   ├── strings-pl.json5
-│   │   ├── strings-ru.json5
-│   │   ├── strings-uk.json5
-│   │   └── strings.json5
+│   │   └── main.sfx
 │   ├── tr3-level
-│   │   ├── gameflow.json5
-│   │   ├── strings-de.json5
-│   │   ├── strings-es.json5
-│   │   ├── strings-fr.json5
-│   │   ├── strings-gd.json5
-│   │   ├── strings-it.json5
-│   │   ├── strings-pl.json5
-│   │   ├── strings-ru.json5
-│   │   ├── strings-uk.json5
-│   │   └── strings.json5
+│   │   ├── cfg
+│   │   │   ├── strings-de.txt
+│   │   │   ├── strings-es.txt
+│   │   │   ├── strings-fr.txt
+│   │   │   ├── strings-gd.txt
+│   │   │   ├── strings-it.txt
+│   │   │   ├── strings-pl.txt
+│   │   │   ├── strings-ru.txt
+│   │   │   ├── strings-uk.txt
+│   │   │   └── strings.txt
+│   │   └── gameflow.json5
 │   ├── tr4
+│   │   ├── cfg
+│   │   │   ├── strings-de.txt
+│   │   │   ├── strings-es.txt
+│   │   │   ├── strings-fr.txt
+│   │   │   ├── strings-gd.txt
+│   │   │   ├── strings-it.txt
+│   │   │   ├── strings-pl.txt
+│   │   │   ├── strings-ru.txt
+│   │   │   ├── strings-uk.txt
+│   │   │   └── strings.txt
 │   │   ├── injections
 │   │   │   ├── alexandria_textures.bin
 │   │   │   ├── angkor_fd.bin
@@ -1527,27 +1547,19 @@ If you install everything correctly, your game directory should look more or les
 │   │   ├── catalog_samples.csv
 │   │   ├── gameflow.json5
 │   │   ├── inv_ring.json5
-│   │   ├── strings-de.json5
-│   │   ├── strings-es.json5
-│   │   ├── strings-fr.json5
-│   │   ├── strings-gd.json5
-│   │   ├── strings-it.json5
-│   │   ├── strings-pl.json5
-│   │   ├── strings-ru.json5
-│   │   ├── strings-uk.json5
-│   │   ├── strings.json5
 │   │   └── weapons.json5
 │   └── tr4-level
-│       ├── gameflow.json5
-│       ├── strings-de.json5
-│       ├── strings-es.json5
-│       ├── strings-fr.json5
-│       ├── strings-gd.json5
-│       ├── strings-it.json5
-│       ├── strings-pl.json5
-│       ├── strings-ru.json5
-│       ├── strings-uk.json5
-│       └── strings.json5
+│       ├── cfg
+│       │   ├── strings-de.txt
+│       │   ├── strings-es.txt
+│       │   ├── strings-fr.txt
+│       │   ├── strings-gd.txt
+│       │   ├── strings-it.txt
+│       │   ├── strings-pl.txt
+│       │   ├── strings-ru.txt
+│       │   ├── strings-uk.txt
+│       │   └── strings.txt
+│       └── gameflow.json5
 ├── lua
 │   ├── common
 │   │   ├── ui
@@ -1852,28 +1864,39 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   ├── meshes_tr12.glsl
     │   │   │   ├── ui.glsl
     │   │   │   └── vertex_id.glsl
-    │   │   ├── base_strings-de.json5
-    │   │   ├── base_strings-en-gb.json5
-    │   │   ├── base_strings-es.json5
-    │   │   ├── base_strings-fr.json5
-    │   │   ├── base_strings-gd.json5
-    │   │   ├── base_strings-it.json5
-    │   │   ├── base_strings-pl.json5
-    │   │   ├── base_strings-ru.json5
-    │   │   ├── base_strings-uk.json5
-    │   │   ├── base_strings.json5
     │   │   ├── object_combos.json5
     │   │   ├── object_families.json5
     │   │   ├── object_links.json5
     │   │   ├── outfits.json5
     │   │   ├── poses.json5
     │   │   ├── shell.json5*
+    │   │   ├── strings-de.txt
+    │   │   ├── strings-en-gb.txt
+    │   │   ├── strings-es.txt
+    │   │   ├── strings-fr.txt
+    │   │   ├── strings-gd.txt
+    │   │   ├── strings-it.txt
+    │   │   ├── strings-pl.txt
+    │   │   ├── strings-ru.txt
+    │   │   ├── strings-uk.txt
+    │   │   ├── strings.txt
     │   │   ├── TR1X.json5*
     │   │   ├── TR2X.json5*
     │   │   ├── TR3X.json5*
     │   │   └── ui.json5
     │   ├── games
     │   │   ├── tr1
+    │   │   │   ├── cfg
+    │   │   │   │   ├── strings-de.txt
+    │   │   │   │   ├── strings-en-gb.txt
+    │   │   │   │   ├── strings-es.txt
+    │   │   │   │   ├── strings-fr.txt
+    │   │   │   │   ├── strings-gd.txt
+    │   │   │   │   ├── strings-it.txt
+    │   │   │   │   ├── strings-pl.txt
+    │   │   │   │   ├── strings-ru.txt
+    │   │   │   │   ├── strings-uk.txt
+    │   │   │   │   └── strings.txt
     │   │   │   ├── fmv
     │   │   │   │   ├── cafe.rpl
     │   │   │   │   ├── canyon.rpl
@@ -2163,40 +2186,42 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   ├── catalog_samples.csv
     │   │   │   ├── gameflow.json5
     │   │   │   ├── inv_ring.json5
-    │   │   │   ├── strings-de.json5
-    │   │   │   ├── strings-en-gb.json5
-    │   │   │   ├── strings-es.json5
-    │   │   │   ├── strings-fr.json5
-    │   │   │   ├── strings-gd.json5
-    │   │   │   ├── strings-it.json5
-    │   │   │   ├── strings-pl.json5
-    │   │   │   ├── strings-ru.json5
-    │   │   │   ├── strings-uk.json5
-    │   │   │   ├── strings.json5
     │   │   │   └── weapons.json5
     │   │   ├── tr1-demo-pc
-    │   │   │   ├── gameflow.json5
-    │   │   │   ├── strings-de.json5
-    │   │   │   ├── strings-es.json5
-    │   │   │   ├── strings-fr.json5
-    │   │   │   ├── strings-gd.json5
-    │   │   │   ├── strings-it.json5
-    │   │   │   ├── strings-pl.json5
-    │   │   │   ├── strings-ru.json5
-    │   │   │   ├── strings-uk.json5
-    │   │   │   └── strings.json5
+    │   │   │   ├── cfg
+    │   │   │   │   ├── strings-de.txt
+    │   │   │   │   ├── strings-es.txt
+    │   │   │   │   ├── strings-fr.txt
+    │   │   │   │   ├── strings-gd.txt
+    │   │   │   │   ├── strings-it.txt
+    │   │   │   │   ├── strings-pl.txt
+    │   │   │   │   ├── strings-ru.txt
+    │   │   │   │   ├── strings-uk.txt
+    │   │   │   │   └── strings.txt
+    │   │   │   └── gameflow.json5
     │   │   ├── tr1-level
-    │   │   │   ├── gameflow.json5
-    │   │   │   ├── strings-de.json5
-    │   │   │   ├── strings-es.json5
-    │   │   │   ├── strings-fr.json5
-    │   │   │   ├── strings-gd.json5
-    │   │   │   ├── strings-it.json5
-    │   │   │   ├── strings-pl.json5
-    │   │   │   ├── strings-ru.json5
-    │   │   │   ├── strings-uk.json5
-    │   │   │   └── strings.json5
+    │   │   │   ├── cfg
+    │   │   │   │   ├── strings-de.txt
+    │   │   │   │   ├── strings-es.txt
+    │   │   │   │   ├── strings-fr.txt
+    │   │   │   │   ├── strings-gd.txt
+    │   │   │   │   ├── strings-it.txt
+    │   │   │   │   ├── strings-pl.txt
+    │   │   │   │   ├── strings-ru.txt
+    │   │   │   │   ├── strings-uk.txt
+    │   │   │   │   └── strings.txt
+    │   │   │   └── gameflow.json5
     │   │   ├── tr1-ub
+    │   │   │   ├── cfg
+    │   │   │   │   ├── strings-de.txt
+    │   │   │   │   ├── strings-es.txt
+    │   │   │   │   ├── strings-fr.txt
+    │   │   │   │   ├── strings-gd.txt
+    │   │   │   │   ├── strings-it.txt
+    │   │   │   │   ├── strings-pl.txt
+    │   │   │   │   ├── strings-ru.txt
+    │   │   │   │   ├── strings-uk.txt
+    │   │   │   │   └── strings.txt
     │   │   │   ├── images
     │   │   │   │   ├── og
     │   │   │   │   │   └── pc
@@ -2213,17 +2238,19 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   │   └── end.phd
     │   │   │   ├── scripts
     │   │   │   │   └── _game.lua
-    │   │   │   ├── gameflow.json5
-    │   │   │   ├── strings-de.json5
-    │   │   │   ├── strings-es.json5
-    │   │   │   ├── strings-fr.json5
-    │   │   │   ├── strings-gd.json5
-    │   │   │   ├── strings-it.json5
-    │   │   │   ├── strings-pl.json5
-    │   │   │   ├── strings-ru.json5
-    │   │   │   ├── strings-uk.json5
-    │   │   │   └── strings.json5
+    │   │   │   └── gameflow.json5
     │   │   ├── tr2
+    │   │   │   ├── cfg
+    │   │   │   │   ├── strings-de.txt
+    │   │   │   │   ├── strings-en-gb.txt
+    │   │   │   │   ├── strings-es.txt
+    │   │   │   │   ├── strings-fr.txt
+    │   │   │   │   ├── strings-gd.txt
+    │   │   │   │   ├── strings-it.txt
+    │   │   │   │   ├── strings-pl.txt
+    │   │   │   │   ├── strings-ru.txt
+    │   │   │   │   ├── strings-uk.txt
+    │   │   │   │   └── strings.txt
     │   │   │   ├── fmv
     │   │   │   │   ├── ancient.rpl
     │   │   │   │   ├── crash.rpl
@@ -2632,18 +2659,18 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   ├── gameflow.json5
     │   │   │   ├── inv_ring.json5
     │   │   │   ├── main.sfx
-    │   │   │   ├── strings-de.json5
-    │   │   │   ├── strings-en-gb.json5
-    │   │   │   ├── strings-es.json5
-    │   │   │   ├── strings-fr.json5
-    │   │   │   ├── strings-gd.json5
-    │   │   │   ├── strings-it.json5
-    │   │   │   ├── strings-pl.json5
-    │   │   │   ├── strings-ru.json5
-    │   │   │   ├── strings-uk.json5
-    │   │   │   ├── strings.json5
     │   │   │   └── weapons.json5
     │   │   ├── tr2-gm
+    │   │   │   ├── cfg
+    │   │   │   │   ├── strings-de.txt
+    │   │   │   │   ├── strings-es.txt
+    │   │   │   │   ├── strings-fr.txt
+    │   │   │   │   ├── strings-gd.txt
+    │   │   │   │   ├── strings-it.txt
+    │   │   │   │   ├── strings-pl.txt
+    │   │   │   │   ├── strings-ru.txt
+    │   │   │   │   ├── strings-uk.txt
+    │   │   │   │   └── strings.txt
     │   │   │   ├── images
     │   │   │   │   ├── 3x2
     │   │   │   │   │   ├── credit00_gm.webp
@@ -2699,30 +2726,32 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   │   ├── level3.lua
     │   │   │   │   └── level4.lua
     │   │   │   ├── gameflow.json5
-    │   │   │   ├── main.sfx
-    │   │   │   ├── strings-de.json5
-    │   │   │   ├── strings-es.json5
-    │   │   │   ├── strings-fr.json5
-    │   │   │   ├── strings-gd.json5
-    │   │   │   ├── strings-it.json5
-    │   │   │   ├── strings-pl.json5
-    │   │   │   ├── strings-ru.json5
-    │   │   │   ├── strings-uk.json5
-    │   │   │   └── strings.json5
+    │   │   │   └── main.sfx
     │   │   ├── tr2-level
-    │   │   │   ├── gameflow.json5
-    │   │   │   ├── strings-de.json5
-    │   │   │   ├── strings-es.json5
-    │   │   │   ├── strings-fr.json5
-    │   │   │   ├── strings-gd.json5
-    │   │   │   ├── strings-it.json5
-    │   │   │   ├── strings-pl.json5
-    │   │   │   ├── strings-ru.json5
-    │   │   │   ├── strings-uk.json5
-    │   │   │   └── strings.json5
+    │   │   │   ├── cfg
+    │   │   │   │   ├── strings-de.txt
+    │   │   │   │   ├── strings-es.txt
+    │   │   │   │   ├── strings-fr.txt
+    │   │   │   │   ├── strings-gd.txt
+    │   │   │   │   ├── strings-it.txt
+    │   │   │   │   ├── strings-pl.txt
+    │   │   │   │   ├── strings-ru.txt
+    │   │   │   │   ├── strings-uk.txt
+    │   │   │   │   └── strings.txt
+    │   │   │   └── gameflow.json5
     │   │   ├── tr3
     │   │   │   ├── audio
     │   │   │   │   └── cdaudio.wad
+    │   │   │   ├── cfg
+    │   │   │   │   ├── strings-de.txt
+    │   │   │   │   ├── strings-es.txt
+    │   │   │   │   ├── strings-fr.txt
+    │   │   │   │   ├── strings-gd.txt
+    │   │   │   │   ├── strings-it.txt
+    │   │   │   │   ├── strings-pl.txt
+    │   │   │   │   ├── strings-ru.txt
+    │   │   │   │   ├── strings-uk.txt
+    │   │   │   │   └── strings.txt
     │   │   │   ├── cuts
     │   │   │   │   ├── cut1.tr2
     │   │   │   │   ├── cut2.tr2
@@ -3034,18 +3063,19 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   ├── gameflow.json5
     │   │   │   ├── inv_ring.json5
     │   │   │   ├── main.sfx
-    │   │   │   ├── strings-de.json5
-    │   │   │   ├── strings-es.json5
-    │   │   │   ├── strings-fr.json5
-    │   │   │   ├── strings-gd.json5
-    │   │   │   ├── strings-it.json5
-    │   │   │   ├── strings-pl.json5
-    │   │   │   ├── strings-ru.json5
-    │   │   │   ├── strings-uk.json5
-    │   │   │   ├── strings.json5
     │   │   │   ├── tombpc.dat
     │   │   │   └── weapons.json5
     │   │   ├── tr3-la
+    │   │   │   ├── cfg
+    │   │   │   │   ├── strings-de.txt
+    │   │   │   │   ├── strings-es.txt
+    │   │   │   │   ├── strings-fr.txt
+    │   │   │   │   ├── strings-gd.txt
+    │   │   │   │   ├── strings-it.txt
+    │   │   │   │   ├── strings-pl.txt
+    │   │   │   │   ├── strings-ru.txt
+    │   │   │   │   ├── strings-uk.txt
+    │   │   │   │   └── strings.txt
     │   │   │   ├── images
     │   │   │   │   ├── 3x2
     │   │   │   │   │   ├── chunnel.webp
@@ -3149,28 +3179,30 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   │   ├── undersea.lua
     │   │   │   │   └── zoo.lua
     │   │   │   ├── gameflow.json5
-    │   │   │   ├── main.sfx
-    │   │   │   ├── strings-de.json5
-    │   │   │   ├── strings-es.json5
-    │   │   │   ├── strings-fr.json5
-    │   │   │   ├── strings-gd.json5
-    │   │   │   ├── strings-it.json5
-    │   │   │   ├── strings-pl.json5
-    │   │   │   ├── strings-ru.json5
-    │   │   │   ├── strings-uk.json5
-    │   │   │   └── strings.json5
+    │   │   │   └── main.sfx
     │   │   ├── tr3-level
-    │   │   │   ├── gameflow.json5
-    │   │   │   ├── strings-de.json5
-    │   │   │   ├── strings-es.json5
-    │   │   │   ├── strings-fr.json5
-    │   │   │   ├── strings-gd.json5
-    │   │   │   ├── strings-it.json5
-    │   │   │   ├── strings-pl.json5
-    │   │   │   ├── strings-ru.json5
-    │   │   │   ├── strings-uk.json5
-    │   │   │   └── strings.json5
+    │   │   │   ├── cfg
+    │   │   │   │   ├── strings-de.txt
+    │   │   │   │   ├── strings-es.txt
+    │   │   │   │   ├── strings-fr.txt
+    │   │   │   │   ├── strings-gd.txt
+    │   │   │   │   ├── strings-it.txt
+    │   │   │   │   ├── strings-pl.txt
+    │   │   │   │   ├── strings-ru.txt
+    │   │   │   │   ├── strings-uk.txt
+    │   │   │   │   └── strings.txt
+    │   │   │   └── gameflow.json5
     │   │   ├── tr4
+    │   │   │   ├── cfg
+    │   │   │   │   ├── strings-de.txt
+    │   │   │   │   ├── strings-es.txt
+    │   │   │   │   ├── strings-fr.txt
+    │   │   │   │   ├── strings-gd.txt
+    │   │   │   │   ├── strings-it.txt
+    │   │   │   │   ├── strings-pl.txt
+    │   │   │   │   ├── strings-ru.txt
+    │   │   │   │   ├── strings-uk.txt
+    │   │   │   │   └── strings.txt
     │   │   │   ├── injections
     │   │   │   │   ├── alexandria_textures.bin
     │   │   │   │   ├── angkor_fd.bin
@@ -3273,27 +3305,19 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   ├── catalog_samples.csv
     │   │   │   ├── gameflow.json5
     │   │   │   ├── inv_ring.json5
-    │   │   │   ├── strings-de.json5
-    │   │   │   ├── strings-es.json5
-    │   │   │   ├── strings-fr.json5
-    │   │   │   ├── strings-gd.json5
-    │   │   │   ├── strings-it.json5
-    │   │   │   ├── strings-pl.json5
-    │   │   │   ├── strings-ru.json5
-    │   │   │   ├── strings-uk.json5
-    │   │   │   ├── strings.json5
     │   │   │   └── weapons.json5
     │   │   └── tr4-level
-    │   │       ├── gameflow.json5
-    │   │       ├── strings-de.json5
-    │   │       ├── strings-es.json5
-    │   │       ├── strings-fr.json5
-    │   │       ├── strings-gd.json5
-    │   │       ├── strings-it.json5
-    │   │       ├── strings-pl.json5
-    │   │       ├── strings-ru.json5
-    │   │       ├── strings-uk.json5
-    │   │       └── strings.json5
+    │   │       ├── cfg
+    │   │       │   ├── strings-de.txt
+    │   │       │   ├── strings-es.txt
+    │   │       │   ├── strings-fr.txt
+    │   │       │   ├── strings-gd.txt
+    │   │       │   ├── strings-it.txt
+    │   │       │   ├── strings-pl.txt
+    │   │       │   ├── strings-ru.txt
+    │   │       │   ├── strings-uk.txt
+    │   │       │   └── strings.txt
+    │   │       └── gameflow.json5
     │   ├── lua
     │   │   ├── common
     │   │   │   ├── ui

@@ -1,0 +1,14 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+settings/mods.water_colors.color/title = Water color
+settings/mods.water_colors.color/description = Color of the water.
+settings/mods.water_colors.preset/description = Which release's underwater tint to use. Custom lets you pick the water color.
+settings/mods.water_colors.preset/title = Water color preset
+settings/mods.water_colors.preset/values/custom = Custom
+settings/mods.water_colors.preset/values/dos = DOS
+settings/mods.water_colors.preset/values/pc = PC
+settings/mods.water_colors.preset/values/pc_hardware = PC (hardware)
+settings/mods.water_colors.preset/values/pc_software = PC (software)
+settings/mods.water_colors.preset/values/ps1 = PS1
+settings/mods.water_colors.preset/values/tombati = TombATI

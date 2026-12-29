@@ -1,0 +1,29 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+levels/0/title = Laras Haus
+
+levels/1/title = Der kalte Krieg
+levels/1/objects/key_item_1/name = Wachraum-Schlüssel
+levels/1/objects/key_item_2/name = Schacht'B' Schlüssel
+levels/1/objects/tiger/name = Schneeleopard
+
+levels/2/title = Das Gold des Narren
+levels/2/objects/key_item_1/name = Schlüsselkarte 1
+levels/2/objects/key_item_4/name = Schlüsselkarte 2
+levels/2/objects/puzzle_item_1/name = Platine
+
+levels/3/title = Hochofen der Götter
+levels/3/objects/big_spider/name = Eisbär
+levels/3/objects/puzzle_item_1/name = Maske des Tornarsuk
+levels/3/objects/puzzle_item_2/name = Goldklumpen
+levels/3/objects/spider/name = Wolf
+
+levels/4/title = Königreich
+levels/4/objects/puzzle_item_1/name = Maske des Tornarsuk
+levels/4/objects/tiger/name = Schneeleopard
+
+levels/5/title = Alptraum in Vegas
+levels/5/objects/key_item_1/name = Hotelschlüssel
+levels/5/objects/puzzle_item_1/name = Fahrstulteil
+levels/5/objects/puzzle_item_2/name = Türstromkreis

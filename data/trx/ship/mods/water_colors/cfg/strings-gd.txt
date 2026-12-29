@@ -1,0 +1,14 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+settings/mods.water_colors.color/title = Dath an uisge
+settings/mods.water_colors.color/description = Dath an uisge.
+settings/mods.water_colors.preset/description = \{review}Dè an dath fon uisge a chleachdar. Leigidh Gnàthaichte leat dath an uisge a thaghadh.
+settings/mods.water_colors.preset/title = Ro-shuidheachadh dath an uisge
+settings/mods.water_colors.preset/values/custom = Gnàthaichte
+settings/mods.water_colors.preset/values/dos = DOS
+settings/mods.water_colors.preset/values/pc = PC
+settings/mods.water_colors.preset/values/pc_hardware = PC (bathar-cruaidh)
+settings/mods.water_colors.preset/values/pc_software = PC (bathar-bog)
+settings/mods.water_colors.preset/values/ps1 = PS1
+settings/mods.water_colors.preset/values/tombati = TombATI

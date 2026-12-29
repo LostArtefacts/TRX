@@ -1,0 +1,29 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+levels/0/title = Casa di Lara
+
+levels/1/title = La Guerra Fredda
+levels/1/objects/key_item_1/name = Chiave della Guardiola
+levels/1/objects/key_item_2/name = Chiave del Tunnel "B"
+levels/1/objects/tiger/name = Leopardo delle Nevi
+
+levels/2/title = L'Oro degli Sciocchi
+levels/2/objects/key_item_1/name = Chiave Magnetica 1
+levels/2/objects/key_item_4/name = Chiave Magnetica 2
+levels/2/objects/puzzle_item_1/name = Circuito d'Avvio
+
+levels/3/title = Crogiolo degli Dèi
+levels/3/objects/big_spider/name = Orso Polare
+levels/3/objects/puzzle_item_1/name = Maschera di Tornarsuk
+levels/3/objects/puzzle_item_2/name = Pepita d'Oro
+levels/3/objects/spider/name = Lupo
+
+levels/4/title = Il Regno
+levels/4/objects/puzzle_item_1/name = Maschera di Tornarsuk
+levels/4/objects/tiger/name = Leopardo delle Nevi
+
+levels/5/title = Incubo a Las Vegas
+levels/5/objects/key_item_1/name = Chiave dell'Hotel
+levels/5/objects/puzzle_item_1/name = Giunto per Ascensore
+levels/5/objects/puzzle_item_2/name = Circuito della Porta

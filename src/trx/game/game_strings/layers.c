@@ -89,7 +89,7 @@ VECTOR *GameStringLayers_Find(
         char *const tree_path = dir != nullptr && !String_IsEmpty(dir)
             ? String_Format("%s/%s", dir, entry->name)
             : Memory_DupStr(entry->name);
-        VECTOR *const own = M_LocateInGameDir(game_dir, entry->name);
+        VECTOR *const own = M_LocateInGameDir(game_dir, tree_path);
         VECTOR *layers = nullptr;
         if (SHOULD(Vfs_LoadAll(tree_path, &layers))) {
             for (int32_t j = layers->count - 1; j >= 0; j--) {

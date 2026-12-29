@@ -1,0 +1,29 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+levels/0/title = Dachaigh Lara
+
+levels/1/title = An Cogadh Fuar
+levels/1/objects/key_item_1/name = Iuchair an t-Seòmair-ghàrda
+levels/1/objects/key_item_2/name = Iuchair Toll 'B'
+levels/1/objects/tiger/name = Lìopaird-shneachda
+
+levels/2/title = Òr nan Amadan
+levels/2/objects/key_item_1/name = Cairt-iuchrach 1
+levels/2/objects/key_item_4/name = Cairt-iuchrach 2
+levels/2/objects/puzzle_item_1/name = Bòrd-chuairt
+
+levels/3/title = Àmhainn nan Diathan
+levels/3/objects/big_spider/name = Mathan-pòla
+levels/3/objects/puzzle_item_1/name = Masg Thornarsuk
+levels/3/objects/puzzle_item_2/name = Bleideag Òir
+levels/3/objects/spider/name = Madadh-allaidh
+
+levels/4/title = Rìoghachd
+levels/4/objects/puzzle_item_1/name = Masg Thornarsuk
+levels/4/objects/tiger/name = Lìopaird-shneachda
+
+levels/5/title = Cuthag ann am Vegas
+levels/5/objects/key_item_1/name = Iuchair an Taigh-òsta
+levels/5/objects/puzzle_item_1/name = Ceangal an Lioft
+levels/5/objects/puzzle_item_2/name = Cuairt na Dorsan

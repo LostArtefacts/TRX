@@ -1,0 +1,125 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+settings/gameplay.fix_bear_ai/description = Risolve il problema nel pacchetto di espansione La Maschera Dorata per cui gli attacchi con la zampa degli orsi non colpiscono Lara.
+settings/visuals.fix_animated_sprites/description = Risolve i problemi preesistenti nei livelli "In Profondità", "Relitto della Maria Doria" e "Sul Ponte" per cui le animazioni degli sprite delle piante nelle aree acquatiche non funzionano.
+
+objects/large_medipack_item/name = Kit Medico Grande
+objects/small_medipack_item/name = Kit Medico Piccolo
+
+cutscenes/0/title = Intermezzo 1
+
+cutscenes/1/title = Intermezzo 2
+
+cutscenes/2/title = Intermezzo 3
+
+cutscenes/3/title = Intermezzo 4
+
+levels/0/title = Casa di Lara
+
+levels/1/title = La Grande Muraglia
+levels/1/objects/key_item_1/name = Chiave della Guardiola
+levels/1/objects/key_item_2/name = Chiave Arrugginita
+
+levels/2/title = Venezia
+levels/2/objects/key_item_1/name = Chiave della Rimessa
+levels/2/objects/key_item_2/name = Chiave d'Acciaio
+levels/2/objects/key_item_3/name = Chiave di Ferro
+
+levels/3/title = Covo di Bartoli
+levels/3/objects/key_item_1/name = Chiave della Biblioteca
+levels/3/objects/key_item_2/name = Chiave del Detonatore
+
+levels/4/title = Teatro dell'Opera
+levels/4/objects/key_item_1/name = Chiave Cesellata
+levels/4/objects/puzzle_item_1/name = Scatola Fusibili
+levels/4/objects/puzzle_item_2/name = Circuito d'Avvio
+
+levels/5/title = Piattaforma Offshore
+levels/5/objects/key_item_1/name = Tessera Rossa
+levels/5/objects/key_item_2/name = Tessera Gialla
+levels/5/objects/key_item_3/name = Tessera Verde
+
+levels/6/title = Area di immersione
+levels/6/objects/key_item_1/name = Tessera Rossa
+levels/6/objects/key_item_4/name = Tessera Blu
+levels/6/objects/puzzle_item_1/name = Chip
+
+levels/7/title = In Profondità
+
+levels/8/title = Relitto della Maria Doria
+levels/8/objects/key_item_1/name = Chiave del Guardaroba
+levels/8/objects/key_item_2/name = Chiave Arrugginita
+levels/8/objects/key_item_3/name = Chiave della Cabina
+levels/8/objects/puzzle_item_1/name = Interruttore di Circuito
+
+levels/9/title = Alloggi
+levels/9/objects/key_item_1/name = Chiave del Teatro
+levels/9/objects/key_item_2/name = Chiave Arrugginita
+
+levels/10/title = Sul Ponte
+levels/10/objects/key_item_2/name = Chiave di Poppa
+levels/10/objects/key_item_3/name = Chiave del Ripostiglio
+levels/10/objects/key_item_4/name = Chiave della Cabina
+levels/10/objects/puzzle_item_4/name = Il Serafo
+
+levels/11/title = Pendici Tibetane
+levels/11/objects/key_item_1/name = Chiave del Ponte
+levels/11/objects/key_item_2/name = Chiave della Capanna
+levels/11/objects/puzzle_item_4/name = Il Serafo
+levels/11/objects/tiger/name = Leopardo delle Nevi
+
+levels/12/title = Monastero di Barkhang
+levels/12/objects/key_item_1/name = Chiave del Caveau
+levels/12/objects/key_item_2/name = Chiave della Botola
+levels/12/objects/key_item_3/name = Chiave del Solaio
+levels/12/objects/key_item_4/name = Chiave dell’Atrio
+levels/12/objects/puzzle_item_1/name = Ruote della Preghiera
+levels/12/objects/puzzle_item_2/name = Gemme
+levels/12/objects/puzzle_item_4/name = Il Serafo
+
+levels/13/title = Catacombe del Talion
+levels/13/objects/pickup_item_1/name = Martello del Gong
+levels/13/objects/puzzle_item_1/name = Maschera Tibetana
+levels/13/objects/tiger/name = Leopardo delle Nevi
+
+levels/14/title = Palazzo di Ghiaccio
+levels/14/objects/key_item_2/name = Martello del Gong
+levels/14/objects/pickup_item_2/name = Talion
+levels/14/objects/puzzle_item_1/name = Maschera Tibetana
+levels/14/objects/tiger/name = Tigre Bianca
+
+levels/15/title = Tempio dello Xian
+levels/15/objects/key_item_2/name = Chiave d'Oro
+levels/15/objects/key_item_3/name = Chiave d'Argento
+levels/15/objects/key_item_4/name = Chiave Camera Principale
+levels/15/objects/puzzle_item_1/name = Sigillo del Drago
+
+levels/16/title = Isole Galleggianti
+levels/16/objects/puzzle_item_1/name = Piastra Mistica
+levels/16/objects/puzzle_item_2/name = Piastra Mistica
+
+levels/17/title = La Tana del Drago
+levels/17/objects/puzzle_item_1/name = Piastra Mistica
+levels/17/objects/puzzle_item_2/name = Pugnale di Xian
+
+levels/18/title = Casa Dolce Casa
+levels/18/objects/key_item_1/name = Chiave Arsenale
+levels/18/objects/puzzle_item_1/name = Pugnale di Xian
+
+demos/0/title = Venezia
+demos/0/objects/key_item_1/name = Chiave della Rimessa
+demos/0/objects/key_item_2/name = Chiave d'Acciaio
+demos/0/objects/key_item_3/name = Chiave di Ferro
+
+demos/1/title = Relitto della Maria Doria
+demos/1/objects/key_item_1/name = Chiave del Guardaroba
+demos/1/objects/key_item_2/name = Chiave Arrugginita
+demos/1/objects/key_item_3/name = Chiave della Cabina
+demos/1/objects/puzzle_item_1/name = Interruttore di Circuito
+
+demos/2/title = Pendici Tibetane
+demos/2/objects/key_item_1/name = Chiave del Ponte
+demos/2/objects/key_item_2/name = Chiave della Capanna
+demos/2/objects/puzzle_item_4/name = Il Serafo
+demos/2/objects/tiger/name = Leopardo delle Nevi

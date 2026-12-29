@@ -1,0 +1,16 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+levels/0/title = Return to Egypt
+levels/0/objects/key_item_1/name = Gold Key
+
+levels/1/title = Temple of the Cat
+levels/1/objects/key_item_1/name = Ornate Key
+
+levels/2/title = Atlantean Stronghold
+
+levels/3/title = The Hive
+
+levels/4/title = Title
+
+levels/5/title = Current Position

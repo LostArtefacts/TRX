@@ -21,19 +21,22 @@ static const char *const m_Dirs[] = {
     M_TREE "/cfg",
     M_TREE "/games",
     M_TREE "/games/grand",
+    M_TREE "/games/grand/cfg",
     M_TREE "/games/base",
+    M_TREE "/games/base/cfg",
     M_TREE "/games/custom",
+    M_TREE "/games/custom/cfg",
 };
 
 static const char *const m_Files[] = {
-    M_TREE "/cfg/base_strings.json5",
-    M_TREE "/cfg/base_strings-de.json5",
-    M_TREE "/games/grand/strings.json5",
-    M_TREE "/games/grand/strings-de.json5",
-    M_TREE "/games/base/strings.json5",
-    M_TREE "/games/custom/strings.json5",
-    M_TREE "/games/custom/strings-it.json5",
-    M_TREE "/games/custom/strings.txt",
+    M_TREE "/cfg/strings.txt",
+    M_TREE "/cfg/strings-de.txt",
+    M_TREE "/games/grand/cfg/strings.txt",
+    M_TREE "/games/grand/cfg/strings-de.txt",
+    M_TREE "/games/base/cfg/strings.txt",
+    M_TREE "/games/custom/cfg/strings.txt",
+    M_TREE "/games/custom/cfg/strings-it.txt",
+    M_TREE "/games/custom/cfg/strings.json5",
 };
 
 static const SHELL_GAME m_Games[] = {
@@ -97,16 +100,17 @@ static void M_CheckLanguage(
     CHECK_EQ_INT(found, count);
 }
 
-TEST(a_chain_of_three_games_gives_three_files_lowest_first)
+TEST(the_engine_and_a_chain_of_three_games_give_four_files_lowest_first)
 {
     M_Init();
-    VECTOR *const files = GameStringLayers_Find("strings.json5", nullptr);
+    VECTOR *const files = GameStringLayers_Find("cfg/strings.txt", nullptr);
     static const char *const english[] = {
-        "games/grand/strings.json5",
-        "games/base/strings.json5",
-        "games/custom/strings.json5",
+        "cfg/strings.txt",
+        "games/grand/cfg/strings.txt",
+        "games/base/cfg/strings.txt",
+        "games/custom/cfg/strings.txt",
     };
-    M_CheckLanguage(files, "en", english, 3);
+    M_CheckLanguage(files, "en", english, 4);
     GameStringLayers_Free(files);
     M_Drop();
 }
@@ -114,8 +118,8 @@ TEST(a_chain_of_three_games_gives_three_files_lowest_first)
 TEST(a_language_in_one_layer_only_gives_that_file)
 {
     M_Init();
-    VECTOR *const files = GameStringLayers_Find("strings.json5", nullptr);
-    static const char *const italian[] = { "games/custom/strings-it.json5" };
+    VECTOR *const files = GameStringLayers_Find("cfg/strings.txt", nullptr);
+    static const char *const italian[] = { "games/custom/cfg/strings-it.txt" };
     M_CheckLanguage(files, "it", italian, 1);
     GameStringLayers_Free(files);
     M_Drop();
@@ -124,18 +128,25 @@ TEST(a_language_in_one_layer_only_gives_that_file)
 TEST(a_language_in_two_layers_stacks_them)
 {
     M_Init();
-    VECTOR *const base =
-        GameStringLayers_Find("cfg/base_strings.json5", nullptr);
-    static const char *const english[] = { "cfg/base_strings.json5" };
-    static const char *const german[] = { "cfg/base_strings-de.json5" };
-    M_CheckLanguage(base, "en", english, 1);
-    M_CheckLanguage(base, "de", german, 1);
-    GameStringLayers_Free(base);
+    VECTOR *const files = GameStringLayers_Find("cfg/strings.txt", nullptr);
+    static const char *const german[] = {
+        "cfg/strings-de.txt",
+        "games/grand/cfg/strings-de.txt",
+    };
+    M_CheckLanguage(files, "de", german, 2);
+    GameStringLayers_Free(files);
+    M_Drop();
+}
 
-    VECTOR *const games = GameStringLayers_Find("strings.json5", nullptr);
-    static const char *const game_german[] = { "games/grand/strings-de.json5" };
-    M_CheckLanguage(games, "de", game_german, 1);
-    GameStringLayers_Free(games);
+TEST(a_file_with_another_extension_is_not_a_layer)
+{
+    M_Init();
+    VECTOR *const files = GameStringLayers_Find("cfg/strings.txt", nullptr);
+    for (int32_t i = 0; i < files->count; i++) {
+        const GAME_STRING_LAYER_FILE *const file = Vector_Get(files, i);
+        CHECK(strstr(file->path, ".json5") == nullptr);
+    }
+    GameStringLayers_Free(files);
     M_Drop();
 }
 
@@ -143,21 +154,21 @@ TEST(only_the_copies_in_the_game_folder_are_in_it)
 {
     M_Init();
     VECTOR *const files =
-        GameStringLayers_Find("strings.json5", "games/custom");
+        GameStringLayers_Find("cfg/strings.txt", "games/custom");
     int32_t english = 0;
     for (int32_t i = 0; i < files->count; i++) {
         const GAME_STRING_LAYER_FILE *const file = Vector_Get(files, i);
         if (strcmp(file->lang, "en") != 0) {
             continue;
         }
-        if (english == 2) {
+        if (english == 3) {
             CHECK(file->in_game_dir);
         } else {
             CHECK(!file->in_game_dir);
         }
         english++;
     }
-    CHECK_EQ_INT(english, 3);
+    CHECK_EQ_INT(english, 4);
     GameStringLayers_Free(files);
     M_Drop();
 }

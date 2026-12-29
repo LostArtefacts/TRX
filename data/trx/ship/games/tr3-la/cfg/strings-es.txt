@@ -1,0 +1,35 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+objects/quest_item_1/name = Mano de Rathmore
+objects/quest_item_1/description =
+
+levels/0/title = Hogar de Lara
+levels/0/objects/key_item_1/name = Llave de la pista de carreras
+
+levels/1/title = Aventura en las Highlands
+levels/1/objects/puzzle_item_1/name = Palanca
+levels/1/objects/puzzle_item_2/name = Piedra de cardo
+
+levels/2/title = La guarida de Willard
+levels/2/objects/key_item_1/name = Llave del túmulo
+levels/2/objects/puzzle_item_1/name = Palanca
+
+levels/3/title = El acantilado de Shakespeare
+levels/3/objects/key_item_1/name = Tarjeta de activación del taladro
+levels/3/objects/puzzle_item_1/name = Disco de acceso a la bomba
+
+levels/4/title = Durmiendo con los peces
+levels/4/objects/orca/name = Delfín
+levels/4/objects/puzzle_item_1/name = Bombilla de circuito
+levels/4/objects/puzzle_item_2/name = Muestra mutante
+levels/4/objects/puzzle_item_3/name = Muestra mutante
+levels/4/objects/puzzle_item_4/name = Bombilla de circuito
+
+levels/5/title = ¡Esto es un manicomio!
+levels/5/objects/key_item_1/name = Llave del zoo
+levels/5/objects/key_item_4/name = Llave del aviario
+levels/5/objects/puzzle_item_1/name = Mano de Rathmore
+
+levels/6/title = Reunión
+levels/6/objects/puzzle_item_1/name = Mano de Rathmore

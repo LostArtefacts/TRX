@@ -2,13 +2,13 @@
 
 #include <trx/core/file.h>
 #include <trx/core/filesystem.h>
-#include <trx/core/json.h>
-#include <trx/core/json/util/file.h>
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
 #include <trx/core/result.h>
 #include <trx/core/strings.h>
 #include <trx/core/vector.h>
+#include <trx/game/game_strings/text.h>
+#include <trx/game/paths.h>
 
 #include <ctype.h>
 #include <stdlib.h>
@@ -385,27 +385,25 @@ static char *M_ReadSettingText(
     VFS *const vfs, const char *const path, const char *const key,
     const char *const field)
 {
-    if (!Vfs_ExistsFrom(vfs, path)) {
+    TRX_FILE *file = nullptr;
+    if (!Vfs_ExistsFrom(vfs, path)
+        || !Result_Absorb(Vfs_OpenInMemoryFrom(vfs, path, &file))) {
         return nullptr;
     }
-    JSON_VALUE *root = nullptr;
-    char *result = nullptr;
-    if (Result_Absorb(JSONFile_ReadFrom(vfs, path, &root))) {
-        const JSON_OBJECT *const settings =
-            JSON_ObjectGetObject(JSON_ValueAsObject(root), "settings");
-        const char *const text = JSON_ObjectGetString(
-            JSON_ObjectGetObject(settings, key), field, nullptr);
-        if (text != nullptr) {
-            result = Memory_DupStr(text);
-        }
-    }
-    JSON_ValueFree(root);
+    const size_t size = File_Size(file);
+    char *const data = Memory_Alloc(size + 1);
+    File_ReadData(file, data, size);
+    File_Close(file);
+    char *const entry_key = String_Format("settings/%s/%s", key, field);
+    char *const result = GS_Text_GetValue(data, size, entry_key);
+    Memory_Free(entry_key);
+    Memory_Free(data);
     return result;
 }
 
 // Returns a field of the switch of the mod in the language with the code
 // lang, such as en-gb, for the caller to free: from the strings file for that
-// language, else for its base language, else from strings.json5. Reads the
+// language, else for its base language, else from cfg/strings.txt. Reads the
 // files of the mod itself, so that a mod that is switched off still has a
 // name.
 static char *M_ReadSwitchText(
@@ -415,20 +413,20 @@ static char *M_ReadSwitchText(
     char *result = nullptr;
     if (Result_Absorb(M_MountEntry(scratch, &mod->entry, 0))) {
         if (lang != nullptr) {
-            char *const path = String_Format("strings-%s.json5", lang);
+            char *const path = String_Format(MOUNT_CFG "/strings-%s.txt", lang);
             result = M_ReadSettingText(scratch, path, mod->setting_key, field);
             Memory_Free(path);
         }
         const size_t base_length = lang != nullptr ? strcspn(lang, "-_") : 0;
         if (result == nullptr && lang != nullptr && lang[base_length] != '\0') {
-            char *const path =
-                String_Format("strings-%.*s.json5", (int)base_length, lang);
+            char *const path = String_Format(
+                MOUNT_CFG "/strings-%.*s.txt", (int)base_length, lang);
             result = M_ReadSettingText(scratch, path, mod->setting_key, field);
             Memory_Free(path);
         }
         if (result == nullptr) {
             result = M_ReadSettingText(
-                scratch, "strings.json5", mod->setting_key, field);
+                scratch, MOUNT_CFG "/strings.txt", mod->setting_key, field);
         }
     }
     Vfs_Destroy(scratch);

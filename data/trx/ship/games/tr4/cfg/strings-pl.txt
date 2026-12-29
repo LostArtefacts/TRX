@@ -1,0 +1,359 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+enums/input_role/equip_grenade_launcher = \{review}Wyposaż wyrzutnię granatów
+enums/input_role/equip_uzis = \{review}Wyposaż uzi
+
+objects/crossbow_ammo_1_item/name = \{review}Zwykłe bełty do kuszy
+objects/crossbow_ammo_2_item/name = \{review}Zatrute bełty do kuszy
+objects/crossbow_ammo_3_item/name = \{review}Wybuchowe bełty do kuszy
+objects/flare_item/name = \{review}Flary
+objects/grenade_ammo_2_item/name = \{review}Wzmocnione granaty
+objects/grenade_ammo_3_item/name = \{review}Granaty błyskowe
+objects/grenade_ammo_item/name = \{review}Zwykłe granaty
+objects/grenade_gun_item/name = \{review}Wyrzutnia granatów
+objects/pistols_ammo_item/name = \{review}Magazynki do pistoletu
+objects/quest_item_1/name = \{review}Amulet Horusa
+objects/shotgun_ammo_2_item/name = \{review}Naboje do strzelby o szerokim rozrzucie
+objects/shotgun_ammo_item/name = \{review}Zwykłe naboje do strzelby
+objects/uzis_ammo_item/name = \{review}Magazynki do uzi
+objects/uzis_item/name = \{review}Uzi
+
+levels/0/title = \{review}Angkor Wat
+levels/0/hub_title = \{review}Angkor Wat
+levels/0/general/legend = \{review}Kambodża, 1984
+levels/0/objects/puzzle_item_1/name = \{review}Złota czaszka
+
+levels/1/title = \{review}Wyścig po Iris
+levels/1/objects/puzzle_item_1/name = \{review}Złota czaszka
+
+levels/2/title = \{review}Grobowiec Seta
+levels/2/general/legend = \{review}Egipt, współcześnie
+levels/2/objects/puzzle_item_1/name = \{review}Oko Horusa
+levels/2/objects/puzzle_item_1_combo_1/name = \{review}Fragment oka
+levels/2/objects/puzzle_item_1_combo_2/name = \{review}Fragment oka
+levels/2/objects/puzzle_item_2/name = \{review}Ponadczasowe Piaski
+
+levels/3/title = \{review}Komory Grobowe
+levels/3/objects/puzzle_item_1/name = \{review}Dłoń Oriona
+levels/3/objects/puzzle_item_2/name = \{review}Dłoń Syriusza
+levels/3/objects/puzzle_item_3/name = \{review}Talizman skarabeusza
+levels/3/objects/puzzle_item_4/name = \{review}Złoty wąż
+
+levels/4/title = \{review}Dolina Królów
+levels/4/hub_title = \{review}Dolina Królów
+levels/4/objects/puzzle_item_1/name = \{review}Kluczyk do stacyjki
+
+levels/5/title = \{review}KV5
+levels/5/objects/puzzle_item_1/name = \{review}Kluczyk do stacyjki
+
+levels/6/title = \{review}Świątynia w Karnaku
+levels/6/hub_title = \{review}Karnak
+levels/6/objects/key_item_2/name = \{review}Klucz do sali hypostylowej
+levels/6/objects/puzzle_item_1/name = \{review}Talizman słońca
+levels/6/objects/puzzle_item_1_combo_1/name = \{review}Dysk słoneczny
+levels/6/objects/puzzle_item_1_combo_2/name = \{review}Bogini słońca
+levels/6/objects/puzzle_item_2/name = \{review}Kanopa 1
+levels/6/objects/puzzle_item_3/name = \{review}Kanopa 2
+
+levels/7/title = \{review}Wielka Sala Hypostylowa
+levels/7/objects/key_item_2/name = \{review}Klucz do sali hypostylowej
+levels/7/objects/puzzle_item_1/name = \{review}Talizman słońca
+levels/7/objects/puzzle_item_1_combo_1/name = \{review}Dysk słoneczny
+levels/7/objects/puzzle_item_1_combo_2/name = \{review}Bogini słońca
+levels/7/objects/puzzle_item_2/name = \{review}Kanopa 1
+levels/7/objects/puzzle_item_3/name = \{review}Kanopa 2
+
+levels/8/title = \{review}Święte Jezioro
+levels/8/objects/key_item_2/name = \{review}Klucz do sali hypostylowej
+levels/8/objects/puzzle_item_1/name = \{review}Talizman słońca
+levels/8/objects/puzzle_item_1_combo_1/name = \{review}Dysk słoneczny
+levels/8/objects/puzzle_item_1_combo_2/name = \{review}Bogini słońca
+levels/8/objects/puzzle_item_2/name = \{review}Kanopa 1
+levels/8/objects/puzzle_item_3/name = \{review}Kanopa 2
+
+levels/9/title = \{review}Jezioro 2
+
+levels/10/title = \{review}Grobowiec Semerkheta
+levels/10/objects/examine_item_2/name = \{review}Zasady senetu
+levels/10/objects/examine_item_2/description = \{review}Aby wygrać, zdejmij wszystkie swoje pionki z planszy, stawiając je na ostatnim polu z ankh. W swojej turze rzuć patyczkami. Wynik rzutu to liczba widocznych białych stron.\n\nJeśli nie widać żadnej białej strony, wynik rzutu to sześć. Jeśli wyrzucisz sześć lub staniesz na polu z ankh, otrzymujesz dodatkowy ruch. Jeśli staniesz na pionku przeciwnika, wraca on na start.
+levels/10/objects/puzzle_item_4/name = \{review}Kartusz Ba
+levels/10/objects/puzzle_item_4_combo_1/name = \{review}Fragment kartusza 1
+levels/10/objects/puzzle_item_4_combo_2/name = \{review}Fragment kartusza 2
+levels/10/objects/puzzle_item_5/name = \{review}Kartusz Ra
+
+levels/11/title = \{review}Strażnik Semerkheta
+levels/11/objects/puzzle_item_6/name = \{review}Złoty ureusz
+levels/11/objects/puzzle_item_7/name = \{review}Klucz strażnika
+
+levels/12/title = \{review}Pustynna Kolej
+
+levels/13/title = \{review}Aleksandria
+levels/13/hub_title = \{review}Aleksandria
+levels/13/objects/key_item_1/name = \{review}Żeton
+levels/13/objects/key_item_10/name = \{review}Klucz do bramy
+levels/13/objects/pickup_item_1/name = \{review}Zepsuty żuk
+levels/13/objects/pickup_item_2/name = \{review}Rozbite okulary
+levels/13/objects/puzzle_item_1/name = \{review}Trójząb
+levels/13/objects/puzzle_item_2/name = \{review}Zwój muzyczny
+levels/13/objects/puzzle_item_3/name = \{review}Złota gwiazda
+levels/13/objects/puzzle_item_4/name = \{review}Hak z drążkiem
+levels/13/objects/puzzle_item_4_combo_1/name = \{review}Hak ścienny
+levels/13/objects/puzzle_item_4_combo_2/name = \{review}Złamany uchwyt
+levels/13/objects/puzzle_item_5/name = \{review}Strażnik portalu
+levels/13/objects/puzzle_item_5_combo_1/name = \{review}Zdobiony uchwyt
+levels/13/objects/puzzle_item_5_combo_2/name = \{review}Wizerunek Hathor
+levels/13/objects/puzzle_item_6/name = \{review}Klejnot Jeźdźca
+levels/13/objects/puzzle_item_10/name = \{review}Węzeł Faros
+levels/13/objects/puzzle_item_11/name = \{review}Kolumna Faros
+levels/13/objects/puzzle_item_12/name = \{review}Czarny żuk
+
+levels/14/title = \{review}Nadbrzeżne Ruiny
+levels/14/objects/key_item_1/name = \{review}Żeton
+levels/14/objects/key_item_10/name = \{review}Klucz do bramy
+levels/14/objects/pickup_item_1/name = \{review}Zepsuty żuk
+levels/14/objects/pickup_item_2/name = \{review}Rozbite okulary
+levels/14/objects/puzzle_item_1/name = \{review}Trójząb
+levels/14/objects/puzzle_item_2/name = \{review}Zwój muzyczny
+levels/14/objects/puzzle_item_3/name = \{review}Złota gwiazda
+levels/14/objects/puzzle_item_4/name = \{review}Hak z drążkiem
+levels/14/objects/puzzle_item_4_combo_1/name = \{review}Hak ścienny
+levels/14/objects/puzzle_item_4_combo_2/name = \{review}Złamany uchwyt
+levels/14/objects/puzzle_item_5/name = \{review}Strażnik portalu
+levels/14/objects/puzzle_item_5_combo_1/name = \{review}Zdobiony uchwyt
+levels/14/objects/puzzle_item_5_combo_2/name = \{review}Wizerunek Hathor
+levels/14/objects/puzzle_item_6/name = \{review}Klejnot Jeźdźca
+levels/14/objects/puzzle_item_10/name = \{review}Węzeł Faros
+levels/14/objects/puzzle_item_11/name = \{review}Kolumna Faros
+levels/14/objects/puzzle_item_12/name = \{review}Czarny żuk
+
+levels/15/title = \{review}Faros, Świątynia Izydy
+levels/15/objects/key_item_1/name = \{review}Żeton
+levels/15/objects/key_item_10/name = \{review}Klucz do bramy
+levels/15/objects/pickup_item_1/name = \{review}Zepsuty żuk
+levels/15/objects/pickup_item_2/name = \{review}Rozbite okulary
+levels/15/objects/puzzle_item_1/name = \{review}Trójząb
+levels/15/objects/puzzle_item_2/name = \{review}Zwój muzyczny
+levels/15/objects/puzzle_item_3/name = \{review}Złota gwiazda
+levels/15/objects/puzzle_item_4/name = \{review}Hak z drążkiem
+levels/15/objects/puzzle_item_4_combo_1/name = \{review}Hak ścienny
+levels/15/objects/puzzle_item_4_combo_2/name = \{review}Złamany uchwyt
+levels/15/objects/puzzle_item_5/name = \{review}Strażnik portalu
+levels/15/objects/puzzle_item_5_combo_1/name = \{review}Zdobiony uchwyt
+levels/15/objects/puzzle_item_5_combo_2/name = \{review}Wizerunek Hathor
+levels/15/objects/puzzle_item_6/name = \{review}Klejnot Jeźdźca
+levels/15/objects/puzzle_item_10/name = \{review}Węzeł Faros
+levels/15/objects/puzzle_item_11/name = \{review}Kolumna Faros
+levels/15/objects/puzzle_item_12/name = \{review}Czarny żuk
+
+levels/16/title = \{review}Pałace Kleopatry
+levels/16/objects/pickup_item_1/name = \{review}Zepsuty żuk
+levels/16/objects/pickup_item_2/name = \{review}Rozbite okulary
+levels/16/objects/puzzle_item_5/name = \{review}Strażnik portalu
+levels/16/objects/puzzle_item_5_combo_1/name = \{review}Zdobiony uchwyt
+levels/16/objects/puzzle_item_5_combo_2/name = \{review}Wizerunek Hathor
+levels/16/objects/puzzle_item_11/name = \{review}Kolumna Faros
+levels/16/objects/puzzle_item_12/name = \{review}Czarny żuk
+
+levels/17/title = \{review}Katakumby
+levels/17/objects/key_item_1/name = \{review}Żeton
+levels/17/objects/key_item_10/name = \{review}Klucz do bramy
+levels/17/objects/pickup_item_1/name = \{review}Zepsuty żuk
+levels/17/objects/pickup_item_2/name = \{review}Rozbite okulary
+levels/17/objects/puzzle_item_1/name = \{review}Trójząb
+levels/17/objects/puzzle_item_2/name = \{review}Zwój muzyczny
+levels/17/objects/puzzle_item_3/name = \{review}Złota gwiazda
+levels/17/objects/puzzle_item_4/name = \{review}Hak z drążkiem
+levels/17/objects/puzzle_item_5/name = \{review}Strażnik portalu
+levels/17/objects/puzzle_item_5_combo_1/name = \{review}Zdobiony uchwyt
+levels/17/objects/puzzle_item_5_combo_2/name = \{review}Wizerunek Hathor
+levels/17/objects/puzzle_item_6/name = \{review}Klejnot Jeźdźca
+levels/17/objects/puzzle_item_10/name = \{review}Węzeł Faros
+levels/17/objects/puzzle_item_11/name = \{review}Kolumna Faros
+levels/17/objects/puzzle_item_12/name = \{review}Czarny żuk
+
+levels/18/title = \{review}Świątynia Posejdona
+levels/18/objects/pickup_item_1/name = \{review}Zepsuty żuk
+levels/18/objects/pickup_item_2/name = \{review}Rozbite okulary
+levels/18/objects/puzzle_item_1/name = \{review}Trójząb
+levels/18/objects/puzzle_item_2/name = \{review}Zwój muzyczny
+levels/18/objects/puzzle_item_3/name = \{review}Złota gwiazda
+levels/18/objects/puzzle_item_5/name = \{review}Strażnik portalu
+levels/18/objects/puzzle_item_5_combo_1/name = \{review}Zdobiony uchwyt
+levels/18/objects/puzzle_item_5_combo_2/name = \{review}Wizerunek Hathor
+levels/18/objects/puzzle_item_6/name = \{review}Klejnot Jeźdźca
+levels/18/objects/puzzle_item_10/name = \{review}Węzeł Faros
+levels/18/objects/puzzle_item_11/name = \{review}Kolumna Faros
+levels/18/objects/puzzle_item_12/name = \{review}Czarny żuk
+
+levels/19/title = \{review}Zaginiona Biblioteka
+levels/19/objects/examine_item_3/name = \{review}Zwój ognistego kręgu
+levels/19/objects/examine_item_3/description = \{review}Aby węże mogły żyć, wszystkie muszą najpierw znieruchomieć. Pobudź każdego po kolei, a krąg zapłonie w całości.
+levels/19/objects/pickup_item_1/name = \{review}Zepsuty żuk
+levels/19/objects/pickup_item_2/name = \{review}Rozbite okulary
+levels/19/objects/puzzle_item_2/name = \{review}Zwój muzyczny
+levels/19/objects/puzzle_item_3/name = \{review}Złota gwiazda
+levels/19/objects/puzzle_item_5/name = \{review}Strażnik portalu
+levels/19/objects/puzzle_item_5_combo_1/name = \{review}Zdobiony uchwyt
+levels/19/objects/puzzle_item_5_combo_2/name = \{review}Wizerunek Hathor
+levels/19/objects/puzzle_item_6/name = \{review}Klejnot Jeźdźca
+levels/19/objects/puzzle_item_10/name = \{review}Węzeł Faros
+levels/19/objects/puzzle_item_11/name = \{review}Kolumna Faros
+levels/19/objects/puzzle_item_12/name = \{review}Czarny żuk
+
+levels/20/title = \{review}Sala Demetriusza
+levels/20/objects/pickup_item_1/name = \{review}Zepsuty żuk
+levels/20/objects/pickup_item_2/name = \{review}Rozbite okulary
+levels/20/objects/puzzle_item_5/name = \{review}Strażnik portalu
+levels/20/objects/puzzle_item_5_combo_1/name = \{review}Zdobiony uchwyt
+levels/20/objects/puzzle_item_5_combo_2/name = \{review}Wizerunek Hathor
+levels/20/objects/puzzle_item_10/name = \{review}Węzeł Faros
+levels/20/objects/puzzle_item_11/name = \{review}Kolumna Faros
+levels/20/objects/puzzle_item_12/name = \{review}Czarny żuk
+
+levels/21/title = \{review}Miasto Umarłych
+levels/21/objects/puzzle_item_1/name = \{review}Podajnik podtlenku azotu
+levels/21/objects/puzzle_item_1_combo_1/name = \{review}Rura z zaworem
+levels/21/objects/puzzle_item_1_combo_2/name = \{review}Butla z podtlenkiem azotu
+levels/21/objects/puzzle_item_2/name = \{review}Lewarek
+levels/21/objects/puzzle_item_2_combo_1/name = \{review}Korpus lewarka
+levels/21/objects/puzzle_item_2_combo_2/name = \{review}Uchwyt
+levels/21/objects/puzzle_item_4/name = \{review}Klucz do dachu
+levels/21/objects/puzzle_item_5/name = \{review}Klucz z kodem do broni
+levels/21/objects/puzzle_item_8/name = \{review}Detonator min
+levels/21/objects/puzzle_item_8_combo_1/name = \{review}Korpus detonatora min
+levels/21/objects/puzzle_item_8_combo_2/name = \{review}Dane o położeniu min
+
+levels/22/title = \{review}Okopy
+levels/22/objects/puzzle_item_1/name = \{review}Podajnik podtlenku azotu
+levels/22/objects/puzzle_item_1_combo_1/name = \{review}Rura z zaworem
+levels/22/objects/puzzle_item_1_combo_2/name = \{review}Butla z podtlenkiem azotu
+levels/22/objects/puzzle_item_2/name = \{review}Lewarek
+levels/22/objects/puzzle_item_2_combo_1/name = \{review}Korpus lewarka
+levels/22/objects/puzzle_item_2_combo_2/name = \{review}Uchwyt
+levels/22/objects/puzzle_item_4/name = \{review}Klucz do dachu
+levels/22/objects/puzzle_item_5/name = \{review}Klucz z kodem do broni
+levels/22/objects/puzzle_item_8/name = \{review}Detonator min
+levels/22/objects/puzzle_item_8_combo_1/name = \{review}Korpus detonatora min
+levels/22/objects/puzzle_item_8_combo_2/name = \{review}Dane o położeniu min
+
+levels/23/title = \{review}Komnaty Tuluna
+levels/23/objects/puzzle_item_1/name = \{review}Podajnik podtlenku azotu
+levels/23/objects/puzzle_item_1_combo_1/name = \{review}Rura z zaworem
+levels/23/objects/puzzle_item_1_combo_2/name = \{review}Butla z podtlenkiem azotu
+levels/23/objects/puzzle_item_2/name = \{review}Lewarek
+levels/23/objects/puzzle_item_2_combo_1/name = \{review}Korpus lewarka
+levels/23/objects/puzzle_item_2_combo_2/name = \{review}Uchwyt
+levels/23/objects/puzzle_item_4/name = \{review}Klucz do dachu
+levels/23/objects/puzzle_item_5/name = \{review}Klucz z kodem do broni
+levels/23/objects/puzzle_item_8/name = \{review}Detonator min
+levels/23/objects/puzzle_item_8_combo_1/name = \{review}Korpus detonatora min
+levels/23/objects/puzzle_item_8_combo_2/name = \{review}Dane o położeniu min
+
+levels/24/title = \{review}Uliczny Bazar
+levels/24/objects/puzzle_item_1/name = \{review}Podajnik podtlenku azotu
+levels/24/objects/puzzle_item_1_combo_1/name = \{review}Rura z zaworem
+levels/24/objects/puzzle_item_1_combo_2/name = \{review}Butla z podtlenkiem azotu
+levels/24/objects/puzzle_item_2/name = \{review}Lewarek
+levels/24/objects/puzzle_item_2_combo_1/name = \{review}Korpus lewarka
+levels/24/objects/puzzle_item_2_combo_2/name = \{review}Uchwyt
+levels/24/objects/puzzle_item_4/name = \{review}Klucz do dachu
+levels/24/objects/puzzle_item_5/name = \{review}Klucz z kodem do broni
+levels/24/objects/puzzle_item_8/name = \{review}Detonator min
+levels/24/objects/puzzle_item_8_combo_1/name = \{review}Korpus detonatora min
+levels/24/objects/puzzle_item_8_combo_2/name = \{review}Dane o położeniu min
+
+levels/25/title = \{review}Brama Cytadeli
+levels/25/objects/puzzle_item_1/name = \{review}Podajnik podtlenku azotu
+levels/25/objects/puzzle_item_1_combo_1/name = \{review}Rura z zaworem
+levels/25/objects/puzzle_item_1_combo_2/name = \{review}Butla z podtlenkiem azotu
+levels/25/objects/puzzle_item_2/name = \{review}Lewarek
+levels/25/objects/puzzle_item_2_combo_1/name = \{review}Korpus lewarka
+levels/25/objects/puzzle_item_2_combo_2/name = \{review}Uchwyt
+levels/25/objects/puzzle_item_4/name = \{review}Klucz do dachu
+levels/25/objects/puzzle_item_5/name = \{review}Klucz z kodem do broni
+levels/25/objects/puzzle_item_8/name = \{review}Detonator min
+levels/25/objects/puzzle_item_8_combo_1/name = \{review}Korpus detonatora min
+levels/25/objects/puzzle_item_8_combo_2/name = \{review}Dane o położeniu min
+
+levels/26/title = \{review}Cytadela
+
+levels/27/title = \{review}Kompleks Sfinksa
+levels/27/objects/key_item_1/name = \{review}Srebrny klucz
+levels/27/objects/key_item_11/name = \{review}Klucz do zbrojowni
+levels/27/objects/key_item_12/name = \{review}Klucze strażników
+levels/27/objects/puzzle_item_1/name = \{review}Łopata
+levels/27/objects/puzzle_item_1_combo_1/name = \{review}Metalowe ostrze
+levels/27/objects/puzzle_item_1_combo_2/name = \{review}Drewniany uchwyt
+levels/27/objects/puzzle_item_5/name = \{review}Święte Pismo
+levels/27/objects/puzzle_item_6/name = \{review}Klucz do szybu zachodniego
+
+levels/28/title = \{review}Świątynia w Dolinie
+
+levels/29/title = \{review}Pod Sfinksem
+levels/29/objects/examine_item_1/name = \{review}Skrawek papieru
+levels/29/objects/key_item_11/name = \{review}Klucz do zbrojowni
+levels/29/objects/key_item_12/name = \{review}Klucze strażników
+levels/29/objects/puzzle_item_1/name = \{review}Kamień Maat
+levels/29/objects/puzzle_item_2/name = \{review}Kamień Chepri
+levels/29/objects/puzzle_item_3/name = \{review}Kamień Atuma
+levels/29/objects/puzzle_item_4/name = \{review}Kamień Re
+levels/29/objects/puzzle_item_5/name = \{review}Święte Pismo
+levels/29/objects/puzzle_item_6/name = \{review}Klucz do szybu zachodniego
+
+levels/30/title = \{review}Piramida Menkaure
+levels/30/objects/key_item_11/name = \{review}Klucz do zbrojowni
+levels/30/objects/key_item_12/name = \{review}Klucze strażników
+levels/30/objects/puzzle_item_5/name = \{review}Święte Pismo
+levels/30/objects/puzzle_item_6/name = \{review}Klucz do szybu zachodniego
+
+levels/31/title = \{review}Wewnątrz Piramidy Menkaure
+levels/31/objects/key_item_11/name = \{review}Klucz do zbrojowni
+levels/31/objects/key_item_12/name = \{review}Klucze strażników
+levels/31/objects/puzzle_item_5/name = \{review}Święte Pismo
+levels/31/objects/puzzle_item_6/name = \{review}Klucz do szybu zachodniego
+
+levels/32/title = \{review}Mastaby
+levels/32/objects/key_item_11/name = \{review}Klucz do zbrojowni
+levels/32/objects/key_item_12/name = \{review}Klucze strażników
+levels/32/objects/pickup_item_1/name = \{review}Worek z piaskiem
+levels/32/objects/pickup_item_2/name = \{review}Kanister
+levels/32/objects/puzzle_item_5/name = \{review}Święte Pismo
+levels/32/objects/puzzle_item_6/name = \{review}Klucz do szybu zachodniego
+levels/32/objects/puzzle_item_7/name = \{review}Klucz do szybu północnego
+levels/32/objects/puzzle_item_8/name = \{review}Klucz do szybu południowego
+
+levels/33/title = \{review}Wielka Piramida
+levels/33/objects/key_item_11/name = \{review}Klucz do zbrojowni
+levels/33/objects/key_item_12/name = \{review}Klucze strażników
+levels/33/objects/puzzle_item_5/name = \{review}Święte Pismo
+levels/33/objects/puzzle_item_6/name = \{review}Klucz do szybu zachodniego
+levels/33/objects/puzzle_item_7/name = \{review}Klucz do szybu północnego
+levels/33/objects/puzzle_item_8/name = \{review}Klucz do szybu południowego
+
+levels/34/title = \{review}Piramidy Królowych Chufu
+levels/34/objects/key_item_11/name = \{review}Klucz do zbrojowni
+levels/34/objects/key_item_12/name = \{review}Klucze strażników
+levels/34/objects/puzzle_item_5/name = \{review}Święte Pismo
+levels/34/objects/puzzle_item_6/name = \{review}Klucz do szybu zachodniego
+levels/34/objects/puzzle_item_7/name = \{review}Klucz do szybu północnego
+levels/34/objects/puzzle_item_8/name = \{review}Klucz do szybu południowego
+levels/34/objects/puzzle_item_9/name = \{review}Klucz do szybu wschodniego
+
+levels/35/title = \{review}Wewnątrz Wielkiej Piramidy
+levels/35/objects/key_item_11/name = \{review}Klucz do zbrojowni
+levels/35/objects/key_item_12/name = \{review}Klucze strażników
+levels/35/objects/puzzle_item_5/name = \{review}Święte Pismo
+levels/35/objects/puzzle_item_6/name = \{review}Klucz do szybu zachodniego
+levels/35/objects/puzzle_item_7/name = \{review}Klucz do szybu północnego
+levels/35/objects/puzzle_item_8/name = \{review}Klucz do szybu południowego
+levels/35/objects/puzzle_item_9/name = \{review}Klucz do szybu wschodniego
+
+levels/36/title = \{review}Świątynia Horusa
+levels/36/objects/key_item_11/name = \{review}Klucz do zbrojowni
+levels/36/objects/key_item_12/name = \{review}Klucze strażników
+levels/36/objects/puzzle_item_5/name = \{review}Święte Pismo
+
+levels/37/title = \{review}Świątynia Horusa
+levels/37/objects/key_item_11/name = \{review}Klucz do zbrojowni
+levels/37/objects/key_item_12/name = \{review}Klucze strażników

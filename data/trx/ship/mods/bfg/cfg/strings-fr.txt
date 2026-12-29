@@ -1,0 +1,17 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+console/cmd/bignasty/failure = \{review}Il n'y a pas de place pour cela dans ce niveau.
+console/cmd/bignasty/got = \{review}Vous avez obtenu le BFG9000.
+console/cmd/bignasty/greedy = \{review}Vous l'avez déjà.
+console/cmd/bignasty/help = \{review}Commande une livraison spéciale.
+console/cmd/bignasty/success_1 = \{review}Livraison spéciale !
+console/cmd/bignasty/success_2 = \{review}Regardez en l'air !
+console/cmd/bignasty/success_3 = \{review}Les cellules bourdonnent…
+
+settings/mods.bfg.enabled/title = BFG9000
+settings/mods.bfg.enabled/description = \{review}Ajoute le BFG9000, une arme pour rire. La commande de console /bignasty le fait venir.
+
+objects/dash:bfg_ammo_item/name = \{review}Cellules à plasma|plasma_cells|bfg_ammo
+objects/dash:bfg_ball/name = \{review}Boule de plasma|plasma_ball
+objects/dash:bfg_item/name = BFG9000|bfg|bfg9000

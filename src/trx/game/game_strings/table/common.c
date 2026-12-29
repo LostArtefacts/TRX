@@ -13,11 +13,12 @@ static VECTOR *m_GST_Layers = nullptr;
 
 static void M_Apply(const GS_TABLE *const table, const bool is_level)
 {
-    for (const GS_GAME_STRING_ENTRY *cur = table->game_strings;
-         cur != nullptr && cur->key != nullptr; cur++) {
-        if (cur->value == nullptr) {
-            LOG_ERROR("Invalid game string value: %s", cur->key);
-        } else if (is_level) {
+    for (int32_t i = 0;
+         table->game_strings != nullptr && i < table->game_strings->count;
+         i++) {
+        const GS_GAME_STRING_ENTRY *const cur =
+            Vector_Get(table->game_strings, i);
+        if (is_level) {
             GameString_Override(cur->key, cur->value);
         } else {
             GameString_Define(cur->key, cur->value);
@@ -108,13 +109,12 @@ void GameStringTable_Shutdown(void)
     }
 }
 
-RESULT GameStringTable_Load(
+void GameStringTable_Load(
     const char *const name, const char *const data, const size_t size,
     const bool load_levels)
 {
-    GS_FILE *gs_file = nullptr;
-    MUST(GS_File_CreateFromData(name, data, size, load_levels, &gs_file));
+    GS_FILE *const gs_file =
+        GS_File_CreateFromData(name, data, size, load_levels);
     ASSERT(m_GST_Layers != nullptr);
     Vector_Add(m_GST_Layers, &gs_file);
-    return OK;
 }

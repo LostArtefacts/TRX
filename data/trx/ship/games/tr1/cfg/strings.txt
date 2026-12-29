@@ -1,0 +1,96 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+general/misc/empty_slot_fmt = - EMPTY SLOT %d -
+general/stats/secrets = Secrets
+
+settings/visuals.enable_gun_lighting/description = Enables dynamic lighting to be generated for gunshots and explosions, similar to TR2+.
+settings/visuals.fix_animated_sprites/description = Fixes original issues in The Cistern and Tomb of Tihocan where plant sprites in water areas do not animate.
+
+objects/large_medipack_item/name = Large Medi Pack
+objects/small_medipack_item/name = Small Medi Pack
+
+cutscenes/0/title = Cutscene 1
+
+cutscenes/1/title = Cutscene 2
+
+cutscenes/2/title = Cutscene 3
+
+cutscenes/3/title = Cutscene 4
+
+levels/0/title = Lara's Home
+
+levels/1/title = Caves
+
+levels/2/title = City of Vilcabamba
+levels/2/objects/key_item_1/name = Silver Key
+levels/2/objects/puzzle_item_1/name = Gold Idol
+
+levels/3/title = Lost Valley
+levels/3/objects/puzzle_item_1/name = Machine Cog
+
+levels/4/title = Tomb of Qualopec
+
+levels/5/title = St. Francis' Folly
+levels/5/objects/key_item_1/name = Neptune Key
+levels/5/objects/key_item_2/name = Atlas Key
+levels/5/objects/key_item_3/name = Damocles Key
+levels/5/objects/key_item_4/name = Thor Key
+
+levels/6/title = Colosseum
+levels/6/objects/key_item_1/name = Rusty Key
+
+levels/7/title = Palace Midas
+levels/7/objects/puzzle_item_1/name = Gold Bar
+
+levels/8/title = The Cistern
+levels/8/objects/key_item_1/name = Gold Key
+levels/8/objects/key_item_2/name = Silver Key
+levels/8/objects/key_item_3/name = Rusty Key
+
+levels/9/title = Tomb of Tihocan
+levels/9/objects/key_item_1/name = Gold Key
+levels/9/objects/key_item_2/name = Rusty Key
+levels/9/objects/key_item_3/name = Rusty Key
+
+levels/10/title = City of Khamoon
+levels/10/objects/key_item_1/name = Sapphire Key
+
+levels/11/title = Obelisk of Khamoon
+levels/11/objects/key_item_1/name = Sapphire Key
+levels/11/objects/puzzle_item_1/name = Eye of Horus
+levels/11/objects/puzzle_item_2/name = Scarab
+levels/11/objects/puzzle_item_3/name = Seal of Anubis
+levels/11/objects/puzzle_item_4/name = Ankh
+
+levels/12/title = Sanctuary of the Scion
+levels/12/objects/key_item_1/name = Gold Key
+levels/12/objects/puzzle_item_1/name = Ankh
+levels/12/objects/puzzle_item_2/name = Scarab
+
+levels/13/title = Natla's Mines
+levels/13/objects/puzzle_item_1/name = Fuse
+levels/13/objects/puzzle_item_2/name = Pyramid Key
+
+levels/14/title = Atlantis
+
+levels/15/title = The Great Pyramid
+
+levels/16/title = Dummy
+
+levels/17/title = Dummy
+
+levels/18/title = Dummy
+
+levels/19/title = Dummy
+
+levels/20/title = Title
+
+levels/21/title = Current Position
+
+demos/0/title = City of Vilcabamba
+demos/0/objects/key_item_1/name = Silver Key
+demos/0/objects/puzzle_item_1/name = Gold Idol
+
+demos/1/title = Lost Valley
+demos/1/objects/puzzle_item_1/name = Machine Cog
