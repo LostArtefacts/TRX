@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
 from shared.docker.game_entrypoint import main
 
-main(platform="win32")
+if __name__ == "__main__":
+    main(platform="win32")

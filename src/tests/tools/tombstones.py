@@ -32,14 +32,20 @@ def has_release_history() -> bool:
 
 @unittest.skipUnless(has_release_history(), "needs the history of 1.13")
 class TestTombstones(unittest.TestCase):
+    tombstones: dict[str, list[str]]
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.tombstones = generate_tombstones(ROOT, SHIP_DIR)
+
     def test_a_file_of_the_old_modules_folder_is_listed(self) -> None:
-        tombstones = generate_tombstones(ROOT, SHIP_DIR)
+        tombstones = self.tombstones
         old = git("show", f"{RELEASE_1_13}:data/trx/ship/{OLD_MODULE}").stdout
         self.assertIn(OLD_MODULE, tombstones)
         self.assertIn(f"{fnv1a64(old):016x}", tombstones[OLD_MODULE])
 
     def test_the_moved_folders_are_not_listed_as_shipped(self) -> None:
-        tombstones = generate_tombstones(ROOT, SHIP_DIR)
+        tombstones = self.tombstones
         self.assertNotIn("lua/common/inv_ring.lua", tombstones)
         self.assertTrue(Path(SHIP_DIR / "lua/common/inv_ring.lua").is_file())
 
