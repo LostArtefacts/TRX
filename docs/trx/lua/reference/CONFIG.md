@@ -44,7 +44,7 @@ belongs to that game and goes when it does.
     Properties:
     - <a id="config.Shape.default" name="config.Shape.default"></a>**`default`**: any. What the setting holds until the player changes it, and what [`trx.config.reset`](#config.reset) puts back.
     - <a id="config.Shape.key" name="config.Shape.key"></a>**`key`**: string. Dotted path the setting answers to. The last segment is what the settings file keys it on, so it has to differ from every other setting's.
-    - <a id="config.Shape.kind" name="config.Shape.kind"></a>**`kind`**: string. One of `boolean`, `integer`, `number`, `color`, `enum`, `dynamic_enum` or `string`. A declaration writes `boolean`, `integer` or `dynamic_enum`; the rest name storage the engine owns.
+    - <a id="config.Shape.kind" name="config.Shape.kind"></a>**`kind`**: string. One of `boolean`, `integer`, `number`, `color`, `enum`, `dynamic_enum` or `string`. A declaration writes `boolean`, `integer`, `color` or `dynamic_enum`; the rest name storage the engine owns. A `color` defaults to a [`trx.math.Color`](MATH.md#math.Color) or the hex text one is written as.
     - <a id="config.Shape.max" name="config.Shape.max"></a>**`max`**: integer, optional. Highest value a number takes. Absent, it takes as high a number as it can hold.
     - <a id="config.Shape.min" name="config.Shape.min"></a>**`min`**: integer, optional. Lowest value a number takes. Absent, it takes as low a number as it can hold.
     - <a id="config.Shape.percent" name="config.Shape.percent"></a>**`percent`**: boolean, optional. Marks a number stored 0-1 but entered and shown as a 0-100 percentage.

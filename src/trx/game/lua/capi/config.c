@@ -402,6 +402,9 @@ static TRX_VALUE_TYPE M_ReadKind(lua_State *const L, const char *const kind)
     if (strcmp(kind, "integer") == 0) {
         return TVT_S32;
     }
+    if (strcmp(kind, "color") == 0) {
+        return TVT_RGB_888;
+    }
     if (strcmp(kind, "dynamic_enum") == 0) {
         return TVT_DYNAMIC_ENUM;
     }
@@ -448,6 +451,9 @@ static M_DECLARATION M_ReadDeclaration(lua_State *const L)
     case TVT_S32:
         spec.default_value =
             (TRX_VALUE) { .type = TVT_S32, .as_int = luaL_checkinteger(L, -1) };
+        break;
+    case TVT_RGB_888:
+        spec.default_value = LUA_CheckValue(L, -1, TVT_RGB_888);
         break;
     default:
         spec.default_value = (TRX_VALUE) { .type = TVT_DYNAMIC_ENUM };
