@@ -1,0 +1,359 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+enums/input_role/equip_grenade_launcher = \{review}Оснастить гранатомёт
+enums/input_role/equip_uzis = \{review}Оснастить узи
+
+objects/crossbow_ammo_1_item/name = \{review}Обычные стрелы для арбалета
+objects/crossbow_ammo_2_item/name = \{review}Отравленные стрелы для арбалета
+objects/crossbow_ammo_3_item/name = \{review}Взрывные стрелы для арбалета
+objects/flare_item/name = \{review}Вспышки
+objects/grenade_ammo_2_item/name = \{review}Усиленные гранаты
+objects/grenade_ammo_3_item/name = \{review}Светошумовые гранаты
+objects/grenade_ammo_item/name = \{review}Обычные гранаты
+objects/grenade_gun_item/name = \{review}Гранатомёт
+objects/pistols_ammo_item/name = \{review}Магазины для пистолета
+objects/quest_item_1/name = \{review}Амулет Гора
+objects/shotgun_ammo_2_item/name = \{review}Патроны для дробовика с широким разлётом
+objects/shotgun_ammo_item/name = \{review}Обычные патроны для дробовика
+objects/uzis_ammo_item/name = \{review}Обоймы для узи
+objects/uzis_item/name = \{review}Узи
+
+levels/0/title = \{review}Ангкор-Ват
+levels/0/hub_title = \{review}Ангкор-Ват
+levels/0/general/legend = \{review}Камбоджа, 1984
+levels/0/objects/puzzle_item_1/name = \{review}Золотой череп
+
+levels/1/title = \{review}Гонка за Ирисом
+levels/1/objects/puzzle_item_1/name = \{review}Золотой череп
+
+levels/2/title = \{review}Гробница Сета
+levels/2/general/legend = \{review}Египет, наши дни
+levels/2/objects/puzzle_item_1/name = \{review}Глаз Гора
+levels/2/objects/puzzle_item_1_combo_1/name = \{review}Часть глаза
+levels/2/objects/puzzle_item_1_combo_2/name = \{review}Часть глаза
+levels/2/objects/puzzle_item_2/name = \{review}Вечные пески
+
+levels/3/title = \{review}Погребальные камеры
+levels/3/objects/puzzle_item_1/name = \{review}Рука Ориона
+levels/3/objects/puzzle_item_2/name = \{review}Рука Сириуса
+levels/3/objects/puzzle_item_3/name = \{review}Талисман-скарабей
+levels/3/objects/puzzle_item_4/name = \{review}Золотой змей
+
+levels/4/title = \{review}Долина царей
+levels/4/hub_title = \{review}Долина царей
+levels/4/objects/puzzle_item_1/name = \{review}Ключ зажигания
+
+levels/5/title = \{review}KV5
+levels/5/objects/puzzle_item_1/name = \{review}Ключ зажигания
+
+levels/6/title = \{review}Храм Карнака
+levels/6/hub_title = \{review}Карнак
+levels/6/objects/key_item_2/name = \{review}Ключ от гипостильного зала
+levels/6/objects/puzzle_item_1/name = \{review}Солнечный талисман
+levels/6/objects/puzzle_item_1_combo_1/name = \{review}Солнечный диск
+levels/6/objects/puzzle_item_1_combo_2/name = \{review}Богиня солнца
+levels/6/objects/puzzle_item_2/name = \{review}Канопа 1
+levels/6/objects/puzzle_item_3/name = \{review}Канопа 2
+
+levels/7/title = \{review}Большой гипостильный зал
+levels/7/objects/key_item_2/name = \{review}Ключ от гипостильного зала
+levels/7/objects/puzzle_item_1/name = \{review}Солнечный талисман
+levels/7/objects/puzzle_item_1_combo_1/name = \{review}Солнечный диск
+levels/7/objects/puzzle_item_1_combo_2/name = \{review}Богиня солнца
+levels/7/objects/puzzle_item_2/name = \{review}Канопа 1
+levels/7/objects/puzzle_item_3/name = \{review}Канопа 2
+
+levels/8/title = \{review}Священное озеро
+levels/8/objects/key_item_2/name = \{review}Ключ от гипостильного зала
+levels/8/objects/puzzle_item_1/name = \{review}Солнечный талисман
+levels/8/objects/puzzle_item_1_combo_1/name = \{review}Солнечный диск
+levels/8/objects/puzzle_item_1_combo_2/name = \{review}Богиня солнца
+levels/8/objects/puzzle_item_2/name = \{review}Канопа 1
+levels/8/objects/puzzle_item_3/name = \{review}Канопа 2
+
+levels/9/title = \{review}Озеро 2
+
+levels/10/title = \{review}Гробница Семерхета
+levels/10/objects/examine_item_2/name = \{review}Правила сенета
+levels/10/objects/examine_item_2/description = \{review}Чтобы выиграть, уведите все свои фишки с доски, поставив их на последнюю клетку с анхом. В свой ход бросьте палочки. Число очков равно числу выпавших белых сторон.\n\nЕсли не выпало ни одной белой стороны, число очков равно шести. Если выпало шесть очков или фишка встала на клетку с анхом, полагается дополнительный ход. Если фишка встала на фишку противника, та возвращается на старт.
+levels/10/objects/puzzle_item_4/name = \{review}Картуш Ба
+levels/10/objects/puzzle_item_4_combo_1/name = \{review}Часть картуша 1
+levels/10/objects/puzzle_item_4_combo_2/name = \{review}Часть картуша 2
+levels/10/objects/puzzle_item_5/name = \{review}Картуш Ра
+
+levels/11/title = \{review}Страж Семерхета
+levels/11/objects/puzzle_item_6/name = \{review}Золотой урей
+levels/11/objects/puzzle_item_7/name = \{review}Ключ стража
+
+levels/12/title = \{review}Железная дорога в пустыне
+
+levels/13/title = \{review}Александрия
+levels/13/hub_title = \{review}Александрия
+levels/13/objects/key_item_1/name = \{review}Жетон
+levels/13/objects/key_item_10/name = \{review}Ключ от ворот
+levels/13/objects/pickup_item_1/name = \{review}Сломанный жук
+levels/13/objects/pickup_item_2/name = \{review}Разбитые очки
+levels/13/objects/puzzle_item_1/name = \{review}Трезубец
+levels/13/objects/puzzle_item_2/name = \{review}Нотный свиток
+levels/13/objects/puzzle_item_3/name = \{review}Золотая звезда
+levels/13/objects/puzzle_item_4/name = \{review}Крюк с шестом
+levels/13/objects/puzzle_item_4_combo_1/name = \{review}Настенный крюк
+levels/13/objects/puzzle_item_4_combo_2/name = \{review}Сломанная рукоять
+levels/13/objects/puzzle_item_5/name = \{review}Страж портала
+levels/13/objects/puzzle_item_5_combo_1/name = \{review}Узорная рукоять
+levels/13/objects/puzzle_item_5_combo_2/name = \{review}Изваяние Хатхор
+levels/13/objects/puzzle_item_6/name = \{review}Камень всадника
+levels/13/objects/puzzle_item_10/name = \{review}Узел Фароса
+levels/13/objects/puzzle_item_11/name = \{review}Колонна Фароса
+levels/13/objects/puzzle_item_12/name = \{review}Чёрный жук
+
+levels/14/title = \{review}Прибрежные руины
+levels/14/objects/key_item_1/name = \{review}Жетон
+levels/14/objects/key_item_10/name = \{review}Ключ от ворот
+levels/14/objects/pickup_item_1/name = \{review}Сломанный жук
+levels/14/objects/pickup_item_2/name = \{review}Разбитые очки
+levels/14/objects/puzzle_item_1/name = \{review}Трезубец
+levels/14/objects/puzzle_item_2/name = \{review}Нотный свиток
+levels/14/objects/puzzle_item_3/name = \{review}Золотая звезда
+levels/14/objects/puzzle_item_4/name = \{review}Крюк с шестом
+levels/14/objects/puzzle_item_4_combo_1/name = \{review}Настенный крюк
+levels/14/objects/puzzle_item_4_combo_2/name = \{review}Сломанная рукоять
+levels/14/objects/puzzle_item_5/name = \{review}Страж портала
+levels/14/objects/puzzle_item_5_combo_1/name = \{review}Узорная рукоять
+levels/14/objects/puzzle_item_5_combo_2/name = \{review}Изваяние Хатхор
+levels/14/objects/puzzle_item_6/name = \{review}Камень всадника
+levels/14/objects/puzzle_item_10/name = \{review}Узел Фароса
+levels/14/objects/puzzle_item_11/name = \{review}Колонна Фароса
+levels/14/objects/puzzle_item_12/name = \{review}Чёрный жук
+
+levels/15/title = \{review}Фарос, храм Исиды
+levels/15/objects/key_item_1/name = \{review}Жетон
+levels/15/objects/key_item_10/name = \{review}Ключ от ворот
+levels/15/objects/pickup_item_1/name = \{review}Сломанный жук
+levels/15/objects/pickup_item_2/name = \{review}Разбитые очки
+levels/15/objects/puzzle_item_1/name = \{review}Трезубец
+levels/15/objects/puzzle_item_2/name = \{review}Нотный свиток
+levels/15/objects/puzzle_item_3/name = \{review}Золотая звезда
+levels/15/objects/puzzle_item_4/name = \{review}Крюк с шестом
+levels/15/objects/puzzle_item_4_combo_1/name = \{review}Настенный крюк
+levels/15/objects/puzzle_item_4_combo_2/name = \{review}Сломанная рукоять
+levels/15/objects/puzzle_item_5/name = \{review}Страж портала
+levels/15/objects/puzzle_item_5_combo_1/name = \{review}Узорная рукоять
+levels/15/objects/puzzle_item_5_combo_2/name = \{review}Изваяние Хатхор
+levels/15/objects/puzzle_item_6/name = \{review}Камень всадника
+levels/15/objects/puzzle_item_10/name = \{review}Узел Фароса
+levels/15/objects/puzzle_item_11/name = \{review}Колонна Фароса
+levels/15/objects/puzzle_item_12/name = \{review}Чёрный жук
+
+levels/16/title = \{review}Дворцы Клеопатры
+levels/16/objects/pickup_item_1/name = \{review}Сломанный жук
+levels/16/objects/pickup_item_2/name = \{review}Разбитые очки
+levels/16/objects/puzzle_item_5/name = \{review}Страж портала
+levels/16/objects/puzzle_item_5_combo_1/name = \{review}Узорная рукоять
+levels/16/objects/puzzle_item_5_combo_2/name = \{review}Изваяние Хатхор
+levels/16/objects/puzzle_item_11/name = \{review}Колонна Фароса
+levels/16/objects/puzzle_item_12/name = \{review}Чёрный жук
+
+levels/17/title = \{review}Катакомбы
+levels/17/objects/key_item_1/name = \{review}Жетон
+levels/17/objects/key_item_10/name = \{review}Ключ от ворот
+levels/17/objects/pickup_item_1/name = \{review}Сломанный жук
+levels/17/objects/pickup_item_2/name = \{review}Разбитые очки
+levels/17/objects/puzzle_item_1/name = \{review}Трезубец
+levels/17/objects/puzzle_item_2/name = \{review}Нотный свиток
+levels/17/objects/puzzle_item_3/name = \{review}Золотая звезда
+levels/17/objects/puzzle_item_4/name = \{review}Крюк с шестом
+levels/17/objects/puzzle_item_5/name = \{review}Страж портала
+levels/17/objects/puzzle_item_5_combo_1/name = \{review}Узорная рукоять
+levels/17/objects/puzzle_item_5_combo_2/name = \{review}Изваяние Хатхор
+levels/17/objects/puzzle_item_6/name = \{review}Камень всадника
+levels/17/objects/puzzle_item_10/name = \{review}Узел Фароса
+levels/17/objects/puzzle_item_11/name = \{review}Колонна Фароса
+levels/17/objects/puzzle_item_12/name = \{review}Чёрный жук
+
+levels/18/title = \{review}Храм Посейдона
+levels/18/objects/pickup_item_1/name = \{review}Сломанный жук
+levels/18/objects/pickup_item_2/name = \{review}Разбитые очки
+levels/18/objects/puzzle_item_1/name = \{review}Трезубец
+levels/18/objects/puzzle_item_2/name = \{review}Нотный свиток
+levels/18/objects/puzzle_item_3/name = \{review}Золотая звезда
+levels/18/objects/puzzle_item_5/name = \{review}Страж портала
+levels/18/objects/puzzle_item_5_combo_1/name = \{review}Узорная рукоять
+levels/18/objects/puzzle_item_5_combo_2/name = \{review}Изваяние Хатхор
+levels/18/objects/puzzle_item_6/name = \{review}Камень всадника
+levels/18/objects/puzzle_item_10/name = \{review}Узел Фароса
+levels/18/objects/puzzle_item_11/name = \{review}Колонна Фароса
+levels/18/objects/puzzle_item_12/name = \{review}Чёрный жук
+
+levels/19/title = \{review}Затерянная библиотека
+levels/19/objects/examine_item_3/name = \{review}Свиток огненного круга
+levels/19/objects/examine_item_3/description = \{review}Чтобы змеи ожили, сначала всё должно замереть. Потревожь каждую по очереди, и огненный круг замкнётся.
+levels/19/objects/pickup_item_1/name = \{review}Сломанный жук
+levels/19/objects/pickup_item_2/name = \{review}Разбитые очки
+levels/19/objects/puzzle_item_2/name = \{review}Нотный свиток
+levels/19/objects/puzzle_item_3/name = \{review}Золотая звезда
+levels/19/objects/puzzle_item_5/name = \{review}Страж портала
+levels/19/objects/puzzle_item_5_combo_1/name = \{review}Узорная рукоять
+levels/19/objects/puzzle_item_5_combo_2/name = \{review}Изваяние Хатхор
+levels/19/objects/puzzle_item_6/name = \{review}Камень всадника
+levels/19/objects/puzzle_item_10/name = \{review}Узел Фароса
+levels/19/objects/puzzle_item_11/name = \{review}Колонна Фароса
+levels/19/objects/puzzle_item_12/name = \{review}Чёрный жук
+
+levels/20/title = \{review}Зал Деметрия
+levels/20/objects/pickup_item_1/name = \{review}Сломанный жук
+levels/20/objects/pickup_item_2/name = \{review}Разбитые очки
+levels/20/objects/puzzle_item_5/name = \{review}Страж портала
+levels/20/objects/puzzle_item_5_combo_1/name = \{review}Узорная рукоять
+levels/20/objects/puzzle_item_5_combo_2/name = \{review}Изваяние Хатхор
+levels/20/objects/puzzle_item_10/name = \{review}Узел Фароса
+levels/20/objects/puzzle_item_11/name = \{review}Колонна Фароса
+levels/20/objects/puzzle_item_12/name = \{review}Чёрный жук
+
+levels/21/title = \{review}Город мёртвых
+levels/21/objects/puzzle_item_1/name = \{review}Подача закиси азота
+levels/21/objects/puzzle_item_1_combo_1/name = \{review}Труба с вентилем
+levels/21/objects/puzzle_item_1_combo_2/name = \{review}Баллон с закисью азота
+levels/21/objects/puzzle_item_2/name = \{review}Домкрат
+levels/21/objects/puzzle_item_2_combo_1/name = \{review}Корпус домкрата
+levels/21/objects/puzzle_item_2_combo_2/name = \{review}Рукоять
+levels/21/objects/puzzle_item_4/name = \{review}Ключ от крыши
+levels/21/objects/puzzle_item_5/name = \{review}Ключ с кодом оружия
+levels/21/objects/puzzle_item_8/name = \{review}Детонатор мин
+levels/21/objects/puzzle_item_8_combo_1/name = \{review}Корпус детонатора мин
+levels/21/objects/puzzle_item_8_combo_2/name = \{review}Данные о расположении мин
+
+levels/22/title = \{review}Траншеи
+levels/22/objects/puzzle_item_1/name = \{review}Подача закиси азота
+levels/22/objects/puzzle_item_1_combo_1/name = \{review}Труба с вентилем
+levels/22/objects/puzzle_item_1_combo_2/name = \{review}Баллон с закисью азота
+levels/22/objects/puzzle_item_2/name = \{review}Домкрат
+levels/22/objects/puzzle_item_2_combo_1/name = \{review}Корпус домкрата
+levels/22/objects/puzzle_item_2_combo_2/name = \{review}Рукоять
+levels/22/objects/puzzle_item_4/name = \{review}Ключ от крыши
+levels/22/objects/puzzle_item_5/name = \{review}Ключ с кодом оружия
+levels/22/objects/puzzle_item_8/name = \{review}Детонатор мин
+levels/22/objects/puzzle_item_8_combo_1/name = \{review}Корпус детонатора мин
+levels/22/objects/puzzle_item_8_combo_2/name = \{review}Данные о расположении мин
+
+levels/23/title = \{review}Покои Тулуна
+levels/23/objects/puzzle_item_1/name = \{review}Подача закиси азота
+levels/23/objects/puzzle_item_1_combo_1/name = \{review}Труба с вентилем
+levels/23/objects/puzzle_item_1_combo_2/name = \{review}Баллон с закисью азота
+levels/23/objects/puzzle_item_2/name = \{review}Домкрат
+levels/23/objects/puzzle_item_2_combo_1/name = \{review}Корпус домкрата
+levels/23/objects/puzzle_item_2_combo_2/name = \{review}Рукоять
+levels/23/objects/puzzle_item_4/name = \{review}Ключ от крыши
+levels/23/objects/puzzle_item_5/name = \{review}Ключ с кодом оружия
+levels/23/objects/puzzle_item_8/name = \{review}Детонатор мин
+levels/23/objects/puzzle_item_8_combo_1/name = \{review}Корпус детонатора мин
+levels/23/objects/puzzle_item_8_combo_2/name = \{review}Данные о расположении мин
+
+levels/24/title = \{review}Уличный базар
+levels/24/objects/puzzle_item_1/name = \{review}Подача закиси азота
+levels/24/objects/puzzle_item_1_combo_1/name = \{review}Труба с вентилем
+levels/24/objects/puzzle_item_1_combo_2/name = \{review}Баллон с закисью азота
+levels/24/objects/puzzle_item_2/name = \{review}Домкрат
+levels/24/objects/puzzle_item_2_combo_1/name = \{review}Корпус домкрата
+levels/24/objects/puzzle_item_2_combo_2/name = \{review}Рукоять
+levels/24/objects/puzzle_item_4/name = \{review}Ключ от крыши
+levels/24/objects/puzzle_item_5/name = \{review}Ключ с кодом оружия
+levels/24/objects/puzzle_item_8/name = \{review}Детонатор мин
+levels/24/objects/puzzle_item_8_combo_1/name = \{review}Корпус детонатора мин
+levels/24/objects/puzzle_item_8_combo_2/name = \{review}Данные о расположении мин
+
+levels/25/title = \{review}Ворота цитадели
+levels/25/objects/puzzle_item_1/name = \{review}Подача закиси азота
+levels/25/objects/puzzle_item_1_combo_1/name = \{review}Труба с вентилем
+levels/25/objects/puzzle_item_1_combo_2/name = \{review}Баллон с закисью азота
+levels/25/objects/puzzle_item_2/name = \{review}Домкрат
+levels/25/objects/puzzle_item_2_combo_1/name = \{review}Корпус домкрата
+levels/25/objects/puzzle_item_2_combo_2/name = \{review}Рукоять
+levels/25/objects/puzzle_item_4/name = \{review}Ключ от крыши
+levels/25/objects/puzzle_item_5/name = \{review}Ключ с кодом оружия
+levels/25/objects/puzzle_item_8/name = \{review}Детонатор мин
+levels/25/objects/puzzle_item_8_combo_1/name = \{review}Корпус детонатора мин
+levels/25/objects/puzzle_item_8_combo_2/name = \{review}Данные о расположении мин
+
+levels/26/title = \{review}Цитадель
+
+levels/27/title = \{review}Комплекс Сфинкса
+levels/27/objects/key_item_1/name = \{review}Серебряный ключ
+levels/27/objects/key_item_11/name = \{review}Ключ от оружейной
+levels/27/objects/key_item_12/name = \{review}Ключи охраны
+levels/27/objects/puzzle_item_1/name = \{review}Лопата
+levels/27/objects/puzzle_item_1_combo_1/name = \{review}Металлический клинок
+levels/27/objects/puzzle_item_1_combo_2/name = \{review}Деревянная рукоять
+levels/27/objects/puzzle_item_5/name = \{review}Священное писание
+levels/27/objects/puzzle_item_6/name = \{review}Ключ от западной шахты
+
+levels/28/title = \{review}Храм в долине
+
+levels/29/title = \{review}Под Сфинксом
+levels/29/objects/examine_item_1/name = \{review}Клочок бумаги
+levels/29/objects/key_item_11/name = \{review}Ключ от оружейной
+levels/29/objects/key_item_12/name = \{review}Ключи охраны
+levels/29/objects/puzzle_item_1/name = \{review}Камень Маат
+levels/29/objects/puzzle_item_2/name = \{review}Камень Хепри
+levels/29/objects/puzzle_item_3/name = \{review}Камень Атума
+levels/29/objects/puzzle_item_4/name = \{review}Камень Ра
+levels/29/objects/puzzle_item_5/name = \{review}Священное писание
+levels/29/objects/puzzle_item_6/name = \{review}Ключ от западной шахты
+
+levels/30/title = \{review}Пирамида Менкаура
+levels/30/objects/key_item_11/name = \{review}Ключ от оружейной
+levels/30/objects/key_item_12/name = \{review}Ключи охраны
+levels/30/objects/puzzle_item_5/name = \{review}Священное писание
+levels/30/objects/puzzle_item_6/name = \{review}Ключ от западной шахты
+
+levels/31/title = \{review}Внутри пирамиды Менкаура
+levels/31/objects/key_item_11/name = \{review}Ключ от оружейной
+levels/31/objects/key_item_12/name = \{review}Ключи охраны
+levels/31/objects/puzzle_item_5/name = \{review}Священное писание
+levels/31/objects/puzzle_item_6/name = \{review}Ключ от западной шахты
+
+levels/32/title = \{review}Мастабы
+levels/32/objects/key_item_11/name = \{review}Ключ от оружейной
+levels/32/objects/key_item_12/name = \{review}Ключи охраны
+levels/32/objects/pickup_item_1/name = \{review}Мешок с песком
+levels/32/objects/pickup_item_2/name = \{review}Канистра
+levels/32/objects/puzzle_item_5/name = \{review}Священное писание
+levels/32/objects/puzzle_item_6/name = \{review}Ключ от западной шахты
+levels/32/objects/puzzle_item_7/name = \{review}Ключ от северной шахты
+levels/32/objects/puzzle_item_8/name = \{review}Ключ от южной шахты
+
+levels/33/title = \{review}Великая пирамида
+levels/33/objects/key_item_11/name = \{review}Ключ от оружейной
+levels/33/objects/key_item_12/name = \{review}Ключи охраны
+levels/33/objects/puzzle_item_5/name = \{review}Священное писание
+levels/33/objects/puzzle_item_6/name = \{review}Ключ от западной шахты
+levels/33/objects/puzzle_item_7/name = \{review}Ключ от северной шахты
+levels/33/objects/puzzle_item_8/name = \{review}Ключ от южной шахты
+
+levels/34/title = \{review}Пирамиды цариц Хуфу
+levels/34/objects/key_item_11/name = \{review}Ключ от оружейной
+levels/34/objects/key_item_12/name = \{review}Ключи охраны
+levels/34/objects/puzzle_item_5/name = \{review}Священное писание
+levels/34/objects/puzzle_item_6/name = \{review}Ключ от западной шахты
+levels/34/objects/puzzle_item_7/name = \{review}Ключ от северной шахты
+levels/34/objects/puzzle_item_8/name = \{review}Ключ от южной шахты
+levels/34/objects/puzzle_item_9/name = \{review}Ключ от восточной шахты
+
+levels/35/title = \{review}Внутри Великой пирамиды
+levels/35/objects/key_item_11/name = \{review}Ключ от оружейной
+levels/35/objects/key_item_12/name = \{review}Ключи охраны
+levels/35/objects/puzzle_item_5/name = \{review}Священное писание
+levels/35/objects/puzzle_item_6/name = \{review}Ключ от западной шахты
+levels/35/objects/puzzle_item_7/name = \{review}Ключ от северной шахты
+levels/35/objects/puzzle_item_8/name = \{review}Ключ от южной шахты
+levels/35/objects/puzzle_item_9/name = \{review}Ключ от восточной шахты
+
+levels/36/title = \{review}Храм Гора
+levels/36/objects/key_item_11/name = \{review}Ключ от оружейной
+levels/36/objects/key_item_12/name = \{review}Ключи охраны
+levels/36/objects/puzzle_item_5/name = \{review}Священное писание
+
+levels/37/title = \{review}Храм Гора
+levels/37/objects/key_item_11/name = \{review}Ключ от оружейной
+levels/37/objects/key_item_12/name = \{review}Ключи охраны

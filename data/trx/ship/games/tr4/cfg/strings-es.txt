@@ -1,0 +1,360 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+enums/input_role/equip_grenade_launcher = Equipar lanzagranadas
+enums/input_role/equip_uzis = Equipar Uzi
+
+objects/crossbow_ammo_1_item/name = Munición normal de ballesta
+objects/crossbow_ammo_2_item/name = Munición de veneno de ballesta
+objects/crossbow_ammo_3_item/name = Munición explosiva de ballesta
+objects/flare_item/name = Bengalas
+objects/grenade_ammo_2_item/name = Munición super de lanzagranadas
+objects/grenade_ammo_3_item/name = Munición cegadora de lanzagranadas
+objects/grenade_ammo_item/name = Munición normal de lanzagranadas
+objects/grenade_gun_item/name = Lanzagranadas
+objects/pistols_ammo_item/name = Munición de pistola
+objects/quest_item_1/name = Amuleto de Horus
+objects/shotgun_ammo_2_item/name = Cartuchos de perdigones de escopeta
+objects/shotgun_ammo_item/name = Munición normal de escopeta
+objects/uzis_ammo_item/name = Munición de Uzi
+objects/uzis_item/name = Uzi
+
+levels/0/title = Angkor Wat
+levels/0/hub_title = Camboya
+levels/0/general/legend = Camboya, 1984
+levels/0/objects/puzzle_item_1/name = Calavera de oro
+
+levels/1/title = La carrera por el Iris
+levels/1/objects/puzzle_item_1/name = Calavera de oro
+
+levels/2/title = La tumba de Seth
+levels/2/general/legend = Egipto, en la actualidad
+levels/2/objects/puzzle_item_1/name = Ojo de Horus
+levels/2/objects/puzzle_item_1_combo_1/name = Fragmento del ojo
+levels/2/objects/puzzle_item_1_combo_2/name = Fragmento del ojo
+levels/2/objects/puzzle_item_2/name = Las arenas eternas
+
+levels/3/title = Cámaras funerarias
+levels/3/objects/puzzle_item_1/name = La mano de Orión
+levels/3/objects/puzzle_item_2/name = La mano de Sirio
+levels/3/objects/puzzle_item_3/name = Talismán del escarabajo
+levels/3/objects/puzzle_item_4/name = La serpiente de oro
+
+levels/4/title = El Valle de los Reyes
+levels/4/hub_title = El Valle de los Reyes
+levels/4/objects/puzzle_item_1/name = Llave de contacto
+
+levels/5/title = KV5
+levels/5/objects/puzzle_item_1/name = Llave de contacto
+
+levels/6/title = Templo de Karnak
+levels/6/hub_title = \{review}Karnak
+levels/6/objects/key_item_2/name = Llave de la sala hipóstila
+levels/6/objects/puzzle_item_1/name = Talismán del Sol
+levels/6/objects/puzzle_item_1_combo_1/name = Disco solar
+levels/6/objects/puzzle_item_1_combo_2/name = Diosa del Sol
+levels/6/objects/puzzle_item_2/name = Vaso canopo 1
+levels/6/objects/puzzle_item_3/name = Vaso canopo 2
+
+levels/7/title = La gran sala hipóstila
+levels/7/objects/key_item_2/name = Llave de la sala hipóstila
+levels/7/objects/puzzle_item_1/name = Talismán del Sol
+levels/7/objects/puzzle_item_1_combo_1/name = Disco solar
+levels/7/objects/puzzle_item_1_combo_2/name = Diosa del Sol
+levels/7/objects/puzzle_item_2/name = Vaso canopo 1
+levels/7/objects/puzzle_item_3/name = Vaso canopo 2
+
+levels/8/title = El lago sagrado
+levels/8/objects/key_item_2/name = Llave de la sala hipóstila
+levels/8/objects/puzzle_item_1/name = Talismán del Sol
+levels/8/objects/puzzle_item_1_combo_1/name = Disco solar
+levels/8/objects/puzzle_item_1_combo_2/name = Diosa del Sol
+levels/8/objects/puzzle_item_2/name = Vaso canopo 1
+levels/8/objects/puzzle_item_3/name = Vaso canopo 2
+
+levels/9/title = Lago 2
+
+levels/10/title = La tumba de Semerkhet
+levels/10/objects/examine_item_2/name = Las reglas del Senet
+levels/10/objects/examine_item_2/description = Para ganar la partida, saca todas tus fichas del tablero haciendo que caigan en la casilla final del ankh. En tu turno, haz girar los bastoncillos. Tu tirada será el número de caras blancas que queden a la vista.\n\nSi no se muestra ninguna cara blanca, tu tirada contará como un seis. Si sacas un seis o caes en una casilla del ankh, obtendrás un turno adicional. Si caes en la ficha de un oponente, esta regresará a la casilla de salida.
+levels/10/objects/puzzle_item_4/name = Cartucho de Ba
+levels/10/objects/puzzle_item_4_combo_1/name = Fragmento de cartucho 1
+levels/10/objects/puzzle_item_4_combo_2/name = Fragmento de cartucho 2
+levels/10/objects/puzzle_item_5/name = Cartucho de Ra
+
+levels/11/title = El guardián de Semerkhet
+levels/11/objects/puzzle_item_6/name = Uraeus de oro
+levels/11/objects/puzzle_item_7/name = Llave del guardián
+
+levels/12/title = Un ferrocarril en el desierto
+
+levels/13/title = Alejandría
+levels/13/hub_title = Alejandría
+levels/13/objects/key_item_1/name = Ficha
+levels/13/objects/key_item_10/name = Llave de la verja
+levels/13/objects/pickup_item_1/name = Escarabajo roto
+levels/13/objects/pickup_item_2/name = Gafas rotas
+levels/13/objects/puzzle_item_1/name = Tridente
+levels/13/objects/puzzle_item_2/name = Partitura musical
+levels/13/objects/puzzle_item_3/name = Estrella de oro
+levels/13/objects/puzzle_item_4/name = Gancho y pértiga
+levels/13/objects/puzzle_item_4_combo_1/name = Gancho de pared
+levels/13/objects/puzzle_item_4_combo_2/name = Mango roto
+levels/13/objects/puzzle_item_5/name = Guardián del portal
+levels/13/objects/puzzle_item_5_combo_1/name = Mango ornamentado
+levels/13/objects/puzzle_item_5_combo_2/name = Efigie de Hathor
+levels/13/objects/puzzle_item_6/name = Gema del jinete
+levels/13/objects/puzzle_item_10/name = Nudo del Faro
+levels/13/objects/puzzle_item_11/name = Columna del Faro
+levels/13/objects/puzzle_item_12/name = Escarabajo negro
+
+levels/14/title = Ruinas costeras
+levels/14/objects/key_item_1/name = Ficha
+levels/14/objects/key_item_10/name = Llave de la verja
+levels/14/objects/pickup_item_1/name = Escarabajo roto
+levels/14/objects/pickup_item_2/name = Gafas rotas
+levels/14/objects/puzzle_item_1/name = Tridente
+levels/14/objects/puzzle_item_2/name = Partitura musical
+levels/14/objects/puzzle_item_3/name = Estrella de oro
+levels/14/objects/puzzle_item_4/name = Gancho y pértiga
+levels/14/objects/puzzle_item_4_combo_1/name = Gancho de pared
+levels/14/objects/puzzle_item_4_combo_2/name = Mango roto
+levels/14/objects/puzzle_item_5/name = Guardián del portal
+levels/14/objects/puzzle_item_5_combo_1/name = Mango ornamentado
+levels/14/objects/puzzle_item_5_combo_2/name = Efigie de Hathor
+levels/14/objects/puzzle_item_6/name = Gema del jinete
+levels/14/objects/puzzle_item_10/name = Nudo del Faro
+levels/14/objects/puzzle_item_11/name = Columna del Faro
+levels/14/objects/puzzle_item_12/name = Escarabajo negro
+
+levels/15/title = Faro, templo de Isis
+levels/15/objects/key_item_1/name = Ficha
+levels/15/objects/key_item_10/name = Llave de la verja
+levels/15/objects/pickup_item_1/name = Escarabajo roto
+levels/15/objects/pickup_item_2/name = Gafas rotas
+levels/15/objects/puzzle_item_1/name = Tridente
+levels/15/objects/puzzle_item_2/name = Partitura musical
+levels/15/objects/puzzle_item_3/name = Estrella de oro
+levels/15/objects/puzzle_item_4/name = Gancho y pértiga
+levels/15/objects/puzzle_item_4_combo_1/name = Gancho de pared
+levels/15/objects/puzzle_item_4_combo_2/name = Mango roto
+levels/15/objects/puzzle_item_5/name = Guardián del portal
+levels/15/objects/puzzle_item_5_combo_1/name = Mango ornamentado
+levels/15/objects/puzzle_item_5_combo_2/name = Efigie de Hathor
+levels/15/objects/puzzle_item_6/name = Gema del jinete
+levels/15/objects/puzzle_item_10/name = Nudo del Faro
+levels/15/objects/puzzle_item_11/name = Columna del Faro
+levels/15/objects/puzzle_item_12/name = Escarabajo negro
+
+levels/16/title = Palacios de Cleopatra
+levels/16/objects/pickup_item_1/name = Escarabajo roto
+levels/16/objects/pickup_item_2/name = Gafas rotas
+levels/16/objects/puzzle_item_5/name = Guardián del portal
+levels/16/objects/puzzle_item_5_combo_1/name = Mango ornamentado
+levels/16/objects/puzzle_item_5_combo_2/name = Efigie de Hathor
+levels/16/objects/puzzle_item_11/name = Columna del Faro
+levels/16/objects/puzzle_item_12/name = Escarabajo negro
+
+levels/17/title = Catacumbas
+levels/17/objects/key_item_1/name = Ficha
+levels/17/objects/key_item_10/name = Llave de la verja
+levels/17/objects/pickup_item_1/name = Escarabajo roto
+levels/17/objects/pickup_item_2/name = Gafas rotas
+levels/17/objects/puzzle_item_1/name = Tridente
+levels/17/objects/puzzle_item_2/name = Partitura musical
+levels/17/objects/puzzle_item_3/name = Estrella de oro
+levels/17/objects/puzzle_item_4/name = Gancho y pértiga
+levels/17/objects/puzzle_item_5/name = Guardián del portal
+levels/17/objects/puzzle_item_5_combo_1/name = Mango ornamentado
+levels/17/objects/puzzle_item_5_combo_2/name = Efigie de Hathor
+levels/17/objects/puzzle_item_6/name = Gema del jinete
+levels/17/objects/puzzle_item_10/name = Nudo del Faro
+levels/17/objects/puzzle_item_11/name = Columna del Faro
+levels/17/objects/puzzle_item_12/name = Escarabajo negro
+
+levels/18/title = Templo de Poseidón
+levels/18/objects/pickup_item_1/name = Escarabajo roto
+levels/18/objects/pickup_item_2/name = Gafas rotas
+levels/18/objects/puzzle_item_1/name = Tridente
+levels/18/objects/puzzle_item_2/name = Partitura musical
+levels/18/objects/puzzle_item_3/name = Estrella de oro
+levels/18/objects/puzzle_item_5/name = Guardián del portal
+levels/18/objects/puzzle_item_5_combo_1/name = Mango ornamentado
+levels/18/objects/puzzle_item_5_combo_2/name = Efigie de Hathor
+levels/18/objects/puzzle_item_6/name = Gema del jinete
+levels/18/objects/puzzle_item_10/name = Nudo del Faro
+levels/18/objects/puzzle_item_11/name = Columna del Faro
+levels/18/objects/puzzle_item_12/name = Escarabajo negro
+
+levels/19/title = La biblioteca perdida
+levels/19/objects/examine_item_3/name = Pergamino del círculo de fuego
+levels/19/objects/examine_item_3/description = Para que las serpientes vivan, primero hay que calmarlas a todas. Provoca a cada una a su vez y el círculo arderá por completo.
+levels/19/objects/pickup_item_1/name = Escarabajo roto
+levels/19/objects/pickup_item_2/name = Gafas rotas
+levels/19/objects/puzzle_item_2/name = Partitura musical
+levels/19/objects/puzzle_item_3/name = Estrella de oro
+levels/19/objects/puzzle_item_5/name = Guardián del portal
+levels/19/objects/puzzle_item_5_combo_1/name = Mango ornamentado
+levels/19/objects/puzzle_item_5_combo_2/name = Efigie de Hathor
+levels/19/objects/puzzle_item_6/name = Gema del jinete
+levels/19/objects/puzzle_item_10/name = Nudo del Faro
+levels/19/objects/puzzle_item_11/name = Columna del Faro
+levels/19/objects/puzzle_item_12/name = Escarabajo negro
+
+levels/20/title = Sala de Demetrio
+levels/20/objects/pickup_item_1/name = Escarabajo roto
+levels/20/objects/pickup_item_2/name = Gafas rotas
+levels/20/objects/puzzle_item_5/name = Guardián del portal
+levels/20/objects/puzzle_item_5_combo_1/name = Mango ornamentado
+levels/20/objects/puzzle_item_5_combo_2/name = Efigie de Hathor
+levels/20/objects/puzzle_item_10/name = Nudo del Faro
+levels/20/objects/puzzle_item_11/name = Columna del Faro
+levels/20/objects/puzzle_item_12/name = Escarabajo negro
+
+levels/21/title = Ciudad de los Muertos
+levels/21/objects/puzzle_item_1/name = Alimentador de óxido nitroso
+levels/21/objects/puzzle_item_1_combo_1/name = Tubo de válvula
+levels/21/objects/puzzle_item_1_combo_2/name = Bombona de óxido nitroso
+levels/21/objects/puzzle_item_2/name = Gato mecánico
+levels/21/objects/puzzle_item_2_combo_1/name = Cuerpo del gato
+levels/21/objects/puzzle_item_2_combo_2/name = Palanca del gato
+levels/21/objects/puzzle_item_4/name = Llave del tejado
+levels/21/objects/puzzle_item_5/name = Llave del código de armas
+levels/21/objects/puzzle_item_8/name = Detonador de minas
+levels/21/objects/puzzle_item_8_combo_1/name = Cuerpo del detonador
+levels/21/objects/puzzle_item_8_combo_2/name = Datos de posición de minas
+
+levels/22/title = Las Trincheras
+levels/22/objects/puzzle_item_1/name = Alimentador de óxido nitroso
+levels/22/objects/puzzle_item_1_combo_1/name = Tubo de válvula
+levels/22/objects/puzzle_item_1_combo_2/name = Bombona de óxido nitroso
+levels/22/objects/puzzle_item_2/name = Gato mecánico
+levels/22/objects/puzzle_item_2_combo_1/name = Cuerpo del gato
+levels/22/objects/puzzle_item_2_combo_2/name = Palanca del gato
+levels/22/objects/puzzle_item_4/name = Llave del tejado
+levels/22/objects/puzzle_item_5/name = Llave del código de armas
+levels/22/objects/puzzle_item_8/name = Detonador de minas
+levels/22/objects/puzzle_item_8_combo_1/name = Cuerpo del detonador
+levels/22/objects/puzzle_item_8_combo_2/name = Datos de posición de minas
+
+levels/23/title = Cámaras de Tulun
+levels/23/objects/puzzle_item_1/name = Alimentador de óxido nitroso
+levels/23/objects/puzzle_item_1_combo_1/name = Tubo de válvula
+levels/23/objects/puzzle_item_1_combo_2/name = Bombona de óxido nitroso
+levels/23/objects/puzzle_item_2/name = Gato mecánico
+levels/23/objects/puzzle_item_2_combo_1/name = Cuerpo del gato
+levels/23/objects/puzzle_item_2_combo_2/name = Palanca del gato
+levels/23/objects/puzzle_item_4/name = Llave del tejado
+levels/23/objects/puzzle_item_5/name = Llave del código de armas
+levels/23/objects/puzzle_item_8/name = Detonador de minas
+levels/23/objects/puzzle_item_8_combo_1/name = Cuerpo del detonador
+levels/23/objects/puzzle_item_8_combo_2/name = Datos de posición de minas
+
+levels/24/title = Bazar de la Calle
+levels/24/objects/puzzle_item_1/name = Alimentador de óxido nitroso
+levels/24/objects/puzzle_item_1_combo_1/name = Tubo de válvula
+levels/24/objects/puzzle_item_1_combo_2/name = Bombona de óxido nitroso
+levels/24/objects/puzzle_item_2/name = Gato mecánico
+levels/24/objects/puzzle_item_2_combo_1/name = Cuerpo del gato
+levels/24/objects/puzzle_item_2_combo_2/name = Palanca del gato
+levels/24/objects/puzzle_item_4/name = Llave del tejado
+levels/24/objects/puzzle_item_5/name = Llave del código de armas
+levels/24/objects/puzzle_item_8/name = Detonador de minas
+levels/24/objects/puzzle_item_8_combo_1/name = Cuerpo del detonador
+levels/24/objects/puzzle_item_8_combo_2/name = Datos de posición de minas
+
+levels/25/title = Puerta de la Ciudadela
+levels/25/objects/puzzle_item_1/name = Alimentador de óxido nitroso
+levels/25/objects/puzzle_item_1_combo_1/name = Tubo de válvula
+levels/25/objects/puzzle_item_1_combo_2/name = Bombona de óxido nitroso
+levels/25/objects/puzzle_item_2/name = Gato mecánico
+levels/25/objects/puzzle_item_2_combo_1/name = Cuerpo del gato
+levels/25/objects/puzzle_item_2_combo_2/name = Palanca del gato
+levels/25/objects/puzzle_item_4/name = Llave del tejado
+levels/25/objects/puzzle_item_5/name = Llave del código de armas
+levels/25/objects/puzzle_item_8/name = Detonador de minas
+levels/25/objects/puzzle_item_8_combo_1/name = Cuerpo del detonador
+levels/25/objects/puzzle_item_8_combo_2/name = Datos de posición de minas
+
+levels/26/title = La Ciudadela
+
+levels/27/title = Complejo de la Esfinge
+levels/27/objects/key_item_1/name = Llave de plata
+levels/27/objects/key_item_11/name = Llave de la armería
+levels/27/objects/key_item_12/name = Llaves de los guardias
+levels/27/objects/puzzle_item_1/name = Pala
+levels/27/objects/puzzle_item_1_combo_1/name = Hoja de metal
+levels/27/objects/puzzle_item_1_combo_2/name = Mango de madera
+levels/27/objects/puzzle_item_5/name = Sagradas Escrituras
+levels/27/objects/puzzle_item_6/name = Llave del pozo oeste
+
+levels/28/title = El templo del valle
+
+levels/29/title = Bajo la Esfinge
+levels/29/objects/examine_item_1/name = Trozo de papel
+levels/29/objects/examine_item_1/description =
+levels/29/objects/key_item_11/name = Llave de la armería
+levels/29/objects/key_item_12/name = Llaves de los guardias
+levels/29/objects/puzzle_item_1/name = Piedra de Maat
+levels/29/objects/puzzle_item_2/name = Piedra de Khepri
+levels/29/objects/puzzle_item_3/name = Piedra de Atum
+levels/29/objects/puzzle_item_4/name = Piedra de Ra
+levels/29/objects/puzzle_item_5/name = Sagradas Escrituras
+levels/29/objects/puzzle_item_6/name = Llave del pozo oeste
+
+levels/30/title = Pirámide de Micerino
+levels/30/objects/key_item_11/name = Llave de la armería
+levels/30/objects/key_item_12/name = Llaves de los guardias
+levels/30/objects/puzzle_item_5/name = Sagradas Escrituras
+levels/30/objects/puzzle_item_6/name = Llave del pozo oeste
+
+levels/31/title = Interior de la pirámide de Micerino
+levels/31/objects/key_item_11/name = Llave de la armería
+levels/31/objects/key_item_12/name = Llaves de los guardias
+levels/31/objects/puzzle_item_5/name = Sagradas Escrituras
+levels/31/objects/puzzle_item_6/name = Llave del pozo oeste
+
+levels/32/title = Las Mastabas
+levels/32/objects/key_item_11/name = Llave de la armería
+levels/32/objects/key_item_12/name = Llaves de los guardias
+levels/32/objects/pickup_item_1/name = Bolsa de arena
+levels/32/objects/pickup_item_2/name = Bidón de gasolina
+levels/32/objects/puzzle_item_5/name = Sagradas Escrituras
+levels/32/objects/puzzle_item_6/name = Llave del pozo oeste
+levels/32/objects/puzzle_item_7/name = Llave del pozo norte
+levels/32/objects/puzzle_item_8/name = Llave del pozo sur
+
+levels/33/title = La Gran Pirámide
+levels/33/objects/key_item_11/name = Llave de la armería
+levels/33/objects/key_item_12/name = Llaves de los guardias
+levels/33/objects/puzzle_item_5/name = Sagradas Escrituras
+levels/33/objects/puzzle_item_6/name = Llave del pozo oeste
+levels/33/objects/puzzle_item_7/name = Llave del pozo norte
+levels/33/objects/puzzle_item_8/name = Llave del pozo sur
+
+levels/34/title = Pirámides de las reinas de Jufu
+levels/34/objects/key_item_11/name = Llave de la armería
+levels/34/objects/key_item_12/name = Llaves de los guardias
+levels/34/objects/puzzle_item_5/name = Sagradas Escrituras
+levels/34/objects/puzzle_item_6/name = Llave del pozo oeste
+levels/34/objects/puzzle_item_7/name = Llave del pozo norte
+levels/34/objects/puzzle_item_8/name = Llave del pozo sur
+levels/34/objects/puzzle_item_9/name = Llave del pozo este
+
+levels/35/title = Interior de la Gran Pirámide
+levels/35/objects/key_item_11/name = Llave de la armería
+levels/35/objects/key_item_12/name = Llaves de los guardias
+levels/35/objects/puzzle_item_5/name = Sagradas Escrituras
+levels/35/objects/puzzle_item_6/name = Llave del pozo oeste
+levels/35/objects/puzzle_item_7/name = Llave del pozo norte
+levels/35/objects/puzzle_item_8/name = Llave del pozo sur
+levels/35/objects/puzzle_item_9/name = Llave del pozo este
+
+levels/36/title = Templo de Horus
+levels/36/objects/key_item_11/name = Llave de la armería
+levels/36/objects/key_item_12/name = Llaves de los guardias
+levels/36/objects/puzzle_item_5/name = Sagradas Escrituras
+
+levels/37/title = Templo de Horus
+levels/37/objects/key_item_11/name = Llave de la armería
+levels/37/objects/key_item_12/name = Llaves de los guardias

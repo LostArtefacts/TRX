@@ -1,0 +1,125 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+settings/gameplay.fix_bear_ai/description = Corrige el ataque de zarpazo del oso en The Golden Mask para que no falle al golpear a Lara.
+settings/visuals.fix_animated_sprites/description = Corrige los errores originales en 40 brazas, El naufragio del Maria Doria y Sobre cubierta donde los sprites de plantas en zonas de agua no se animaban.
+
+objects/large_medipack_item/name = Botiquín grande
+objects/small_medipack_item/name = Botiquín pequeño
+
+cutscenes/0/title = Secuencia de vídeo 1
+
+cutscenes/1/title = Secuencia de vídeo 2
+
+cutscenes/2/title = Secuencia de vídeo 3
+
+cutscenes/3/title = Secuencia de vídeo 4
+
+levels/0/title = Hogar de Lara
+
+levels/1/title = La Gran Muralla
+levels/1/objects/key_item_1/name = Llave del cuerpo de guardia
+levels/1/objects/key_item_2/name = Llave oxidada
+
+levels/2/title = Venecia
+levels/2/objects/key_item_1/name = Llave del cobertizo
+levels/2/objects/key_item_2/name = Llave de acero
+levels/2/objects/key_item_3/name = Llave de hierro
+
+levels/3/title = El escondite de Bartoli
+levels/3/objects/key_item_1/name = Llave de la biblioteca
+levels/3/objects/key_item_2/name = Llave del detonador
+
+levels/4/title = El teatro de la ópera
+levels/4/objects/key_item_1/name = Llave ornamentada
+levels/4/objects/puzzle_item_1/name = Caja de relés
+levels/4/objects/puzzle_item_2/name = Placa de circuito
+
+levels/5/title = Plataforma marina
+levels/5/objects/key_item_1/name = Tarjeta de acceso roja
+levels/5/objects/key_item_2/name = Tarjeta de acceso amarilla
+levels/5/objects/key_item_3/name = Tarjeta de acceso verde
+
+levels/6/title = Área de inmersión
+levels/6/objects/key_item_1/name = Tarjeta de acceso roja
+levels/6/objects/key_item_4/name = Tarjeta de acceso azul
+levels/6/objects/puzzle_item_1/name = Chip de máquina
+
+levels/7/title = 40 brazas
+
+levels/8/title = El naufragio del Maria Doria
+levels/8/objects/key_item_1/name = Llave de los aseos
+levels/8/objects/key_item_2/name = Llave oxidada
+levels/8/objects/key_item_3/name = Llave del camarote
+levels/8/objects/puzzle_item_1/name = Disyuntor
+
+levels/9/title = Alojamientos
+levels/9/objects/key_item_1/name = Llave del teatro
+levels/9/objects/key_item_2/name = Llave oxidada
+
+levels/10/title = Sobre cubierta
+levels/10/objects/key_item_2/name = Llave de popa
+levels/10/objects/key_item_3/name = Llave del almacén
+levels/10/objects/key_item_4/name = Llave del camarote
+levels/10/objects/puzzle_item_4/name = El Serafín
+
+levels/11/title = Colinas del Tíbet
+levels/11/objects/key_item_1/name = Llave del puente levadizo
+levels/11/objects/key_item_2/name = Llave de la cabaña
+levels/11/objects/puzzle_item_4/name = El Serafín
+levels/11/objects/tiger/name = Leopardo de las nieves
+
+levels/12/title = Monasterio de Barkhang
+levels/12/objects/key_item_1/name = Llave de la cámara acorazada
+levels/12/objects/key_item_2/name = Llave de la trampilla
+levels/12/objects/key_item_3/name = Llave de los tejados
+levels/12/objects/key_item_4/name = Llave de la sala principal
+levels/12/objects/puzzle_item_1/name = Molinillos de oración
+levels/12/objects/puzzle_item_2/name = Piedras preciosas
+levels/12/objects/puzzle_item_4/name = El Serafín
+
+levels/13/title = Catacumbas del Talión
+levels/13/objects/pickup_item_1/name = Martillo del gong
+levels/13/objects/puzzle_item_1/name = Máscara tibetana
+levels/13/objects/tiger/name = Leopardo de las nieves
+
+levels/14/title = El Palacio de Hielo
+levels/14/objects/key_item_2/name = Martillo del gong
+levels/14/objects/pickup_item_2/name = Talión
+levels/14/objects/puzzle_item_1/name = Máscara tibetana
+levels/14/objects/tiger/name = Tigre blanco
+
+levels/15/title = Templo de Xian
+levels/15/objects/key_item_2/name = Llave de oro
+levels/15/objects/key_item_3/name = Llave de plata
+levels/15/objects/key_item_4/name = Llave de la cámara principal
+levels/15/objects/puzzle_item_1/name = El Sello del Dragón
+
+levels/16/title = Islas Flotantes
+levels/16/objects/puzzle_item_1/name = Placa mística
+levels/16/objects/puzzle_item_2/name = Placa mística
+
+levels/17/title = La Guarida del Dragón
+levels/17/objects/puzzle_item_1/name = Placa mística
+levels/17/objects/puzzle_item_2/name = Daga de Xian
+
+levels/18/title = Hogar, dulce hogar
+levels/18/objects/key_item_1/name = Llave del armero
+levels/18/objects/puzzle_item_1/name = Daga de Xian
+
+demos/0/title = Venecia
+demos/0/objects/key_item_1/name = Llave del cobertizo
+demos/0/objects/key_item_2/name = Llave de acero
+demos/0/objects/key_item_3/name = Llave de hierro
+
+demos/1/title = El naufragio del Maria Doria
+demos/1/objects/key_item_1/name = Llave de los aseos
+demos/1/objects/key_item_2/name = Llave oxidada
+demos/1/objects/key_item_3/name = Llave del camarote
+demos/1/objects/puzzle_item_1/name = Disyuntor
+
+demos/2/title = Colinas del Tíbet
+demos/2/objects/key_item_1/name = Llave del puente levadizo
+demos/2/objects/key_item_2/name = Llave de la cabaña
+demos/2/objects/puzzle_item_4/name = El Serafín
+demos/2/objects/tiger/name = Leopardo de las nieves

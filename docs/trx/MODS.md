@@ -20,8 +20,9 @@ without that mod.
 mods/
 └── my_mod/
     ├── mod.txt
-    ├── strings.json5
-    ├── strings-de.json5
+    ├── cfg/
+    │   ├── strings.txt
+    │   └── strings-de.txt
     ├── lua/
     │   └── startup/
     │       └── init.lua
@@ -73,22 +74,16 @@ cannot change the switch. The entry does nothing while the mod is not present.
 
 ## Strings
 
-A mod keeps its game strings in `strings.json5`, and the translations in
-`strings-<lang>.json5`, in the same format as the strings of a game. Refer
+A mod keeps its game strings in `cfg/strings.txt`, and the translations in
+`cfg/strings-<lang>.txt`, in the same format as the strings of a game. Refer
 to [GAME_STRINGS.md](GAME_STRINGS.md). The strings of a mod add to the
 strings of the game.
 
 The title and the description of the mod switch are strings of the mod:
 
-```json5
-{
-    "settings": {
-        "mods.my_mod.enabled": {
-            "title": "My mod",
-            "description": "Adds a new weapon.",
-        },
-    },
-}
+```ini
+settings/mods.my_mod.enabled/title = My mod
+settings/mods.my_mod.enabled/description = Adds a new weapon.
 ```
 
 A mod with no title shows its id in the settings.

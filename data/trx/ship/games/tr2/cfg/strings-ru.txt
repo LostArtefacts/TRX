@@ -1,0 +1,125 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+settings/gameplay.fix_bear_ai/description = \{review}Исправляет атаку лапой медведя в «Золотой маске», чтобы она не промахивалась по Ларе.
+settings/visuals.fix_animated_sprites/description = \{review}Исправляет изначальные проблемы в уровнях «40 саженей», «Обломки „Марии Дории“» и «Палуба», из-за которых спрайты растений в водных зонах не анимировались.
+
+objects/large_medipack_item/name = \{review}Большая аптечка|Большая аптечка
+objects/small_medipack_item/name = \{review}Маленькая аптечка
+
+cutscenes/0/title = \{review}Заставка 1
+
+cutscenes/1/title = \{review}Заставка 2
+
+cutscenes/2/title = \{review}Заставка 3
+
+cutscenes/3/title = \{review}Заставка 4
+
+levels/0/title = \{review}Дом Лары
+
+levels/1/title = \{review}Великая стена
+levels/1/objects/key_item_1/name = \{review}Ключ от караульной
+levels/1/objects/key_item_2/name = \{review}Ржавый ключ
+
+levels/2/title = \{review}Венеция
+levels/2/objects/key_item_1/name = \{review}Ключ от лодочного сарая
+levels/2/objects/key_item_2/name = \{review}Стальной ключ
+levels/2/objects/key_item_3/name = \{review}Железный ключ
+
+levels/3/title = \{review}Убежище Бартоли
+levels/3/objects/key_item_1/name = \{review}Ключ от библиотеки
+levels/3/objects/key_item_2/name = \{review}Ключ детонатора
+
+levels/4/title = \{review}Оперный театр
+levels/4/objects/key_item_1/name = \{review}Узорный ключ
+levels/4/objects/puzzle_item_1/name = \{review}Релейный блок
+levels/4/objects/puzzle_item_2/name = \{review}Печатная плата
+
+levels/5/title = \{review}Морская платформа
+levels/5/objects/key_item_1/name = \{review}Красная карта-пропуск
+levels/5/objects/key_item_2/name = \{review}Жёлтая карта-пропуск
+levels/5/objects/key_item_3/name = \{review}Зелёная карта-пропуск
+
+levels/6/title = \{review}Зона погружения
+levels/6/objects/key_item_1/name = \{review}Красная карта-пропуск
+levels/6/objects/key_item_4/name = \{review}Синяя карта-пропуск
+levels/6/objects/puzzle_item_1/name = \{review}Микросхема
+
+levels/7/title = \{review}40 саженей
+
+levels/8/title = \{review}Обломки «Марии Дории»
+levels/8/objects/key_item_1/name = \{review}Ключ от комнаты отдыха
+levels/8/objects/key_item_2/name = \{review}Ржавый ключ
+levels/8/objects/key_item_3/name = \{review}Ключ от каюты
+levels/8/objects/puzzle_item_1/name = \{review}Автоматический выключатель
+
+levels/9/title = \{review}Жилые помещения
+levels/9/objects/key_item_1/name = \{review}Ключ от театра
+levels/9/objects/key_item_2/name = \{review}Ржавый ключ
+
+levels/10/title = \{review}Палуба
+levels/10/objects/key_item_2/name = \{review}Ключ от кормы
+levels/10/objects/key_item_3/name = \{review}Ключ от склада
+levels/10/objects/key_item_4/name = \{review}Ключ от каюты
+levels/10/objects/puzzle_item_4/name = \{review}Серафим
+
+levels/11/title = \{review}Тибетские предгорья
+levels/11/objects/key_item_1/name = \{review}Ключ от подъёмного моста
+levels/11/objects/key_item_2/name = \{review}Ключ от хижины
+levels/11/objects/puzzle_item_4/name = \{review}Серафим
+levels/11/objects/tiger/name = \{review}Снежный барс
+
+levels/12/title = \{review}Монастырь Баркханг
+levels/12/objects/key_item_1/name = \{review}Ключ от бронированной комнаты
+levels/12/objects/key_item_2/name = \{review}Ключ от люка
+levels/12/objects/key_item_3/name = \{review}Ключ от крыш
+levels/12/objects/key_item_4/name = \{review}Ключ от главного зала
+levels/12/objects/puzzle_item_1/name = \{review}Молитвенные барабаны
+levels/12/objects/puzzle_item_2/name = \{review}Драгоценные камни
+levels/12/objects/puzzle_item_4/name = \{review}Серафим
+
+levels/13/title = \{review}Катакомбы Талиона
+levels/13/objects/pickup_item_1/name = \{review}Молот для гонга
+levels/13/objects/puzzle_item_1/name = \{review}Тибетская маска
+levels/13/objects/tiger/name = \{review}Снежный барс
+
+levels/14/title = \{review}Ледяной дворец
+levels/14/objects/key_item_2/name = \{review}Молот для гонга
+levels/14/objects/pickup_item_2/name = \{review}Талион
+levels/14/objects/puzzle_item_1/name = \{review}Тибетская маска
+levels/14/objects/tiger/name = \{review}Белый тигр
+
+levels/15/title = \{review}Храм Сианя
+levels/15/objects/key_item_2/name = \{review}Золотой ключ
+levels/15/objects/key_item_3/name = \{review}Серебряный ключ
+levels/15/objects/key_item_4/name = \{review}Ключ от главной камеры
+levels/15/objects/puzzle_item_1/name = \{review}Печать дракона
+
+levels/16/title = \{review}Парящие острова
+levels/16/objects/puzzle_item_1/name = \{review}Мистическая табличка
+levels/16/objects/puzzle_item_2/name = \{review}Мистическая табличка
+
+levels/17/title = \{review}Логово дракона
+levels/17/objects/puzzle_item_1/name = \{review}Мистическая табличка
+levels/17/objects/puzzle_item_2/name = \{review}Кинжал Сианя
+
+levels/18/title = \{review}Дом, милый дом
+levels/18/objects/key_item_1/name = \{review}Ключ от оружейного шкафа
+levels/18/objects/puzzle_item_1/name = \{review}Кинжал Сианя
+
+demos/0/title = \{review}Венеция
+demos/0/objects/key_item_1/name = \{review}Ключ от лодочного сарая
+demos/0/objects/key_item_2/name = \{review}Стальной ключ
+demos/0/objects/key_item_3/name = \{review}Железный ключ
+
+demos/1/title = \{review}Обломки «Марии Дории»
+demos/1/objects/key_item_1/name = \{review}Ключ от комнаты отдыха
+demos/1/objects/key_item_2/name = \{review}Ржавый ключ
+demos/1/objects/key_item_3/name = \{review}Ключ от каюты
+demos/1/objects/puzzle_item_1/name = \{review}Автоматический выключатель
+
+demos/2/title = \{review}Тибетские предгорья
+demos/2/objects/key_item_1/name = \{review}Ключ от подъёмного моста
+demos/2/objects/key_item_2/name = \{review}Ключ от хижины
+demos/2/objects/puzzle_item_4/name = \{review}Серафим
+demos/2/objects/tiger/name = \{review}Снежный барс

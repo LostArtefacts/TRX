@@ -1,0 +1,125 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+settings/gameplay.fix_bear_ai/description = Fixt, dass die aufrecht stehend ausgeführten Prankenhiebe von Bären Lara, im Addon 'Die Goldene Maske', nicht mehr verfehlen.
+settings/visuals.fix_animated_sprites/description = \{review}Fixt originale Fehler in 40 Faden, Das Wrack der Maria Doria und An Deck, bei denen Pflanzen-Sprites in Wassergebieten nicht animiert sind.
+
+objects/large_medipack_item/name = Großes Medi-Pack
+objects/small_medipack_item/name = Kleines Medi-Pack
+
+cutscenes/0/title = Cutscene 1
+
+cutscenes/1/title = Cutscene 2
+
+cutscenes/2/title = Cutscene 3
+
+cutscenes/3/title = Cutscene 4
+
+levels/0/title = Laras Haus
+
+levels/1/title = Die Große Mauer
+levels/1/objects/key_item_1/name = Wachstuben-Schlüssel
+levels/1/objects/key_item_2/name = Rostiger Schlüssel
+
+levels/2/title = Venedig
+levels/2/objects/key_item_1/name = Bootshaus-Schlüssel
+levels/2/objects/key_item_2/name = Stählernder Schlüssel
+levels/2/objects/key_item_3/name = Eiserner Schlüssel
+
+levels/3/title = Bartolis Versteck
+levels/3/objects/key_item_1/name = Bibliothek-Schlüssel
+levels/3/objects/key_item_2/name = Sprengschlüssel
+
+levels/4/title = Das Opernhaus
+levels/4/objects/key_item_1/name = Ornament-Schlüssel
+levels/4/objects/puzzle_item_1/name = Relais
+levels/4/objects/puzzle_item_2/name = Schaltkteis
+
+levels/5/title = Der Bohrturm
+levels/5/objects/key_item_1/name = Rote Karte
+levels/5/objects/key_item_2/name = Gelbe Karte
+levels/5/objects/key_item_3/name = Grüne Karte
+
+levels/6/title = Die Tiefe
+levels/6/objects/key_item_1/name = Rote Karte
+levels/6/objects/key_item_4/name = Blaue Karte
+levels/6/objects/puzzle_item_1/name = Chip
+
+levels/7/title = 40 Faden
+
+levels/8/title = Das Wrack der Maria Doria
+levels/8/objects/key_item_1/name = Waschraumschlüssel
+levels/8/objects/key_item_2/name = Rostiger Schlüssel
+levels/8/objects/key_item_3/name = Kabinen-Schlüssel
+levels/8/objects/puzzle_item_1/name = Unterbrecher
+
+levels/9/title = Die Quatiere
+levels/9/objects/key_item_1/name = Theater-Schlüssel
+levels/9/objects/key_item_2/name = Rostiger Schlüssel
+
+levels/10/title = An Deck
+levels/10/objects/key_item_2/name = Stern-Schlüssel
+levels/10/objects/key_item_3/name = Lager-Schlüssel
+levels/10/objects/key_item_4/name = Kabinen-Schlüssel
+levels/10/objects/puzzle_item_4/name = Seraph
+
+levels/11/title = Das tibetanische Hochland
+levels/11/objects/key_item_1/name = Zugbrücken-Schlüssel
+levels/11/objects/key_item_2/name = Hüttenschlüssel
+levels/11/objects/puzzle_item_4/name = Seraph
+levels/11/objects/tiger/name = Schneeleopard
+
+levels/12/title = Das Kloster von Barkhang
+levels/12/objects/key_item_1/name = Kammer-Schlüssel
+levels/12/objects/key_item_2/name = Falltür-Schlüssel
+levels/12/objects/key_item_3/name = Dachboden-Schlüssel
+levels/12/objects/key_item_4/name = Hallen-Schlüssel
+levels/12/objects/puzzle_item_1/name = Gebets-Rolle
+levels/12/objects/puzzle_item_2/name = Edelstein
+levels/12/objects/puzzle_item_4/name = Seraph
+
+levels/13/title = Die Katakomben des Talion
+levels/13/objects/pickup_item_1/name = Gong-Hammer
+levels/13/objects/puzzle_item_1/name = Tibetanische Maske
+levels/13/objects/tiger/name = Schneeleopard
+
+levels/14/title = Eispalast
+levels/14/objects/key_item_2/name = Gong-Hammer
+levels/14/objects/pickup_item_2/name = Talion
+levels/14/objects/puzzle_item_1/name = Tibetanische Maske
+levels/14/objects/tiger/name = Weißer Tiger
+
+levels/15/title = Der Tempel von Xian
+levels/15/objects/key_item_2/name = Goldener Schlüssel
+levels/15/objects/key_item_3/name = Silberner Schlüssel
+levels/15/objects/key_item_4/name = Kammer-Schlüssel
+levels/15/objects/puzzle_item_1/name = Siegel des Drachen
+
+levels/16/title = Die schwimmenden Inseln
+levels/16/objects/puzzle_item_1/name = Mystische Plakette
+levels/16/objects/puzzle_item_2/name = Mystische Plakette
+
+levels/17/title = Der Hort des Drachen
+levels/17/objects/puzzle_item_1/name = Mystische Plakette
+levels/17/objects/puzzle_item_2/name = Dolch von Xian
+
+levels/18/title = Zuhause
+levels/18/objects/key_item_1/name = Waffenschrank-Schlüssel
+levels/18/objects/puzzle_item_1/name = Dolch von Xian
+
+demos/0/title = Venedig
+demos/0/objects/key_item_1/name = Bootshaus-Schlüssel
+demos/0/objects/key_item_2/name = Stählerner Schlüssel
+demos/0/objects/key_item_3/name = Eiserner Schlüssel
+
+demos/1/title = Das Wrack der Maria Doria
+demos/1/objects/key_item_1/name = Waschraum-Schlüssel
+demos/1/objects/key_item_2/name = Rostiger Schlüssel
+demos/1/objects/key_item_3/name = Kabinen-Schlüssel
+demos/1/objects/puzzle_item_1/name = Unterbrecher
+
+demos/2/title = Das tibetanische Hochland
+demos/2/objects/key_item_1/name = Zugbrücken-Schlüssel
+demos/2/objects/key_item_2/name = Hüttenschlüssel
+demos/2/objects/puzzle_item_4/name = Seraph
+demos/2/objects/tiger/name = Schneeleopard

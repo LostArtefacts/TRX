@@ -1,0 +1,29 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+levels/0/title = Hogar de Lara
+
+levels/1/title = La guerra fría
+levels/1/objects/key_item_1/name = Llave del cuerpo de guardia
+levels/1/objects/key_item_2/name = Llave del pozo 'B'
+levels/1/objects/tiger/name = Leopardo de las nieves
+
+levels/2/title = El oro de los tontos
+levels/2/objects/key_item_1/name = Tarjeta llave 1
+levels/2/objects/key_item_4/name = Tarjeta llave 2
+levels/2/objects/puzzle_item_1/name = Placa de circuito
+
+levels/3/title = El horno de los dioses
+levels/3/objects/big_spider/name = Oso polar
+levels/3/objects/puzzle_item_1/name = Máscara de Tornarsuk
+levels/3/objects/puzzle_item_2/name = Pepita de oro
+levels/3/objects/spider/name = Lobo
+
+levels/4/title = El reino
+levels/4/objects/puzzle_item_1/name = Máscara de Tornarsuk
+levels/4/objects/tiger/name = Leopardo de las nieves
+
+levels/5/title = Pesadilla en Las Vegas
+levels/5/objects/key_item_1/name = Llave del hotel
+levels/5/objects/puzzle_item_1/name = Caja de conexiones del ascensor
+levels/5/objects/puzzle_item_2/name = Circuito de la puerta

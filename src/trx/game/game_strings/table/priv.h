@@ -1,6 +1,5 @@
 #pragma once
 
-#include <trx/core/result.h>
 #include <trx/core/vector.h>
 #include <trx/game/game_flow/enum.h>
 
@@ -11,8 +10,9 @@ typedef struct {
     const char *value;
 } GS_GAME_STRING_ENTRY;
 
+// A vector of GS_GAME_STRING_ENTRY, in file order.
 typedef struct {
-    GS_GAME_STRING_ENTRY *game_strings;
+    VECTOR *game_strings;
 } GS_TABLE;
 
 typedef struct {
@@ -21,6 +21,8 @@ typedef struct {
     GS_TABLE table;
 } GS_LEVEL;
 
+// Holds one entry for each level of the game flow table, or none when the
+// file names no level of the table.
 typedef struct {
     int32_t count;
     GS_LEVEL *entries;
@@ -34,7 +36,6 @@ typedef struct {
 
 void GS_Table_Free(GS_TABLE *gs_table);
 
-RESULT GS_File_CreateFromData(
-    const char *name, const char *data, size_t size, bool load_levels,
-    GS_FILE **out_gs_file);
+GS_FILE *GS_File_CreateFromData(
+    const char *name, const char *data, size_t size, bool load_levels);
 void GS_File_Free(GS_FILE *gs_file);

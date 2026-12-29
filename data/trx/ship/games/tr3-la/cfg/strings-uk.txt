@@ -1,0 +1,35 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+objects/quest_item_1/name = Рука Ратмора
+objects/quest_item_1/description =
+
+levels/0/title = Маєток Лари
+levels/0/objects/key_item_1/name = Ключ від гоночної траси
+
+levels/1/title = Шотландські веселощі
+levels/1/objects/puzzle_item_1/name = Лом
+levels/1/objects/puzzle_item_2/name = Будяковий камінь
+
+levels/2/title = Лігво Вілларда
+levels/2/objects/key_item_1/name = Ключ від кромлеха
+levels/2/objects/puzzle_item_1/name = Лом
+
+levels/3/title = Шекспірівська скеля
+levels/3/objects/key_item_1/name = Картка активації бура
+levels/3/objects/puzzle_item_1/name = Диск доступу до насоса
+
+levels/4/title = На дні з рибами
+levels/4/objects/orca/name = Дельфін
+levels/4/objects/puzzle_item_1/name = Електронна лампа
+levels/4/objects/puzzle_item_2/name = Зразок мутанта
+levels/4/objects/puzzle_item_3/name = Зразок мутанта
+levels/4/objects/puzzle_item_4/name = Електронна лампа
+
+levels/5/title = Це божевільня!
+levels/5/objects/key_item_1/name = Ключ від зоопарку
+levels/5/objects/key_item_4/name = Ключ від вольєра
+levels/5/objects/puzzle_item_1/name = Рука Ратмора
+
+levels/6/title = Возз'єднання
+levels/6/objects/puzzle_item_1/name = Рука Ратмора

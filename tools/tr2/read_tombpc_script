@@ -3,9 +3,14 @@ import argparse
 import io
 import json
 import struct
+import sys
 from dataclasses import dataclass
 from enum import IntEnum
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from shared.strings_file import format_strings
 
 
 def read_and_unpack(f, fmt):
@@ -176,31 +181,26 @@ def parse_game_script(path: Path) -> GameScript:
     )
 
 
-def create_trx_strings(game_script: GameScript):
-    return {
-        "levels": [
-            {
-                "title": game_script.level_names[i],
-                "objects": {
-                    k: v
-                    for k, v, placeholder in [
-                        ("key_1", game_script.key_1_strings[i], "K1"),
-                        ("key_2", game_script.key_2_strings[i], "K2"),
-                        ("key_3", game_script.key_3_strings[i], "K3"),
-                        ("key_4", game_script.key_4_strings[i], "K4"),
-                        ("puzzle_1", game_script.puzzle_1_strings[i], "P1"),
-                        ("puzzle_2", game_script.puzzle_2_strings[i], "P2"),
-                        ("puzzle_3", game_script.puzzle_3_strings[i], "P3"),
-                        ("puzzle_4", game_script.puzzle_4_strings[i], "P4"),
-                        ("pickup_1", game_script.pickup_1_strings[i], "P1"),
-                        ("pickup_2", game_script.pickup_2_strings[i], "P2"),
-                    ]
-                    if v != placeholder
-                },
-            }
-            for i in range(game_script.num_levels)
-        ],
-    }
+def create_trx_strings(game_script: GameScript) -> str:
+    groups = []
+    for i in range(game_script.num_levels):
+        group = [(f"levels/{i}/title", game_script.level_names[i])]
+        for key, value, placeholder in [
+            ("key_1", game_script.key_1_strings[i], "K1"),
+            ("key_2", game_script.key_2_strings[i], "K2"),
+            ("key_3", game_script.key_3_strings[i], "K3"),
+            ("key_4", game_script.key_4_strings[i], "K4"),
+            ("puzzle_1", game_script.puzzle_1_strings[i], "P1"),
+            ("puzzle_2", game_script.puzzle_2_strings[i], "P2"),
+            ("puzzle_3", game_script.puzzle_3_strings[i], "P3"),
+            ("puzzle_4", game_script.puzzle_4_strings[i], "P4"),
+            ("pickup_1", game_script.pickup_1_strings[i], "P1"),
+            ("pickup_2", game_script.pickup_2_strings[i], "P2"),
+        ]:
+            if value != placeholder:
+                group.append((f"levels/{i}/objects/{key}", value))
+        groups.append(group)
+    return format_strings(groups)
 
 
 def transform_script(script: list[int]):
@@ -434,8 +434,8 @@ def main() -> None:
     trx_game_strings = create_trx_strings(game_script)
     trx_game_flow = create_trx_game_flow(game_script)
 
-    print("strings.json5:")
-    print(json.dumps(trx_game_strings, indent=4))
+    print("cfg/strings.txt:")
+    print(trx_game_strings)
     print()
     print("gameflow.json5:")
     print(json.dumps(trx_game_flow, cls=CustomEncoder, indent=4))

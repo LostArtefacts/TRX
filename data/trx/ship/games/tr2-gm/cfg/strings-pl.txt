@@ -1,0 +1,29 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+levels/0/title = Dom Lary
+
+levels/1/title = Zimna Wojna
+levels/1/objects/key_item_1/name = Klucz do strażnicy
+levels/1/objects/key_item_2/name = Klucz do szybu 'B'
+levels/1/objects/tiger/name = Lampart śnieżny
+
+levels/2/title = Złoto głupców
+levels/2/objects/key_item_1/name = Karta dostępu 1
+levels/2/objects/key_item_4/name = Karta dostępu 2
+levels/2/objects/puzzle_item_1/name = Układ elektroniczny
+
+levels/3/title = Piec bogów
+levels/3/objects/big_spider/name = Niedźwiedź polarny
+levels/3/objects/puzzle_item_1/name = Maska Tornarsuka
+levels/3/objects/puzzle_item_2/name = Złoty samorodek
+levels/3/objects/spider/name = Wilk
+
+levels/4/title = Królestwo
+levels/4/objects/puzzle_item_1/name = Maska Tornarsuka
+levels/4/objects/tiger/name = Lampart śnieżny
+
+levels/5/title = Koszmar w Vegas
+levels/5/objects/key_item_1/name = Klucz do hotelu
+levels/5/objects/puzzle_item_1/name = Węzeł windy
+levels/5/objects/puzzle_item_2/name = Obwód drzwi

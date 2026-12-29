@@ -1,0 +1,16 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+levels/0/title = Retour en Égypte
+levels/0/objects/key_item_1/name = Clé en or
+
+levels/1/title = Le temple du chat
+levels/1/objects/key_item_1/name = Clé ornementée
+
+levels/2/title = La forteresse atlante
+
+levels/3/title = La ruche
+
+levels/4/title = Titre
+
+levels/5/title = Position actuelle

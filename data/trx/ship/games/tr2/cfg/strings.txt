@@ -1,0 +1,125 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+settings/gameplay.fix_bear_ai/description = Fixes the bear pat attack in The Golden Mask so it does not miss Lara.
+settings/visuals.fix_animated_sprites/description = Fixes original issues in 40 Fathoms, Wreck of the Maria Doria and The Deck where plant sprites in water areas do not animate.
+
+objects/large_medipack_item/name = Large Medipack|Big Medipack
+objects/small_medipack_item/name = Small Medipack
+
+cutscenes/0/title = Cutscene 1
+
+cutscenes/1/title = Cutscene 2
+
+cutscenes/2/title = Cutscene 3
+
+cutscenes/3/title = Cutscene 4
+
+levels/0/title = Lara's Home
+
+levels/1/title = The Great Wall
+levels/1/objects/key_item_1/name = Guardhouse Key
+levels/1/objects/key_item_2/name = Rusty Key
+
+levels/2/title = Venice
+levels/2/objects/key_item_1/name = Boathouse Key
+levels/2/objects/key_item_2/name = Steel Key
+levels/2/objects/key_item_3/name = Iron Key
+
+levels/3/title = Bartoli's Hideout
+levels/3/objects/key_item_1/name = Library Key
+levels/3/objects/key_item_2/name = Detonator Key
+
+levels/4/title = Opera House
+levels/4/objects/key_item_1/name = Ornate Key
+levels/4/objects/puzzle_item_1/name = Relay Box
+levels/4/objects/puzzle_item_2/name = Circuit Board
+
+levels/5/title = Offshore Rig
+levels/5/objects/key_item_1/name = Red Pass Card
+levels/5/objects/key_item_2/name = Yellow Pass Card
+levels/5/objects/key_item_3/name = Green Pass Card
+
+levels/6/title = Diving Area
+levels/6/objects/key_item_1/name = Red Pass Card
+levels/6/objects/key_item_4/name = Blue Pass Card
+levels/6/objects/puzzle_item_1/name = Machine Chip
+
+levels/7/title = 40 Fathoms
+
+levels/8/title = Wreck of the Maria Doria
+levels/8/objects/key_item_1/name = Rest Room Key
+levels/8/objects/key_item_2/name = Rusty Key
+levels/8/objects/key_item_3/name = Cabin Key
+levels/8/objects/puzzle_item_1/name = Circuit Breaker
+
+levels/9/title = Living Quarters
+levels/9/objects/key_item_1/name = Theater Key
+levels/9/objects/key_item_2/name = Rusty Key
+
+levels/10/title = The Deck
+levels/10/objects/key_item_2/name = Stern Key
+levels/10/objects/key_item_3/name = Storage Key
+levels/10/objects/key_item_4/name = Cabin Key
+levels/10/objects/puzzle_item_4/name = The Seraph
+
+levels/11/title = Tibetan Foothills
+levels/11/objects/key_item_1/name = Drawbridge Key
+levels/11/objects/key_item_2/name = Hut Key
+levels/11/objects/puzzle_item_4/name = The Seraph
+levels/11/objects/tiger/name = Snow Leopard
+
+levels/12/title = Barkhang Monastery
+levels/12/objects/key_item_1/name = Strongroom Key
+levels/12/objects/key_item_2/name = Trapdoor Key
+levels/12/objects/key_item_3/name = Rooftops Key
+levels/12/objects/key_item_4/name = Main Hall Key
+levels/12/objects/puzzle_item_1/name = Prayer Wheels
+levels/12/objects/puzzle_item_2/name = Gemstones
+levels/12/objects/puzzle_item_4/name = The Seraph
+
+levels/13/title = Catacombs of the Talion
+levels/13/objects/pickup_item_1/name = Gong Hammer
+levels/13/objects/puzzle_item_1/name = Tibetan Mask
+levels/13/objects/tiger/name = Snow Leopard
+
+levels/14/title = Ice Palace
+levels/14/objects/key_item_2/name = Gong Hammer
+levels/14/objects/pickup_item_2/name = Talion
+levels/14/objects/puzzle_item_1/name = Tibetan Mask
+levels/14/objects/tiger/name = White Tiger
+
+levels/15/title = Temple of Xian
+levels/15/objects/key_item_2/name = Gold Key
+levels/15/objects/key_item_3/name = Silver Key
+levels/15/objects/key_item_4/name = Main Chamber Key
+levels/15/objects/puzzle_item_1/name = The Dragon Seal
+
+levels/16/title = Floating Islands
+levels/16/objects/puzzle_item_1/name = Mystic Plaque
+levels/16/objects/puzzle_item_2/name = Mystic Plaque
+
+levels/17/title = The Dragon's Lair
+levels/17/objects/puzzle_item_1/name = Mystic Plaque
+levels/17/objects/puzzle_item_2/name = Dagger of Xian
+
+levels/18/title = Home Sweet Home
+levels/18/objects/key_item_1/name = Gun Cupboard Key
+levels/18/objects/puzzle_item_1/name = Dagger of Xian
+
+demos/0/title = Venice
+demos/0/objects/key_item_1/name = Boathouse Key
+demos/0/objects/key_item_2/name = Steel Key
+demos/0/objects/key_item_3/name = Iron Key
+
+demos/1/title = Wreck of the Maria Doria
+demos/1/objects/key_item_1/name = Rest Room Key
+demos/1/objects/key_item_2/name = Rusty Key
+demos/1/objects/key_item_3/name = Cabin Key
+demos/1/objects/puzzle_item_1/name = Circuit Breaker
+
+demos/2/title = Tibetan Foothills
+demos/2/objects/key_item_1/name = Drawbridge Key
+demos/2/objects/key_item_2/name = Hut Key
+demos/2/objects/puzzle_item_4/name = The Seraph
+demos/2/objects/tiger/name = Snow Leopard

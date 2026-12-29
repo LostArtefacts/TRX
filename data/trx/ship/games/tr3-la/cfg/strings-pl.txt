@@ -1,0 +1,35 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+objects/quest_item_1/name = Dłoń Rathmore'a
+objects/quest_item_1/description =
+
+levels/0/title = Dom Lary
+levels/0/objects/key_item_1/name = Klucz do toru wyścigowego
+
+levels/1/title = Wypad na wzgórza
+levels/1/objects/puzzle_item_1/name = Łom
+levels/1/objects/puzzle_item_2/name = Kamień Ostu
+
+levels/2/title = Kryjówka Willarda
+levels/2/objects/key_item_1/name = Klucz do kurhanu
+levels/2/objects/puzzle_item_1/name = Łom
+
+levels/3/title = Klif Szekspira
+levels/3/objects/key_item_1/name = Karta uruchamiająca wiertło
+levels/3/objects/puzzle_item_1/name = Dysk dostępu do pompy
+
+levels/4/title = Na dnie z rybami
+levels/4/objects/orca/name = \{review}Delfin
+levels/4/objects/puzzle_item_1/name = Żarówka układu
+levels/4/objects/puzzle_item_2/name = Próbka mutanta
+levels/4/objects/puzzle_item_3/name = Próbka mutanta
+levels/4/objects/puzzle_item_4/name = Żarówka układu
+
+levels/5/title = Dom wariatów!
+levels/5/objects/key_item_1/name = Klucz do zoo
+levels/5/objects/key_item_4/name = Klucz do woliery
+levels/5/objects/puzzle_item_1/name = Dłoń Rathmore'a
+
+levels/6/title = Spotkanie po latach
+levels/6/objects/puzzle_item_1/name = Dłoń Rathmore'a

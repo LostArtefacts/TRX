@@ -9,13 +9,13 @@ static void M_FreeTable(GS_TABLE *const gs_table)
         return;
     }
     if (gs_table->game_strings != nullptr) {
-        GS_GAME_STRING_ENTRY *cur = gs_table->game_strings;
-        while (cur->key != nullptr) {
-            Memory_FreePointer(&cur->key);
-            Memory_FreePointer(&cur->value);
-            cur++;
+        for (int32_t i = 0; i < gs_table->game_strings->count; i++) {
+            GS_GAME_STRING_ENTRY *const entry =
+                Vector_Get(gs_table->game_strings, i);
+            Memory_FreePointer(&entry->key);
+            Memory_FreePointer(&entry->value);
         }
-        Memory_Free(gs_table->game_strings);
+        Vector_Free(gs_table->game_strings);
         gs_table->game_strings = nullptr;
     }
 }

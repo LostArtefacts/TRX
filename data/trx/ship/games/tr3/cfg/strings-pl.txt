@@ -1,0 +1,152 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+general/globe_select/area_1 = Indie
+general/globe_select/area_2 = Wyspy Południowego Pacyfiku
+general/globe_select/area_3 = Pustynia Nevada
+general/globe_select/area_4 = " "
+general/globe_select/area_5 = Londyn
+general/globe_select/area_6 = \{Antarktyda
+general/misc/empty_slot_fmt = - Pusty Slot -
+
+objects/large_medipack_item/name = \{review}Duża apteczka
+objects/quest_item_1/name = \{review}Kamień Infada
+objects/quest_item_1/description =
+objects/quest_item_2/name = \{review}Pierwiastek 115
+objects/quest_item_2/description =
+objects/quest_item_3/name = \{review}Oko Izydy
+objects/quest_item_3/description =
+objects/quest_item_4/name = \{review}Sztylet Ora
+objects/quest_item_4/description =
+objects/small_medipack_item/name = \{review}Mała apteczka
+
+cutscenes/0/title = Scena Przerywnikowa 1
+
+cutscenes/1/title = Scena Przerywnikowa 2
+
+cutscenes/2/title = Scena Przerywnikowa 3
+
+cutscenes/3/title = Scena Przerywnikowa 4
+
+cutscenes/4/title = Scena Przerywnikowa 5
+
+cutscenes/5/title = Scena Przerywnikowa 6
+
+cutscenes/6/title = Scena Przerywnikowa 7
+
+cutscenes/7/title = Scena Przerywnikowa 8
+
+cutscenes/8/title = Scena Przerywnikowa 9
+
+cutscenes/9/title = Scena Przerywnikowa 10
+
+cutscenes/10/title = Scena Przerywnikowa 11
+
+levels/0/title = Dom Lary
+levels/0/objects/key_item_1/name = Klucz do toru wyścigowego
+
+levels/1/title = Dżungla
+levels/1/objects/key_item_4/name = Klucz Indry
+
+levels/2/title = Ruiny Świątyni
+levels/2/objects/key_item_1/name = Klucz Ganeszy
+levels/2/objects/puzzle_item_1/name = Szabla
+levels/2/objects/puzzle_item_2/name = Szabla
+
+levels/3/title = Rzeka Ganges
+levels/3/objects/key_item_1/name = Klucz do bramy
+
+levels/4/title = Jaskinie Kaliyi
+
+levels/5/title = Wioska Nadbrzeżna
+levels/5/objects/key_item_1/name = Klucz przemytnika
+levels/5/objects/puzzle_item_1/name = Kamień węża
+
+levels/6/title = Miejsce Katastrofy
+levels/6/objects/key_item_1/name = Klucz komandora Bishopa
+levels/6/objects/key_item_2/name = Klucz porucznika Tuckermana
+levels/6/objects/pickup_item_1/name = Mapa bagna
+levels/6/objects/pickup_item_1/description =
+
+levels/7/title = Wąwóz Madubu
+
+levels/8/title = Świątynia Puny
+
+levels/9/title = Nabrzeże Tamizy
+levels/9/objects/key_item_1/name = Klucz do kotłowni
+levels/9/objects/key_item_2/name = Klucz do katedry
+
+levels/10/title = Aldwych
+levels/10/objects/key_item_1/name = Klucz konserwacyjny
+levels/10/objects/key_item_2/name = Klucz Salomona
+levels/10/objects/key_item_3/name = Klucz Salomona
+levels/10/objects/puzzle_item_1/name = Stara moneta
+levels/10/objects/puzzle_item_2/name = Bilet
+levels/10/objects/puzzle_item_3/name = Masoński młotek
+levels/10/objects/puzzle_item_4/name = Ozdobna gwiazda
+
+levels/11/title = Brama Lud'a
+levels/11/objects/key_item_1/name = Klucz do kotłowni
+levels/11/objects/puzzle_item_1/name = Płyn balsamujący
+
+levels/12/title = Miasto
+
+levels/13/title = Pustynia Nevady
+levels/13/objects/key_item_1/name = Dostęp do generatora
+levels/13/objects/key_item_2/name = Przełącznik detonatora
+
+levels/14/title = Ściśle Strzeżona Baza
+levels/14/objects/key_item_1/name = Karta dostępu typu A
+levels/14/objects/key_item_2/name = Karta dostępu typu B
+levels/14/objects/puzzle_item_1/name = Niebieska przepustka bezpieczeństwa
+levels/14/objects/puzzle_item_2/name = Żółta przepustka bezpieczeństwa
+
+levels/15/title = Strefa 51
+levels/15/objects/key_item_1/name = Przepustka z kodem startowym
+levels/15/objects/puzzle_item_1/name = Klucz dostępu do wieży
+levels/15/objects/puzzle_item_2/name = Dysk z kodem dostępu
+levels/15/objects/puzzle_item_3/name = Dysk z kodem dostępu
+levels/15/objects/puzzle_item_4/name = Klucz dostępu do hangaru
+
+levels/16/title = Antarktyda
+levels/16/objects/key_item_1/name = Klucz do chaty
+levels/16/objects/puzzle_item_1/name = Łom
+levels/16/objects/puzzle_item_2/name = Klucz do bramy
+
+levels/17/title = Kopalnie RX-Tech
+levels/17/objects/puzzle_item_1/name = Łom
+levels/17/objects/puzzle_item_2/name = Akumulator
+levels/17/objects/puzzle_item_3/name = Rozrusznik wyciągarki
+
+levels/18/title = Zaginione Miasto Tinnos
+levels/18/objects/key_item_1/name = Klucz Uli
+levels/18/objects/puzzle_item_1/name = Maska
+
+levels/19/title = Jaskinia Meteorytowa
+
+levels/20/title = Wszystkich Świętych
+levels/20/objects/key_item_1/name = Klucz do skarbca
+levels/20/objects/quest_item_1/name = Kamień Infada
+levels/20/objects/quest_item_1/description =
+levels/20/objects/quest_item_2/name = Pierwiastek 115
+levels/20/objects/quest_item_2/description =
+levels/20/objects/quest_item_3/name = Oko Izydy
+levels/20/objects/quest_item_3/description =
+levels/20/objects/quest_item_4/name = Sztylet Ora
+levels/20/objects/quest_item_4/description =
+
+demos/0/title = Aldwych
+demos/0/objects/key_item_1/name = Klucz konserwacyjny
+demos/0/objects/key_item_2/name = Klucz Salomona
+demos/0/objects/key_item_3/name = Klucz Salomona
+demos/0/objects/puzzle_item_1/name = Stara moneta
+demos/0/objects/puzzle_item_2/name = Bilet
+demos/0/objects/puzzle_item_3/name = Masoński młotek
+demos/0/objects/puzzle_item_4/name = Ozdobna gwiazda
+
+demos/1/title = Rzeka Ganges
+demos/1/objects/key_item_1/name = Klucz do bramy
+
+demos/2/title = Pustynia Nevady
+demos/2/objects/key_item_1/name = Dostęp do generatora
+demos/2/objects/key_item_2/name = Przełącznik detonatora

@@ -1,0 +1,35 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+objects/quest_item_1/name = \{review}Рука Ратмора
+objects/quest_item_1/description =
+
+levels/0/title = \{review}Дом Лары
+levels/0/objects/key_item_1/name = \{review}Ключ от гоночной трассы
+
+levels/1/title = \{review}Шотландская пляска
+levels/1/objects/puzzle_item_1/name = \{review}Лом
+levels/1/objects/puzzle_item_2/name = \{review}Камень чертополоха
+
+levels/2/title = \{review}Логово Уилларда
+levels/2/objects/key_item_1/name = \{review}Ключ от кургана
+levels/2/objects/puzzle_item_1/name = \{review}Лом
+
+levels/3/title = \{review}Утёс Шекспира
+levels/3/objects/key_item_1/name = \{review}Карта запуска бура
+levels/3/objects/puzzle_item_1/name = \{review}Диск доступа к насосу
+
+levels/4/title = \{review}Спящий с рыбами
+levels/4/objects/orca/name = \{review}Дельфин
+levels/4/objects/puzzle_item_1/name = \{review}Лампа для цепи
+levels/4/objects/puzzle_item_2/name = \{review}Образец мутанта
+levels/4/objects/puzzle_item_3/name = \{review}Образец мутанта
+levels/4/objects/puzzle_item_4/name = \{review}Лампа для цепи
+
+levels/5/title = \{review}Это сумасшедший дом!
+levels/5/objects/key_item_1/name = \{review}Ключ от зоопарка
+levels/5/objects/key_item_4/name = \{review}Ключ от вольера
+levels/5/objects/puzzle_item_1/name = \{review}Рука Ратмора
+
+levels/6/title = \{review}Воссоединение
+levels/6/objects/puzzle_item_1/name = \{review}Рука Ратмора

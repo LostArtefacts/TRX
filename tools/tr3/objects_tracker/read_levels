@@ -19,6 +19,10 @@ from typing import Sequence
 import numpy as np
 import pyjson5
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from shared.strings_file import parse_strings
+
 REPO_ROOT = Path(__file__).parents[3]
 
 TEXTURE_PAGE_WIDTH: int = 256
@@ -429,9 +433,9 @@ def main() -> None:
     args: Args = parse_args()
 
     gf_path = REPO_ROOT / "data/trx/ship/games/tr3/gameflow.json5"
-    strings_path = REPO_ROOT / "data/trx/ship/games/tr3/strings.json5"
+    strings_path = REPO_ROOT / "data/trx/ship/games/tr3/cfg/strings.txt"
     data = pyjson5.loads(gf_path.read_text())
-    strings = pyjson5.loads(strings_path.read_text())
+    strings = parse_strings(strings_path.read_text(), str(strings_path))
 
     levels: list[dict[str, object]] = []
     for idx, level in enumerate(data["levels"]):
@@ -452,7 +456,7 @@ def main() -> None:
         logger.info("Reading %s", level_path)
 
         parsed = read_tr3_level(str(level_path))
-        title = strings["levels"][idx]["title"]
+        title = strings[f"levels/{idx}/title"]
         levels.append(
             {
                 "title": title,

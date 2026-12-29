@@ -1,0 +1,96 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+general/misc/empty_slot_fmt = - Leerer SLOT %d -
+general/stats/secrets = \{review}Geheimnisse
+
+settings/visuals.enable_gun_lighting/description = Aktiviert die Verwendung von dynamischer Beleuchtung für Schüsse und Explosionen., ähnlich wie in TR2+.
+settings/visuals.fix_animated_sprites/description = Fixt originale Fehler in Die Zisterne und Grab des Tihocan, bei denen Pflanzen-Sprites in Wassergebieten nicht animiert sind.
+
+objects/large_medipack_item/name = Großes Medi-Pack
+objects/small_medipack_item/name = Kleines Medi-Pack
+
+cutscenes/0/title = Zwischensequenz 1
+
+cutscenes/1/title = Zwischensequenz 2
+
+cutscenes/2/title = Zwischensequenz 3
+
+cutscenes/3/title = Zwischensequenz 4
+
+levels/0/title = Laras Haus
+
+levels/1/title = Die Kavernen
+
+levels/2/title = " Die Stadt Vilcabamba"
+levels/2/objects/key_item_1/name = Silberner Schlüssel
+levels/2/objects/puzzle_item_1/name = Goldener Götze
+
+levels/3/title = Das verlorene Tal
+levels/3/objects/puzzle_item_1/name = Zahnrad
+
+levels/4/title = Das Grab des Qualopec
+
+levels/5/title = St. Francis' Folly
+levels/5/objects/key_item_1/name = Schlüssel des Neptun
+levels/5/objects/key_item_2/name = Schlüssel des Atlas
+levels/5/objects/key_item_3/name = Schlüssel des Damokles
+levels/5/objects/key_item_4/name = Schlüssel des Thor
+
+levels/6/title = Kolosseum
+levels/6/objects/key_item_1/name = Rostiger Schlüssel
+
+levels/7/title = Der Palast des Midas
+levels/7/objects/puzzle_item_1/name = Goldbarren
+
+levels/8/title = Die Zisterne
+levels/8/objects/key_item_1/name = Goldener Schlüssel
+levels/8/objects/key_item_2/name = Silberner Schlüssel
+levels/8/objects/key_item_3/name = Rostiger Schlüssel
+
+levels/9/title = Das Grab des Tihocan
+levels/9/objects/key_item_1/name = Goldener Schlüssel
+levels/9/objects/key_item_2/name = Rostiger Schlüssel
+levels/9/objects/key_item_3/name = Rostiger Schlüssel
+
+levels/10/title = Die Stadt Khamoon
+levels/10/objects/key_item_1/name = Saphir Schlüssel
+
+levels/11/title = Der Obelisk von Khamoon
+levels/11/objects/key_item_1/name = Saphir Schlüssel
+levels/11/objects/puzzle_item_1/name = Auge des Horus
+levels/11/objects/puzzle_item_2/name = Skarabäus
+levels/11/objects/puzzle_item_3/name = Siegel des Anubis
+levels/11/objects/puzzle_item_4/name = Ankh
+
+levels/12/title = Das Heiligtum des Scion
+levels/12/objects/key_item_1/name = Goldener Schlüssel
+levels/12/objects/puzzle_item_1/name = Ankh
+levels/12/objects/puzzle_item_2/name = Skarabäus
+
+levels/13/title = Natlas Katakomben
+levels/13/objects/puzzle_item_1/name = Sicherung
+levels/13/objects/puzzle_item_2/name = Schlüssel der Pyramide
+
+levels/14/title = Atlantis
+
+levels/15/title = Die Große Pyramide
+
+levels/16/title = Dummy
+
+levels/17/title = Dummy
+
+levels/18/title = Dummy
+
+levels/19/title = Dummy
+
+levels/20/title = Titel
+
+levels/21/title = Aktuelle Position
+
+demos/0/title = Die Stadt Vilcabamba
+demos/0/objects/key_item_1/name = Silberner Schlüssel
+demos/0/objects/puzzle_item_1/name = Goldener Götze
+
+demos/1/title = Das verlorene Tal
+demos/1/objects/puzzle_item_1/name = Zahnrad

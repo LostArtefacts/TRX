@@ -1,0 +1,35 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+objects/quest_item_1/name = Làmh Rathmore
+objects/quest_item_1/description =
+
+levels/0/title = Dachaigh Lara
+levels/0/objects/key_item_1/name = Iuchair a' Chùrsa Rèis
+
+levels/1/title = Air Ghàidhealtachd
+levels/1/objects/puzzle_item_1/name = Cròbh-iarainn
+levels/1/objects/puzzle_item_2/name = Clach an Cluaran
+
+levels/2/title = Uamh Willard
+levels/2/objects/key_item_1/name = Iuchair a' Chàirn
+levels/2/objects/puzzle_item_1/name = Cròbh-iarainn
+
+levels/3/title = Creag Shakespeare
+levels/3/objects/key_item_1/name = Cairt Gnìomhachaidh an Drile
+levels/3/objects/puzzle_item_1/name = Diosg Inntrigidh a' Phumpa
+
+levels/4/title = A' Cadal leis na h-Èisg
+levels/4/objects/orca/name = Leumadair
+levels/4/objects/puzzle_item_1/name = Bolgan Cuairte
+levels/4/objects/puzzle_item_2/name = Sampall Mùthant
+levels/4/objects/puzzle_item_3/name = Sampall Mùthant
+levels/4/objects/puzzle_item_4/name = Bolgan Cuairte
+
+levels/5/title = 'S e Taigh-chuthach a th'ann!
+levels/5/objects/key_item_1/name = Iuchair an Sù
+levels/5/objects/key_item_4/name = Iuchair Taigh nan Eun
+levels/5/objects/puzzle_item_1/name = Làmh Rathmore
+
+levels/6/title = Ath-choinneachadh
+levels/6/objects/puzzle_item_1/name = Làmh Rathmore

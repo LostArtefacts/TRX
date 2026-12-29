@@ -15,8 +15,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from shared.cdefs import expand_def_file
 from shared.files import find_versioned_files
-from shared.json_utils import load_json5_from_string, write_json_to_string
+from shared.json_utils import load_json5_from_string
 from shared.paths import DATA_DIR, REPO_DIR, SRC_DIR, CommonPaths
+from shared.strings_file import format_strings, parse_strings
 from shared.utils import chunks, uniq
 from shared.vfs import VirtualFilesystem
 
@@ -98,6 +99,10 @@ TOP_LEVEL_SECTION_ORDER = (
     "levels",
     "demos",
 )
+# Lists the sections that hold one entry for each level of the game flow, by
+# its number, such as levels/2/title.
+LEVEL_SECTIONS = ("cutscenes", "levels", "demos")
+LEVEL_KEY_ORDER = ("title", "hub_title")
 
 
 def enum_label_key(enum_type: str, name: str) -> str:
@@ -158,33 +163,46 @@ def sort_mapping_rec(value: Any) -> Any:
     return value
 
 
-def format_strings_file(source: Any) -> str:
-    source = deepcopy(source)
-    ordered_source: dict[str, Any] = {}
-    for section in TOP_LEVEL_SECTION_ORDER:
-        if section in source:
-            value = source[section]
-            ordered_source[section] = (
-                sort_mapping_rec(value) if isinstance(value, dict) else value
-            )
-    for section in sorted(source.keys(), key=nat_key):
-        if section in ordered_source:
-            continue
-        value = source[section]
-        ordered_source[section] = (
-            sort_mapping_rec(value) if isinstance(value, dict) else value
-        )
-    content = write_json_to_string(ordered_source)
-    content = (
-        """{
-    // For usage, refer to the documentation here:
-    // https://lostartefacts.dev/trx/docs/stable/game_strings
-    """
-        + content[1:].strip()
-        + "\n"
+def sort_level(level: dict[str, Any]) -> dict[str, Any]:
+    ordered = {key: level[key] for key in LEVEL_KEY_ORDER if key in level}
+    rest = sort_mapping_rec(
+        {key: value for key, value in level.items() if key not in ordered}
     )
-    content = re.sub(r'"\n(\s*[\]}])', r'",\n\1', content, flags=re.M)
-    return content
+    return {**ordered, **rest}
+
+
+def section_groups(section: str, value: Any) -> list[list[tuple[str, str]]]:
+    if not isinstance(value, dict):
+        return [[(section, value)]]
+    if section in LEVEL_SECTIONS:
+        return [
+            list(gs_flatten(sort_level(value[num]), f"{section}/{num}").items())
+            for num in sorted(value.keys(), key=nat_key)
+            if isinstance(value[num], dict)
+        ]
+    return [list(gs_flatten(sort_mapping_rec(value), section).items())]
+
+
+def format_strings_file(source: dict[str, Any]) -> str:
+    sections = [key for key in TOP_LEVEL_SECTION_ORDER if key in source]
+    sections += sorted(
+        (key for key in source if key not in sections), key=nat_key
+    )
+    scalars = [
+        (key, source[key]) for key in sections if not isinstance(source[key], dict)
+    ]
+    groups = [scalars]
+    for section in sections:
+        if isinstance(source[section], dict):
+            groups += section_groups(section, source[section])
+    return format_strings(groups)
+
+
+def load_strings_file(text: str, name: str) -> dict[str, Any]:
+    data: dict[str, Any] = {}
+    for key, value in parse_strings(text, name).items():
+        gs_set(data, key, value)
+    return data
 
 
 def step(func=None):
@@ -229,14 +247,15 @@ class GameStringSet:
     translations: dict[str, GameStringFile]
 
     def __init__(self, vfs: VirtualFilesystem, location: Path) -> None:
-        main_path = list(location.glob("*strings.json5"))[0]
-        main_data = load_json5_from_string(vfs.get(main_path))
-        self.main = GameStringFile(main_path, main_data)
+        main_path = location / "strings.txt"
+        self.main = GameStringFile(
+            main_path, load_strings_file(vfs.get(main_path), str(main_path))
+        )
         self.translations = {
-            re.match(".*-(.*)", path.stem).group(1): GameStringFile(
-                path, load_json5_from_string(vfs.get(path))
+            path.stem.removeprefix("strings-"): GameStringFile(
+                path, load_strings_file(vfs.get(path), str(path))
             )
-            for path in location.glob("*strings-*.json5")
+            for path in sorted(location.glob("strings-*.txt"))
         }
 
 
@@ -773,7 +792,7 @@ class RunContext:
 
         self.base = GameStringSet(vfs, CommonPaths.shipped_data_dir / "cfg")
         self.games = {
-            game_path.name: GameStringSet(vfs, game_path)
+            game_path.name: GameStringSet(vfs, game_path / "cfg")
             for game_path in (DATA_DIR / "trx" / "ship" / "games").glob("*")
             if game_path.is_dir()
         }
@@ -796,9 +815,9 @@ class RunContext:
         # A mod with a strings file keeps the strings of its scripts there, so
         # its scripts declare nothing for the game's own files.
         self.mods = {
-            path.name: GameStringSet(vfs, path)
+            path.name: GameStringSet(vfs, path / "cfg")
             for path in sorted(MODS_DIR.glob("*"))
-            if (path / "strings.json5").exists()
+            if (path / "cfg" / "strings.txt").exists()
         }
         self.mod_lua_files = {
             mod_id: [path for path in lua_files if MODS_DIR / mod_id in path.parents]
@@ -929,55 +948,39 @@ class BaseResolver:
         trans_levels = self.trans_file.data.get("levels")
         if self.trans_file.extends:
             return
-        if not isinstance(base_levels, list) or not isinstance(trans_levels, list):
+        if not isinstance(base_levels, dict) or not isinstance(trans_levels, dict):
             return
 
         missing: list[tuple[str, str]] = []
-        for level_index, base_level in enumerate(base_levels):
-            if level_index >= len(trans_levels):
-                break
+        for level_num, base_level in base_levels.items():
             if not isinstance(base_level, dict):
                 continue
-            trans_level = trans_levels[level_index]
-            if not isinstance(trans_level, dict):
-                continue
-
             base_objects = base_level.get("objects")
             if not isinstance(base_objects, dict) or not base_objects:
                 continue
-
-            trans_objects = trans_level.setdefault("objects", {})
+            trans_level = trans_levels.get(level_num)
+            trans_objects = (
+                trans_level.get("objects") if isinstance(trans_level, dict) else None
+            )
             if not isinstance(trans_objects, dict):
                 trans_objects = {}
-                trans_level["objects"] = trans_objects
 
             for obj_key, obj in base_objects.items():
                 if not isinstance(obj, dict):
                     continue
-                base_name = obj.get("name")
-                if isinstance(base_name, list) and base_name:
-                    base_name = base_name[0]  # Only take the first
                 trans_obj = trans_objects.get(obj_key)
                 if not isinstance(trans_obj, dict) or not clean(
                     trans_obj.get("name")
                 ):
-                    missing.append((f"{level_index}:{obj_key}", clean(base_name)))
+                    missing.append((f"{level_num}:{obj_key}", clean(obj.get("name"))))
 
         for chunk in chunks(missing, n=50):
             filled = dict(self.fill_chunk(chunk))
-            for packed_key, v in filled.items():
-                level_index_str, obj_key = packed_key.split(":", 1)
-                level_index = int(level_index_str)
-                if level_index >= len(trans_levels):
-                    continue
-                trans_level = trans_levels[level_index]
-                if not isinstance(trans_level, dict):
-                    continue
+            for packed_key, value in filled.items():
+                level_num, obj_key = packed_key.split(":", 1)
+                trans_level = trans_levels.setdefault(level_num, {})
                 trans_objects = trans_level.setdefault("objects", {})
-                if not isinstance(trans_objects, dict):
-                    trans_objects = {}
-                    trans_level["objects"] = trans_objects
-                trans_objects.setdefault(obj_key, {})["name"] = v
+                trans_objects.setdefault(obj_key, {})["name"] = value
 
 
 class AIResolver(BaseResolver):
@@ -1210,7 +1213,7 @@ def check_mod_strings(ctx: RunContext) -> None:
             )
         for lang in sorted(langs - set(gs.translations)):
             gs.translations[lang] = GameStringFile(
-                mod_dir / f"strings-{lang}.json5", {}
+                mod_dir / "cfg" / f"strings-{lang}.txt", {}
             )
     if errors:
         sys.exit(
@@ -1317,7 +1320,7 @@ class Mode(Enum):
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Update game strings JSON files to reflect the GS_DEFINE() macros "
+            "Update game strings files to reflect the GS_DEFINE() macros "
             "and the trx.locale.declare() tables."
         )
     )

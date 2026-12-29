@@ -1,0 +1,144 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+general/globe_select/area_1 = India
+general/globe_select/area_2 = Islas del Pacífico Sur
+general/globe_select/area_3 = Nevada
+general/globe_select/area_4 = " "
+general/globe_select/area_5 = Londres
+general/globe_select/area_6 = Antártida
+general/misc/empty_slot_fmt = - Ranura vacía -
+
+objects/large_medipack_item/name = Botiquín grande
+objects/quest_item_1/name = Piedra de Infada
+objects/quest_item_1/description =
+objects/quest_item_2/name = Elemento 115
+objects/quest_item_2/description =
+objects/quest_item_3/name = Ojo de Isis
+objects/quest_item_3/description =
+objects/quest_item_4/name = Daga de Ora
+objects/quest_item_4/description =
+objects/small_medipack_item/name = Botiquín pequeño
+
+cutscenes/0/title = Secuencia de vídeo 1
+
+cutscenes/1/title = Secuencia de vídeo 2
+
+cutscenes/2/title = Secuencia de vídeo 3
+
+cutscenes/3/title = Secuencia de vídeo 4
+
+cutscenes/4/title = Secuencia de vídeo 5
+
+cutscenes/5/title = Secuencia de vídeo 6
+
+cutscenes/6/title = Secuencia de vídeo 7
+
+cutscenes/7/title = Secuencia de vídeo 8
+
+cutscenes/8/title = Secuencia de vídeo 9
+
+cutscenes/9/title = Secuencia de vídeo 10
+
+cutscenes/10/title = Secuencia de vídeo 11
+
+levels/0/title = Hogar de Lara
+levels/0/objects/key_item_1/name = Llave de la pista de carreras
+
+levels/1/title = La jungla
+levels/1/objects/key_item_4/name = Llave de Indra
+
+levels/2/title = Ruinas del templo
+levels/2/objects/key_item_1/name = Llave de Ganesha
+levels/2/objects/puzzle_item_1/name = Cimitarra
+levels/2/objects/puzzle_item_2/name = Cimitarra
+
+levels/3/title = El río Ganges
+levels/3/objects/key_item_1/name = Llave de la verja
+
+levels/4/title = Cuevas de Kaliya
+
+levels/5/title = Aldea costera
+levels/5/objects/key_item_1/name = Llave del contrabandista
+levels/5/objects/puzzle_item_1/name = Piedra de la serpiente
+
+levels/6/title = Lugar del accidente
+levels/6/objects/key_item_1/name = Llave del comandante Bishop
+levels/6/objects/key_item_2/name = Llave del tte. Tuckerman
+levels/6/objects/pickup_item_1/name = Mapa del pantano
+levels/6/objects/pickup_item_1/description =
+
+levels/7/title = Garganta de Madubu
+
+levels/8/title = Templo de Puna
+
+levels/9/title = Muelles del Támesis
+levels/9/objects/key_item_1/name = Llave de la sala de calderas
+levels/9/objects/key_item_2/name = Llave de la catedral
+
+levels/10/title = Aldwych
+levels/10/objects/key_item_1/name = Llave de mantenimiento
+levels/10/objects/key_item_2/name = Llave de Salomón
+levels/10/objects/key_item_3/name = Llave de Salomón
+levels/10/objects/puzzle_item_1/name = Penique antiguo
+levels/10/objects/puzzle_item_2/name = Billete
+levels/10/objects/puzzle_item_3/name = Mazo masónico
+levels/10/objects/puzzle_item_4/name = Estrella ornamentada
+
+levels/11/title = Puerta de Lud
+levels/11/objects/key_item_1/name = Llave de la sala de máquinas
+levels/11/objects/puzzle_item_1/name = Líquido de embalsamar
+
+levels/12/title = La City
+
+levels/13/title = Desierto de Nevada
+levels/13/objects/key_item_1/name = Acceso al generador
+levels/13/objects/key_item_2/name = Interruptor del detonador
+
+levels/14/title = Compuesto de alta seguridad
+levels/14/objects/key_item_1/name = Tarjeta llave Tipo A
+levels/14/objects/key_item_2/name = Tarjeta llave Tipo B
+levels/14/objects/puzzle_item_1/name = Pase de seguridad azul
+levels/14/objects/puzzle_item_2/name = Pase de seguridad amarillo
+
+levels/15/title = Área 51
+levels/15/objects/key_item_1/name = Pase de código de lanzamiento
+levels/15/objects/puzzle_item_1/name = Llave de acceso a la torre
+levels/15/objects/puzzle_item_2/name = Disco de autorización de código
+levels/15/objects/puzzle_item_3/name = Disco de autorización de código
+levels/15/objects/puzzle_item_4/name = Llave de acceso al hangar
+
+levels/16/title = Antártida
+levels/16/objects/key_item_1/name = Llave de la cabaña
+levels/16/objects/puzzle_item_1/name = Palanca
+levels/16/objects/puzzle_item_2/name = Llave de control de la verja
+
+levels/17/title = Minas de RX-Tech
+levels/17/objects/puzzle_item_1/name = Palanca
+levels/17/objects/puzzle_item_2/name = Batería de plomo-ácido
+levels/17/objects/puzzle_item_3/name = Arranque del cabrestante
+
+levels/18/title = Ciudad oculta de Tinnos
+levels/18/objects/key_item_1/name = Llave Uli
+levels/18/objects/puzzle_item_1/name = Máscara oceánica
+
+levels/19/title = Caverna del meteorito
+
+levels/20/title = All Hallows
+levels/20/objects/key_item_1/name = Llave de la cámara
+
+demos/0/title = Aldwych
+demos/0/objects/key_item_1/name = Llave de mantenimiento
+demos/0/objects/key_item_2/name = Llave de Salomón
+demos/0/objects/key_item_3/name = Llave de Salomón
+demos/0/objects/puzzle_item_1/name = Penique antiguo
+demos/0/objects/puzzle_item_2/name = Billete
+demos/0/objects/puzzle_item_3/name = Mazo masónico
+demos/0/objects/puzzle_item_4/name = Estrella ornamentada
+
+demos/1/title = El río Ganges
+demos/1/objects/key_item_1/name = Llave de la verja
+
+demos/2/title = Desierto de Nevada
+demos/2/objects/key_item_1/name = Acceso al generador
+demos/2/objects/key_item_2/name = Interruptor del detonador

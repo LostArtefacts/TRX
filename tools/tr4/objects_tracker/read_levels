@@ -19,6 +19,10 @@ from typing import Sequence
 
 import pyjson5
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from shared.strings_file import parse_strings
+
 
 REPO_ROOT = Path(__file__).parents[3]
 TR4_VERSION = 0x00345254
@@ -402,9 +406,9 @@ def main() -> None:
     args = parse_args()
 
     gf_path = REPO_ROOT / "data/trx/ship/games/tr4/gameflow.json5"
-    strings_path = REPO_ROOT / "data/trx/ship/games/tr4/strings.json5"
+    strings_path = REPO_ROOT / "data/trx/ship/games/tr4/cfg/strings.txt"
     gameflow = pyjson5.loads(gf_path.read_text())
-    strings = pyjson5.loads(strings_path.read_text())
+    strings = parse_strings(strings_path.read_text(), str(strings_path))
 
     levels: list[dict[str, object]] = []
     for idx, level in enumerate(gameflow["levels"]):
@@ -415,7 +419,7 @@ def main() -> None:
         level_path = REPO_ROOT / "test/trx/games/tr4/levels" / path
         logger.info("Reading %s", level_path)
         parsed = read_tr4_level(level_path)
-        title = strings["levels"][idx]["title"]
+        title = strings[f"levels/{idx}/title"]
         levels.append(
             {
                 "title": title,

@@ -1,0 +1,143 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+general/globe_select/area_1 = \{review}Индия
+general/globe_select/area_2 = \{review}Острова южной части Тихого океана
+general/globe_select/area_3 = \{review}Невада
+general/globe_select/area_4 = \{review}
+general/globe_select/area_5 = \{review}Лондон
+general/globe_select/area_6 = \{review}Антарктида
+general/misc/empty_slot_fmt = \{review}- Пустой слот -
+
+objects/large_medipack_item/name = \{review}Большая аптечка
+objects/quest_item_1/name = \{review}Камень Инфада
+objects/quest_item_1/description =
+objects/quest_item_2/name = \{review}Элемент 115
+objects/quest_item_2/description =
+objects/quest_item_3/name = \{review}Глаз Исиды
+objects/quest_item_3/description =
+objects/quest_item_4/name = \{review}Кинжал Ора
+objects/quest_item_4/description =
+objects/small_medipack_item/name = \{review}Маленькая аптечка
+
+cutscenes/0/title = \{review}Заставка 1
+
+cutscenes/1/title = \{review}Заставка 2
+
+cutscenes/2/title = \{review}Заставка 3
+
+cutscenes/3/title = \{review}Заставка 4
+
+cutscenes/4/title = \{review}Заставка 5
+
+cutscenes/5/title = \{review}Заставка 6
+
+cutscenes/6/title = \{review}Заставка 7
+
+cutscenes/7/title = \{review}Заставка 8
+
+cutscenes/8/title = \{review}Заставка 9
+
+cutscenes/9/title = \{review}Заставка 10
+
+cutscenes/10/title = \{review}Заставка 11
+
+levels/0/title = \{review}Дом Лары
+levels/0/objects/key_item_1/name = \{review}Ключ от гоночной трассы
+
+levels/1/title = \{review}Джунгли
+levels/1/objects/key_item_4/name = \{review}Ключ Индры
+
+levels/2/title = \{review}Руины храма
+levels/2/objects/key_item_1/name = \{review}Ключ Ганеши
+levels/2/objects/puzzle_item_1/name = \{review}Ятаган
+levels/2/objects/puzzle_item_2/name = \{review}Ятаган
+
+levels/3/title = \{review}Река Ганг
+levels/3/objects/key_item_1/name = \{review}Ключ от ворот
+
+levels/4/title = \{review}Пещеры Калии
+
+levels/5/title = \{review}Прибрежная деревня
+levels/5/objects/key_item_1/name = \{review}Ключ контрабандиста
+levels/5/objects/puzzle_item_1/name = \{review}Змеиный камень
+
+levels/6/title = \{review}Место крушения
+levels/6/objects/key_item_1/name = \{review}Ключ коммандера Бишопа
+levels/6/objects/key_item_2/name = \{review}Ключ лейтенанта Такермана
+levels/6/objects/pickup_item_1/name = \{review}Карта болота
+
+levels/7/title = \{review}Ущелье Мадубу
+
+levels/8/title = \{review}Храм Пуны
+
+levels/9/title = \{review}Причал на Темзе
+levels/9/objects/key_item_1/name = \{review}Ключ от дымоходной
+levels/9/objects/key_item_2/name = \{review}Ключ от собора
+
+levels/10/title = \{review}Олдвич
+levels/10/objects/key_item_1/name = \{review}Служебный ключ
+levels/10/objects/key_item_2/name = \{review}Ключ Соломона
+levels/10/objects/key_item_3/name = \{review}Ключ Соломона
+levels/10/objects/puzzle_item_1/name = \{review}Старый пенни
+levels/10/objects/puzzle_item_2/name = \{review}Билет
+levels/10/objects/puzzle_item_3/name = \{review}Масонский молоток
+levels/10/objects/puzzle_item_4/name = \{review}Узорная звезда
+
+levels/11/title = \{review}Ворота Луда
+levels/11/objects/key_item_1/name = \{review}Ключ от котельной
+levels/11/objects/puzzle_item_1/name = \{review}Бальзамирующая жидкость
+
+levels/12/title = \{review}Город
+
+levels/13/title = \{review}Пустыня Невада
+levels/13/objects/key_item_1/name = \{review}Доступ к генератору
+levels/13/objects/key_item_2/name = \{review}Переключатель детонатора
+
+levels/14/title = \{review}Комплекс строгого режима
+levels/14/objects/key_item_1/name = \{review}Ключ-карта типа A
+levels/14/objects/key_item_2/name = \{review}Ключ-карта типа B
+levels/14/objects/puzzle_item_1/name = \{review}Синий пропуск
+levels/14/objects/puzzle_item_2/name = \{review}Жёлтый пропуск
+
+levels/15/title = \{review}Зона 51
+levels/15/objects/key_item_1/name = \{review}Пропуск с кодами запуска
+levels/15/objects/puzzle_item_1/name = \{review}Ключ доступа в башню
+levels/15/objects/puzzle_item_2/name = \{review}Диск с кодом допуска
+levels/15/objects/puzzle_item_3/name = \{review}Диск с кодом допуска
+levels/15/objects/puzzle_item_4/name = \{review}Ключ доступа в ангар
+
+levels/16/title = \{review}Антарктида
+levels/16/objects/key_item_1/name = \{review}Ключ от хижины
+levels/16/objects/puzzle_item_1/name = \{review}Лом
+levels/16/objects/puzzle_item_2/name = \{review}Ключ управления воротами
+
+levels/17/title = \{review}Шахты RX-Tech
+levels/17/objects/puzzle_item_1/name = \{review}Лом
+levels/17/objects/puzzle_item_2/name = \{review}Свинцово-кислотный аккумулятор
+levels/17/objects/puzzle_item_3/name = \{review}Стартер лебёдки
+
+levels/18/title = \{review}Затерянный город Тиннос
+levels/18/objects/key_item_1/name = \{review}Ключ Ули
+levels/18/objects/puzzle_item_1/name = \{review}Океаническая маска
+
+levels/19/title = \{review}Пещера метеорита
+
+levels/20/title = \{review}Всех Святых
+levels/20/objects/key_item_1/name = \{review}Ключ от хранилища
+
+demos/0/title = \{review}Олдвич
+demos/0/objects/key_item_1/name = \{review}Служебный ключ
+demos/0/objects/key_item_2/name = \{review}Ключ Соломона
+demos/0/objects/key_item_3/name = \{review}Ключ Соломона
+demos/0/objects/puzzle_item_1/name = \{review}Старый пенни
+demos/0/objects/puzzle_item_2/name = \{review}Билет
+demos/0/objects/puzzle_item_3/name = \{review}Масонский молоток
+demos/0/objects/puzzle_item_4/name = \{review}Узорная звезда
+
+demos/1/title = \{review}Река Ганг
+demos/1/objects/key_item_1/name = \{review}Ключ от ворот
+
+demos/2/title = \{review}Пустыня Невада
+demos/2/objects/key_item_1/name = \{review}Доступ к генератору
+demos/2/objects/key_item_2/name = \{review}Переключатель детонатора

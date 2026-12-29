@@ -1,0 +1,35 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+objects/quest_item_1/name = Hand of Rathmore
+objects/quest_item_1/description =
+
+levels/0/title = Lara's Home
+levels/0/objects/key_item_1/name = Racetrack Key
+
+levels/1/title = Highland Fling
+levels/1/objects/puzzle_item_1/name = Crowbar
+levels/1/objects/puzzle_item_2/name = Thistle Stone
+
+levels/2/title = Willard's Lair
+levels/2/objects/key_item_1/name = Cairn Key
+levels/2/objects/puzzle_item_1/name = Crowbar
+
+levels/3/title = Shakespeare Cliff
+levels/3/objects/key_item_1/name = Drill Activator Card
+levels/3/objects/puzzle_item_1/name = Pump Access Disk
+
+levels/4/title = Sleeping with the Fishes
+levels/4/objects/orca/name = Dolphin
+levels/4/objects/puzzle_item_1/name = Circuit Bulb
+levels/4/objects/puzzle_item_2/name = Mutant Sample
+levels/4/objects/puzzle_item_3/name = Mutant Sample
+levels/4/objects/puzzle_item_4/name = Circuit Bulb
+
+levels/5/title = It's a Madhouse!
+levels/5/objects/key_item_1/name = Zoo Key
+levels/5/objects/key_item_4/name = Aviary Key
+levels/5/objects/puzzle_item_1/name = Hand of Rathmore
+
+levels/6/title = Reunion
+levels/6/objects/puzzle_item_1/name = Hand of Rathmore

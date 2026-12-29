@@ -52,10 +52,10 @@ order: 3
 
 3. **One tree for every file**
    A game folder in `games/` now holds its files at the same paths as the
-   engine. `cfg/` holds `base_strings*.json5`, `object_combos.json5`,
+   engine. `cfg/` holds `strings*.txt`, `object_combos.json5`,
    `object_families.json5`, `object_links.json5`, `outfits.json5`,
    `poses.json5`, `ui.json5`, `presets/` and `shaders/`. The top of the
-   game folder holds `catalog_*.csv`, `strings*.json5`, `weapons.json5`,
+   game folder holds `catalog_*.csv`, `weapons.json5`,
    `inv_ring.json5`, `gameflow.json5` and the sound bank. A file of a
    game replaces the file of the same path
    in the `cfg` folder of the TRX folder, and the log says so.
@@ -81,9 +81,9 @@ order: 3
    `cdaudio.dat` or the shaders from the top of the TRX folder.
 
 4. **Strings come from every game of the chain**
-   TRX reads `strings.json5` and its language variants from each game in
-   the chain of a mod, the lowest game first, and `cfg/base_strings.json5`
-   below them. Before this, a mod read only the game it builds on. A mod
+   TRX reads `cfg/strings.txt` and its language variants from each game in
+   the chain of a mod, the lowest game first, and the shipped
+   `cfg/strings.txt` below them. Before this, a mod read only the game it builds on. A mod
    that copied the strings of the game below it can keep only its own keys.
 
 5. **The Lua folders moved below `lua/`**
@@ -231,6 +231,44 @@ order: 3
     | `fix_secrets_killing_music` | `trx.rules.music.layer_secret` | `mods.layered_secret_music.enabled` |
     | `visuals.water_color_mode`  | `trx.rules.water.color`        | `mods.water_colors.preset`          |
     | `visuals.water_color`       | `trx.rules.water.color`        | `mods.water_colors.color`           |
+
+15. **Game strings are plain text files**
+    TRX reads the game strings from `cfg/strings.txt` and
+    `cfg/strings-<lang>.txt`, with one `key = value` entry on each line.
+    TRX no longer reads the old JSON5 strings files. Levels, cutscenes and
+    demos are named by their number in the game flow, and a file lists
+    only the levels that it changes. Refer to
+    [GAME_STRINGS.md](GAME_STRINGS.md).
+    - `base_strings.json5` → `cfg/strings.txt`
+    - `base_strings-<lang>.json5` → `cfg/strings-<lang>.txt`
+    - `games/<id>/strings.json5` → `games/<id>/cfg/strings.txt`
+    - `games/<id>/strings-<lang>.json5` → `games/<id>/cfg/strings-<lang>.txt`
+
+    Before:
+
+    ```json5
+    {
+        "objects": {"key_item_1": {"name": "Silver Key"}},
+        "levels": [
+            {"title": "Caves"},
+            {
+                "title": "City of Vilcabamba",
+                "objects": {"key_item_1": {"name": "Gold Key"}},
+            },
+        ],
+    }
+    ```
+
+    After:
+
+    ```ini
+    objects/key_item_1/name = Silver Key
+
+    levels/0/title = Caves
+
+    levels/1/title = City of Vilcabamba
+    levels/1/objects/key_item_1/name = Gold Key
+    ```
 
 ### Version 1.12 to 1.13
 

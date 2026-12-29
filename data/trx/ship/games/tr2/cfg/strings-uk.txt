@@ -1,0 +1,125 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+settings/gameplay.fix_bear_ai/description = \{review}Виправляє атаку ведмедя лапою в «Золотій масці», щоб вона не промахувалася повз Лару.
+settings/visuals.fix_animated_sprites/description = \{review}Виправляє оригінальну проблему в рівнях «40 сажнів», «Уламки Марії Доріа» і «Палуба», де спрайти рослин у воді не анімуються.
+
+objects/large_medipack_item/name = Величезна аптечка|Велика аптечка
+objects/small_medipack_item/name = Мала аптечка
+
+cutscenes/0/title = Кат-сцена 1
+
+cutscenes/1/title = Кат-сцена 2
+
+cutscenes/2/title = Кат-сцена 3
+
+cutscenes/3/title = Кат-сцена 4
+
+levels/0/title = Маєток Лари
+
+levels/1/title = Великий китайський мур
+levels/1/objects/key_item_1/name = Ключ від вартової вежі
+levels/1/objects/key_item_2/name = Іржавий ключ
+
+levels/2/title = Венеція
+levels/2/objects/key_item_1/name = Ключ від елінгу
+levels/2/objects/key_item_2/name = Сталевий ключ
+levels/2/objects/key_item_3/name = Залізний ключ
+
+levels/3/title = Сховок Бартолі
+levels/3/objects/key_item_1/name = Ключ від бібліотеки
+levels/3/objects/key_item_2/name = Ключ від детонатора
+
+levels/4/title = Оперний театр
+levels/4/objects/key_item_1/name = Різьблений ключ
+levels/4/objects/puzzle_item_1/name = Коробка реле
+levels/4/objects/puzzle_item_2/name = Друкована плата
+
+levels/5/title = Морська платформа
+levels/5/objects/key_item_1/name = Червона картка перепустки
+levels/5/objects/key_item_2/name = Жовта картка перепустки
+levels/5/objects/key_item_3/name = Зелена картка перепустки
+
+levels/6/title = Зона занурення
+levels/6/objects/key_item_1/name = Червона картка перепустки
+levels/6/objects/key_item_4/name = Синя картка перепустки
+levels/6/objects/puzzle_item_1/name = Машинний чіп
+
+levels/7/title = 40 сажнів
+
+levels/8/title = Уламки Марії Доріа
+levels/8/objects/key_item_1/name = Ключ від відпочивальні
+levels/8/objects/key_item_2/name = Іржавий ключ
+levels/8/objects/key_item_3/name = Ключ від каюти
+levels/8/objects/puzzle_item_1/name = Автоматичний вимикач
+
+levels/9/title = Житлові відсіки
+levels/9/objects/key_item_1/name = Ключ від театру
+levels/9/objects/key_item_2/name = Іржавий ключ
+
+levels/10/title = Палуба
+levels/10/objects/key_item_2/name = Ключ від корми
+levels/10/objects/key_item_3/name = Ключ від кладової
+levels/10/objects/key_item_4/name = Ключ від каюти
+levels/10/objects/puzzle_item_4/name = Серафим
+
+levels/11/title = Передгір'я Тибету
+levels/11/objects/key_item_1/name = Ключ від розвідного мосту
+levels/11/objects/key_item_2/name = Ключ від хатини
+levels/11/objects/puzzle_item_4/name = Серафим
+levels/11/objects/tiger/name = Сніговий барс
+
+levels/12/title = Монастир Баркханг
+levels/12/objects/key_item_1/name = Ключ від сховища
+levels/12/objects/key_item_2/name = Ключ від люка
+levels/12/objects/key_item_3/name = Ключ від даху
+levels/12/objects/key_item_4/name = Ключ від головної зали
+levels/12/objects/puzzle_item_1/name = Молитовні барабани
+levels/12/objects/puzzle_item_2/name = Дорогоцінні камені
+levels/12/objects/puzzle_item_4/name = Серафим
+
+levels/13/title = Катакомби Таліону
+levels/13/objects/pickup_item_1/name = Калатало для гонгу
+levels/13/objects/puzzle_item_1/name = Тибетська маска
+levels/13/objects/tiger/name = Сніговий барс
+
+levels/14/title = Льодовий палац
+levels/14/objects/key_item_2/name = Калатало для гонгу
+levels/14/objects/pickup_item_2/name = Таліон
+levels/14/objects/puzzle_item_1/name = Тибетська маска
+levels/14/objects/tiger/name = Білий тигр
+
+levels/15/title = Храм Ксіана
+levels/15/objects/key_item_2/name = Золотий ключ
+levels/15/objects/key_item_3/name = Срібний ключ
+levels/15/objects/key_item_4/name = Ключ від головної палати
+levels/15/objects/puzzle_item_1/name = Драконяча печатка
+
+levels/16/title = Плавучі острови
+levels/16/objects/puzzle_item_1/name = Містична плитка
+levels/16/objects/puzzle_item_2/name = Містична плитка
+
+levels/17/title = Лігво Дракона
+levels/17/objects/puzzle_item_1/name = Містична плитка
+levels/17/objects/puzzle_item_2/name = Кинджал Ксіана
+
+levels/18/title = Дім, милий дім
+levels/18/objects/key_item_1/name = Ключ від збройової шафи
+levels/18/objects/puzzle_item_1/name = Кинджал Ксіана
+
+demos/0/title = Венеція
+demos/0/objects/key_item_1/name = Ключ від елінгу
+demos/0/objects/key_item_2/name = Сталевий ключ
+demos/0/objects/key_item_3/name = Залізний ключ
+
+demos/1/title = Уламки Марії Доріа
+demos/1/objects/key_item_1/name = Ключ від відпочивальні
+demos/1/objects/key_item_2/name = Іржавий ключ
+demos/1/objects/key_item_3/name = Ключ від каюти
+demos/1/objects/puzzle_item_1/name = Автоматичний вимикач
+
+demos/2/title = Передгір'я Тибету
+demos/2/objects/key_item_1/name = Ключ від розвідного мосту
+demos/2/objects/key_item_2/name = Ключ від хатини
+demos/2/objects/puzzle_item_4/name = Серафим
+demos/2/objects/tiger/name = Сніговий барс

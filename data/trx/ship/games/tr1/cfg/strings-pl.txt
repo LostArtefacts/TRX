@@ -1,0 +1,96 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+general/misc/empty_slot_fmt = - PUSTY SLOT %d -
+general/stats/secrets = Sekrety
+
+settings/visuals.enable_gun_lighting/description = Włącza dynamiczne oświetlenie przy strzelaniu z broni i eksplozjach, podobnie jak w TR2+.
+settings/visuals.fix_animated_sprites/description = Naprawia błędy oryginalnej gry w Rezerwuarze i Grobowcu Tihocana, gdzie glony w wodnych obszarach nie są animowane.
+
+objects/large_medipack_item/name = Duża apteczka
+objects/small_medipack_item/name = Mała apteczka
+
+cutscenes/0/title = Przerywnik 1
+
+cutscenes/1/title = Przerywnik 2
+
+cutscenes/2/title = Przerywnik 3
+
+cutscenes/3/title = Przerywnik 4
+
+levels/0/title = Dom Lary
+
+levels/1/title = Jaskinie
+
+levels/2/title = Miasto Vilcabamba
+levels/2/objects/key_item_1/name = Srebrny klucz
+levels/2/objects/puzzle_item_1/name = Złoty posążek
+
+levels/3/title = Zaginiona Dolina
+levels/3/objects/puzzle_item_1/name = Zębatka
+
+levels/4/title = Grobowiec Qualopeca
+
+levels/5/title = Kompleks św. Franciszka
+levels/5/objects/key_item_1/name = Klucz Neptuna
+levels/5/objects/key_item_2/name = Klucz Atlasa
+levels/5/objects/key_item_3/name = Klucz Damoklesa
+levels/5/objects/key_item_4/name = Klucz Thora
+
+levels/6/title = Koloseum
+levels/6/objects/key_item_1/name = Zardzewiały klucz
+
+levels/7/title = Pałac Midasa
+levels/7/objects/puzzle_item_1/name = Sztabka złota
+
+levels/8/title = Rezerwuar
+levels/8/objects/key_item_1/name = Złoty klucz
+levels/8/objects/key_item_2/name = Srebrny klucz
+levels/8/objects/key_item_3/name = Zardzewiały klucz
+
+levels/9/title = Grobowiec Tihocana
+levels/9/objects/key_item_1/name = Złoty klucz
+levels/9/objects/key_item_2/name = Zardzewiały klucz
+levels/9/objects/key_item_3/name = Zardzewiały klucz
+
+levels/10/title = Miasto Khamoona
+levels/10/objects/key_item_1/name = Szafirowy klucz
+
+levels/11/title = Obelisk Khamoona
+levels/11/objects/key_item_1/name = Szafirowy klucz
+levels/11/objects/puzzle_item_1/name = Oko Horusa
+levels/11/objects/puzzle_item_2/name = Skarabeusz
+levels/11/objects/puzzle_item_3/name = Pieczęć Anubisa
+levels/11/objects/puzzle_item_4/name = Ankh
+
+levels/12/title = Sanktuarium Scion
+levels/12/objects/key_item_1/name = Złoty klucz
+levels/12/objects/puzzle_item_1/name = Ankh
+levels/12/objects/puzzle_item_2/name = Skarabeusz
+
+levels/13/title = Kopalnie Natli
+levels/13/objects/puzzle_item_1/name = Bezpiecznik
+levels/13/objects/puzzle_item_2/name = Klucz do piramidy
+
+levels/14/title = Atlantis
+
+levels/15/title = Wielka Piramida
+
+levels/16/title = -
+
+levels/17/title = -
+
+levels/18/title = -
+
+levels/19/title = -
+
+levels/20/title = Menu główne
+
+levels/21/title = Aktualna pozycja
+
+demos/0/title = Miasto Vilcabamba
+demos/0/objects/key_item_1/name = Srebrny klucz
+demos/0/objects/puzzle_item_1/name = Złoty posążek
+
+demos/1/title = Zaginiona Dolina
+demos/1/objects/puzzle_item_1/name = Zębatka

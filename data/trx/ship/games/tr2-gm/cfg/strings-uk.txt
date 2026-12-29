@@ -1,0 +1,29 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+levels/0/title = Маєток Лари
+
+levels/1/title = Холодна війна
+levels/1/objects/key_item_1/name = Ключ від вартової кімнати
+levels/1/objects/key_item_2/name = Ключ від шахти «Б»
+levels/1/objects/tiger/name = Сніговий барс
+
+levels/2/title = Золото дурнів
+levels/2/objects/key_item_1/name = Електронна картка 1
+levels/2/objects/key_item_4/name = Електронна картка 2
+levels/2/objects/puzzle_item_1/name = Друкована плата
+
+levels/3/title = Горнило богів
+levels/3/objects/big_spider/name = Білий ведмідь
+levels/3/objects/puzzle_item_1/name = Маска Торнарсука
+levels/3/objects/puzzle_item_2/name = Золотий самородок
+levels/3/objects/spider/name = Вовк
+
+levels/4/title = Королівство
+levels/4/objects/puzzle_item_1/name = Маска Торнарсука
+levels/4/objects/tiger/name = Сніговий барс
+
+levels/5/title = Кошмар у Вегасі
+levels/5/objects/key_item_1/name = Ключ від готелю
+levels/5/objects/puzzle_item_1/name = Розподільний вузол ліфта
+levels/5/objects/puzzle_item_2/name = Дверна мікросхема

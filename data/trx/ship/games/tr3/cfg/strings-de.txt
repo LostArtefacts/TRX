@@ -1,0 +1,144 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+general/globe_select/area_1 = \{review}Indien
+general/globe_select/area_2 = \{review}Südseeinseln
+general/globe_select/area_3 = \{review}Nevada-Wüste
+general/globe_select/area_4 = "\{review} "
+general/globe_select/area_5 = \{review}London
+general/globe_select/area_6 = \{review}Antarktis
+general/misc/empty_slot_fmt = - Leerer Slot -
+
+objects/large_medipack_item/name = Großes Medi-Pack
+objects/quest_item_1/name = \{review}Infada-Stein
+objects/quest_item_1/description =
+objects/quest_item_2/name = \{review}Element 115
+objects/quest_item_2/description =
+objects/quest_item_3/name = \{review}Auge des Isis
+objects/quest_item_3/description =
+objects/quest_item_4/name = \{review}Ora-Dolch
+objects/quest_item_4/description =
+objects/small_medipack_item/name = Kleines Medi-Pack
+
+cutscenes/0/title = Zwischensequenz 1
+
+cutscenes/1/title = Zwischensequenz 2
+
+cutscenes/2/title = Zwischensequenz 3
+
+cutscenes/3/title = Zwischensequenz 4
+
+cutscenes/4/title = Zwischensequenz 5
+
+cutscenes/5/title = Zwischensequenz 6
+
+cutscenes/6/title = Zwischensequenz 7
+
+cutscenes/7/title = Zwischensequenz 8
+
+cutscenes/8/title = Zwischensequenz 9
+
+cutscenes/9/title = Zwischensequenz 10
+
+cutscenes/10/title = Zwischensequenz 11
+
+levels/0/title = Laras Anwesen
+levels/0/objects/key_item_1/name = Schlüssel zur Rennstrecke
+
+levels/1/title = Dschungel
+levels/1/objects/key_item_4/name = Indra-Schlüssel
+
+levels/2/title = Templeruine
+levels/2/objects/key_item_1/name = Schlüssel des Ganesha
+levels/2/objects/puzzle_item_1/name = Säbel
+levels/2/objects/puzzle_item_2/name = Säbel
+
+levels/3/title = Der Ganges
+levels/3/objects/key_item_1/name = Schlüssel zum Tor
+
+levels/4/title = Kaliya Höhlen
+
+levels/5/title = Küstendorf
+levels/5/objects/key_item_1/name = Schlüssel des Schmugglers
+levels/5/objects/puzzle_item_1/name = Schlangenstein
+
+levels/6/title = Absturzstelle
+levels/6/objects/key_item_1/name = Commander Bishop's Schlüssel
+levels/6/objects/key_item_2/name = Lt. Tuckerman's Schlüssel
+levels/6/objects/pickup_item_1/name = Sumpfkarte
+levels/6/objects/pickup_item_1/description =
+
+levels/7/title = Madubu Schlucht
+
+levels/8/title = Punatempel
+
+levels/9/title = Kai an der Themse
+levels/9/objects/key_item_1/name = Schlüssel zum Belüftungsraum
+levels/9/objects/key_item_2/name = Schlüssel zur Kathedrale
+
+levels/10/title = Aldwych
+levels/10/objects/key_item_1/name = Wartungsraumschlüssel
+levels/10/objects/key_item_2/name = Solomon's Schlüssel
+levels/10/objects/key_item_3/name = Solomon's Schlüssel
+levels/10/objects/puzzle_item_1/name = Alter Penny
+levels/10/objects/puzzle_item_2/name = Ticket
+levels/10/objects/puzzle_item_3/name = Steinmetzhammer
+levels/10/objects/puzzle_item_4/name = Verzierter Stern
+
+levels/11/title = Lud's Gate
+levels/11/objects/key_item_1/name = Schlüssel zum Heizraum
+levels/11/objects/puzzle_item_1/name = Balsamierungs Öl
+
+levels/12/title = Innenstadt
+
+levels/13/title = Wüste von Nevada
+levels/13/objects/key_item_1/name = Zugangskarte zum Generator
+levels/13/objects/key_item_2/name = Zündschlüssel
+
+levels/14/title = Hochsicherheitstrakt
+levels/14/objects/key_item_1/name = Codekarte Typ A
+levels/14/objects/key_item_2/name = Codekarte Typ B
+levels/14/objects/puzzle_item_1/name = Blauer Sicherheitsstecker
+levels/14/objects/puzzle_item_2/name = Gelber Sicherheitsstecker
+
+levels/15/title = Area 51
+levels/15/objects/key_item_1/name = Abschusscode
+levels/15/objects/puzzle_item_1/name = Zugangsstecker Turm
+levels/15/objects/puzzle_item_2/name = CD zur Codefreigabe
+levels/15/objects/puzzle_item_3/name = CD zur Codefreigabe
+levels/15/objects/puzzle_item_4/name = Zugangsstecker Hangar
+
+levels/16/title = Antarktis
+levels/16/objects/key_item_1/name = Schlüssel zur Hütte
+levels/16/objects/puzzle_item_1/name = Brechstange
+levels/16/objects/puzzle_item_2/name = Torschlüssel
+
+levels/17/title = RX-Techs Bergwerk
+levels/17/objects/puzzle_item_1/name = Brechstange
+levels/17/objects/puzzle_item_2/name = Bleisäurebattarie
+levels/17/objects/puzzle_item_3/name = Anlasser für die Winch
+
+levels/18/title = Die vergessene Stadt Tinnos
+levels/18/objects/key_item_1/name = Uli-Schlüssel
+levels/18/objects/puzzle_item_1/name = Ozeanische Maske
+
+levels/19/title = Höhle des Meteoriten
+
+levels/20/title = All Hallows
+levels/20/objects/key_item_1/name = Schlüssel zum Gewölbe
+
+demos/0/title = Aldwych
+demos/0/objects/key_item_1/name = Wartungsraumschlüssel
+demos/0/objects/key_item_2/name = Solomon's Schlüssel
+demos/0/objects/key_item_3/name = Solomon's Schlüssel
+demos/0/objects/puzzle_item_1/name = Alter Penny
+demos/0/objects/puzzle_item_2/name = Ticket
+demos/0/objects/puzzle_item_3/name = Steinmetzhammer
+demos/0/objects/puzzle_item_4/name = Verzierter Stern
+
+demos/1/title = Der Ganges
+demos/1/objects/key_item_1/name = Schlüssel zum Tor
+
+demos/2/title = Wüste von Nevada
+demos/2/objects/key_item_1/name = Zugangskarte zum Generator
+demos/2/objects/key_item_2/name = Zündschlüssel

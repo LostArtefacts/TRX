@@ -1,0 +1,16 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+levels/0/title = Rückkehr nach Ägypten
+levels/0/objects/key_item_1/name = Goldener Schlüssel
+
+levels/1/title = Der Tempel der Katze
+levels/1/objects/key_item_1/name = Antiker Schlüssel
+
+levels/2/title = Die Festung von Atlantis
+
+levels/3/title = Das Nest
+
+levels/4/title = Titel
+
+levels/5/title = Aktuelle Position

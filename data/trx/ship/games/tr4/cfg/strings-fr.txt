@@ -1,0 +1,359 @@
+# For usage, refer to the documentation here:
+# https://lostartefacts.dev/trx/docs/stable/game_strings
+
+enums/input_role/equip_grenade_launcher = \{review}Équiper le lance-grenades
+enums/input_role/equip_uzis = \{review}Équiper les Uzis
+
+objects/crossbow_ammo_1_item/name = \{review}Flèches d'arbalète normales
+objects/crossbow_ammo_2_item/name = \{review}Flèches d'arbalète empoisonnées
+objects/crossbow_ammo_3_item/name = \{review}Flèches d'arbalète explosives
+objects/flare_item/name = \{review}Fusées éclairantes
+objects/grenade_ammo_2_item/name = \{review}Super grenades
+objects/grenade_ammo_3_item/name = \{review}Grenades éclairantes
+objects/grenade_ammo_item/name = \{review}Grenades normales
+objects/grenade_gun_item/name = \{review}Lance-grenades
+objects/pistols_ammo_item/name = \{review}Munitions de pistolet
+objects/quest_item_1/name = \{review}Amulette d'Horus
+objects/shotgun_ammo_2_item/name = \{review}Cartouches de fusil à pompe à dispersion
+objects/shotgun_ammo_item/name = \{review}Cartouches de fusil à pompe normales
+objects/uzis_ammo_item/name = \{review}Munitions d'Uzi
+objects/uzis_item/name = \{review}Uzis
+
+levels/0/title = \{review}Angkor Vat
+levels/0/hub_title = \{review}Angkor Vat
+levels/0/general/legend = \{review}Cambodge, 1984
+levels/0/objects/puzzle_item_1/name = \{review}Crâne d'or
+
+levels/1/title = \{review}La course pour l'Iris
+levels/1/objects/puzzle_item_1/name = \{review}Crâne d'or
+
+levels/2/title = \{review}Le tombeau de Seth
+levels/2/general/legend = \{review}Égypte, de nos jours
+levels/2/objects/puzzle_item_1/name = \{review}Œil d'Horus
+levels/2/objects/puzzle_item_1_combo_1/name = \{review}Fragment de l'Œil
+levels/2/objects/puzzle_item_1_combo_2/name = \{review}Fragment de l'Œil
+levels/2/objects/puzzle_item_2/name = \{review}Les sables éternels
+
+levels/3/title = \{review}Les chambres funéraires
+levels/3/objects/puzzle_item_1/name = \{review}La main d'Orion
+levels/3/objects/puzzle_item_2/name = \{review}La main de Sirius
+levels/3/objects/puzzle_item_3/name = \{review}Talisman du scarabée
+levels/3/objects/puzzle_item_4/name = \{review}Le serpent d'or
+
+levels/4/title = \{review}La vallée des Rois
+levels/4/hub_title = \{review}La vallée des Rois
+levels/4/objects/puzzle_item_1/name = \{review}Clé de contact
+
+levels/5/title = \{review}KV5
+levels/5/objects/puzzle_item_1/name = \{review}Clé de contact
+
+levels/6/title = \{review}Le temple de Karnak
+levels/6/hub_title = \{review}Karnak
+levels/6/objects/key_item_2/name = \{review}Clé de la salle hypostyle
+levels/6/objects/puzzle_item_1/name = \{review}Talisman du soleil
+levels/6/objects/puzzle_item_1_combo_1/name = \{review}Disque solaire
+levels/6/objects/puzzle_item_1_combo_2/name = \{review}Déesse du soleil
+levels/6/objects/puzzle_item_2/name = \{review}Vase canope 1
+levels/6/objects/puzzle_item_3/name = \{review}Vase canope 2
+
+levels/7/title = \{review}La grande salle hypostyle
+levels/7/objects/key_item_2/name = \{review}Clé de la salle hypostyle
+levels/7/objects/puzzle_item_1/name = \{review}Talisman du soleil
+levels/7/objects/puzzle_item_1_combo_1/name = \{review}Disque solaire
+levels/7/objects/puzzle_item_1_combo_2/name = \{review}Déesse du soleil
+levels/7/objects/puzzle_item_2/name = \{review}Vase canope 1
+levels/7/objects/puzzle_item_3/name = \{review}Vase canope 2
+
+levels/8/title = \{review}Le lac sacré
+levels/8/objects/key_item_2/name = \{review}Clé de la salle hypostyle
+levels/8/objects/puzzle_item_1/name = \{review}Talisman du soleil
+levels/8/objects/puzzle_item_1_combo_1/name = \{review}Disque solaire
+levels/8/objects/puzzle_item_1_combo_2/name = \{review}Déesse du soleil
+levels/8/objects/puzzle_item_2/name = \{review}Vase canope 1
+levels/8/objects/puzzle_item_3/name = \{review}Vase canope 2
+
+levels/9/title = \{review}Lac 2
+
+levels/10/title = \{review}Le tombeau de Semerkhet
+levels/10/objects/examine_item_2/name = \{review}Les règles du senet
+levels/10/objects/examine_item_2/description = \{review}Pour gagner la partie, faites sortir tous vos pions du plateau en les amenant sur la dernière case ankh. À votre tour, lancez les bâtonnets. Votre lancer correspond au nombre de faces blanches visibles.\n\nSi aucune face blanche n'est visible, votre lancer vaut six. Si vous obtenez un six ou si vous arrivez sur une case ankh, vous rejouez. Si vous arrivez sur un pion adverse, celui-ci retourne au départ.
+levels/10/objects/puzzle_item_4/name = \{review}Cartouche du Ba
+levels/10/objects/puzzle_item_4_combo_1/name = \{review}Fragment de cartouche 1
+levels/10/objects/puzzle_item_4_combo_2/name = \{review}Fragment de cartouche 2
+levels/10/objects/puzzle_item_5/name = \{review}Cartouche de Râ
+
+levels/11/title = \{review}Le gardien de Semerkhet
+levels/11/objects/puzzle_item_6/name = \{review}Uræus d'or
+levels/11/objects/puzzle_item_7/name = \{review}Clé du gardien
+
+levels/12/title = \{review}Le chemin de fer du désert
+
+levels/13/title = \{review}Alexandrie
+levels/13/hub_title = \{review}Alexandrie
+levels/13/objects/key_item_1/name = \{review}Jeton
+levels/13/objects/key_item_10/name = \{review}Clé du portail
+levels/13/objects/pickup_item_1/name = \{review}Scarabée brisé
+levels/13/objects/pickup_item_2/name = \{review}Lunettes cassées
+levels/13/objects/puzzle_item_1/name = \{review}Trident
+levels/13/objects/puzzle_item_2/name = \{review}Parchemin musical
+levels/13/objects/puzzle_item_3/name = \{review}Étoile d'or
+levels/13/objects/puzzle_item_4/name = \{review}Crochet et perche
+levels/13/objects/puzzle_item_4_combo_1/name = \{review}Crochet mural
+levels/13/objects/puzzle_item_4_combo_2/name = \{review}Poignée cassée
+levels/13/objects/puzzle_item_5/name = \{review}Le gardien du portail
+levels/13/objects/puzzle_item_5_combo_1/name = \{review}Poignée ornée
+levels/13/objects/puzzle_item_5_combo_2/name = \{review}Effigie d'Hathor
+levels/13/objects/puzzle_item_6/name = \{review}Gemme du cavalier
+levels/13/objects/puzzle_item_10/name = \{review}Nœud de Pharos
+levels/13/objects/puzzle_item_11/name = \{review}Pilier de Pharos
+levels/13/objects/puzzle_item_12/name = \{review}Scarabée noir
+
+levels/14/title = \{review}Les ruines côtières
+levels/14/objects/key_item_1/name = \{review}Jeton
+levels/14/objects/key_item_10/name = \{review}Clé du portail
+levels/14/objects/pickup_item_1/name = \{review}Scarabée brisé
+levels/14/objects/pickup_item_2/name = \{review}Lunettes cassées
+levels/14/objects/puzzle_item_1/name = \{review}Trident
+levels/14/objects/puzzle_item_2/name = \{review}Parchemin musical
+levels/14/objects/puzzle_item_3/name = \{review}Étoile d'or
+levels/14/objects/puzzle_item_4/name = \{review}Crochet et perche
+levels/14/objects/puzzle_item_4_combo_1/name = \{review}Crochet mural
+levels/14/objects/puzzle_item_4_combo_2/name = \{review}Poignée cassée
+levels/14/objects/puzzle_item_5/name = \{review}Le gardien du portail
+levels/14/objects/puzzle_item_5_combo_1/name = \{review}Poignée ornée
+levels/14/objects/puzzle_item_5_combo_2/name = \{review}Effigie d'Hathor
+levels/14/objects/puzzle_item_6/name = \{review}Gemme du cavalier
+levels/14/objects/puzzle_item_10/name = \{review}Nœud de Pharos
+levels/14/objects/puzzle_item_11/name = \{review}Pilier de Pharos
+levels/14/objects/puzzle_item_12/name = \{review}Scarabée noir
+
+levels/15/title = \{review}Pharos, temple d'Isis
+levels/15/objects/key_item_1/name = \{review}Jeton
+levels/15/objects/key_item_10/name = \{review}Clé du portail
+levels/15/objects/pickup_item_1/name = \{review}Scarabée brisé
+levels/15/objects/pickup_item_2/name = \{review}Lunettes cassées
+levels/15/objects/puzzle_item_1/name = \{review}Trident
+levels/15/objects/puzzle_item_2/name = \{review}Parchemin musical
+levels/15/objects/puzzle_item_3/name = \{review}Étoile d'or
+levels/15/objects/puzzle_item_4/name = \{review}Crochet et perche
+levels/15/objects/puzzle_item_4_combo_1/name = \{review}Crochet mural
+levels/15/objects/puzzle_item_4_combo_2/name = \{review}Poignée cassée
+levels/15/objects/puzzle_item_5/name = \{review}Le gardien du portail
+levels/15/objects/puzzle_item_5_combo_1/name = \{review}Poignée ornée
+levels/15/objects/puzzle_item_5_combo_2/name = \{review}Effigie d'Hathor
+levels/15/objects/puzzle_item_6/name = \{review}Gemme du cavalier
+levels/15/objects/puzzle_item_10/name = \{review}Nœud de Pharos
+levels/15/objects/puzzle_item_11/name = \{review}Pilier de Pharos
+levels/15/objects/puzzle_item_12/name = \{review}Scarabée noir
+
+levels/16/title = \{review}Les palais de Cléopâtre
+levels/16/objects/pickup_item_1/name = \{review}Scarabée brisé
+levels/16/objects/pickup_item_2/name = \{review}Lunettes cassées
+levels/16/objects/puzzle_item_5/name = \{review}Le gardien du portail
+levels/16/objects/puzzle_item_5_combo_1/name = \{review}Poignée ornée
+levels/16/objects/puzzle_item_5_combo_2/name = \{review}Effigie d'Hathor
+levels/16/objects/puzzle_item_11/name = \{review}Pilier de Pharos
+levels/16/objects/puzzle_item_12/name = \{review}Scarabée noir
+
+levels/17/title = \{review}Les catacombes
+levels/17/objects/key_item_1/name = \{review}Jeton
+levels/17/objects/key_item_10/name = \{review}Clé du portail
+levels/17/objects/pickup_item_1/name = \{review}Scarabée brisé
+levels/17/objects/pickup_item_2/name = \{review}Lunettes cassées
+levels/17/objects/puzzle_item_1/name = \{review}Trident
+levels/17/objects/puzzle_item_2/name = \{review}Parchemin musical
+levels/17/objects/puzzle_item_3/name = \{review}Étoile d'or
+levels/17/objects/puzzle_item_4/name = \{review}Crochet et perche
+levels/17/objects/puzzle_item_5/name = \{review}Le gardien du portail
+levels/17/objects/puzzle_item_5_combo_1/name = \{review}Poignée ornée
+levels/17/objects/puzzle_item_5_combo_2/name = \{review}Effigie d'Hathor
+levels/17/objects/puzzle_item_6/name = \{review}Gemme du cavalier
+levels/17/objects/puzzle_item_10/name = \{review}Nœud de Pharos
+levels/17/objects/puzzle_item_11/name = \{review}Pilier de Pharos
+levels/17/objects/puzzle_item_12/name = \{review}Scarabée noir
+
+levels/18/title = \{review}Le temple de Poséidon
+levels/18/objects/pickup_item_1/name = \{review}Scarabée brisé
+levels/18/objects/pickup_item_2/name = \{review}Lunettes cassées
+levels/18/objects/puzzle_item_1/name = \{review}Trident
+levels/18/objects/puzzle_item_2/name = \{review}Parchemin musical
+levels/18/objects/puzzle_item_3/name = \{review}Étoile d'or
+levels/18/objects/puzzle_item_5/name = \{review}Le gardien du portail
+levels/18/objects/puzzle_item_5_combo_1/name = \{review}Poignée ornée
+levels/18/objects/puzzle_item_5_combo_2/name = \{review}Effigie d'Hathor
+levels/18/objects/puzzle_item_6/name = \{review}Gemme du cavalier
+levels/18/objects/puzzle_item_10/name = \{review}Nœud de Pharos
+levels/18/objects/puzzle_item_11/name = \{review}Pilier de Pharos
+levels/18/objects/puzzle_item_12/name = \{review}Scarabée noir
+
+levels/19/title = \{review}La bibliothèque perdue
+levels/19/objects/examine_item_3/name = \{review}Parchemin du cercle de feu
+levels/19/objects/examine_item_3/description = \{review}Pour que les serpents vivent, tous doivent d'abord être apaisés. Provoquez-les chacun à leur tour, et le cercle brûlera en entier.
+levels/19/objects/pickup_item_1/name = \{review}Scarabée brisé
+levels/19/objects/pickup_item_2/name = \{review}Lunettes cassées
+levels/19/objects/puzzle_item_2/name = \{review}Parchemin musical
+levels/19/objects/puzzle_item_3/name = \{review}Étoile d'or
+levels/19/objects/puzzle_item_5/name = \{review}Le gardien du portail
+levels/19/objects/puzzle_item_5_combo_1/name = \{review}Poignée ornée
+levels/19/objects/puzzle_item_5_combo_2/name = \{review}Effigie d'Hathor
+levels/19/objects/puzzle_item_6/name = \{review}Gemme du cavalier
+levels/19/objects/puzzle_item_10/name = \{review}Nœud de Pharos
+levels/19/objects/puzzle_item_11/name = \{review}Pilier de Pharos
+levels/19/objects/puzzle_item_12/name = \{review}Scarabée noir
+
+levels/20/title = \{review}La salle de Démétrius
+levels/20/objects/pickup_item_1/name = \{review}Scarabée brisé
+levels/20/objects/pickup_item_2/name = \{review}Lunettes cassées
+levels/20/objects/puzzle_item_5/name = \{review}Le gardien du portail
+levels/20/objects/puzzle_item_5_combo_1/name = \{review}Poignée ornée
+levels/20/objects/puzzle_item_5_combo_2/name = \{review}Effigie d'Hathor
+levels/20/objects/puzzle_item_10/name = \{review}Nœud de Pharos
+levels/20/objects/puzzle_item_11/name = \{review}Pilier de Pharos
+levels/20/objects/puzzle_item_12/name = \{review}Scarabée noir
+
+levels/21/title = \{review}La cité des morts
+levels/21/objects/puzzle_item_1/name = \{review}Injecteur de protoxyde d'azote
+levels/21/objects/puzzle_item_1_combo_1/name = \{review}Tuyau à valve
+levels/21/objects/puzzle_item_1_combo_2/name = \{review}Bouteille de protoxyde d'azote
+levels/21/objects/puzzle_item_2/name = \{review}Cric
+levels/21/objects/puzzle_item_2_combo_1/name = \{review}Corps du cric
+levels/21/objects/puzzle_item_2_combo_2/name = \{review}Poignée
+levels/21/objects/puzzle_item_4/name = \{review}Clé du toit
+levels/21/objects/puzzle_item_5/name = \{review}Clé du code des armes
+levels/21/objects/puzzle_item_8/name = \{review}Détonateur de mines
+levels/21/objects/puzzle_item_8_combo_1/name = \{review}Corps du détonateur de mines
+levels/21/objects/puzzle_item_8_combo_2/name = \{review}Positions des mines
+
+levels/22/title = \{review}Les tranchées
+levels/22/objects/puzzle_item_1/name = \{review}Injecteur de protoxyde d'azote
+levels/22/objects/puzzle_item_1_combo_1/name = \{review}Tuyau à valve
+levels/22/objects/puzzle_item_1_combo_2/name = \{review}Bouteille de protoxyde d'azote
+levels/22/objects/puzzle_item_2/name = \{review}Cric
+levels/22/objects/puzzle_item_2_combo_1/name = \{review}Corps du cric
+levels/22/objects/puzzle_item_2_combo_2/name = \{review}Poignée
+levels/22/objects/puzzle_item_4/name = \{review}Clé du toit
+levels/22/objects/puzzle_item_5/name = \{review}Clé du code des armes
+levels/22/objects/puzzle_item_8/name = \{review}Détonateur de mines
+levels/22/objects/puzzle_item_8_combo_1/name = \{review}Corps du détonateur de mines
+levels/22/objects/puzzle_item_8_combo_2/name = \{review}Positions des mines
+
+levels/23/title = \{review}Les salles de Tulun
+levels/23/objects/puzzle_item_1/name = \{review}Injecteur de protoxyde d'azote
+levels/23/objects/puzzle_item_1_combo_1/name = \{review}Tuyau à valve
+levels/23/objects/puzzle_item_1_combo_2/name = \{review}Bouteille de protoxyde d'azote
+levels/23/objects/puzzle_item_2/name = \{review}Cric
+levels/23/objects/puzzle_item_2_combo_1/name = \{review}Corps du cric
+levels/23/objects/puzzle_item_2_combo_2/name = \{review}Poignée
+levels/23/objects/puzzle_item_4/name = \{review}Clé du toit
+levels/23/objects/puzzle_item_5/name = \{review}Clé du code des armes
+levels/23/objects/puzzle_item_8/name = \{review}Détonateur de mines
+levels/23/objects/puzzle_item_8_combo_1/name = \{review}Corps du détonateur de mines
+levels/23/objects/puzzle_item_8_combo_2/name = \{review}Positions des mines
+
+levels/24/title = \{review}Le bazar
+levels/24/objects/puzzle_item_1/name = \{review}Injecteur de protoxyde d'azote
+levels/24/objects/puzzle_item_1_combo_1/name = \{review}Tuyau à valve
+levels/24/objects/puzzle_item_1_combo_2/name = \{review}Bouteille de protoxyde d'azote
+levels/24/objects/puzzle_item_2/name = \{review}Cric
+levels/24/objects/puzzle_item_2_combo_1/name = \{review}Corps du cric
+levels/24/objects/puzzle_item_2_combo_2/name = \{review}Poignée
+levels/24/objects/puzzle_item_4/name = \{review}Clé du toit
+levels/24/objects/puzzle_item_5/name = \{review}Clé du code des armes
+levels/24/objects/puzzle_item_8/name = \{review}Détonateur de mines
+levels/24/objects/puzzle_item_8_combo_1/name = \{review}Corps du détonateur de mines
+levels/24/objects/puzzle_item_8_combo_2/name = \{review}Positions des mines
+
+levels/25/title = \{review}La porte de la citadelle
+levels/25/objects/puzzle_item_1/name = \{review}Injecteur de protoxyde d'azote
+levels/25/objects/puzzle_item_1_combo_1/name = \{review}Tuyau à valve
+levels/25/objects/puzzle_item_1_combo_2/name = \{review}Bouteille de protoxyde d'azote
+levels/25/objects/puzzle_item_2/name = \{review}Cric
+levels/25/objects/puzzle_item_2_combo_1/name = \{review}Corps du cric
+levels/25/objects/puzzle_item_2_combo_2/name = \{review}Poignée
+levels/25/objects/puzzle_item_4/name = \{review}Clé du toit
+levels/25/objects/puzzle_item_5/name = \{review}Clé du code des armes
+levels/25/objects/puzzle_item_8/name = \{review}Détonateur de mines
+levels/25/objects/puzzle_item_8_combo_1/name = \{review}Corps du détonateur de mines
+levels/25/objects/puzzle_item_8_combo_2/name = \{review}Positions des mines
+
+levels/26/title = \{review}La citadelle
+
+levels/27/title = \{review}Le complexe du Sphinx
+levels/27/objects/key_item_1/name = \{review}Clé d'argent
+levels/27/objects/key_item_11/name = \{review}Clé de l'armurerie
+levels/27/objects/key_item_12/name = \{review}Les clés des gardes
+levels/27/objects/puzzle_item_1/name = \{review}Pelle
+levels/27/objects/puzzle_item_1_combo_1/name = \{review}Lame de métal
+levels/27/objects/puzzle_item_1_combo_2/name = \{review}Poignée en bois
+levels/27/objects/puzzle_item_5/name = \{review}Écriture sainte
+levels/27/objects/puzzle_item_6/name = \{review}Clé du puits ouest
+
+levels/28/title = \{review}Le temple de la vallée
+
+levels/29/title = \{review}Sous le Sphinx
+levels/29/objects/examine_item_1/name = \{review}Bout de papier
+levels/29/objects/key_item_11/name = \{review}Clé de l'armurerie
+levels/29/objects/key_item_12/name = \{review}Les clés des gardes
+levels/29/objects/puzzle_item_1/name = \{review}Pierre de Maât
+levels/29/objects/puzzle_item_2/name = \{review}Pierre de Khépri
+levels/29/objects/puzzle_item_3/name = \{review}Pierre d'Atoum
+levels/29/objects/puzzle_item_4/name = \{review}Pierre de Rê
+levels/29/objects/puzzle_item_5/name = \{review}Écriture sainte
+levels/29/objects/puzzle_item_6/name = \{review}Clé du puits ouest
+
+levels/30/title = \{review}La pyramide de Mykérinos
+levels/30/objects/key_item_11/name = \{review}Clé de l'armurerie
+levels/30/objects/key_item_12/name = \{review}Les clés des gardes
+levels/30/objects/puzzle_item_5/name = \{review}Écriture sainte
+levels/30/objects/puzzle_item_6/name = \{review}Clé du puits ouest
+
+levels/31/title = \{review}Dans la pyramide de Mykérinos
+levels/31/objects/key_item_11/name = \{review}Clé de l'armurerie
+levels/31/objects/key_item_12/name = \{review}Les clés des gardes
+levels/31/objects/puzzle_item_5/name = \{review}Écriture sainte
+levels/31/objects/puzzle_item_6/name = \{review}Clé du puits ouest
+
+levels/32/title = \{review}Les mastabas
+levels/32/objects/key_item_11/name = \{review}Clé de l'armurerie
+levels/32/objects/key_item_12/name = \{review}Les clés des gardes
+levels/32/objects/pickup_item_1/name = \{review}Sac de sable
+levels/32/objects/pickup_item_2/name = \{review}Jerrican
+levels/32/objects/puzzle_item_5/name = \{review}Écriture sainte
+levels/32/objects/puzzle_item_6/name = \{review}Clé du puits ouest
+levels/32/objects/puzzle_item_7/name = \{review}Clé du puits nord
+levels/32/objects/puzzle_item_8/name = \{review}Clé du puits sud
+
+levels/33/title = \{review}La Grande Pyramide
+levels/33/objects/key_item_11/name = \{review}Clé de l'armurerie
+levels/33/objects/key_item_12/name = \{review}Les clés des gardes
+levels/33/objects/puzzle_item_5/name = \{review}Écriture sainte
+levels/33/objects/puzzle_item_6/name = \{review}Clé du puits ouest
+levels/33/objects/puzzle_item_7/name = \{review}Clé du puits nord
+levels/33/objects/puzzle_item_8/name = \{review}Clé du puits sud
+
+levels/34/title = \{review}Les pyramides des reines de Khéops
+levels/34/objects/key_item_11/name = \{review}Clé de l'armurerie
+levels/34/objects/key_item_12/name = \{review}Les clés des gardes
+levels/34/objects/puzzle_item_5/name = \{review}Écriture sainte
+levels/34/objects/puzzle_item_6/name = \{review}Clé du puits ouest
+levels/34/objects/puzzle_item_7/name = \{review}Clé du puits nord
+levels/34/objects/puzzle_item_8/name = \{review}Clé du puits sud
+levels/34/objects/puzzle_item_9/name = \{review}Clé du puits est
+
+levels/35/title = \{review}Dans la Grande Pyramide
+levels/35/objects/key_item_11/name = \{review}Clé de l'armurerie
+levels/35/objects/key_item_12/name = \{review}Les clés des gardes
+levels/35/objects/puzzle_item_5/name = \{review}Écriture sainte
+levels/35/objects/puzzle_item_6/name = \{review}Clé du puits ouest
+levels/35/objects/puzzle_item_7/name = \{review}Clé du puits nord
+levels/35/objects/puzzle_item_8/name = \{review}Clé du puits sud
+levels/35/objects/puzzle_item_9/name = \{review}Clé du puits est
+
+levels/36/title = \{review}Le temple d'Horus
+levels/36/objects/key_item_11/name = \{review}Clé de l'armurerie
+levels/36/objects/key_item_12/name = \{review}Les clés des gardes
+levels/36/objects/puzzle_item_5/name = \{review}Écriture sainte
+
+levels/37/title = \{review}Le temple d'Horus
+levels/37/objects/key_item_11/name = \{review}Clé de l'armurerie
+levels/37/objects/key_item_12/name = \{review}Les clés des gardes
