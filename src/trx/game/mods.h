@@ -10,6 +10,7 @@
 //           after=audio.some_key,   below a setting of that tab
 //           old=some_key)           and names the key that an older release
 //                                   saved the setting under
+//   setting(switch=no)              gives the mod no switch
 //
 // A mod applies to every game, unless a game(...) call names the games it is
 // for. A call that this build does not know is left out.
@@ -19,7 +20,8 @@
 // the description of the switch come from the strings files of the mod, as
 // settings/mods.<id>.enabled/title and description. The switch sits in the
 // gameplay_mods tab, unless a setting(...) call names another tab and the
-// setting to sit below.
+// setting to sit below. With setting(switch=no), the mod has no switch and is
+// always mounted.
 
 typedef struct {
     const char *key;
@@ -51,12 +53,13 @@ void GameMods_SetSettingsFunc(GAME_MODS_SETTINGS_FUNC func);
 // The mods that the last GameMods_Mount found for the game, in mount order,
 // whether or not they are switched on. A mod's id is its folder or archive
 // name in lowercase. GameMods_GetSettingKey returns the key of the switch,
-// mods.<id>.enabled, and GameMods_IsEnabled returns whether the mod is
-// mounted.
+// mods.<id>.enabled, or nullptr for a mod with no switch, and
+// GameMods_IsEnabled returns whether the mod is mounted.
 int32_t GameMods_GetCount(void);
 const char *GameMods_GetId(int32_t index);
 const char *GameMods_GetSettingKey(int32_t index);
 bool GameMods_IsEnabled(int32_t index);
+bool GameMods_HasSwitch(int32_t index);
 
 // Returns the settings tab of the switch of a mod, gameplay_mods by default,
 // and the setting that the switch sits below, or nullptr for none.

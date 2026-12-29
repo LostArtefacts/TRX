@@ -86,6 +86,9 @@ static void M_HandleStringsChange(const EVENT *const event, void *const data)
     const char *const lang = Locale_GetCode(LOCALE_ROLE_TEXT);
     for (int32_t i = 0; i < GameMods_GetCount(); i++) {
         const char *const setting_key = GameMods_GetSettingKey(i);
+        if (setting_key == nullptr) {
+            continue;
+        }
 
         char *const title_key = String_Format("settings/%s/title", setting_key);
         char *const title = GameMods_GetName(i, lang);

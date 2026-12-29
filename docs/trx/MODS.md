@@ -40,6 +40,7 @@ then applies to every game.
 |-------------|----------------------------------------------------------------|
 | `game(tr1)` | Limits the mod to the game named. Give one call for each game. |
 | `setting(tab=sound_misc, after=audio.enable_music_in_menu, old=old_key)` | Places the mod switch on a settings tab, below a setting, and names the key that an older release saved the setting under. All keys are optional. |
+| `setting(switch=no)` | Gives the mod no switch. The mod then always applies while it is installed. |
 
 Lines that start with `#` are comments. TRX ignores a call that it does not
 know, so that a mod for a later version of TRX still loads.
@@ -60,6 +61,10 @@ the `old` key in `enforced_config` keeps the switch on that value, and cannot
 hold the switch under its own name. It works in `mod.txt` and not in a script,
 because the switch shows while the mod is off and a script of the mod does
 not run then.
+
+A mod with `setting(switch=no)` in `mod.txt` has no switch. The mod then
+always applies while it is installed, and the settings show nothing for it.
+Such a mod can still declare its own options.
 
 A game flow can set the switch with `"mods.<id>.enabled"` in its
 `enforced_config`. The value then wins over the settings file, and the player

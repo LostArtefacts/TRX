@@ -31,7 +31,7 @@ static int M_L_ModCount(lua_State *const L)
     return 1;
 }
 
-// trxc.mods.get(index: integer): { id: string, enabled: boolean, tab: string, after: string? }?
+// trxc.mods.get(index: integer): { id: string, enabled: boolean, has_switch: boolean, tab: string, after: string? }?
 // The index counts from 0.
 static int M_L_ModGet(lua_State *const L)
 {
@@ -40,11 +40,13 @@ static int M_L_ModGet(lua_State *const L)
         lua_pushnil(L);
         return 1;
     }
-    lua_createtable(L, 0, 4);
+    lua_createtable(L, 0, 5);
     lua_pushstring(L, GameMods_GetId(index));
     lua_setfield(L, -2, "id");
     lua_pushboolean(L, GameMods_IsEnabled(index));
     lua_setfield(L, -2, "enabled");
+    lua_pushboolean(L, GameMods_HasSwitch(index));
+    lua_setfield(L, -2, "has_switch");
     lua_pushstring(L, GameMods_GetTab(index));
     lua_setfield(L, -2, "tab");
     const char *const after = GameMods_GetAfter(index);

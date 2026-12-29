@@ -48,6 +48,7 @@ typedef struct {
     char *after;
     // The key that an older release saved the switch under, or nullptr.
     char *old_key;
+    bool has_switch;
 } M_MANIFEST;
 
 typedef struct {
@@ -260,7 +261,13 @@ static void M_ApplyCall(const M_CALL *const call, M_MANIFEST *const manifest)
                 continue;
             }
             char **target = nullptr;
-            if (strcmp(arg->key, "tab") == 0) {
+            if (strcmp(arg->key, "switch") == 0) {
+                if (strcmp(arg->value, "no") == 0) {
+                    manifest->has_switch = false;
+                } else if (strcmp(arg->value, "yes") == 0) {
+                    manifest->has_switch = true;
+                }
+            } else if (strcmp(arg->key, "tab") == 0) {
                 target = &manifest->tab;
             } else if (strcmp(arg->key, "after") == 0) {
                 target = &manifest->after;
@@ -279,7 +286,7 @@ static void M_ApplyCall(const M_CALL *const call, M_MANIFEST *const manifest)
 // left out, so that a mod written for a later build still loads.
 static M_MANIFEST M_ReadManifest(const char *const text)
 {
-    M_MANIFEST manifest = {};
+    M_MANIFEST manifest = { .has_switch = true };
     const char *line = text;
     while (*line != '\0') {
         const char *const eol = strchr(line, '\n');
@@ -459,7 +466,6 @@ int32_t GameMods_Mount(
         }
         M_MOD *const mod = Memory_Alloc(sizeof(M_MOD));
         mod->id = M_MakeId(entry->name);
-        mod->setting_key = String_Format("mods.%s.enabled", mod->id);
         mod->entry = (M_ENTRY) {
             .name = Memory_DupStr(entry->name),
             .path = Memory_DupStr(entry->path),
@@ -467,6 +473,9 @@ int32_t GameMods_Mount(
         };
         mod->manifest = M_ReadManifest(text);
         Memory_Free(text);
+        if (mod->manifest.has_switch) {
+            mod->setting_key = String_Format("mods.%s.enabled", mod->id);
+        }
         const int32_t games = mod->manifest.games;
         if (games != 0 && (games & (1 << (engine_version - 1))) == 0) {
             char *const described = M_DescribeGames(games);
@@ -481,23 +490,29 @@ int32_t GameMods_Mount(
 
     GAME_MOD_SETTING *const values = Memory_Alloc(
         sizeof(GAME_MOD_SETTING) * (m_Mods->count > 0 ? m_Mods->count : 1));
+    int32_t value_count = 0;
     for (int32_t i = 0; i < m_Mods->count; i++) {
         const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, i);
-        values[i] = (GAME_MOD_SETTING) {
-            .key = mod->setting_key,
-            .old_key = mod->manifest.old_key,
-            .value = true,
-        };
+        if (mod->setting_key != nullptr) {
+            values[value_count++] = (GAME_MOD_SETTING) {
+                .key = mod->setting_key,
+                .old_key = mod->manifest.old_key,
+                .value = true,
+            };
+        }
     }
-    if (m_SettingsFunc != nullptr && m_Mods->count > 0) {
-        m_SettingsFunc(values, m_Mods->count);
+    if (m_SettingsFunc != nullptr && value_count > 0) {
+        m_SettingsFunc(values, value_count);
     }
 
     int32_t mounted = 0;
+    int32_t value_index = 0;
     for (int32_t i = 0; i < m_Mods->count; i++) {
         M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, i);
         const M_ENTRY *const entry = *(M_ENTRY **)Vector_Get(mod_entries, i);
-        if (!values[i].value) {
+        const bool switched_on =
+            mod->setting_key == nullptr || values[value_index++].value;
+        if (!switched_on) {
             LOG_INFO("Mod %s is switched off in the settings", entry->name);
             continue;
         }
@@ -542,6 +557,12 @@ const char *GameMods_GetSettingKey(const int32_t index)
 {
     const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
     return mod->setting_key;
+}
+
+bool GameMods_HasSwitch(const int32_t index)
+{
+    const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
+    return mod->manifest.has_switch;
 }
 
 const char *GameMods_GetTab(const int32_t index)
