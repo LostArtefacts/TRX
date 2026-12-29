@@ -17,5 +17,6 @@
         "audio.enable_ps1_sfx": true,
         "gameplay.restore_ps1_enemies": true,
         "visuals.enable_gun_glow": true,
+        "mods.water_colors.preset": "ps1",
     },
 }

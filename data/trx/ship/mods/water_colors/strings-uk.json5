@@ -1,0 +1,23 @@
+{
+    // For usage, refer to the documentation here:
+    // https://lostartefacts.dev/trx/docs/stable/game_strings
+    "settings": {
+        "mods.water_colors.color": {
+            "title": "Колір води",
+            "description": "Визначає колір води.",
+        },
+        "mods.water_colors.preset": {
+            "description": "\\{review}Який підводний відтінок використовувати. «Користувацький» дозволяє вибрати колір води.",
+            "title": "Пресет кольору води",
+            "values": {
+                "custom": "Користувацький",
+                "dos": "DOS",
+                "pc": "PC",
+                "pc_hardware": "PC (апаратний)",
+                "pc_software": "PC (програмний)",
+                "ps1": "PS1",
+                "tombati": "TombATI",
+            }
+        }
+    }
+}

@@ -255,7 +255,7 @@ TEST(an_option_a_game_still_writes_is_not_a_legacy_key)
 {
     // config/file.c asks this about every key it did not write, and a mod's
     // declared option is the case it must answer no for.
-    CHECK(!ConfigLegacy_IsKey("water_color_mode"));
+    CHECK(!ConfigLegacy_IsKey("bignasty_mode"));
     CHECK(!ConfigLegacy_IsKey("target_change_mode"));
     CHECK(!ConfigLegacy_IsKey("bar_look"));
     CHECK(!ConfigLegacy_IsKey(nullptr));
