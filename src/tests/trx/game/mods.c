@@ -430,3 +430,26 @@ TEST(a_mod_places_its_switch_with_setting)
     Vfs_Destroy(vfs);
     M_End();
 }
+
+TEST(a_mod_with_no_switch_is_always_mounted)
+{
+    M_Begin();
+    M_Write("mods/Big Gun/mod.txt", "");
+    M_Write("mods/fixed/mod.txt", "setting(switch=no)\n");
+    M_Write("mods/fixed/images/title.webp", "fixed");
+    GameMods_SetSettingsFunc(M_SetSettings);
+    m_SettingCalls = 0;
+    m_SettingValue = false;
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 1);
+    M_CheckContent(vfs, "images/title.webp", "fixed");
+    CHECK_EQ_INT(m_SettingCalls, 1);
+    CHECK(GameMods_HasSwitch(0));
+    CHECK(!GameMods_IsEnabled(0));
+    CHECK_EQ_STR(GameMods_GetId(1), "fixed");
+    CHECK(!GameMods_HasSwitch(1));
+    CHECK(GameMods_GetSettingKey(1) == nullptr);
+    CHECK(GameMods_IsEnabled(1));
+    Vfs_Destroy(vfs);
+    M_End();
+}

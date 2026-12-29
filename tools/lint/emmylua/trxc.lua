@@ -414,7 +414,7 @@ trxc = {}
 ---@class (exact) trxc.mods
 ---@field count fun(): integer
 ---@field description fun(index: integer): string?
----@field get fun(index: integer): { id: string, enabled: boolean, tab: string, after: string? }?
+---@field get fun(index: integer): { id: string, enabled: boolean, has_switch: boolean, tab: string, after: string? }?
 ---@field name fun(index: integer): string?
 
 ---@class (exact) trxc.music

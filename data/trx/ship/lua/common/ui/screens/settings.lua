@@ -100,18 +100,20 @@ local function declared_by_tab()
   end
   result.gameplay_mods = result.gameplay_mods or {}
   for _, mod in ipairs(trx.mods.list) do
-    local tab = mod.tab
-    if not tabs.exists(tab) then
-      trx.log.warn(
-        ("the mod %s names no settings tab: %s"):format(mod.id, tab)
-      )
-      tab = "gameplay_mods"
+    if mod.has_switch then
+      local tab = mod.tab
+      if not tabs.exists(tab) then
+        trx.log.warn(
+          ("the mod %s names no settings tab: %s"):format(mod.id, tab)
+        )
+        tab = "gameplay_mods"
+      end
+      result[tab] = result[tab] or {}
+      table.insert(result[tab], {
+        key = ("mods.%s.enabled"):format(mod.id),
+        after = mod.after,
+      })
     end
-    result[tab] = result[tab] or {}
-    table.insert(result[tab], {
-      key = ("mods.%s.enabled"):format(mod.id),
-      after = mod.after,
-    })
   end
   return result
 end

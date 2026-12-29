@@ -4,6 +4,7 @@
 - Added mods: each folder or zip archive in `mods/` with a `mod.txt` applies over the games, or only over the one game that `game(tr1)` names
 - Added a switch for each mod to the gameplay settings, with the name of the mod in the language of the player
 - Added the `setting(tab=..., after=..., old=...)` call to `mod.txt`, which lets a mod place its switch on another settings tab and name the setting that the switch replaces
+- Added `setting(switch=no)` to `mod.txt`, which gives a mod no switch, so that it always applies while it is installed
 - Added support for a game flow to switch a mod on or off with `enforced_config`
 - Changed the BFG9000 to be a mod, which the gameplay settings can switch off
 - Changed the layered secret music setting to be a mod, in the same place in the sound settings
