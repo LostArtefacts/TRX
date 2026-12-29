@@ -73,6 +73,34 @@ test("a row goes and comes back with the setting that hides it", function()
   tab:close()
 end)
 
+test("a declared row shows only while its predicate allows it", function()
+  trx.config.declare({
+    key = "mods.test.custom",
+    kind = "boolean",
+    default = false,
+    ui = { tab = "graphic_visuals" },
+  })
+  trx.config.declare({
+    key = "mods.test.tint",
+    kind = "color",
+    default = "80e0ff",
+    ui = {
+      tab = "graphic_visuals",
+      is_visible = function()
+        return trx.config.get("mods.test.custom")
+      end,
+    },
+  })
+  require("common.ui.settings.handlers").add_declared()
+  local tab = make({ "mods.test.custom", "mods.test.tint" })
+  assert(#tab.shown:get() == 1)
+  trx.config.set("mods.test.custom", true)
+  assert(#tab.shown:get() == 2)
+  trx.config.set("mods.test.custom", false)
+  assert(#tab.shown:get() == 1)
+  tab:close()
+end)
+
 test("show info opens the description over the rows", function()
   local tab, pushed = make({ "visuals.fov" })
   local layer = on_layer(tab)
