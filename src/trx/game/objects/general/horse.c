@@ -1,3 +1,4 @@
+#include <trx/game/creature.h>
 #include <trx/game/objects.h>
 
 // clang-format off
@@ -27,6 +28,7 @@ static void M_Setup(OBJECT *const obj)
     obj->initialise_func = M_Initialise;
     obj->collision_func = Object_Collision;
     obj->get_hit_effect_func = M_GetHitEffect;
+    obj->shadow_size = UNIT_SHADOW / 2;
     obj->save_flags = true;
     obj->save_anim = true;
     obj->save_position = true;
