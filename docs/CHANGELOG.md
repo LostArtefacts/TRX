@@ -61,6 +61,7 @@
 - Fixed Lara slowly sinking while she stands on a flat swamp floor (TRX2275)
 
 **Rendering**
+- Fixed textures placed flush against walls, floors and ceilings disappearing
 - Fixed flare sparks, fire and smoke near Lara disappearing while she looks through the binoculars (#7251 / TRX2156)
 
 **Lara's movement**

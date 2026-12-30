@@ -154,6 +154,8 @@ static void M_RenderScenePasses(const M_PRIV *const p)
         g_Config.rendering.enable_wireframe ? GL_LINE : GL_FILL);
 
     glEnable(GL_DEPTH_TEST);
+    // Faces drawn later can cover a surface at the same depth.
+    glDepthFunc(GL_LEQUAL);
     glEnable(GL_POLYGON_OFFSET_FILL);
 
     if (M_IsSourceDirty(p, SCENE_PASS_OPAQUE)

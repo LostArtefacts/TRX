@@ -1101,7 +1101,7 @@ static void M_BeginFadedBlend(void)
 
 static void M_EndFaded(MESH_BATCHER *const batcher)
 {
-    glDepthFunc(GL_LESS);
+    glDepthFunc(GL_LEQUAL);
     Output_MeshShader_UploadAlphaDiscard(batcher->shader, false);
 }
 
