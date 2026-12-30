@@ -1875,6 +1875,7 @@ objects/smoke_emitter_black/name = Emiter dymu (czarny)
 objects/smoke_emitter_white/name = Emiter dymu (biały)
 objects/snow_sprite/name = Ślad skutera śnieżnego
 objects/soldier_1/name = \{review}Szeregowiec 1
+objects/soldier_2/name = \{review}Szeregowiec 2
 objects/sophia/name = Sophia
 objects/sound_option/name = Dźwięk
 objects/sphere_of_doom_1/name = Eksplozja smoka 1

@@ -1875,6 +1875,7 @@ objects/smoke_emitter_black/name = \{review}Rauchgenerator (Schwarz)
 objects/smoke_emitter_white/name = \{review}Rauchgenerator (Weiß)
 objects/snow_sprite/name = Snowmobile Wake
 objects/soldier_1/name = \{review}Soldat 1
+objects/soldier_2/name = \{review}Soldat 2
 objects/sophia/name = \{review}Sophia
 objects/sound_option/name = Sound
 objects/sphere_of_doom_1/name = Dragon Explosion 1

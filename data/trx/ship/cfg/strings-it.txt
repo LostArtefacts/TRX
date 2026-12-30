@@ -1885,6 +1885,7 @@ objects/smoke_emitter_black/name = Emettitore di Fumo (Nero)
 objects/smoke_emitter_white/name = Emettitore di Fumo (Bianco)
 objects/snow_sprite/name = Scia Motoslitta
 objects/soldier_1/name = \{review}Soldato 1
+objects/soldier_2/name = \{review}Soldato 2
 objects/sophia/name = Sophia
 objects/sound_option/name = Suono
 objects/sphere_of_doom_1/name = Esplosione Drago 1

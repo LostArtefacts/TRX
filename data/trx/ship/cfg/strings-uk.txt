@@ -1885,6 +1885,7 @@ objects/smoke_emitter_black/name = \{review}Джерело диму (чорно�
 objects/smoke_emitter_white/name = \{review}Джерело диму (білого)
 objects/snow_sprite/name = \{review}Слід снігохода
 objects/soldier_1/name = \{review}Солдат 1
+objects/soldier_2/name = \{review}Солдат 2
 objects/sophia/name = \{review}Софія
 objects/sound_option/name = Звук
 objects/sphere_of_doom_1/name = \{review}Вибух дракона 1

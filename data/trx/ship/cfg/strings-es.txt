@@ -1855,6 +1855,7 @@ objects/smoke_emitter_black/name = Emisor de humo (negro)
 objects/smoke_emitter_white/name = Emisor de humo (blanco)
 objects/snow_sprite/name = Estela de moto de nieve
 objects/soldier_1/name = \{review}Soldado 1
+objects/soldier_2/name = \{review}Soldado 2
 objects/sophia/name = Sophia
 objects/sound_option/name = Sonido
 objects/sphere_of_doom_1/name = Explosión del dragón 1

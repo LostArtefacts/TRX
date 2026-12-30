@@ -1875,6 +1875,7 @@ objects/smoke_emitter_black/name = \{review}Émetteur de fumée (noir)
 objects/smoke_emitter_white/name = \{review}Émetteur de fumée (blanc)
 objects/snow_sprite/name = \{review}Sillage de Motoneige
 objects/soldier_1/name = \{review}Soldat 1
+objects/soldier_2/name = \{review}Soldat 2
 objects/sophia/name = \{review}Sophia
 objects/sound_option/name = \{review}Son
 objects/sphere_of_doom_1/name = \{review}Explosion de dragon 1
