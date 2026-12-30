@@ -335,6 +335,33 @@ This page lists documented moveable object properties.
 </tbody>
 </table>
 
+#### demigod_1
+<table width="100%">
+<thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>max_hit_points</code></td><td colspan="3" align="center">200</td><td>Maximum hit points.</td></tr>
+<tr><td><code>follows_waypoints</code></td><td colspan="3" align="center">false</td><td>Whether the demigod walks the waypoints while Lara is in another zone.</td></tr>
+</tbody>
+</table>
+
+#### demigod_2
+<table width="100%">
+<thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>max_hit_points</code></td><td colspan="3" align="center">200</td><td>Maximum hit points.</td></tr>
+<tr><td><code>follows_waypoints</code></td><td colspan="3" align="center">false</td><td>Whether the demigod walks the waypoints while Lara is in another zone.</td></tr>
+</tbody>
+</table>
+
+#### demigod_3
+<table width="100%">
+<thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>max_hit_points</code></td><td colspan="3" align="center">200</td><td>Maximum hit points.</td></tr>
+<tr><td><code>follows_waypoints</code></td><td colspan="3" align="center">false</td><td>Whether the demigod walks the waypoints while Lara is in another zone.</td></tr>
+</tbody>
+</table>
+
 #### dino_mutant
 <table width="100%">
 <thead><tr><th>Property</th><th align="center">TR1 (25)</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>
@@ -427,6 +454,17 @@ This page lists documented moveable object properties.
 </tbody>
 </table>
 
+#### harpy
+<table width="100%">
+<thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>max_hit_points</code></td><td colspan="3" align="center">60</td><td>Maximum hit points.</td></tr>
+<tr><td><code>claw_damage</code></td><td colspan="3" align="center">10</td><td>Damage dealt by each claw swipe.</td></tr>
+<tr><td><code>tail_damage</code></td><td colspan="3" align="center">100</td><td>Damage dealt by the tail.</td></tr>
+<tr><td><code>is_venomous</code></td><td colspan="3" align="center">true</td><td>Whether or not the tail poisons Lara.</td></tr>
+</tbody>
+</table>
+
 #### henchman_1
 <table width="100%">
 <thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>
@@ -458,6 +496,16 @@ This page lists documented moveable object properties.
 <tr><td><code>shield_damage</code></td><td colspan="3" align="center">150</td><td>Damage dealt by the shield bash.</td></tr>
 <tr><td><code>kick_damage</code></td><td colspan="3" align="center">100</td><td>Damage dealt by the kick on foot.</td></tr>
 <tr><td><code>horse_damage</code></td><td colspan="3" align="center">150</td><td>Damage dealt by the horse.</td></tr>
+</tbody>
+</table>
+
+#### horus
+<table width="100%">
+<thead><tr><th>Property</th><th align="center">TR1</th><th align="center">TR2</th><th align="center">TR3</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>max_hit_points</code></td><td colspan="3" align="center">500</td><td>Maximum hit points.</td></tr>
+<tr><td><code>claw_damage</code></td><td colspan="3" align="center">200</td><td>Damage dealt by each hand of the claw attack.</td></tr>
+<tr><td><code>punch_damage</code></td><td colspan="3" align="center">250</td><td>Damage dealt by the punch.</td></tr>
 </tbody>
 </table>
 
