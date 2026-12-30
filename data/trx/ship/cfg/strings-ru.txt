@@ -1370,6 +1370,7 @@ objects/bat_emitter/name = \{review}Излучатель летучих мыше
 objects/beacon_light/name = \{review}Маячковый свет
 objects/bear/name = Медведь
 objects/bell/name = \{review}Колокол
+objects/big_beetle/name = \{review}Большой жук
 objects/big_bowl/name = \{review}Чаша с лавой
 objects/big_eel/name = \{review}Большой угорь
 objects/big_pod/name = Большое гнездо

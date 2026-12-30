@@ -1376,6 +1376,7 @@ objects/bat_emitter/name = Bat Emitter
 objects/beacon_light/name = Beacon Light
 objects/bear/name = Bear
 objects/bell/name = Bell
+objects/big_beetle/name = Big Beetle
 objects/big_bowl/name = Lava Bowl
 objects/big_eel/name = Big Eel
 objects/big_pod/name = Big Pod

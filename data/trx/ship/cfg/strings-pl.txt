@@ -1370,6 +1370,7 @@ objects/bat_emitter/name = Emiter nietoperzy
 objects/beacon_light/name = Światło sygnalizacyjne
 objects/bear/name = Niedźwiedź
 objects/bell/name = Dzwon
+objects/big_beetle/name = \{review}Duży żuk
 objects/big_bowl/name = Miska z lawą
 objects/big_eel/name = Duży węgorz
 objects/big_pod/name = Duży kokon

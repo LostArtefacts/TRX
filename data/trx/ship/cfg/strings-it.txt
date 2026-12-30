@@ -1374,6 +1374,7 @@ objects/bat_emitter/name = Emettitore di Pipistrelli
 objects/beacon_light/name = Luce Segnaletica
 objects/bear/name = Orso
 objects/bell/name = Campana
+objects/big_beetle/name = \{review}Scarabeo gigante
 objects/big_bowl/name = Ciotola di Lava
 objects/big_eel/name = Anguilla Grande
 objects/big_pod/name = Guscio Grande

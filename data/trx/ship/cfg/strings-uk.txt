@@ -1374,6 +1374,7 @@ objects/bat_emitter/name = \{review}Джерело кажанів
 objects/beacon_light/name = \{review}Світло маяка
 objects/bear/name = \{review}Ведмідь
 objects/bell/name = \{review}Дзвін
+objects/big_beetle/name = \{review}Великий жук
 objects/big_bowl/name = \{review}Чаша з лавою
 objects/big_eel/name = \{review}Великий вугор
 objects/big_pod/name = \{review}Великий кокон

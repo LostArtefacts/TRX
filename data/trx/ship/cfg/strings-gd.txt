@@ -1370,6 +1370,7 @@ objects/bat_emitter/name = Sgaoiladair Bàta
 objects/beacon_light/name = Solas Beura
 objects/bear/name = Mathan
 objects/bell/name = Clag
+objects/big_beetle/name = \{review}Daolag Mhòr
 objects/big_bowl/name = Bobhla Teine-teinteach
 objects/big_eel/name = Easgann Mhòr
 objects/big_pod/name = Spàlag Mhòr

@@ -1370,6 +1370,7 @@ objects/bat_emitter/name = \{review}Fledermaus-Emitter
 objects/beacon_light/name = \{review}Leuchtfeuer
 objects/bear/name = Bär
 objects/bell/name = Bell
+objects/big_beetle/name = \{review}Großer Käfer
 objects/big_bowl/name = Lava-Schüssel
 objects/big_eel/name = Großer Aal
 objects/big_pod/name = Big Pod

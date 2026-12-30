@@ -1374,6 +1374,7 @@ objects/bat_emitter/name = Emisor de murciélagos
 objects/beacon_light/name = Luz de baliza
 objects/bear/name = Oso
 objects/bell/name = Campana
+objects/big_beetle/name = \{review}Escarabajo gigante
 objects/big_bowl/name = Cuenco de lava
 objects/big_eel/name = Anguila gigante
 objects/big_pod/name = Cápsula grande
