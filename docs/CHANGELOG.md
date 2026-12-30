@@ -70,6 +70,13 @@
 - Added an option to bring back the TR3 and TR4 glitch where Lara, while stuck in a wall, triggers the last floor tile that something else checked, such as the rocket that ends Thames Wharf or the camera after the binoculars (Gameplay → Mods → Remote triggers) (TRX2283)
 
 **TR4**
+- Added the hidden mines of Trenches, which blow up Lara when she walks into one (TRX2253)
+- Added the Mine Detonator in Trenches, which Lara can use to blow up the hidden mines (TRX2253)
+- Added the water in a waterskin: the small waterskin holds 3 litres and the large one 5, and the inventory and saves keep how much each holds (TRX2252)
+- Added filling a waterskin from the inventory where Lara stands in water, and pouring it out, with the waterskin in her hand (TRX2251 / TRX2252)
+- Added combining the two waterskins in the inventory, which pours the water of one into the other (TRX2252)
+- Added Scales control (TRX2257)
+- Added the Element Puzzle of The Mastabas, which Lara solves with water, a Jerrycan, a Bag of Sand and her torch, and pouring the Jerrycan and the Bag of Sand from the inventory (TRX2104)
 - Added a `remove_duplicates` property to pickups, which removes the other items of the same object from the level once Lara takes one (TRX2203)
 - Added the Alexandria movie, which plays as in the original game and leaves Lara where it ends (TRX2152)
 - Added the binoculars in the hands of Lara's reflection, in the Coastal Ruins mirror, while she uses them (TRX2228)
