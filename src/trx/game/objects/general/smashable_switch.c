@@ -1,8 +1,12 @@
 #include <trx/game/objects/general/smashable_switch.h>
 
+#include <trx/game/fx/debris.h>
 #include <trx/game/items.h>
 #include <trx/game/objects.h>
 #include <trx/game/rooms.h>
+#include <trx/game/sound.h>
+
+#define M_DEBRIS_FACES 64
 
 static void M_Control(const int16_t item_num)
 {
@@ -54,11 +58,25 @@ static void M_TriggerTargets(const int16_t item_num, const ITEM *const item)
     }
 }
 
+bool SmashableSwitch_Is(const OBJECT_ID object_id)
+{
+    return object_id == O_SMASHABLE_SWITCH_1
+        || object_id == O_SMASHABLE_SWITCH_2;
+}
+
 void SmashableSwitch_Shoot(const int16_t item_num)
 {
     ITEM *const item = Item_Get(item_num);
     if (item->trigger.switch_spent) {
         return;
+    }
+
+    if (item->object_id == O_SMASHABLE_SWITCH_1) {
+        const int32_t mesh_idx = Object_Get(item->object_id)->mesh_count - 1;
+        if (FX_Debris_ShatterItemMesh(
+                item, mesh_idx, M_DEBRIS_FACES, 0, false)) {
+            Sound_Effect(SFX_HIT_ROCK, &item->pos, SPM_NORMAL);
+        }
     }
 
     const int32_t mask = item->trigger.mask;
@@ -73,4 +91,5 @@ void SmashableSwitch_Shoot(const int16_t item_num)
     Item_Activate(item_num, false);
 }
 
+REGISTER_OBJECT(O_SMASHABLE_SWITCH_1, M_Setup)
 REGISTER_OBJECT(O_SMASHABLE_SWITCH_2, M_Setup)
