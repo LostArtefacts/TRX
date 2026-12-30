@@ -1869,6 +1869,7 @@ objects/smashable_1/name = Uinneag Bhristeach 1
 objects/smashable_2/name = Uinneag Bhristeach 2
 objects/smashable_3/name = Uinneag Bhristeach 3
 objects/smashable_4/name = Uinneag Bhristeach 4
+objects/smashable_switch_1/name = \{review}Suidse Bhristeach 1|Suidse Losgaidh 1|Suidse
 objects/smashable_switch_2/name = \{review}Suidse Bhristeach 2|Suidse Losgaidh 2|Suidse
 objects/smashable_vehicle_wall/name = Balla Bhristeach
 objects/smoke_emitter_black/name = Sgaoileadair Smùid (Dubh)
