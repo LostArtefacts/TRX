@@ -46,6 +46,9 @@ typedef struct {
     int32_t new_effect;
     bool is_heavy;
     int32_t heavy_mask;
+    // The mask that a target of a heavy switch must hold, or 0 where the
+    // switch toggles the targets by the mask of the heavy item.
+    int32_t required_mask;
     KEY_TRIGGER_PART key_part;
 } TRIGGER_STATUS;
 

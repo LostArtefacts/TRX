@@ -5,6 +5,7 @@
 #include <trx/game/effects/types.h>
 #include <trx/game/items/types.h>
 #include <trx/game/lara/enum.h>
+#include <trx/game/lara/skin/enum.h>
 #include <trx/game/matrix.h>
 #include <trx/game/objects/common.h>
 #include <trx/game/types.h>
@@ -90,6 +91,14 @@ typedef struct {
         bool is_moving;
         XYZ_32 initial_pos;
     } interact_target;
+
+    // TR4: what Lara pours while she holds a container up. mesh names the
+    // container, or EXTRA_MESH_NONE where she pours nothing. litres counts
+    // what the pour gives to the object that receives it.
+    struct {
+        LARA_SKIN_EXTRA_MESH mesh;
+        int32_t litres;
+    } pour;
 
     // TR4: swinging rope state.
     struct {

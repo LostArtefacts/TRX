@@ -18,6 +18,8 @@ typedef struct {
     // object lying in the level.
     OBJECT_ID object_id;
     int32_t qty;
+    // How much a waterskin holds, in litres. Other entries hold none.
+    int32_t litres;
 } INVENTORY_ENTRY;
 
 typedef struct {
@@ -56,6 +58,9 @@ int32_t Inv_State_GetCount(const INVENTORY_STATE *state, OBJECT_ID obj_id);
 bool Inv_State_Has(const INVENTORY_STATE *state, OBJECT_ID obj_id);
 void Inv_State_SetCount(INVENTORY_STATE *state, OBJECT_ID obj_id, int32_t qty);
 void Inv_State_AddCount(INVENTORY_STATE *state, OBJECT_ID obj_id, int32_t qty);
+int32_t Inv_State_GetLitres(const INVENTORY_STATE *state, OBJECT_ID obj_id);
+void Inv_State_SetLitres(
+    INVENTORY_STATE *state, OBJECT_ID obj_id, int32_t litres);
 void Inv_State_AddAmmo(
     INVENTORY_STATE *state, LARA_GUN_TYPE gun_type, int32_t rounds);
 int32_t Inv_State_GetAmmo(const INVENTORY_STATE *state, LARA_GUN_TYPE gun_type);
@@ -123,6 +128,10 @@ int32_t Inv_GetItemCount(OBJECT_ID obj_id);
 // for rounds she has no gun to spend. Answers how many were written.
 int32_t Inv_GetDrawnEntries(INVENTORY_ENTRY *entries, int32_t max_count);
 bool Inv_HasItem(OBJECT_ID obj_id);
+// Litres in the waterskin Lara carries, or 0 where she carries none. Setting
+// them stops at what the waterskin holds when full.
+int32_t Inv_GetLitres(OBJECT_ID obj_id);
+void Inv_SetLitres(OBJECT_ID obj_id, int32_t litres);
 // Whether Lara carries an item, either loose or fitted to a weapon.
 bool Inv_IsCarried(OBJECT_ID obj_id);
 bool Inv_HasAttachment(LARA_GUN_TYPE gun_type);

@@ -4,6 +4,12 @@
     <moveable id="-1">
         <property category="TRX" defaultValue="0" description="Maximum hit points." displayName="Max Hit Points" internalName="max_hit_points" minValue="0" type="Int" />
     </moveable>
+    <!--placeholder for O_AMMIT-->
+    <moveable id="-1">
+        <property category="TRX" defaultValue="80" description="Maximum hit points." displayName="Max Hit Points" internalName="max_hit_points" minValue="0" type="Int" />
+        <property category="TRX" defaultValue="80" description="Damage dealt by a claw." displayName="Damage" internalName="damage" minValue="0" type="Int" />
+        <property category="TRX" defaultValue="120" description="Damage dealt by the bite." displayName="Bite Damage" internalName="bite_damage" minValue="0" type="Int" />
+    </moveable>
     <!--placeholder for O_ANIMATING_1..O_ANIMATING_16-->
     <moveable id="-1">
         <property category="TRX" defaultValue="true" description="Whether or not Lara can collide with the animating." displayName="Collidable" internalName="collidable" type="Bool" />
