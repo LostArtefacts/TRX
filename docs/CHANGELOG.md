@@ -64,6 +64,7 @@
 **Rendering**
 - Fixed textures placed flush against walls, floors and ceilings disappearing
 - Fixed flare sparks, fire and smoke near Lara disappearing while she looks through the binoculars (#7251 / TRX2156)
+- Fixed some fast projectiles, such as the plasma balls of the Claw Mutants, stuttering at high frame rates
 
 **Lara's movement**
 - Added an option to bring back the original TR4 flare jump and the keyhole and slot glitches when animated interactions are on (Gameplay → Fixes → Fix flare and keyhole glitches) (TRX2220)
@@ -83,6 +84,8 @@
 - Added Horseman control (TRX2193)
 - Added bubbles to steam emitters placed in water (TRX524)
 - Added left and right to the statistics of the pause menu in a hub, which switch between the totals of the hub and those of the level (TRX2314)
+- Added Harpy control (TRX2195)
+- Added Demigod 3 control (TRX2196)
 - Changed the statistics screen to show the totals of the whole hub, not only of the level Lara is in: in the inventory ring and the pause menu, and when a level ends with the move to the next hub (TRX2269)
 - Changed Lara's bullets to hit an enemy standing between her and the enemy she targets, as in the original game (TRX1865)
 - Fixed the Sun Goddess disappearing from view during the flyby after Lara places it in Sacred Lake (TRX2212)
@@ -102,6 +105,7 @@
 - Fixed doors disappearing at the edges of the screen (OG bug) (TRX2140)
 
 **Saves and settings**
+- Added Demigod 1 control (TRX2241)
 - Fixed loading a save into a level whose items changed, which gave an item the saved state of another object (TRX2230)
 - Fixed the two skeletons in Coastal Ruins not rising when Lara returns from the Hall of Demetrius (OG bug) (TRX2285)
 - Fixed the lens flare showing through the walls of two rooms in Coastal Ruins (OG bug) (TRX2289)
