@@ -1444,6 +1444,7 @@ objects/damocles_sword/name = Spada di Damocle
 objects/dart/name = Dardo
 objects/dart_effect/name = Effetto Dardo
 objects/dart_emitter/name = Emettitore di Dardi
+objects/dead_soldier/name = \{review}Soldato morto|Soldato ferito
 objects/demigod_3/name = \{review}Semidio 3
 objects/desert_eagle_ammo_item/name = Caricatori per Desert Eagle
 objects/desert_eagle_item/name = Desert Eagle

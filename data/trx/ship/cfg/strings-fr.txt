@@ -1440,6 +1440,7 @@ objects/damocles_sword/name = Épée de Damoclès
 objects/dart/name = Flèche
 objects/dart_effect/name = \{review}Effet de fléchette
 objects/dart_emitter/name = Émetteur de flèches
+objects/dead_soldier/name = \{review}Soldat mort|Soldat blessé
 objects/demigod_3/name = \{review}Demi-dieu 3
 objects/desert_eagle_ammo_item/name = \{review}Chargeurs pour Desert Eagle
 objects/desert_eagle_item/name = \{review}Desert Eagle
