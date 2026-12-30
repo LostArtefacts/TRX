@@ -20,6 +20,10 @@ bool Room_TestSectorTrigger(const ITEM *item, const SECTOR *sector);
 // item. The flyby camera needs it: on the title level it tests the same point
 // both ways.
 bool Room_TestTriggersEx(const ITEM *item, bool is_heavy);
+// Tests the heavy triggers of the sector of the item, where the item answers
+// to a heavy switch whose targets hold exactly the required mask, as 1 to 30.
+// Each such target turns on, and the mask on the trigger is ignored.
+bool Room_TestHeavyTriggers(const ITEM *item, int32_t required_mask);
 bool Room_IsAntiTrigger(TRIGGER_TYPE type);
 // Lets the next key trigger fire the given part of its commands while Lara is
 // busy with the animation that uses the receptacle. The trigger fires that part

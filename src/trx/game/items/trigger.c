@@ -60,6 +60,11 @@ void Item_Trigger(const int16_t item_num, const ITEM_TRIGGER *const trigger)
         ? 1
         : (int16_t)lroundf(trigger->timer * LOGIC_FPS);
 
+    if (trigger->required_mask != 0
+        && item->trigger.mask != trigger->required_mask) {
+        return;
+    }
+
     const OBJECT *const obj = Object_Get(item->object_id);
     if (obj->trigger_func == nullptr || obj->trigger_func(item, trigger)) {
         switch (trigger->kind) {

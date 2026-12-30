@@ -494,6 +494,35 @@ bool Inv_State_Has(
     return Inv_State_GetCount(state, object_id) > 0;
 }
 
+int32_t Inv_State_GetLitres(
+    const INVENTORY_STATE *const state, const OBJECT_ID object_id)
+{
+    const INVENTORY_ENTRY *const entry =
+        M_StateEntry((INVENTORY_STATE *)state, Inv_GetItemOption(object_id));
+    return entry == nullptr ? 0 : entry->litres;
+}
+
+void Inv_State_SetLitres(
+    INVENTORY_STATE *const state, const OBJECT_ID object_id,
+    const int32_t litres)
+{
+    INVENTORY_ENTRY *const entry =
+        M_StateEntry(state, Inv_GetItemOption(object_id));
+    if (entry != nullptr) {
+        entry->litres = litres;
+    }
+}
+
+int32_t Inv_GetLitres(const OBJECT_ID object_id)
+{
+    return Inv_State_GetLitres(&m_LiveState, object_id);
+}
+
+void Inv_SetLitres(const OBJECT_ID object_id, const int32_t litres)
+{
+    Inv_State_SetLitres(&m_LiveState, object_id, litres);
+}
+
 void Inv_State_SetCount(
     INVENTORY_STATE *const state, const OBJECT_ID raw_object_id,
     const int32_t qty)
