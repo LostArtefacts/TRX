@@ -1638,6 +1638,7 @@ objects/lion/name = León
 objects/lioness/name = Leona|León
 objects/lizard/name = Lagarto
 objects/load_option/name = Cargar
+objects/locust_emitter/name = \{review}Emisor de langostas
 objects/m16_ammo_item/name = Cargadores de M16
 objects/m16_flash/name = Fogonazo de M16
 objects/m16_item/name = M16

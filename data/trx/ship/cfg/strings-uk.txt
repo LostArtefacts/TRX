@@ -1651,6 +1651,7 @@ objects/lion/name = \{review}Лев
 objects/lioness/name = \{review}Левиця|Лев
 objects/lizard/name = \{review}Ящірка
 objects/load_option/name = \{review}Завантажити
+objects/locust_emitter/name = \{review}Джерело сарани
 objects/m16_ammo_item/name = Магазини на M16
 objects/m16_flash/name = \{review}Спалах M16
 objects/m16_item/name = M16

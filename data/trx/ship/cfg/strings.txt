@@ -1706,6 +1706,7 @@ objects/lion/name = Lion
 objects/lioness/name = Lioness|Lion
 objects/lizard/name = Lizard
 objects/load_option/name = Load
+objects/locust_emitter/name = Locust Emitter
 objects/m16_ammo_item/name = M16 Clips
 objects/m16_ammo_option = $objects/m16_ammo_item
 objects/m16_flash/name = M16 Flash

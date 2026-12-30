@@ -1642,6 +1642,7 @@ objects/lion/name = Löwe
 objects/lioness/name = Löwin|Löwe
 objects/lizard/name = \{review}Echse
 objects/load_option/name = \{review}Laden
+objects/locust_emitter/name = \{review}Heuschreckenquelle
 objects/m16_ammo_item/name = M16-Munition
 objects/m16_flash/name = M16 Blitz
 objects/m16_item/name = M16
