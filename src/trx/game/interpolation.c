@@ -159,6 +159,10 @@ static XYZ_32 M_GetEffectMaxDelta(const EFFECT *const effect)
         break;
     }
 
+    // Allows an effect to move as far in one tick as its speed before the
+    // move counts as a jump.
+    max_xz = MAX(max_xz, effect->speed + 1);
+    max_y = MAX(max_y, effect->speed + 1);
     return (XYZ_32) { .x = max_xz, .y = max_y, .z = max_xz };
 }
 

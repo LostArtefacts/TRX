@@ -100,8 +100,7 @@ static void M_TriggerHitEffect(
         },
         .vel = vel,
         .friction = 3,
-        .flags = SPARK_F_SCALE | SPARK_F_SPRITE | SPARK_F_ROTATE
-            | SPARK_F_ALT_SPRITE,
+        .flags = SPARK_F_SCALE | SPARK_F_SPRITE | SPARK_F_ROTATE,
         .rot_angle = (uint16_t)(Random_GetControl() & 0xFFF),
         .scalar = 1,
         .max_y_vel = 0,
