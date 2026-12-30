@@ -1870,6 +1870,7 @@ objects/smashable_2/name = Okno 2
 objects/smashable_3/name = Okno 3
 objects/smashable_4/name = Okno 4
 objects/smashable_switch_2/name = \{review}Rozbijalny przełącznik 2|Przełącznik do strzelania 2|Przełącznik
+objects/smashable_vehicle_floor/name = \{review}Podłoga do rozbicia pojazdem
 objects/smashable_vehicle_wall/name = \{review}Ściana do rozbicia pojazdem
 objects/smoke_emitter_black/name = Emiter dymu (czarny)
 objects/smoke_emitter_white/name = Emiter dymu (biały)

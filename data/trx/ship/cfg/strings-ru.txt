@@ -1870,6 +1870,7 @@ objects/smashable_2/name = \{review}Разбиваемое окно 2
 objects/smashable_3/name = \{review}Разбиваемое окно 3
 objects/smashable_4/name = \{review}Разбиваемое окно 4
 objects/smashable_switch_2/name = \{review}Разбиваемый переключатель 2|Переключатель-мишень 2|Переключатель
+objects/smashable_vehicle_floor/name = \{review}Пол для транспорта
 objects/smashable_vehicle_wall/name = \{review}Стена для транспорта
 objects/smoke_emitter_black/name = \{review}Дымовой излучатель (черный)
 objects/smoke_emitter_white/name = \{review}Дымовой излучатель (белый)

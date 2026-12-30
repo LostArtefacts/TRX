@@ -1851,6 +1851,7 @@ objects/smashable_2/name = Objeto rompible 2|Ventana rompible 2
 objects/smashable_3/name = Objeto rompible 3|Ventana rompible 3
 objects/smashable_4/name = Objeto rompible 4|Ventana rompible 4
 objects/smashable_switch_2/name = \{review}Interruptor rompible 2|Interruptor de disparo 2|Interruptor
+objects/smashable_vehicle_floor/name = \{review}Suelo rompible por vehículo
 objects/smoke_emitter_black/name = Emisor de humo (negro)
 objects/smoke_emitter_white/name = Emisor de humo (blanco)
 objects/snow_sprite/name = Estela de moto de nieve
