@@ -8,6 +8,7 @@ enum {
     SPARK_F_BLOOD         = 0x4,
     SPARK_F_SPRITE        = 0x8,
     SPARK_F_ROTATE        = 0x10,
+    SPARK_F_SOFT          = 0x20,
     SPARK_F_FX            = 0x40,
     SPARK_F_ITEM          = 0x80,
     SPARK_F_OUTSIDE       = 0x100,

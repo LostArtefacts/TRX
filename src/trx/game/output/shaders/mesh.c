@@ -31,6 +31,8 @@
 #define M_TEX_DATA_UNIT 5
 #define M_SHADE_DATA_UNIT 6
 #define M_GEOM_COLORS_UNIT 7
+// The texture unit that holds the scene depth that soft draws fade against.
+#define M_SOFT_DEPTH_UNIT 8
 // How much a ring holds past one block before it starts over.
 #define M_RING_SPAN (256 * 1024)
 
@@ -56,6 +58,7 @@ struct OUTPUT_MESH_SHADER {
     bool is_pulling_vertices[M_VARIANT_COUNT];
     int32_t vertex_base[M_VARIANT_COUNT];
     OUTPUT_ATLAS_RECT env_map_rect[M_VARIANT_COUNT];
+    float soft_depth[M_VARIANT_COUNT][3];
 
     int32_t max_slots;
     int32_t max_lights;
@@ -323,6 +326,10 @@ RESULT Output_MeshShader_Create(OUTPUT_MESH_SHADER **const out_shader)
             glUniform1i,
             Output_Shader_LookupUniform(shader->base[i], "uGeomColors"),
             M_GEOM_COLORS_UNIT);
+        if (Output_Shader_TryLookupUniform(
+                shader->base[i], "uSoftDepth", &loc)) {
+            TRX_GL_TRACK_UNIFORM(glUniform1i, loc, M_SOFT_DEPTH_UNIT);
+        }
     }
 
     GLint align = 1;
@@ -495,6 +502,28 @@ void Output_MeshShader_UploadAlphaDiscard(
         glUniform1i, Output_Shader_LookupUniform(base, "uDiscardAlpha"),
         is_enabled);
     shader->is_alpha_discard_enabled[variant_idx] = is_enabled;
+}
+
+GLenum Output_MeshShader_GetSoftDepthUnit(void)
+{
+    return GL_TEXTURE0 + M_SOFT_DEPTH_UNIT;
+}
+
+void Output_MeshShader_UploadSoftDepth(
+    OUTPUT_MESH_SHADER *const shader, const float fade_distance,
+    const int32_t width, const int32_t height)
+{
+    const int32_t variant_idx = M_GetVariantIndex();
+    const float params[3] = { fade_distance, (float)width, (float)height };
+    if (memcmp(shader->soft_depth[variant_idx], params, sizeof(params)) == 0) {
+        return;
+    }
+    GLint loc = -1;
+    if (Output_Shader_TryLookupUniform(
+            M_GetVariantBase(shader, variant_idx), "uSoftDepthParams", &loc)) {
+        TRX_GL_TRACK_UNIFORM(glUniform3fv, loc, 1, params);
+    }
+    memcpy(shader->soft_depth[variant_idx], params, sizeof(params));
 }
 
 void Output_MeshShader_UploadWaterEffect(

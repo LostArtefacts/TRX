@@ -30,6 +30,7 @@
 // The smallest size a blood drop shrinks to as it falls, in the size units of
 // the spark. It matches the smallest size a TR4 drop spawns at.
 #define M_BLOOD_MIN_SIZE 8
+#define M_SOFT_DEPTH_FADE 256.0f
 
 typedef struct {
     XYZW_F pos;
@@ -48,6 +49,7 @@ typedef struct {
     bool use_own_light;
     uint8_t corner_count;
     float z_depth_adjust;
+    float soft_depth;
     float shade;
     RGBA_F tint;
     XYZ_32 world_pos[4];
@@ -81,6 +83,15 @@ typedef struct {
     OUTPUT_SHADER *fx_blit_shader;
     GLuint fx_blit_vao;
     bool fx_depth_stale;
+    // Copy of the scene depth that soft prims fade against.
+    GLuint soft_depth_fbo;
+    GLuint soft_depth_texture;
+    int32_t soft_depth_width;
+    int32_t soft_depth_height;
+    bool soft_depth_stale;
+    // The size of the framebuffer that the pass in progress draws to.
+    int32_t target_width;
+    int32_t target_height;
 } M_PRIV;
 
 static M_PRIV m_Priv;
@@ -318,7 +329,8 @@ static bool M_HasMatchingRenderState(
     const M_PRIM *const prim_1, const M_PRIM *const prim_2)
 {
     return M_HasMatchingLightState(prim_1, prim_2)
-        && M_HasMatchingTintState(prim_1, prim_2);
+        && M_HasMatchingTintState(prim_1, prim_2)
+        && prim_1->soft_depth == prim_2->soft_depth;
 }
 
 static void M_DrawVertices(M_PRIV *const p, const M_PRIM *const prim)
@@ -333,10 +345,138 @@ static void M_DrawVertices(M_PRIV *const p, const M_PRIM *const prim)
         Vector_GetData(p->vertices), GL_DYNAMIC_DRAW);
 
     Output_MeshShader_UploadTint(p->shader, prim->tint);
+    Output_MeshShader_UploadSoftDepth(
+        p->shader, prim->soft_depth, p->target_width, p->target_height);
     Output_MeshShader_UploadWaterEffect(p->shader, 0);
     Output_MeshShader_UploadWibbleEffect(p->shader, false);
     Output_MeshShader_UploadModelMatrix(p->shader, &g_IDMatrix);
     glDrawArrays(GL_TRIANGLES, 0, p->vertices->count);
+    if (prim->soft_depth > 0.0f) {
+        Output_MeshShader_UploadSoftDepth(
+            p->shader, 0.0f, p->target_width, p->target_height);
+    }
+    TRX_GL_CheckError();
+}
+
+// Finds the part of the game viewport that the soft prims of the frame can
+// cover, in pixels, and returns false where that is nothing on screen.
+static bool M_GetSoftArea(const M_PRIV *const p, VIEWPORT_RECT *const out)
+{
+    const VIEWPORT_RECT game = Viewport_GetRect(VIEWPORT_GAME);
+    GLfloat proj[4][4];
+    Output_GetPerspProjectionMatrix(proj);
+
+    float min_x = 1e9f;
+    float max_x = -1e9f;
+    float min_y = 1e9f;
+    float max_y = -1e9f;
+    const float near = (float)Output_GetNearZ() / (float)(1 << W2V_SHIFT);
+    bool is_any = false;
+    VECTOR *const lists[] = { p->scheduled_transparent, p->scheduled_blend_add,
+                              p->scheduled_blend_sub };
+    for (int32_t l = 0; l < 3; l++) {
+        for (int32_t i = 0; i < lists[l]->count; i++) {
+            const M_PRIM *const prim = Vector_Get(lists[l], i);
+            if (prim->soft_depth <= 0.0f) {
+                continue;
+            }
+            const bool is_billboard = (prim->flags & VERT_BILLBOARD) != 0;
+            for (int32_t j = 0; j < prim->corner_count; j++) {
+                const XYZ_32 pos = prim->world_pos[j];
+                // The view matrix is scaled by 1 << W2V_SHIFT.
+                const float scale = 1.0f / (float)(1 << W2V_SHIFT);
+                float x = scale
+                    * (g_ViewMatrix._00 * pos.x + g_ViewMatrix._01 * pos.y
+                       + g_ViewMatrix._02 * pos.z + g_ViewMatrix._03);
+                float y = scale
+                    * (g_ViewMatrix._10 * pos.x + g_ViewMatrix._11 * pos.y
+                       + g_ViewMatrix._12 * pos.z + g_ViewMatrix._13);
+                const float z = scale
+                    * (g_ViewMatrix._20 * pos.x + g_ViewMatrix._21 * pos.y
+                       + g_ViewMatrix._22 * pos.z + g_ViewMatrix._23);
+                if (is_billboard) {
+                    x += prim->disp[j][0];
+                    y += prim->disp[j][1];
+                }
+                // A quad that crosses the near plane is clipped, so its
+                // projected corners no longer bound what is drawn.
+                if (z <= near) {
+                    *out = game;
+                    return true;
+                }
+                const float nx = proj[0][0] * x / z;
+                const float ny = proj[1][1] * y / z;
+                min_x = MIN(min_x, nx);
+                max_x = MAX(max_x, nx);
+                min_y = MIN(min_y, ny);
+                max_y = MAX(max_y, ny);
+                is_any = true;
+            }
+        }
+    }
+    if (!is_any || max_x < -1.0f || min_x > 1.0f || max_y < -1.0f
+        || min_y > 1.0f) {
+        return false;
+    }
+
+    const float pad = 0.1f;
+    const int32_t x0 =
+        (int32_t)floorf((MAX(min_x - pad, -1.0f) * 0.5f + 0.5f) * game.width);
+    const int32_t x1 =
+        (int32_t)ceilf((MIN(max_x + pad, 1.0f) * 0.5f + 0.5f) * game.width);
+    const int32_t y0 =
+        (int32_t)floorf((MAX(min_y - pad, -1.0f) * 0.5f + 0.5f) * game.height);
+    const int32_t y1 =
+        (int32_t)ceilf((MIN(max_y + pad, 1.0f) * 0.5f + 0.5f) * game.height);
+    *out = (VIEWPORT_RECT) {
+        .x = x0, .y = y0, .width = x1 - x0, .height = y1 - y0
+    };
+    return out->width > 0 && out->height > 0;
+}
+
+// Copies the scene depth into a texture that the fragment shader can sample,
+// since the depth buffer cannot be read while it is bound for depth testing.
+static void M_CopySceneDepth(M_PRIV *const p, const VIEWPORT_RECT area)
+{
+    const VIEWPORT_RECT game = Viewport_GetRect(VIEWPORT_GAME);
+    if (p->soft_depth_fbo == 0) {
+        glGenTextures(1, &p->soft_depth_texture);
+        glGenFramebuffers(1, &p->soft_depth_fbo);
+    }
+    if (p->soft_depth_width != game.width
+        || p->soft_depth_height != game.height) {
+        glActiveTexture(Output_MeshShader_GetSoftDepthUnit());
+        glBindTexture(GL_TEXTURE_2D, p->soft_depth_texture);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+        glTexImage2D(
+            GL_TEXTURE_2D, 0, GL_DEPTH24_STENCIL8, game.width, game.height, 0,
+            GL_DEPTH_STENCIL, GL_UNSIGNED_INT_24_8, nullptr);
+        glActiveTexture(GL_TEXTURE0);
+        glBindFramebuffer(GL_FRAMEBUFFER, p->soft_depth_fbo);
+        glFramebufferTexture2D(
+            GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_TEXTURE_2D,
+            p->soft_depth_texture, 0);
+        glDrawBuffer(GL_NONE);
+        glReadBuffer(GL_NONE);
+        p->soft_depth_width = game.width;
+        p->soft_depth_height = game.height;
+    }
+
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, TRX_GL_Renderer_GetGeometryFboId());
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, p->soft_depth_fbo);
+    glBlitFramebuffer(
+        area.x, area.y, area.x + area.width, area.y + area.height, area.x,
+        area.y, area.x + area.width, area.y + area.height, GL_DEPTH_BUFFER_BIT,
+        GL_NEAREST);
+    TRX_GL_Renderer_BindGeometryFbo();
+
+    glActiveTexture(Output_MeshShader_GetSoftDepthUnit());
+    glBindTexture(GL_TEXTURE_2D, p->soft_depth_texture);
+    glActiveTexture(GL_TEXTURE0);
+    p->soft_depth_stale = false;
     TRX_GL_CheckError();
 }
 
@@ -437,6 +577,7 @@ static void M_RenderBegin(const SCENE_SOURCE *const source)
 {
     M_PRIV *const p = &m_Priv;
     p->fx_depth_stale = true;
+    p->soft_depth_stale = true;
     Vector_Clear(p->scheduled_transparent);
     Vector_Clear(p->scheduled_blend_add);
     Vector_Clear(p->scheduled_blend_sub);
@@ -461,9 +602,20 @@ static void M_RenderPass(const SCENE_SOURCE *const source, SCENE_PASS pass)
 
     M_SortPrims(p, pass);
 
+    if (p->soft_depth_stale) {
+        VIEWPORT_RECT area;
+        if (M_GetSoftArea(p, &area)) {
+            M_CopySceneDepth(p, area);
+        }
+    }
+
     const bool use_fx_buffer =
         (pass == SCENE_PASS_BLEND_SUB || pass == SCENE_PASS_BLEND_ADD)
         && p->sorted->count > 0 && M_UsesFxBuffer(p);
+    const VIEWPORT_RECT target_rect =
+        Viewport_GetRect(use_fx_buffer ? VIEWPORT_SCENE : VIEWPORT_GAME);
+    p->target_width = target_rect.width;
+    p->target_height = target_rect.height;
     if (use_fx_buffer) {
         M_BeginFxBuffer(p, pass);
     }
@@ -513,7 +665,7 @@ static void M_StagePrim(
     const int32_t sprite_idx, const uint8_t corner_count,
     const XYZ_32 *const world_pos, const float (*disp)[2],
     const RGBA_8888 *const color, const uint16_t flags,
-    const float z_depth_adjust, const float shade,
+    const float z_depth_adjust, const float soft_depth, const float shade,
     const OUTPUT_LIGHT_INFO *const light_info, VECTOR *const target)
 {
     M_PRIM prim;
@@ -522,6 +674,7 @@ static void M_StagePrim(
     prim.use_own_light = light_info != nullptr;
     prim.corner_count = corner_count;
     prim.z_depth_adjust = z_depth_adjust;
+    prim.soft_depth = soft_depth;
     prim.shade = shade;
     prim.tint = Output_GetTint();
     memset(prim.world_pos, 0, sizeof(prim.world_pos));
@@ -579,6 +732,18 @@ static RGB_888 M_FadeSparkColor(const RGB_888 color, const int32_t depth)
         .g = (uint8_t)(color.g * keep / range),
         .b = (uint8_t)(color.b * keep / range),
     };
+}
+
+static void M_StageQuadExtSoft(
+    const int32_t sprite_idx, const XYZ_32 world_pos[4], const float disp[4][2],
+    const RGBA_8888 color[4], const uint16_t flags, const float soft_depth,
+    const DRAW_TYPE draw_type)
+{
+    M_PRIV *const p = &m_Priv;
+    VECTOR *const target = M_GetScheduledVectorForDrawType(p, draw_type);
+    M_StagePrim(
+        sprite_idx, 4, &world_pos[0], disp, &color[0], flags, 0.0f, soft_depth,
+        (float)SHADE_NEUTRAL, nullptr, target);
 }
 
 void OutputSource_PolyFX_Init(void)
@@ -682,6 +847,14 @@ void OutputSource_PolyFX_Shutdown(void)
     if (p->fx_fbo.fbo != 0) {
         TRX_GL_FBO_Close(&p->fx_fbo);
     }
+    if (p->soft_depth_fbo != 0) {
+        glDeleteFramebuffers(1, &p->soft_depth_fbo);
+        glDeleteTextures(1, &p->soft_depth_texture);
+        p->soft_depth_fbo = 0;
+        p->soft_depth_texture = 0;
+        p->soft_depth_width = 0;
+        p->soft_depth_height = 0;
+    }
     if (p->fx_blit_shader != nullptr) {
         Output_Shader_Free(p->fx_blit_shader);
         p->fx_blit_shader = nullptr;
@@ -709,8 +882,8 @@ void OutputSource_PolyFX_StageSpriteQuadWorldDepth(
     VECTOR *const target = M_GetScheduledVectorForDrawType(p, draw_type);
     M_StagePrim(
         sprite_idx, 4, &world_pos[0], nullptr, &color[0],
-        VERT_NO_LIGHTING | VERT_NO_WIBBLE, z_depth_adjust, (float)SHADE_NEUTRAL,
-        nullptr, target);
+        VERT_NO_LIGHTING | VERT_NO_WIBBLE, z_depth_adjust, 0.0f,
+        (float)SHADE_NEUTRAL, nullptr, target);
 }
 
 void OutputSource_PolyFX_StageSpriteTriWorld(
@@ -730,7 +903,7 @@ void OutputSource_PolyFX_StageSpriteTriWorldDepth(
     VECTOR *const target = M_GetScheduledVectorForDrawType(p, draw_type);
     M_StagePrim(
         sprite_idx, 3, &world_pos[0], nullptr, &color[0],
-        VERT_NO_LIGHTING | VERT_NO_WIBBLE | flags, z_depth_adjust,
+        VERT_NO_LIGHTING | VERT_NO_WIBBLE | flags, z_depth_adjust, 0.0f,
         (float)SHADE_NEUTRAL, nullptr, target);
 }
 
@@ -743,18 +916,16 @@ void OutputSource_PolyFX_StageSpriteTriWorldLight(
     VECTOR *const target = M_GetScheduledVectorForDrawType(p, draw_type);
     M_StagePrim(
         sprite_idx, 3, &world_pos[0], nullptr, &color[0],
-        VERT_USE_OWN_LIGHT | VERT_NO_WIBBLE, 0.0f, 0.0f, &light_info, target);
+        VERT_USE_OWN_LIGHT | VERT_NO_WIBBLE, 0.0f, 0.0f, 0.0f, &light_info,
+        target);
 }
 
 void OutputSource_PolyFX_StageQuadExt(
     const int32_t sprite_idx, const XYZ_32 world_pos[4], const float disp[4][2],
     const RGBA_8888 color[4], const uint16_t flags, const DRAW_TYPE draw_type)
 {
-    M_PRIV *const p = &m_Priv;
-    VECTOR *const target = M_GetScheduledVectorForDrawType(p, draw_type);
-    M_StagePrim(
-        sprite_idx, 4, &world_pos[0], disp, &color[0], flags, 0.0f,
-        (float)SHADE_NEUTRAL, nullptr, target);
+    M_StageQuadExtSoft(
+        sprite_idx, world_pos, disp, color, flags, 0.0f, draw_type);
 }
 
 void OutputSource_PolyFX_StageQuadExtDepth(
@@ -766,7 +937,7 @@ void OutputSource_PolyFX_StageQuadExtDepth(
     VECTOR *const target = M_GetScheduledVectorForDrawType(p, draw_type);
     M_StagePrim(
         sprite_idx, 4, &world_pos[0], disp, &color[0], flags, z_depth_adjust,
-        (float)SHADE_NEUTRAL, nullptr, target);
+        0.0f, (float)SHADE_NEUTRAL, nullptr, target);
 }
 
 void OutputSource_PolyFX_StageQuadExtUV(
@@ -783,6 +954,7 @@ void OutputSource_PolyFX_StageQuadExtUV(
     prim.use_own_light = false;
     prim.corner_count = 4;
     prim.z_depth_adjust = 0.0f;
+    prim.soft_depth = 0.0f;
     prim.shade = (float)SHADE_NEUTRAL;
     prim.tint = Output_GetTint();
     memcpy(prim.world_pos, world_pos, sizeof(prim.world_pos));
@@ -849,13 +1021,14 @@ void OutputSource_PolyFX_StageLineSegment(
     const RGBA_8888 to_color, const float half_width, const DRAW_TYPE draw_type)
 {
     OutputSource_PolyFX_StageSpriteLineSegment(
-        -1, from, from_color, to, to_color, half_width, draw_type);
+        -1, from, from_color, to, to_color, half_width, POLY_FX_EDGE_HARD,
+        draw_type);
 }
 
 void OutputSource_PolyFX_StageSpriteLineSegment(
     const int32_t sprite_idx, const XYZ_32 from, const RGBA_8888 from_color,
     const XYZ_32 to, const RGBA_8888 to_color, const float half_width,
-    const DRAW_TYPE draw_type)
+    const POLY_FX_EDGE edge, const DRAW_TYPE draw_type)
 {
     const int64_t zv_mid = (M_GetViewDepth(from) + M_GetViewDepth(to)) / 2;
     const int64_t near_z = Output_GetNearZ();
@@ -931,8 +1104,9 @@ void OutputSource_PolyFX_StageSpriteLineSegment(
         flags |= VERT_FLAT_SHADED;
     }
 
-    OutputSource_PolyFX_StageQuadExt(
-        sprite_idx, world_pos, disp, color, flags, draw_type);
+    M_StageQuadExtSoft(
+        sprite_idx, world_pos, disp, color, flags,
+        edge == POLY_FX_EDGE_SOFT ? M_SOFT_DEPTH_FADE : 0.0f, draw_type);
 }
 
 void OutputSource_PolyFX_StageSpark(const SPARK *const spark)
@@ -1078,5 +1252,6 @@ void OutputSource_PolyFX_StageSpark(const SPARK *const spark)
     const RGBA_8888 world_color[4] = { color, color, color, color };
     M_StagePrim(
         sprite_idx, 4, &world_pos[0], disp, &world_color[0], flags, 0.0f,
+        (spark->flags & SPARK_F_SOFT) != 0U ? M_SOFT_DEPTH_FADE : 0.0f,
         (float)SHADE_NEUTRAL, nullptr, target);
 }
