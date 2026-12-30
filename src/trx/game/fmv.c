@@ -28,6 +28,7 @@
 #include <trx/game/ui/touch_overlay.h>
 #include <trx/game/viewport.h>
 
+#include <math.h>
 #include <string.h>
 
 typedef struct {
@@ -274,6 +275,7 @@ static RESULT M_Play(const char *const file_name)
             Video_SetExternalAudioClock(video, audio_ts);
         }
 
+        Clock_Delay((int32_t)ceil(Video_GetWaitTime(video) * 1000.0));
         Video_PumpEvents(video);
 
         // At 60 FPS a tick lasts two frames, as it does in play, so the pause

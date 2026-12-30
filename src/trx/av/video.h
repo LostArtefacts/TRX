@@ -49,5 +49,7 @@ void Video_SetExternalAudioClock(VIDEO *video, double timestamp);
 void Video_SetPaused(VIDEO *video, bool paused);
 void Video_Start(VIDEO *video);
 void Video_Stop(VIDEO *video);
+// Returns how long to wait before the next Video_PumpEvents(), in seconds.
+double Video_GetWaitTime(const VIDEO *video);
 void Video_PumpEvents(VIDEO *video);
 void Video_Close(VIDEO *video);

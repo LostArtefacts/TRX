@@ -1969,13 +1969,16 @@ RESULT Video_Open(const char *const path, VIDEO **const out_video)
     return OK;
 }
 
+double Video_GetWaitTime(const VIDEO *const video)
+{
+    const M_STATE *const is = video->priv;
+    return is->remaining_time;
+}
+
 void Video_PumpEvents(VIDEO *video)
 {
     M_STATE *const is = video->priv;
 
-    if (is->remaining_time > 0.0) {
-        av_usleep((int64_t)(is->remaining_time * 1000000.0));
-    }
     is->remaining_time = REFRESH_RATE;
     if (!is->paused || is->force_refresh) {
         M_VideoRefresh(is, &is->remaining_time);
