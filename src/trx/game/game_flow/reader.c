@@ -1360,8 +1360,11 @@ bool GF_TryLoadFromFile(const char *const path)
 bool GF_ValidateGame(
     const char *const game_name, const char *const path, char **const error_out)
 {
-    if (!Result_Absorb(M_LoadGameFlowEx(path, true, error_out))) {
-        LOG_WARNING("Game '%s' has invalid gameflow data", game_name);
+    const RESULT result = M_LoadGameFlowEx(path, true, error_out);
+    if (!SHOULD(
+            result,
+            String_FormatStatic(
+                "Game '%s' has invalid gameflow data", game_name))) {
         return false;
     }
     GF_Shutdown();

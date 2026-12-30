@@ -356,6 +356,12 @@ void Shell_ValidateGames(void)
             continue;
         }
 
+        // Direct-level games need the command-line level mounted before their
+        // gameflow can be read. Validate them when loading the selected game.
+        if (game->type == GAME_TYPE_DIRECT_LEVEL) {
+            continue;
+        }
+
         const SHELL_ARGS args = {
                 .startup = {
                     .engine_version = game->engine_version,
