@@ -301,7 +301,7 @@ static void M_DrawBolt(
             OutputSource_PolyFX_StageSpriteLineSegment(
                 sprite_idx, points[i], glow_color, points[i + 1], glow_color,
                 M_GetGlowHalfWidth(bolt, points[i], points[i + 1], depth),
-                DRAW_BLEND_ADD);
+                POLY_FX_EDGE_SOFT, DRAW_BLEND_ADD);
         }
     }
 }
@@ -524,7 +524,7 @@ void FX_Lightning_CreateGlow(
         .sprite_idx = sprite_idx,
         .sprite_obj_id = O_SPARKS_GFX,
         .pos = pos,
-        .flags = SPARK_F_SCALE | SPARK_F_SPRITE,
+        .flags = SPARK_F_SCALE | SPARK_F_SPRITE | SPARK_F_SOFT,
         .scalar = M_GLOW_SCALAR,
         .src_size = { glow_size, glow_size },
         .dst_size = { glow_size, glow_size },

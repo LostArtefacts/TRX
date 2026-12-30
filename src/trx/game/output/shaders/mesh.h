@@ -114,6 +114,17 @@ void Output_MeshShader_UploadWibbleEffect(
     OUTPUT_MESH_SHADER *shader, bool is_enabled);
 void Output_MeshShader_UploadTint(OUTPUT_MESH_SHADER *shader, RGBA_F tint);
 
+// Returns the texture unit, as a GL_TEXTUREn enum, that holds the scene depth
+// for soft draws to fade against.
+GLenum Output_MeshShader_GetSoftDepthUnit(void);
+
+// Sets the distance in world units over which subsequent draws of the bound
+// variant fade out as they near the scene depth; zero draws them without a
+// fade. The size is that of the framebuffer the draws go to.
+void Output_MeshShader_UploadSoftDepth(
+    OUTPUT_MESH_SHADER *shader, float fade_distance, int32_t width,
+    int32_t height);
+
 // Sets the world-space water surface height for subsequent instances;
 // without a surface, the whole mesh is tinted.
 void Output_MeshShader_UploadWaterLine(

@@ -657,6 +657,10 @@ void main(void)
 
 uniform sampler2DArray uTexAtlas;
 uniform sampler2D uTexEnvMap;
+uniform sampler2D uSoftDepth;
+// x = fade distance in world units, zero for a draw that does not fade;
+// yz = size of the framebuffer being drawn to.
+uniform vec3 uSoftDepthParams;
 uniform bool uDiscardAlpha;
 
 #if TR_VERSION >= 4
@@ -753,6 +757,25 @@ vec4 applyFogBulbs(vec4 color)
     color.rgb = clamp(color.rgb + fxAdd * color.a, 0.0, 1.0);
     color.rgb = mix(color.rgb, fogColor * color.a, clamp(fogAmount, 0.0, 1.0));
     return color;
+}
+
+// Returns how far a fragment is from fading out against the scene behind it:
+// 0 where it touches the scene depth, rising to 1 once it is the fade distance
+// in front of it.
+float softDepthFactor()
+{
+    float fade = uSoftDepthParams.x;
+    if (fade <= 0.0) {
+        return 1.0;
+    }
+    float depth = texture(uSoftDepth, gl_FragCoord.xy / uSoftDepthParams.yz).r;
+    // Nothing was drawn here, so nothing is behind the fragment to fade into.
+    if (depth >= 1.0) {
+        return 1.0;
+    }
+    float ndcZ = depth * 2.0 - 1.0;
+    float sceneZ = uMatProj[3][2] / (ndcZ - uMatProj[2][2]);
+    return clamp((sceneZ - gIn.eyePos.z) / fade, 0.0, 1.0);
 }
 
 void main(void) {
@@ -894,7 +917,7 @@ void main(void) {
     }
     texColor.rgb *= I_TINT.a;
 
-    outColor = texColor;
+    outColor = vec4(texColor.rgb * softDepthFactor(), texColor.a);
 }
 
 #endif

@@ -62,10 +62,19 @@ void OutputSource_PolyFX_StageLineSegment(
     XYZ_32 from, RGBA_8888 from_color, XYZ_32 to, RGBA_8888 to_color,
     float half_width, DRAW_TYPE draw_type);
 
+// Whether a staged prim is cut by the scene where it meets it, or fades out as
+// it nears it.
+typedef enum {
+    POLY_FX_EDGE_HARD,
+    POLY_FX_EDGE_SOFT,
+} POLY_FX_EDGE;
+
 // Stages a line segment that carries a sprite, with u running from the first
-// point to the second.
+// point to the second. A soft segment fades out where it nears the scene
+// behind it, rather than being cut by it.
 void OutputSource_PolyFX_StageSpriteLineSegment(
     int32_t sprite_idx, XYZ_32 from, RGBA_8888 from_color, XYZ_32 to,
-    RGBA_8888 to_color, float half_width, DRAW_TYPE draw_type);
+    RGBA_8888 to_color, float half_width, POLY_FX_EDGE edge,
+    DRAW_TYPE draw_type);
 
 void OutputSource_PolyFX_StageSpark(const SPARK *spark);
