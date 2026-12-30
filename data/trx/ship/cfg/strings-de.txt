@@ -1719,6 +1719,7 @@ objects/player_8/name = Zwischensequenz-Schauspieler 8
 objects/player_9/name = Zwischensequenz-Schauspieler 9
 objects/player_10/name = Zwischensequenz-Schauspieler 10
 objects/plinth_blade/name = \{review}Sockelklinge
+objects/plinth_receptacle/name = \{review}Sockelaufnahme
 objects/plough/name = \{review}Pflug
 objects/pods/name = Pod
 objects/poison_dart/name = \{review}Giftpfeil

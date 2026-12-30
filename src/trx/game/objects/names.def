@@ -392,6 +392,7 @@ X_OBJ_NAME_DEFINE(O_DRAWBRIDGE,             "Drawbridge")
 X_OBJ_NAME_DEFINE(O_GENERAL,                "Minisub")
 X_OBJ_NAME_DEFINE(O_HORUS_STATUE,           "Horus Statue")
 X_OBJ_NAME_DEFINE(O_PLANET_EFFECT,          "Planet Effect")
+X_OBJ_NAME_DEFINE(O_PLINTH_RECEPTACLE,      "Plinth Receptacle")
 // Slot-numbered receptacles
 #define X_PICKUP_KEY(n)                                                        \
     X_OBJ_NAME_DEFINE(                                                         \

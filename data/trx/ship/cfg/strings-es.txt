@@ -1714,6 +1714,7 @@ objects/player_8/name = Actor de escena cinematográfica 8
 objects/player_9/name = Actor de escena cinematográfica 9
 objects/player_10/name = Actor de escena cinematográfica 10
 objects/plinth_blade/name = \{review}Hoja del pedestal
+objects/plinth_receptacle/name = \{review}Receptáculo del pedestal
 objects/pods/name = Cápsula
 objects/poison_dart/name = Dardo envenenado
 objects/poison_dart_emitter/name = Emisor de dardos envenenados

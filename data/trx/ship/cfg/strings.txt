@@ -1804,6 +1804,7 @@ objects/player_8/name = Cutscene Actor 8
 objects/player_9/name = Cutscene Actor 9
 objects/player_10/name = Cutscene Actor 10
 objects/plinth_blade/name = Plinth Blade
+objects/plinth_receptacle/name = Plinth Receptacle
 objects/plough/name = Plough
 objects/pods/name = Pod
 objects/poison_dart/name = Poison Dart

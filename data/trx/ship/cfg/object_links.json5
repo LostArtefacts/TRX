@@ -184,6 +184,7 @@
         ["lead_bar_option", "midas_touch"],
         ["key_option_2", "gong"],
         ["key_option_2", "detonator_box"],
+        ["puzzle_option_5", "plinth_receptacle"],
     ],
     "key_to_vehicle": [
         ["puzzle_option_1", "jeep"],

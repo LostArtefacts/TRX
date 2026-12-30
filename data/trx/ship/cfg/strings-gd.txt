@@ -1719,6 +1719,7 @@ objects/player_8/name = Actair 8
 objects/player_9/name = Actair 9
 objects/player_10/name = Actair 10
 objects/plinth_blade/name = Iarann bonn-Chloich
+objects/plinth_receptacle/name = \{review}Gabhadan an stàile
 objects/plough/name = Crann
 objects/pods/name = Spàlagan
 objects/poison_dart/name = Dàrt Phuinnseanta
