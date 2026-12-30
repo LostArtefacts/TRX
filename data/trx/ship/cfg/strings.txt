@@ -1722,6 +1722,7 @@ objects/mesh_swap_3/name = Mesh Swap 3
 objects/midas_touch/name = Midas Hand
 objects/mine/name = Aquatic Mine
 objects/mine_cart/name = Mine Cart
+objects/mine_tr4/name = Mine (TR4)
 objects/mini_copter/name = Helicopter 2
 objects/missile_atlantean_bomb/name = Missile (Atlantean Bomb)
 objects/missile_atlantean_shard/name = Missile (Atlantean Shard)

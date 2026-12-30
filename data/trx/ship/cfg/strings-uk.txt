@@ -1663,6 +1663,7 @@ objects/mesh_swap_3/name = \{review}Заміна моделі 3
 objects/midas_touch/name = \{review}Рука Мідаса
 objects/mine/name = \{review}Підводна міна
 objects/mine_cart/name = \{review}Вагонетка
+objects/mine_tr4/name = \{review}Міна (TR4)
 objects/mini_copter/name = \{review}Гелікоптер 2
 objects/missile_atlantean_bomb/name = \{review}Снаряд (атлантська бомба)
 objects/missile_atlantean_shard/name = \{review}Снаряд (атлантський уламок)

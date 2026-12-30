@@ -1654,6 +1654,7 @@ objects/mesh_swap_3/name = \{review}Mesh Swap 3
 objects/midas_touch/name = Hand des Midas
 objects/mine/name = Wassermine
 objects/mine_cart/name = \{review}Grubenwagen
+objects/mine_tr4/name = \{review}Mine (TR4)
 objects/mini_copter/name = Helikopter 2
 objects/missile_atlantean_bomb/name = \{review}Geschoss (Atlantische Bombe)
 objects/missile_atlantean_shard/name = \{review}Geschoss (Atlantischer Splitter)
