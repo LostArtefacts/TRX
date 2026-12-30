@@ -4,6 +4,7 @@
 #include <trx/core/vector.h>
 #include <trx/core/vfs/priv.h>
 
+#include <SDL2/SDL_mutex.h>
 #include <string.h>
 
 typedef struct {
@@ -21,6 +22,7 @@ typedef struct {
     VFS_SOURCE base;
     char *root;
     VECTOR *listings; // M_LISTING
+    SDL_mutex *listings_mutex;
 } M_DIR_SOURCE;
 
 static char *M_Join(const char *const dir, const char *const name)
@@ -29,6 +31,8 @@ static char *M_Join(const char *const dir, const char *const name)
                           : String_Format("%s/%s", dir, name);
 }
 
+// The caller holds listings_mutex until it has finished using the listing
+// and its entries: adding a listing may move the vector's storage.
 static const M_LISTING *M_GetListing(
     const M_DIR_SOURCE *const dir, const char *const path,
     const char *const disk)
@@ -96,6 +100,7 @@ static char *M_Walk(
     const M_DIR_SOURCE *const dir, const char *const path,
     bool *const out_is_dir)
 {
+    SDL_LockMutex(dir->listings_mutex);
     char *disk = Memory_DupStr(dir->root);
     char *walked = Memory_DupStr("");
     bool is_dir = true;
@@ -129,6 +134,7 @@ static char *M_Walk(
     if (out_is_dir != nullptr) {
         *out_is_dir = disk != nullptr && is_dir;
     }
+    SDL_UnlockMutex(dir->listings_mutex);
     return disk;
 }
 
@@ -194,6 +200,7 @@ static VECTOR *M_List(const VFS_SOURCE *const source, const char *const path)
         return nullptr;
     }
 
+    SDL_LockMutex(dir->listings_mutex);
     const M_LISTING *const listing = M_GetListing(dir, path, disk);
     VECTOR *const entries = Vector_Create(sizeof(VFS_ENTRY));
     for (int32_t i = 0; i < listing->entries->count; i++) {
@@ -207,6 +214,7 @@ static VECTOR *M_List(const VFS_SOURCE *const source, const char *const path)
         };
         Vector_Add(entries, &listed);
     }
+    SDL_UnlockMutex(dir->listings_mutex);
     Memory_Free(disk);
     return entries;
 }
@@ -214,6 +222,7 @@ static VECTOR *M_List(const VFS_SOURCE *const source, const char *const path)
 static void M_Refresh(VFS_SOURCE *const source)
 {
     M_DIR_SOURCE *const dir = (M_DIR_SOURCE *)source;
+    SDL_LockMutex(dir->listings_mutex);
     for (int32_t i = 0; i < dir->listings->count; i++) {
         M_LISTING *const listing = Vector_Get(dir->listings, i);
         for (int32_t j = 0; j < listing->entries->count; j++) {
@@ -225,6 +234,7 @@ static void M_Refresh(VFS_SOURCE *const source)
         Memory_FreePointer(&listing->path);
     }
     Vector_Clear(dir->listings);
+    SDL_UnlockMutex(dir->listings_mutex);
 }
 
 // Returns the disk path for writing the file at path, and makes the
@@ -237,6 +247,7 @@ static RESULT M_PrepareWrite(
 {
     *out_disk = nullptr;
     FAIL_IF(path[0] == '\0', "%s: a directory cannot be written", dir->root);
+    SDL_LockMutex(dir->listings_mutex);
     char *disk = Memory_DupStr(dir->root);
     char *walked = Memory_DupStr("");
     const char *part = path;
@@ -269,6 +280,7 @@ static RESULT M_PrepareWrite(
         }
     }
     Memory_FreePointer(&walked);
+    SDL_UnlockMutex(dir->listings_mutex);
     const RESULT result = FS_EnsureParentDirectories(disk);
     if (IS_OK(result)) {
         *out_disk = disk;
@@ -325,6 +337,7 @@ static void M_Close(VFS_SOURCE *const source)
     M_DIR_SOURCE *const dir = (M_DIR_SOURCE *)source;
     M_Refresh(source);
     Vector_Free(dir->listings);
+    SDL_DestroyMutex(dir->listings_mutex);
     Memory_FreePointer(&dir->root);
     Memory_Free(dir);
 }
@@ -362,6 +375,7 @@ RESULT Vfs_CreateDirSource(
     M_DIR_SOURCE *const dir = Memory_Alloc(sizeof(M_DIR_SOURCE));
     dir->root = Memory_DupStr(path);
     dir->listings = Vector_Create(sizeof(M_LISTING));
+    dir->listings_mutex = SDL_CreateMutex();
     dir->base.funcs = writable ? &m_WritableFuncs : &m_Funcs;
     dir->base.name = dir->root;
     *out_source = &dir->base;
