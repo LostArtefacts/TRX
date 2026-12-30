@@ -1654,6 +1654,7 @@ objects/mesh_swap_3/name = Suaip Lìonra 3
 objects/midas_touch/name = Làmh Mìdas
 objects/mine/name = Mèinn Uisgeach
 objects/mine_cart/name = Cairt-mhèinne
+objects/mine_tr4/name = \{review}Mèinn (TR4)
 objects/mini_copter/name = Heileacoptair 2
 objects/missile_atlantean_bomb/name = Missil (Boma Atlanteach)
 objects/missile_atlantean_shard/name = Missil (Slinneag Atlanteach)

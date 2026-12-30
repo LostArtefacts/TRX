@@ -19,4 +19,7 @@
     ["pickup_option_2_combo_1", "pickup_option_2_combo_2", "pickup_option_2"],
     ["pickup_option_3_combo_1", "pickup_option_3_combo_2", "pickup_option_3"],
     ["pickup_option_4_combo_1", "pickup_option_4_combo_2", "pickup_option_4"],
+
+    // Pours the water of one into the other, and keeps both.
+    ["waterskin_1_option", "waterskin_2_option", "waterskin_2_option"],
 ]

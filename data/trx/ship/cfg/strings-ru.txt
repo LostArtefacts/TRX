@@ -1654,6 +1654,7 @@ objects/mesh_swap_3/name = \{review}Замена модели 3
 objects/midas_touch/name = Рука Мидаса
 objects/mine/name = \{review}Водная мина
 objects/mine_cart/name = \{review}Шахтная Вагонетка
+objects/mine_tr4/name = \{review}Мина (TR4)
 objects/mini_copter/name = \{review}Вертолет 2
 objects/missile_atlantean_bomb/name = \{review}Снаряд (Атлантическая бомба)
 objects/missile_atlantean_shard/name = \{review}Снаряд (Атлантический осколок)
