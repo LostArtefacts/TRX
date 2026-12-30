@@ -1176,6 +1176,7 @@ def check_mod_strings(ctx: RunContext) -> None:
     every language the game ships.
     """
     base_keys = set(root_flatten(ctx.base.main.data))
+    all_langs = set(ctx.base.translations)
     langs = {lang for lang, file in ctx.base.translations.items() if not file.extends}
     errors: list[str] = []
     for mod_id, gs in ctx.mods.items():
@@ -1203,7 +1204,7 @@ def check_mod_strings(ctx: RunContext) -> None:
                 f"{mod_dir.relative_to(REPO_DIR)}: {key} is also in the game's "
                 "base strings"
             )
-        for lang in sorted(set(gs.translations) - langs):
+        for lang in sorted(set(gs.translations) - all_langs):
             errors.append(
                 f"{mod_dir.relative_to(REPO_DIR)}: the game has no language {lang}"
             )

@@ -1,0 +1,15 @@
+{
+    // For usage, refer to the documentation here:
+    // https://lostartefacts.dev/trx/docs/stable/game_strings
+    "extends": "en",
+    "settings": {
+        "mods.water_colors.color": {
+            "title": "Water colour",
+            "description": "Colour of the water.",
+        },
+        "mods.water_colors.preset": {
+            "title": "Water colour preset",
+            "description": "Which release's underwater tint to use. Custom lets you pick the water colour.",
+        }
+    }
+}
