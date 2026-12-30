@@ -1600,6 +1600,7 @@ objects/kick_door_1/name = \{review}Tritt-Tür 1
 objects/kick_door_2/name = \{review}Tritt-Tür 2
 objects/kill_all_triggered/name = \{review}Alle töten (ausgelöst)
 objects/killer_statue/name = Statue mit Schwert
+objects/knight_templar/name = \{review}Tempelritter
 objects/lara/name = Lara
 objects/lara_alarm/name = Alarmglocke
 objects/lara_autos/name = \{review}Animation automatischer Pistolen

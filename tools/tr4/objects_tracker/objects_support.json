@@ -114,7 +114,7 @@
   "key_item_10":              { "status": "partially implemented", "todo": "check 100% parity"                 },
   "key_item_12":              { "status": "partially implemented", "todo": "check 100% parity"                 },
   "kick_door_1":              { "status": "fully implemented" },
-  "knight_templar":           { "status": "not implemented",       "todo": "port from KNIGHTS_TEMPLAR"         },
+  "knight_templar":           { "status": "fully implemented" },
   "lara":                     { "status": "partially implemented", "todo": "check 100% parity", "levels": { "0-5": "fully implemented" } },
   "lara_double":              { "status": "not implemented",       "todo": "port from LARA_DOUBLE"             },
   "lara_start_pos":           { "status": "fully implemented" },

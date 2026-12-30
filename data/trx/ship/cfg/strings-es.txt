@@ -1594,6 +1594,7 @@ objects/kick_door_1/name = Puerta a patadas 1
 objects/kick_door_2/name = Puerta a patadas 2
 objects/kill_all_triggered/name = Eliminar todos los activados
 objects/killer_statue/name = Estatua con espada
+objects/knight_templar/name = \{review}Caballero templario
 objects/lara/name = Lara
 objects/lara_alarm/name = Campana de alarma
 objects/lara_autos/name = Animación de pistolas automáticas

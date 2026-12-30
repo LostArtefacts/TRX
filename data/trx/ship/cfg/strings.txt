@@ -1656,6 +1656,7 @@ objects/kick_door_1/name = Kick Door 1
 objects/kick_door_2/name = Kick Door 2
 objects/kill_all_triggered/name = Kill All Triggered
 objects/killer_statue/name = Statue with Sword
+objects/knight_templar/name = Knight Templar
 objects/lara/name = Lara
 objects/lara_alarm/name = Alarm Bell
 objects/lara_autos/name = Automatic Pistols Animation

@@ -1600,6 +1600,7 @@ objects/kick_door_1/name = \{review}Porte à enfoncer 1
 objects/kick_door_2/name = \{review}Porte à enfoncer 2
 objects/kill_all_triggered/name = \{review}Élimination totale déclenchée
 objects/killer_statue/name = \{review}Statue avec Épée
+objects/knight_templar/name = \{review}Chevalier templier
 objects/lara/name = \{review}Lara
 objects/lara_alarm/name = \{review}Cloche d'alarme
 objects/lara_autos/name = \{review}Animation des pistolets automatiques
