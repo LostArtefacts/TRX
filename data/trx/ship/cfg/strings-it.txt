@@ -1682,6 +1682,7 @@ objects/movable_block_2/name = Blocco Spostabile 2|Blocco Movibile 2
 objects/movable_block_3/name = Blocco Spostabile 3|Blocco Movibile 3
 objects/movable_block_4/name = Blocco Spostabile 4|Blocco Movibile 4
 objects/moving_bar/name = Barra Mobile
+objects/moving_blade/name = \{review}Lama mobile
 objects/moving_floor/name = Pavimento Mobile
 objects/mp5_ammo_item/name = Caricatori per MP5
 objects/mp5_item/name = MP5

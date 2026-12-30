@@ -1673,6 +1673,7 @@ objects/movable_block_2/name = \{review}Bloc Poussé 2|\{review}Bloc Mobile 2
 objects/movable_block_3/name = \{review}Bloc Poussé 3|\{review}Bloc Mobile 3
 objects/movable_block_4/name = \{review}Bloc Poussé 4|\{review}Bloc Mobile 4
 objects/moving_bar/name = Barre mobile
+objects/moving_blade/name = \{review}Lame mobile
 objects/moving_floor/name = \{review}Sol mobile
 objects/mp5_ammo_item/name = \{review}Chargeurs pour MP5
 objects/mp5_item/name = \{review}MP5

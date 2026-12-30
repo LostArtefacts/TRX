@@ -1673,6 +1673,7 @@ objects/movable_block_2/name = Drückbarer Block 2|Bewegbarer Block 2
 objects/movable_block_3/name = Drückbarer Block 3|Bewegbarer Block 3
 objects/movable_block_4/name = Drückbarer Block 4|Bewegbarer Block 4
 objects/moving_bar/name = Moving Bar
+objects/moving_blade/name = \{review}Bewegliche Klinge
 objects/moving_floor/name = \{review}Beweglicher Boden
 objects/mp5_ammo_item/name = \{review}MP5-Munition
 objects/mp5_item/name = \{review}MP5

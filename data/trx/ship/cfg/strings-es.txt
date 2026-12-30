@@ -1669,6 +1669,7 @@ objects/movable_block_2/name = Bloque de empuje 2|Bloque móvil 2
 objects/movable_block_3/name = Bloque de empuje 3|Bloque móvil 3
 objects/movable_block_4/name = Bloque de empuje 4|Bloque móvil 4
 objects/moving_bar/name = Barra móvil
+objects/moving_blade/name = \{review}Cuchilla móvil
 objects/mp5_ammo_item/name = Cargadores de MP5
 objects/mp5_item/name = MP5
 objects/mp_1/name = Policía militar 1
