@@ -139,25 +139,6 @@ static XYZ_32 M_GetEffectMaxDelta(const EFFECT *const effect)
 {
     int32_t max_xz = 128;
     int32_t max_y = MAX(128, effect->fall_speed * 2);
-    switch (effect->object_id) {
-    case O_NATLA_GUN:
-    case O_MISSILE_ATLANTEAN_BOMB:
-        max_xz = 220;
-        break;
-    case O_MISSILE_ATLANTEAN_SHARD:
-        max_xz = 250;
-        break;
-    case O_MISSILE_FLAME:
-        max_xz = 200;
-        break;
-    case O_MISSILE_KNIFE:
-    case O_MISSILE_HARPOON:
-        max_xz = 150;
-        break;
-
-    default:
-        break;
-    }
 
     // Allows an effect to move as far in one tick as its speed before the
     // move counts as a jump.
