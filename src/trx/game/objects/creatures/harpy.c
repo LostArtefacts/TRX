@@ -2,6 +2,7 @@
 #include <trx/core/utils.h>
 #include <trx/game/collision.h>
 #include <trx/game/creature.h>
+#include <trx/game/items.h>
 #include <trx/game/lara.h>
 #include <trx/game/objects.h>
 #include <trx/game/objects/projectiles/enemy_missile.h>
@@ -404,11 +405,13 @@ static int16_t M_ControlAlive(
             || (enemy != lara_item && enemy_dy <= M_REACH_HEIGHT
                 && info.distance < M_DECOY_RANGE)) {
             Lara_TakeDamage(p->claw_damage, true);
-            Creature_EffectEx(
-                item,
-                (item->touch_bits & M_LEFT_CLAW_TOUCH) != 0 ? &m_LeftClaw
-                                                            : &m_RightClaw,
-                5, -1, Spawn_Blood);
+            if (Item_ShouldSpawnBlood(enemy)) {
+                Creature_EffectEx(
+                    item,
+                    (item->touch_bits & M_LEFT_CLAW_TOUCH) != 0 ? &m_LeftClaw
+                                                                : &m_RightClaw,
+                    5, -1, Spawn_Blood);
+            }
         }
         break;
 
@@ -419,7 +422,9 @@ static int16_t M_ControlAlive(
                 || (enemy != lara_item && enemy_dy <= M_REACH_HEIGHT
                     && info.distance < M_DECOY_RANGE))) {
             Lara_TakeDamage(p->tail_damage, true);
-            Creature_EffectEx(item, &m_Tail, 10, -1, Spawn_Blood);
+            if (Item_ShouldSpawnBlood(enemy)) {
+                Creature_EffectEx(item, &m_Tail, 10, -1, Spawn_Blood);
+            }
             if (p->is_venomous && enemy == lara_item) {
                 Lara_GetLaraInfo()->poison.target += M_POISON_AMOUNT;
             }

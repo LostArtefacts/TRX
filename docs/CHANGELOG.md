@@ -105,6 +105,7 @@
 - Fixed the Pharos Pillar in Cleopatra's Palaces having the wrong name and inventory position, and turning into the Pharos Knot in Pharos, Temple of Isis (OG bug) (TRX518)
 - Fixed all expanding platforms in The Lost Library shaking the camera rather than only those that should (TRX2291, regression from 1.12)
 - Fixed doors disappearing at the edges of the screen (OG bug) (TRX2140)
+- Fixed Lara bleeding twice from harpy attacks (OG bug) (TRX2326)
 - Fixed the glow around the crystals that lightning strikes in Sacred Lake and The Lost Library being cut off by the wall (OG bug) (TRX2324)
 
 **Saves and settings**
