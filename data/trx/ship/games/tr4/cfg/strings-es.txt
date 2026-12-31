@@ -217,6 +217,7 @@ levels/20/objects/puzzle_item_11/name = Columna del Faro
 levels/20/objects/puzzle_item_12/name = Escarabajo negro
 
 levels/21/title = Ciudad de los Muertos
+levels/21/hub_title = \{review}El Cairo
 levels/21/objects/puzzle_item_1/name = Alimentador de óxido nitroso
 levels/21/objects/puzzle_item_1_combo_1/name = Tubo de válvula
 levels/21/objects/puzzle_item_1_combo_2/name = Bombona de óxido nitroso
@@ -284,6 +285,7 @@ levels/25/objects/puzzle_item_8_combo_2/name = Datos de posición de minas
 levels/26/title = La Ciudadela
 
 levels/27/title = Complejo de la Esfinge
+levels/27/hub_title = \{review}Guiza
 levels/27/objects/key_item_1/name = Llave de plata
 levels/27/objects/key_item_11/name = Llave de la armería
 levels/27/objects/key_item_12/name = Llaves de los guardias

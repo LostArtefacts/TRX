@@ -217,6 +217,7 @@ levels/20/objects/puzzle_item_11/name = Pilastro di Faro
 levels/20/objects/puzzle_item_12/name = Scarabeo Nero
 
 levels/21/title = Città dei Morti
+levels/21/hub_title = \{review}Il Cairo
 levels/21/objects/puzzle_item_1/name = Dosatore di Protossido di Azoto
 levels/21/objects/puzzle_item_1_combo_1/name = Tubo con Valvola
 levels/21/objects/puzzle_item_1_combo_2/name = Bomboletta di Protossido di Azoto
@@ -284,6 +285,7 @@ levels/25/objects/puzzle_item_8_combo_2/name = Dati Posizione delle Mine
 levels/26/title = Cittadella
 
 levels/27/title = Complesso della Sfinge
+levels/27/hub_title = \{review}Giza
 levels/27/objects/key_item_1/name = Chiave d'Argento
 levels/27/objects/key_item_11/name = Chiave dell'Armeria
 levels/27/objects/key_item_12/name = Chiavi delle Guardie

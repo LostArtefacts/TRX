@@ -217,6 +217,7 @@ levels/20/objects/puzzle_item_11/name = Pharo's Säule
 levels/20/objects/puzzle_item_12/name = Schwarzer Käfer
 
 levels/21/title = Die Stadt der Toten
+levels/21/hub_title = \{review}Kairo
 levels/21/objects/puzzle_item_1/name = Verteiler Spezialbenzin
 levels/21/objects/puzzle_item_1_combo_1/name = Druckventil
 levels/21/objects/puzzle_item_1_combo_2/name = Spezialbenzin Kanister
@@ -284,6 +285,7 @@ levels/25/objects/puzzle_item_8_combo_2/name = Minenpositionsdaten
 levels/26/title = Die Zitadelle
 
 levels/27/title = Der Sphinx Komplex
+levels/27/hub_title = \{review}Gizeh
 levels/27/objects/key_item_1/name = Silberschlüssel
 levels/27/objects/key_item_11/name = Waffenkammerschlüssel
 levels/27/objects/key_item_12/name = Schlüssel der Wachen

@@ -217,6 +217,7 @@ levels/20/objects/puzzle_item_11/name = \{review}Колонна Фароса
 levels/20/objects/puzzle_item_12/name = \{review}Чёрный жук
 
 levels/21/title = \{review}Город мёртвых
+levels/21/hub_title = \{review}Каир
 levels/21/objects/puzzle_item_1/name = \{review}Подача закиси азота
 levels/21/objects/puzzle_item_1_combo_1/name = \{review}Труба с вентилем
 levels/21/objects/puzzle_item_1_combo_2/name = \{review}Баллон с закисью азота
@@ -284,6 +285,7 @@ levels/25/objects/puzzle_item_8_combo_2/name = \{review}Данные о расп
 levels/26/title = \{review}Цитадель
 
 levels/27/title = \{review}Комплекс Сфинкса
+levels/27/hub_title = \{review}Гиза
 levels/27/objects/key_item_1/name = \{review}Серебряный ключ
 levels/27/objects/key_item_11/name = \{review}Ключ от оружейной
 levels/27/objects/key_item_12/name = \{review}Ключи охраны

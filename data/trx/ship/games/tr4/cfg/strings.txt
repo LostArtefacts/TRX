@@ -222,6 +222,7 @@ levels/20/objects/puzzle_item_11/name = Pharos Pillar
 levels/20/objects/puzzle_item_12/name = Black Beetle
 
 levels/21/title = City of the Dead
+levels/21/hub_title = Cairo
 levels/21/objects/puzzle_item_1/name = Nitrous Oxide Feeder
 levels/21/objects/puzzle_item_1_combo_1/name = Valve Pipe
 levels/21/objects/puzzle_item_1_combo_2/name = Nitrous Oxide Cannister
@@ -289,6 +290,7 @@ levels/25/objects/puzzle_item_8_combo_2/name = Mine Position Data
 levels/26/title = Citadel
 
 levels/27/title = The Sphinx Complex
+levels/27/hub_title = Giza
 levels/27/objects/key_item_1/name = Silver Key
 levels/27/objects/key_item_11/name = Armoury Key
 levels/27/objects/key_item_12/name = The Guards Keys

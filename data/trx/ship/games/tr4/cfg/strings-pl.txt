@@ -217,6 +217,7 @@ levels/20/objects/puzzle_item_11/name = \{review}Kolumna Faros
 levels/20/objects/puzzle_item_12/name = \{review}Czarny żuk
 
 levels/21/title = \{review}Miasto Umarłych
+levels/21/hub_title = \{review}Kair
 levels/21/objects/puzzle_item_1/name = \{review}Podajnik podtlenku azotu
 levels/21/objects/puzzle_item_1_combo_1/name = \{review}Rura z zaworem
 levels/21/objects/puzzle_item_1_combo_2/name = \{review}Butla z podtlenkiem azotu
@@ -284,6 +285,7 @@ levels/25/objects/puzzle_item_8_combo_2/name = \{review}Dane o położeniu min
 levels/26/title = \{review}Cytadela
 
 levels/27/title = \{review}Kompleks Sfinksa
+levels/27/hub_title = \{review}Giza
 levels/27/objects/key_item_1/name = \{review}Srebrny klucz
 levels/27/objects/key_item_11/name = \{review}Klucz do zbrojowni
 levels/27/objects/key_item_12/name = \{review}Klucze strażników
