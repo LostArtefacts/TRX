@@ -117,6 +117,7 @@
 - Fixed all expanding platforms in The Lost Library shaking the camera rather than only those that should (TRX2291, regression from 1.12)
 - Fixed doors disappearing at the edges of the screen (OG bug) (TRX2140)
 - Fixed the Lara double bleeding when hit by harpies (OG bug) (TRX2326)
+- Fixed dead harpies sinking into the floor (OG bug) (TRX2317)
 - Fixed the glow around the crystals that lightning strikes in Sacred Lake and The Lost Library being cut off by the wall (OG bug) (TRX2324)
 
 **Saves and settings**

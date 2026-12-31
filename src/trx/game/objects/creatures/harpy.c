@@ -274,6 +274,18 @@ static void M_TargetDecoy(CREATURE *const harpy, const ITEM *const item)
     }
 }
 
+// Returns how far the lowest point of the dead harpy is below its origin,
+// because the death animations pose it partly below it.
+static int32_t M_GetDepthBelowOrigin(const ITEM *const item)
+{
+    return MAX(0, Item_GetBoundsAccurate(item)->max.y);
+}
+
+static void M_RestOnFloor(ITEM *const item)
+{
+    item->pos.y = item->floor - M_GetDepthBelowOrigin(item);
+}
+
 static void M_ControlDead(ITEM *const item)
 {
     item->hit_points = 0;
@@ -283,8 +295,8 @@ static void M_ControlDead(ITEM *const item)
         [[fallthrough]];
 
     case M_STATE_DEATH_FALL:
-        if (item->pos.y >= item->floor) {
-            item->pos.y = item->floor;
+        if (item->pos.y + M_GetDepthBelowOrigin(item) >= item->floor) {
+            M_RestOnFloor(item);
             item->fall_speed = 0;
             item->gravity = false;
             item->goal_anim_state = M_STATE_DEATH;
@@ -294,7 +306,6 @@ static void M_ControlDead(ITEM *const item)
 
     case M_STATE_DEATH:
         item->rot.x = 0;
-        item->pos.y = item->floor;
         break;
 
     default:
@@ -480,6 +491,11 @@ static void M_Control(const int16_t item_num)
         Creature_Joint(item, i, joints[i]);
     }
     Creature_Animate(item_num, angle, 0);
+    // Rests the body again with the bounds of the frame that the animation
+    // has just moved to, which are the ones that get drawn.
+    if (item->hit_points <= 0 && item->current_anim_state == M_STATE_DEATH) {
+        M_RestOnFloor(item);
+    }
 }
 
 static void M_Setup(OBJECT *const obj)
