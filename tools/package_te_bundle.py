@@ -9,7 +9,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from shared.packaging import create_zip
+from shared.packaging import create_zip, list_mod_dirs, zip_mod
 from shared.paths import CommonPaths
 from shared.tombstones import TOMBSTONES_PATH, write_tombstones
 from shared.versioning import generate_version
@@ -108,6 +108,11 @@ def main() -> None:
             shutil.copy(src_path, dst_path)
 
         for engine in TE_ENGINES:
+            for mod_dir in list_mod_dirs(CommonPaths.shipped_data_dir):
+                zip_mod(
+                    mod_dir,
+                    tmp_root / engine / "Engine" / "mods" / f"{mod_dir.name}.zip",
+                )
             write_tombstones(
                 REPO_DIR,
                 CommonPaths.shipped_data_dir,
