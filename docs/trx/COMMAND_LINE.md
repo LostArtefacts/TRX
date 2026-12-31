@@ -54,6 +54,10 @@ Currently the following command line interface options are available:
 - `--debug-render-performance`:  
   Outputs diagnostic information related to GPU usage and throughput.
 
+- `--debug-no-mesh-batching`:  
+  Draws every model and room mesh on its own instead of in batches. Use it to
+  tell whether a graphics driver fails on the batched drawing.
+
 - `-q`, `--quiet`  
   Suppresses most of output to the standard output, keeping only errors.
   The log file is written to normally.

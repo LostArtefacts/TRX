@@ -215,6 +215,7 @@ static RESULT M_PrepareSystem(void)
             test_replay_path);
         tmp_args->headless = s->args->headless;
         tmp_args->debug_render_performance = s->args->debug_render_performance;
+        tmp_args->debug_no_mesh_batching = s->args->debug_no_mesh_batching;
         ShellSession_UseArgs(s, tmp_args);
     } else if (s->args->headless) {
         return FAIL("--headless can only be given with --test-replay");
