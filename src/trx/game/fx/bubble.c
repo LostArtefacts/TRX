@@ -19,7 +19,7 @@
 
 #include <string.h>
 
-#define M_MAX_BUBBLES 40
+#define M_MAX_BUBBLES 256
 #define M_MAX_SHADE 144
 #define M_DRAW_RANGE 0x5000
 #define M_MIN_DRAW_DEPTH 32
