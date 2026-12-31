@@ -65,6 +65,7 @@
 - Fixed textures placed flush against walls, floors and ceilings disappearing
 - Fixed flare sparks, fire and smoke near Lara disappearing while she looks through the binoculars (#7251 / TRX2156)
 - Fixed some fast projectiles, such as the plasma balls of the Claw Mutants, stuttering at high frame rates
+- Fixed models and rooms drawing garbled on some older GPUs (#7426 / TRX2329)
 
 **Lara's movement**
 - Added an option to bring back the original TR4 flare jump and the keyhole and slot glitches when animated interactions are on (Gameplay → Fixes → Fix flare and keyhole glitches) (TRX2220)

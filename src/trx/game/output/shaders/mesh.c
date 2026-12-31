@@ -19,8 +19,8 @@
 #define M_VARIANT_NO_DISCARD 1
 // The most slots and lights a draw holds, however large a block the driver
 // allows. A batched vertex holds its slot in the bits of gl_VertexID above
-// the low 24, and gl_VertexID is a signed int, so 128 slots fit.
-#define M_MAX_SLOTS 128
+// the low 18, and gl_VertexID stays below 2^24, so 64 slots fit.
+#define M_MAX_SLOTS 64
 #define M_MAX_LIGHTS 256
 // The binding points of the Instances and InstanceLights blocks, which follow
 // the blocks that every shader shares.

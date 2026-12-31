@@ -99,8 +99,8 @@ layout(location = 10) in float aTintFactor;
 
 // Where the draw takes its vertices from. A batch draws the faces of many
 // instances at once. Its gl_VertexID holds a vertex of the mesh buffers,
-// counted from uVertexBase, in the low 24 bits and the slot of its instance
-// in the high bits, and the vertex is read from the buffers rather than from
+// counted from uVertexBase, in the low 18 bits and the slot of its instance
+// in the bits above them, and the vertex is read from the buffers rather than from
 // the attributes.
 uniform bool uPullVertices;
 uniform int uVertexBase;
@@ -166,8 +166,8 @@ void loadVertex(void)
     }
 
     uint id = uint(gl_VertexID);
-    gSlot = int(id >> 24u);
-    int vertex = uVertexBase + int(id & 0xFFFFFFu);
+    gSlot = int(id >> 18u);
+    int vertex = uVertexBase + int(id & 0x3FFFFu);
 
     int geom = vertex * GEOM_WORDS;
     inPosition = fetchVec4(uGeomData, geom);

@@ -20,9 +20,14 @@
 // inconsistently rather than merely imprecisely.
 #define M_COMPARE(a_, b_) (((a_) > (b_)) - ((a_) < (b_)))
 // How many vertices a batch can count from its vertex base; the bits of
-// gl_VertexID above them hold the slot.
-#define M_BATCH_VERTEX_BITS 24
-#define M_BATCH_VERTEX_MASK ((1u << M_BATCH_VERTEX_BITS) - 1)
+// gl_VertexID above them hold the slot. Both together stay below 2^24, as some
+// GPUs, such as the nv50 family, mishandle larger vertex numbers.
+#define M_BATCH_VERTEX_BITS 18
+#define M_BATCH_VERTEX_WINDOW (1u << M_BATCH_VERTEX_BITS)
+// Batch vertex bases are multiples of half a window, so that a mesh of up to
+// half a window always lies within the window of its first vertex.
+#define M_BATCH_BASE_MASK ((M_BATCH_VERTEX_WINDOW >> 1) - 1)
+#define M_BATCH_MAX_MESH_VERTICES (M_BATCH_VERTEX_WINDOW >> 1)
 // How many runs of draws a batch holds. The opaque pass draws the faces that
 // need no alpha test as run 0 and the others as run 1.
 #define M_RUN_COUNT 2
@@ -158,6 +163,8 @@ typedef struct MESH_BATCHER {
     SCENE_SOURCE source;
 
     int32_t vertex_count;
+    // The vertex count of the largest mesh.
+    int32_t max_mesh_vertices;
 
     VECTOR *bindings;
     M_MESH_BUF_BINDING *binding_map;
@@ -769,18 +776,25 @@ static int32_t M_PlaceInBatch(
     MESH_BATCHER *const batcher, M_BATCH_STEP *const open,
     const MESH_INSTANCE *const inst, const M_MESH_BUF_BINDING *const bind)
 {
-    // A mesh lies in one window of vertices, as no mesh comes near the size
-    // of one, so the window of its first vertex holds all of it.
+    // The open batch keeps its window for any mesh that lies in it. Otherwise
+    // the batch takes the window of the mesh, which holds all of it, as
+    // M_CanBatch accepts no mesh larger than half of one. When all vertices
+    // fit one window, that window is the only one.
     const int32_t vertex_base =
-        bind->vertex_start & ~(int32_t)M_BATCH_VERTEX_MASK;
+        batcher->vertex_count <= (int32_t)M_BATCH_VERTEX_WINDOW
+        ? 0
+        : bind->vertex_start & ~(int32_t)M_BATCH_BASE_MASK;
     ASSERT(
         bind->vertex_start - vertex_base + bind->vertex_count
-        <= (int32_t)M_BATCH_VERTEX_MASK + 1);
+        <= (int32_t)M_BATCH_VERTEX_WINDOW);
     const bool reflected = M_IsReflected(inst);
+    const bool in_window = open->slot_count > 0
+        && bind->vertex_start >= open->vertex_base
+        && bind->vertex_start + bind->vertex_count
+            <= open->vertex_base + (int32_t)M_BATCH_VERTEX_WINDOW;
     if (open->slot_count > 0
         && (open->depth_adjust != inst->depth_adjust
-            || open->reflected != reflected
-            || open->vertex_base != vertex_base)) {
+            || open->reflected != reflected || !in_window)) {
         M_CloseBatch(batcher, open);
     }
     if (open->slot_count == 0) {
@@ -844,7 +858,8 @@ static void M_ClearBatches(MESH_BATCHER *const batcher)
 
 static bool M_CanBatch(const MESH_BATCHER *const batcher)
 {
-    return batcher->vertex_count <= batcher->batch.max_vertices;
+    return batcher->vertex_count <= batcher->batch.max_vertices
+        && batcher->max_mesh_vertices <= M_BATCH_MAX_MESH_VERTICES;
 }
 
 // Lays the solid faces of a faded object out as batches of their own, which
@@ -1327,6 +1342,7 @@ static bool M_IsDirty(const SCENE_SOURCE *const source, const SCENE_PASS pass)
 static void M_RecalculateLayout(MESH_BATCHER *const batcher)
 {
     batcher->vertex_count = 0;
+    batcher->max_mesh_vertices = 0;
     batcher->opaque_total_indices = 0;
     batcher->blend_add_total_indices = 0;
     batcher->transparent_total_indices = 0;
@@ -1337,6 +1353,8 @@ static void M_RecalculateLayout(MESH_BATCHER *const batcher)
 
         bind->vertex_start = batcher->vertex_count;
         batcher->vertex_count += bind->vertex_count;
+        batcher->max_mesh_vertices =
+            MAX(batcher->max_mesh_vertices, bind->vertex_count);
 
         bind->opaque_index_start = batcher->opaque_total_indices;
         batcher->opaque_total_indices += bind->opaque_index_count;
@@ -1349,10 +1367,11 @@ static void M_RecalculateLayout(MESH_BATCHER *const batcher)
     }
     batcher->layout_dirty = false;
     LOG_INFO(
-        "Mesh batching %s: max_texels=%d max_vertices=%d vertices=%d",
+        "Mesh batching %s: max_texels=%d max_vertices=%d vertices=%d "
+        "max_mesh_vertices=%d",
         batcher->batch.max_vertices > 0 && M_CanBatch(batcher) ? "on" : "off",
         batcher->batch.max_texels, batcher->batch.max_vertices,
-        batcher->vertex_count);
+        batcher->vertex_count, batcher->max_mesh_vertices);
 }
 
 static void M_AnimateTextures(const SCENE_SOURCE *const source)
