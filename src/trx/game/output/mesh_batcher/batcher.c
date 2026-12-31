@@ -10,6 +10,7 @@
 #include <trx/game/output/utils.h>
 #include <trx/game/output/vertex_range.h>
 #include <trx/game/rooms/enum.h>
+#include <trx/game/shell.h>
 #include <trx/gl/utils.h>
 
 #include <uthash.h>
@@ -205,6 +206,7 @@ typedef struct MESH_BATCHER {
         int32_t max_slots;
         int32_t max_lights;
         int32_t slot_align;
+        int32_t max_texels;
         // How many vertices the buffer textures reach.
         int32_t max_vertices;
     } batch;
@@ -1346,6 +1348,11 @@ static void M_RecalculateLayout(MESH_BATCHER *const batcher)
         batcher->transparent_total_indices += bind->transparent_index_count;
     }
     batcher->layout_dirty = false;
+    LOG_INFO(
+        "Mesh batching %s: max_texels=%d max_vertices=%d vertices=%d",
+        batcher->batch.max_vertices > 0 && M_CanBatch(batcher) ? "on" : "off",
+        batcher->batch.max_texels, batcher->batch.max_vertices,
+        batcher->vertex_count);
 }
 
 static void M_AnimateTextures(const SCENE_SOURCE *const source)
@@ -1552,7 +1559,12 @@ MESH_BATCHER *MeshBatcher_Create(void)
     batcher->batch.slot_align = MAX(slot_align, 1);
     GLint max_texels = 0;
     glGetIntegerv(GL_MAX_TEXTURE_BUFFER_SIZE, &max_texels);
-    batcher->batch.max_vertices = M_IsBaseVertexInVertexID()
+    batcher->batch.max_texels = max_texels;
+    const bool is_disabled = Shell_GetArgs()->debug_no_mesh_batching;
+    if (is_disabled) {
+        LOG_INFO("Mesh batching is disabled by --debug-no-mesh-batching");
+    }
+    batcher->batch.max_vertices = !is_disabled && M_IsBaseVertexInVertexID()
         ? max_texels / (int32_t)(sizeof(M_MESH_TEXTURE) / sizeof(uint32_t))
         : 0;
     batcher->batch_indices = Vector_Create(sizeof(uint32_t));
