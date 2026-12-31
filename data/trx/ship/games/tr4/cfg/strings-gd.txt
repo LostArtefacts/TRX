@@ -217,6 +217,7 @@ levels/20/objects/puzzle_item_11/name = Colbh Pharos
 levels/20/objects/puzzle_item_12/name = Daolag Dhubh
 
 levels/21/title = Baile nam Marbh
+levels/21/hub_title = \{review}Cairo
 levels/21/objects/puzzle_item_1/name = Inneal-solair Nitrous Oxide
 levels/21/objects/puzzle_item_1_combo_1/name = Pìob na Bhalbha
 levels/21/objects/puzzle_item_1_combo_2/name = Soitheach Nitrous Oxide
@@ -284,6 +285,7 @@ levels/25/objects/puzzle_item_8_combo_2/name = Dàta Suidheachaidh na Mèinne
 levels/26/title = An Daingneach
 
 levels/27/title = Ionad na Sphinx
+levels/27/hub_title = \{review}Giza
 levels/27/objects/key_item_1/name = Iuchair Airgid
 levels/27/objects/key_item_11/name = Iuchair an Armachd-thaigh
 levels/27/objects/key_item_12/name = Iuchraichean nan Geàrdan

@@ -217,6 +217,7 @@ levels/20/objects/puzzle_item_11/name = \{review}Стовп Фаросу
 levels/20/objects/puzzle_item_12/name = \{review}Чорний жук
 
 levels/21/title = \{review}Місто мертвих
+levels/21/hub_title = \{review}Каїр
 levels/21/objects/puzzle_item_1/name = \{review}Подавач закису азоту
 levels/21/objects/puzzle_item_1_combo_1/name = \{review}Трубка з клапаном
 levels/21/objects/puzzle_item_1_combo_2/name = \{review}Балон закису азоту
@@ -284,6 +285,7 @@ levels/25/objects/puzzle_item_8_combo_2/name = \{review}Схема розташ�
 levels/26/title = \{review}Цитадель
 
 levels/27/title = \{review}Комплекс Сфінкса
+levels/27/hub_title = \{review}Гіза
 levels/27/objects/key_item_1/name = \{review}Срібний ключ
 levels/27/objects/key_item_11/name = \{review}Ключ від збройової
 levels/27/objects/key_item_12/name = \{review}Ключі вартових

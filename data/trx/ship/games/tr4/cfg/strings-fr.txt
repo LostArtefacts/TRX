@@ -217,6 +217,7 @@ levels/20/objects/puzzle_item_11/name = \{review}Pilier de Pharos
 levels/20/objects/puzzle_item_12/name = \{review}Scarabée noir
 
 levels/21/title = \{review}La cité des morts
+levels/21/hub_title = \{review}Le Caire
 levels/21/objects/puzzle_item_1/name = \{review}Injecteur de protoxyde d'azote
 levels/21/objects/puzzle_item_1_combo_1/name = \{review}Tuyau à valve
 levels/21/objects/puzzle_item_1_combo_2/name = \{review}Bouteille de protoxyde d'azote
@@ -284,6 +285,7 @@ levels/25/objects/puzzle_item_8_combo_2/name = \{review}Positions des mines
 levels/26/title = \{review}La citadelle
 
 levels/27/title = \{review}Le complexe du Sphinx
+levels/27/hub_title = \{review}Gizeh
 levels/27/objects/key_item_1/name = \{review}Clé d'argent
 levels/27/objects/key_item_11/name = \{review}Clé de l'armurerie
 levels/27/objects/key_item_12/name = \{review}Les clés des gardes
