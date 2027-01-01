@@ -32,6 +32,10 @@ Currently the following command line interface options are available:
   If `<num>` is an integer, plays the level with the given number within the
   main game flow (1-based).
 
+  A Lua script with the name of the level, placed beside it, runs as the script
+  of that level. For `C:\levels\mylevel.phd`, TRX runs `C:\levels\mylevel.lua`
+  if it exists.
+
 - `-s <num|q[num]>`, `--save <num|q[num]>`:  
   Runs the game immediately loading a specific save slot. The first save starts
   at `num=1`. `q` loads the most recent quick save, and `q2` the second most

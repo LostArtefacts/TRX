@@ -52,6 +52,9 @@ static const char *const m_TreeFiles[] = {
     M_TREE "/games/base/config_2.json5",
     M_TREE "/cfg/config_2.json5",
     M_TREE "/cfg/config_3.json5",
+    M_TREE "/direct/level_1.tr4",
+    M_TREE "/direct/level_1.lua",
+    M_TREE "/direct/level_2.tr4",
     M_TREE "/games/grand/config_4.json5",
     M_TREE "/data/config_5.json5",
     M_TREE "/config_5.json5",
@@ -719,6 +722,36 @@ TEST(a_command_line_level_appears_at_the_path_of_its_engine)
     M_CheckPath("levels/direct.tr2", "cfg/config_1.json5");
     CHECK(!Vfs_Exists("levels/direct.phd"));
     CHECK(!Vfs_Exists("levels/config_1.json5"));
+    M_DropTree();
+}
+
+TEST(a_script_beside_a_command_line_level_appears_as_its_script)
+{
+    M_InitTree(3);
+    char level[PATH_MAX + 64];
+    snprintf(level, sizeof(level), "%s/direct/level_1.tr4", m_TreeRoot);
+    static SHELL_ARGS args = {};
+    args.startup.game = &m_TreeGames[0];
+    args.startup.engine_version = 4;
+    args.startup.level_request.path = level;
+    GamePath_Init(&args);
+    M_CheckPath("levels/direct.tr4", "direct/level_1.tr4");
+    M_CheckPath("scripts/direct.lua", "direct/level_1.lua");
+    M_DropTree();
+}
+
+TEST(a_command_line_level_without_a_script_has_none)
+{
+    M_InitTree(3);
+    char level[PATH_MAX + 64];
+    snprintf(level, sizeof(level), "%s/direct/level_2.tr4", m_TreeRoot);
+    static SHELL_ARGS args = {};
+    args.startup.game = &m_TreeGames[0];
+    args.startup.engine_version = 4;
+    args.startup.level_request.path = level;
+    GamePath_Init(&args);
+    M_CheckPath("levels/direct.tr4", "direct/level_2.tr4");
+    CHECK(!Vfs_Exists("scripts/direct.lua"));
     M_DropTree();
 }
 
