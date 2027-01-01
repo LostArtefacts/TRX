@@ -57,10 +57,10 @@ typedef struct {
 // The functions a mounted source implements. Each receives a path that the
 // VFS has normalized and made relative to the mount point, so a source only
 // compares normalized paths. locate is nullptr in a source whose files have no
-// path on disk. get_meta reports failure when the source does not have the
-// file. list returns the entries of the directory at path as a vector
-// of VFS_ENTRY, which Vfs_FreeListing frees, or nullptr when the source has no
-// directory there. refresh drops what the source has cached about its
+// path on disk. get_meta is mandatory; it reports failure when the source does
+// not have the file. list returns the entries of the directory at path as a
+// vector of VFS_ENTRY, which Vfs_FreeListing frees, or nullptr when the source
+// has no directory there. refresh drops what the source has cached about its
 // contents, and is nullptr in a source that caches nothing. close releases
 // the source and everything it holds.
 //
