@@ -8,9 +8,9 @@ test("list gives the mods in order", function()
   assert(mods[2].id == "gun")
 end)
 
-test("get finds a mod by id and refuses an unknown one", function()
+test("get finds a mod by id and returns nil for an unknown one", function()
   assert(trx.mods.get("gun").id == "gun")
-  assert(not pcall(trx.mods.get, "nope"))
+  assert(trx.mods.get("nope") == nil)
 end)
 
 test("a mod gives its name and description", function()
@@ -52,6 +52,23 @@ test("a mod says where its switch sits", function()
   assert(gun.after == "audio.some_key")
 end)
 
+test("a mod keeps the table it exports", function()
+  local exports = trx.mods.get("bfg").exports
+  local listed
+  for _, mod in ipairs(trx.mods.list) do
+    if mod.id == "bfg" then
+      listed = mod.exports
+    end
+  end
+  exports.exports_test_value = 1
+  local kept = trx.mods.get("bfg").exports.exports_test_value
+  local leaked = trx.mods.get("gun").exports.exports_test_value
+  exports.exports_test_value = nil
+  assert(kept == 1)
+  assert(leaked == nil)
+  assert(listed == exports)
+end)
+
 test("a mod has no writable members", function()
   local bfg = trx.mods.get("bfg")
   assert(not pcall(function()
@@ -62,6 +79,9 @@ test("a mod has no writable members", function()
   end))
   assert(not pcall(function()
     bfg.script_failed = true
+  end))
+  assert(not pcall(function()
+    bfg.exports = {}
   end))
   assert(not pcall(function()
     bfg.tab = "x"

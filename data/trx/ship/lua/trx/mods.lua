@@ -11,7 +11,8 @@ local h = require("trx.internal.helpers")
 ---@field list trx.mods.Mod[] The mods, whether or not they are switched on.
 local M = h.module("mods")
 
----A mod of the loaded game. Everything on it is read-only.
+---A mod of the loaded game. Everything on it is read-only, except the contents
+---of `trx.mods.Mod.exports`.
 ---
 ---A script in the mod's `lua/startup/` folder receives its mod as the one
 ---argument of the script, so `local mod = ...` gives it this object.
@@ -28,7 +29,8 @@ local M = h.module("mods")
 ---end
 ---```
 ---@class (exact) trx.mods.Mod
----@trx.readonly id, name, description, enabled, script_failed, has_switch, tab, after
+---@trx.readonly id, name, description, enabled, script_failed, has_switch, tab,
+---  after, exports
 ---@field id string The mod's identifier: its folder or archive name in lowercase.
 ---@field name string The mod's name in the player's language, as the settings show it. A mod with no name gives its identifier.
 ---@field description string? The mod's description in the player's language, or `nil` if it has none.
@@ -37,6 +39,7 @@ local M = h.module("mods")
 ---@field has_switch boolean Whether the mod has a switch in the settings. A mod with `setting(switch=no)` in `mod.txt` has none and always applies. <!--noref: mod.txt-->
 ---@field tab string The settings tab that holds the switch of the mod: `gameplay_mods` unless `mod.txt` names another in `setting(tab=...)`. <!--noref: mod.txt, gameplay_mods-->
 ---@field after string? The setting that the switch sits below, from `setting(after=...)` in `mod.txt`, or `nil` if it has none. <!--noref: mod.txt-->
+---@field exports table<string, any> A table that the mod's scripts fill with what other mods may use. The field cannot be replaced; its contents can change. Any script can change the contents, but by convention only the scripts of the mod write to them. A script that reads the table of another mod can wait for `trx.events.on_startup_end`, by which time every startup script has run. A mod that is switched off runs no scripts, so nothing fills its table.
 local Mod = h.class("mods.Mod", {
   fields = {
     id = {
@@ -79,6 +82,11 @@ local Mod = h.class("mods.Mod", {
         return self._after
       end,
     },
+    exports = {
+      get = function(self)
+        return self._exports
+      end,
+    },
   },
 })
 
@@ -90,6 +98,7 @@ local function wrap(index, info)
     _has_switch = info.has_switch,
     _tab = info.tab,
     _after = info.after,
+    _exports = {},
   }, Mod) --[[@as trx.mods.Mod]]
 end
 
@@ -120,12 +129,12 @@ h.properties(M, "mods", {
 ---local bfg = trx.mods.get("bfg")
 ---```
 ---@param id string The mod's identifier.
----@return trx.mods.Mod # The mod. An unknown identifier is an error.
+---@return trx.mods.Mod? # The mod, or `nil` where no mod has the identifier.
 function M.get(id)
   for _, mod in ipairs(load_all()) do
     if mod.id == id then
       return mod
     end
   end
-  error(("no mod %s"):format(tostring(id)), 2)
+  return nil
 end

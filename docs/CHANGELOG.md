@@ -34,11 +34,12 @@
 
 **Lua**
 - Added `trx.files`, which reads the game files and lists a folder from the mod, the games it builds on and the configuration directory together, and writes files in the folders that the game writes to
-- Added `trx.mods`, which lists the mods
+- Added `trx.mods`, which lists the mods and lets a mod share values with other mods through `trx.mods.Mod.exports`
 - Added the `trx.rules.music.layer_secret` rule, which makes the secret music play over the level music
 - Added `trx.items.Item.include_in_kill_stats`, for leaving a spawned enemy out of the level kill statistics (TRX2206)
 - Added `trx.events.on_fmv_end`, which happens once a movie has finished or been skipped (TRX2152)
 - Added `trx.events.on_secret_found`, which happens when Lara finds a secret she did not have
+- Added `trx.events.on_startup_end`, which happens once the startup scripts and the game script have run
 - Added `trx.game.Level.hub_levels`, which lists the levels of the hub a level belongs to (TRX2269)
 - Added `trx.game.Level.hub_title`, which names the hub that a level starts (TRX2269)
 - Added a `hub_title` field to the level entries of the game strings, which names the hub that the level starts (TRX2269)

@@ -648,7 +648,10 @@ LUA_RESULT LUA_EvalModScript(
     lua_getfield(L, -1, "get");
     lua_pushstring(L, mod_id);
     int status = lua_pcall(L, 1, 1, 0);
-    if (status == LUA_OK) {
+    if (status == LUA_OK && lua_isnil(L, -1)) {
+        lua_pushfstring(L, "no mod %s", mod_id);
+        status = LUA_ERRRUN;
+    } else if (status == LUA_OK) {
         lua_insert(L, base + 1);
         lua_settop(L, base + 1);
         const char *const chunk_name = lua_pushfstring(L, "@%s", name);

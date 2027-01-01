@@ -54,6 +54,8 @@ static int M_FakeFire(lua_State *const L)
         LUA_FireEventBool(LUA_EVENT_GAME_START, lua_toboolean(L, 2));
     } else if (strcmp(name, "on_title_start") == 0) {
         LUA_FireEvent(LUA_EVENT_TITLE_START);
+    } else if (strcmp(name, "on_startup_end") == 0) {
+        LUA_FireEvent(LUA_EVENT_STARTUP_END);
     } else if (strcmp(name, "on_text_input") == 0) {
         const LUA_EVENT_ARG args[] = {
             { .type = LUA_EVENT_ARG_STRING,

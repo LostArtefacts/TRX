@@ -80,6 +80,15 @@ test("on_title_start passes no arguments", function()
   assert(seen == 0, "on_title_start handed the handler an argument")
 end)
 
+test("on_startup_end passes no arguments", function()
+  local seen = "unset"
+  trx.events.on_startup_end(function(...)
+    seen = select("#", ...)
+  end)
+  fake.fire("on_startup_end")
+  assert(seen == 0, "on_startup_end handed the handler an argument")
+end)
+
 test("on_pickup passes the item number", function()
   local seen = nil
   trx.events.on_pickup(function(item_num)

@@ -398,9 +398,10 @@ int32_t Shell_Main(const SHELL_ARGS *const args)
     SG_Manager_ScanSavedGames();
 
     EXIT_ON_FAIL(LUA_RunGameScript(), "The game's Lua script failed");
+    LUA_FireEvent(LUA_EVENT_STARTUP_END);
 
-    // The settings a recording carries are the ones that exist by now, the
-    // game's own among them.
+    // The settings a recording carries are the ones that exist by now,
+    // including those of the game and of trx.events.on_startup_end handlers.
     if (TestReplay_IsOpened()) {
         TestReplay_ApplyDeferredConfig();
     }
