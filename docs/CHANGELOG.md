@@ -64,6 +64,9 @@
 - Removed `trx.path.resolve`, `trx.path.resolve_all` and `trx.path.kinds` in favor of `trx.files`
 - Removed `trx.path.new`, `trx.path.trx_dir`, `trx.path.games_dir`, `trx.path.legacy_saves_dir` and the `%token%` text of paths
 
+**Developer console**
+- Fixed `/give all` giving items in a different order from one run to the next, which changed the order of the inventory ring (TRX2347)
+
 **TR3**
 - Fixed Lara slowly sinking while she stands on a flat swamp floor (TRX2275)
 
