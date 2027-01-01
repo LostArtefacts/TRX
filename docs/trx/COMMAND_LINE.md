@@ -63,6 +63,10 @@ Currently the following command line interface options are available:
   other mesh data, rather than through a second view of it with another
   format. Use it to tell whether a graphics driver fails on the second view.
 
+- `--debug-vertex-attribute`:  
+  Gives batched drawing one vertex attribute, which it otherwise draws without.
+  Use it to tell whether a graphics driver fails on a draw that has none.
+
 - `-q`, `--quiet`  
   Suppresses most of output to the standard output, keeping only errors.
   The log file is written to normally.

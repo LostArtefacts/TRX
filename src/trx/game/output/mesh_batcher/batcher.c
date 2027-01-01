@@ -19,6 +19,8 @@
 // comparator returns, and a truncated difference orders qsort's input
 // inconsistently rather than merely imprecisely.
 #define M_COMPARE(a_, b_) (((a_) > (b_)) - ((a_) < (b_)))
+// Where meshes.glsl declares aBatchProbe.
+#define M_PROBE_ATTRIB 11
 // How many vertices a batch can count from its vertex base; the bits of
 // gl_VertexID above them hold the slot.
 #define M_BATCH_VERTEX_BITS 24
@@ -203,6 +205,8 @@ typedef struct MESH_BATCHER {
         GLuint tex_data;
         GLuint shade_data;
         GLuint geom_colors;
+        // Holds the one value that --debug-vertex-attribute reads.
+        GLuint probe;
         int32_t max_slots;
         int32_t max_lights;
         int32_t slot_align;
@@ -1587,11 +1591,30 @@ MESH_BATCHER *MeshBatcher_Create(void)
     batcher->single_lights = Memory_Alloc(
         sizeof(OUTPUT_MESH_LIGHT) * MAX(batcher->batch.max_lights, 1));
 
-    // The batch draws read no attributes, so its vertex array holds the
-    // indices alone.
+    // The batch draws read no attributes unless --debug-vertex-attribute is
+    // given, so its vertex array holds the indices alone.
     glGenVertexArrays(1, &batcher->batch.vao);
     glGenBuffers(1, &batcher->batch.ebo);
     glGenBuffers(2, &batcher->batch.ubo);
+    if (Shell_GetArgs()->debug_vertex_attribute) {
+        // A divisor of 1 makes a draw without instancing fetch index 0 alone,
+        // so one value serves every vertex, and the packed indices play no
+        // part.
+        LOG_INFO(
+            "Batched draws read a vertex attribute, as "
+            "--debug-vertex-attribute says");
+        const float zero = 0.0f;
+        glGenBuffers(1, &batcher->batch.probe);
+        glBindBuffer(GL_ARRAY_BUFFER, batcher->batch.probe);
+        glBufferData(GL_ARRAY_BUFFER, sizeof(zero), &zero, GL_STATIC_DRAW);
+        glBindVertexArray(batcher->batch.vao);
+        glEnableVertexAttribArray(M_PROBE_ATTRIB);
+        glVertexAttribPointer(
+            M_PROBE_ATTRIB, 1, GL_FLOAT, GL_FALSE, 0, nullptr);
+        glVertexAttribDivisor(M_PROBE_ATTRIB, 1);
+        glBindVertexArray(0);
+        glBindBuffer(GL_ARRAY_BUFFER, 0);
+    }
     glGenTextures(4, &batcher->batch.geom_data);
     const GLuint textures[4] = {
         batcher->batch.geom_data,
@@ -1641,6 +1664,10 @@ void MeshBatcher_Destroy(MESH_BATCHER *const batcher)
     if (batcher->batch.vao != 0) {
         glDeleteVertexArrays(1, &batcher->batch.vao);
         batcher->batch.vao = 0;
+    }
+    if (batcher->batch.probe != 0) {
+        glDeleteBuffers(1, &batcher->batch.probe);
+        batcher->batch.probe = 0;
     }
     if (batcher->batch.ubo != 0) {
         glDeleteBuffers(2, &batcher->batch.ubo);

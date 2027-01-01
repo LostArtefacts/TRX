@@ -217,6 +217,7 @@ static RESULT M_PrepareSystem(void)
         tmp_args->debug_render_performance = s->args->debug_render_performance;
         tmp_args->debug_no_mesh_batching = s->args->debug_no_mesh_batching;
         tmp_args->debug_no_buffer_aliasing = s->args->debug_no_buffer_aliasing;
+        tmp_args->debug_vertex_attribute = s->args->debug_vertex_attribute;
         ShellSession_UseArgs(s, tmp_args);
     } else if (s->args->headless) {
         return FAIL("--headless can only be given with --test-replay");

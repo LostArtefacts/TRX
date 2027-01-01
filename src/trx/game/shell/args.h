@@ -36,6 +36,7 @@ typedef struct {
     bool debug_render_performance;
     bool debug_no_mesh_batching;
     bool debug_no_buffer_aliasing;
+    bool debug_vertex_attribute;
     int32_t headless_fps; // in headless mode, force fixed fps (0 = unlocked)
     bool quiet;
 } SHELL_ARGS;

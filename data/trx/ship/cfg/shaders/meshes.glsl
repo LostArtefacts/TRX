@@ -96,6 +96,12 @@ layout(location = 7) in float aShade;
 layout(location = 8) in float aReflectivity;
 layout(location = 9) in vec2 aUVScroll; // x = V per game frame, y = wrap
 layout(location = 10) in float aTintFactor;
+#ifdef BATCH_VERTEX_ATTRIBUTE
+// Read by batched draws only, which have no other attribute. The uniform stays
+// at zero, so the compiler cannot drop the read and the value is not used.
+layout(location = 11) in float aBatchProbe;
+uniform float uBatchProbeScale;
+#endif
 
 // Where the draw takes its vertices from. A batch draws the faces of many
 // instances at once. Its gl_VertexID holds a vertex of the mesh buffers,
@@ -185,6 +191,9 @@ void loadVertex(void)
 #endif
     inFlags = texelFetch(uGeomData, geom + 9).r & 0xFFFFu;
     inTintFactor = fetchFloat(uGeomData, geom + 10);
+#ifdef BATCH_VERTEX_ATTRIBUTE
+    inTintFactor += uBatchProbeScale * aBatchProbe;
+#endif
 
     int tex = vertex * TEX_WORDS;
     inUVW = vec3(

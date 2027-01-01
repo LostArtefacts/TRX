@@ -308,6 +308,9 @@ RESULT Shell_ParseArgs(VECTOR *const args, SHELL_ARGS **const out_args)
         if (!strcmp(arg, "--debug-no-buffer-aliasing")) {
             result->debug_no_buffer_aliasing = true;
         }
+        if (!strcmp(arg, "--debug-vertex-attribute")) {
+            result->debug_vertex_attribute = true;
+        }
         if (!strcmp(arg, "-q") || !strcmp(arg, "--quiet")) {
             result->quiet = true;
         }

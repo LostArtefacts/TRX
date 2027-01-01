@@ -107,11 +107,14 @@ static char *M_GetVariantDefines(
     const int32_t max_lights)
 {
     return String_Format(
-        "%s%s%s#define MAX_INSTANCES %d\n#define MAX_INSTANCE_LIGHTS %d\n",
+        "%s%s%s%s#define MAX_INSTANCES %d\n#define MAX_INSTANCE_LIGHTS %d\n",
         M_VariantSubdivides(variant_idx) ? "#define SUBDIVIDE\n" : "",
         M_VariantOmitsDiscard(variant_idx) ? "#define NO_ALPHA_DISCARD\n" : "",
         Shell_GetArgs()->debug_no_buffer_aliasing
             ? "#define NO_BUFFER_ALIASING\n"
+            : "",
+        Shell_GetArgs()->debug_vertex_attribute
+            ? "#define BATCH_VERTEX_ATTRIBUTE\n"
             : "",
         max_slots, MAX(max_lights, 1));
 }
