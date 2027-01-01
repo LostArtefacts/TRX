@@ -76,6 +76,9 @@
 - Added an option to bring back the original TR4 flare jump and the keyhole and slot glitches when animated interactions are on (Gameplay → Fixes → Fix flare and keyhole glitches) (TRX2220)
 - Added an option to bring back the TR3 and TR4 glitch where Lara, while stuck in a wall, triggers the last floor tile that something else checked, such as the rocket that ends Thames Wharf or the camera after the binoculars (Gameplay → Mods → Remote triggers) (TRX2283)
 
+**UI**
+- Fixed the flat pause menu offering the statistics and the options while a movie plays (TRX2341, regression from 1.12)
+
 **TR4**
 - Added a `remove_duplicates` property to pickups, which removes the other items of the same object from the level once Lara takes one (TRX2203)
 - Added the Alexandria movie, which plays as in the original game and leaves Lara where it ends (TRX2152)

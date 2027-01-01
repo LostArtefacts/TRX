@@ -94,10 +94,14 @@ function M.open(ctx)
     state.is_away = layer ~= nil
   end
 
-  -- The statistics show only for a level that keeps them, and the way back
-  -- to the title screen only where the screen can take it.
+  -- Shows the heading alone while an FMV plays, which is when the screen
+  -- cannot exit to the title. The statistics show only for a level that
+  -- keeps them.
   local function main()
     local rows = {}
+    if not ctx.can_exit_to_title then
+      return { heading = trx.locale.text("general/pause/paused"), rows = rows }
+    end
     local level = trx.game.current_level
     if level ~= nil and level.stats ~= nil then
       rows[#rows + 1] = {
@@ -113,12 +117,10 @@ function M.open(ctx)
         state.pages[#state.pages + 1] = options.page(go_away)
       end,
     }
-    if ctx.can_exit_to_title then
-      rows[#rows + 1] = {
-        text = trx.locale.text("general/flat_menu/exit_to_title"),
-        choose = exit,
-      }
-    end
+    rows[#rows + 1] = {
+      text = trx.locale.text("general/flat_menu/exit_to_title"),
+      choose = exit,
+    }
     return { heading = trx.locale.text("general/pause/paused"), rows = rows }
   end
   state.pages[1] = list.new(main)
