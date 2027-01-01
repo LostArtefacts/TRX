@@ -479,6 +479,18 @@ RESULT Vfs_GetMetaFrom(
     return result;
 }
 
+VFS_STAMP Vfs_GetStampFrom(const VFS *const vfs, const char *const path)
+{
+    VFS_META meta;
+    if (!IGNORE(Vfs_GetMetaFrom(vfs, path, &meta))) {
+        return (VFS_STAMP) {};
+    }
+    return (VFS_STAMP) {
+        .size = meta.size,
+        .stamp = meta.has_crc ? VFS_STAMP_CRC_FLAG | meta.crc : meta.mtime,
+    };
+}
+
 VECTOR *Vfs_LocateAllFrom(const VFS *const vfs, const char *const path)
 {
     char *normalized;
@@ -766,6 +778,11 @@ char *Vfs_Locate(const char *const path)
 RESULT Vfs_GetMeta(const char *const path, VFS_META *const out_meta)
 {
     return Vfs_GetMetaFrom(Vfs_GetGameTree(), path, out_meta);
+}
+
+VFS_STAMP Vfs_GetStamp(const char *const path)
+{
+    return Vfs_GetStampFrom(Vfs_GetGameTree(), path);
 }
 
 VECTOR *Vfs_List(const char *const path)

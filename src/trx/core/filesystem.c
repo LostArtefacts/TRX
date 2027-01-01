@@ -28,6 +28,8 @@
     #define PATH_SEPARATOR "/"
 #endif
 
+#define M_NS_PER_SEC 1000000000
+
 typedef struct {
 #if defined(_WIN32)
     _WDIR *handle;
@@ -234,7 +236,18 @@ bool FS_GetMeta(
         *out_size = (uint64_t)st.st_size;
     }
     if (out_mtime != nullptr) {
-        *out_mtime = (uint64_t)st.st_mtime;
+#if defined(_WIN32)
+        const int64_t sec = st.st_mtime;
+        const int64_t nsec = 0;
+#elif defined(__APPLE__)
+        const int64_t sec = st.st_mtimespec.tv_sec;
+        const int64_t nsec = st.st_mtimespec.tv_nsec;
+#else
+        const int64_t sec = st.st_mtim.tv_sec;
+        const int64_t nsec = st.st_mtim.tv_nsec;
+#endif
+        *out_mtime =
+            sec < 0 ? 0 : (uint64_t)sec * M_NS_PER_SEC + (uint64_t)nsec;
     }
     return true;
 }

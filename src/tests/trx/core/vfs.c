@@ -204,6 +204,18 @@ TEST(the_meta_of_a_file_comes_from_the_source_that_wins)
     M_Unmount(vfs);
 }
 
+TEST(the_stamp_of_a_file_on_disk_is_its_modification_time)
+{
+    VFS *const vfs = M_Mount(0, 1);
+    VFS_META meta;
+    CHECK(IGNORE(Vfs_GetMetaFrom(vfs, "shared.txt", &meta)));
+    const VFS_STAMP stamp = Vfs_GetStampFrom(vfs, "shared.txt");
+    CHECK_EQ_INT((int32_t)stamp.size, 3);
+    CHECK(stamp.stamp == meta.mtime);
+    CHECK((stamp.stamp & VFS_STAMP_CRC_FLAG) == 0);
+    M_Unmount(vfs);
+}
+
 TEST(mounting_a_missing_directory_fails)
 {
     VFS *const vfs = Vfs_Create();
@@ -405,6 +417,9 @@ TEST(a_file_in_memory_has_a_size_and_no_time)
     CHECK_EQ_INT((int32_t)meta.size, 8);
     CHECK_EQ_INT((int32_t)meta.mtime, 0);
     CHECK(!IGNORE(Vfs_GetMetaFrom(vfs, "lua/common/y.lua", &meta)));
+    const VFS_STAMP stamp = Vfs_GetStampFrom(vfs, "lua/common/x.lua");
+    CHECK_EQ_INT((int32_t)stamp.size, 8);
+    CHECK(stamp.stamp == 0);
     Vfs_Destroy(vfs);
 }
 

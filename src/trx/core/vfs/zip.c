@@ -273,7 +273,11 @@ static RESULT M_GetMeta(
     const M_ZIP_SOURCE *const zip = (const M_ZIP_SOURCE *)source;
     const M_ENTRY *const entry = M_Find(zip, path);
     FAIL_IF(entry == nullptr, "%s: not found in %s", path, zip->archive);
-    *out_meta = (VFS_META) { .size = entry->size };
+    *out_meta = (VFS_META) {
+        .size = entry->size,
+        .crc = entry->crc,
+        .has_crc = true,
+    };
     return OK;
 }
 
