@@ -256,8 +256,7 @@ bool Hub_HasLevel(const GF_LEVEL *const level)
 
 bool Hub_IsLastLevel(const GF_LEVEL *const level)
 {
-    if (level == nullptr || level->type != GFL_NORMAL || !M_IsEnabled()
-        || !GF_IsLevelPlayed(level)) {
+    if (level == nullptr || level->type != GFL_NORMAL || !M_IsEnabled()) {
         return true;
     }
 
