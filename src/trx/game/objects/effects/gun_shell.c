@@ -3,8 +3,12 @@
 #include <trx/core/math.h>
 #include <trx/game/const.h>
 #include <trx/game/effects.h>
+#include <trx/game/effects/draw.h>
 #include <trx/game/fx/water.h>
+#include <trx/game/lara.h>
+#include <trx/game/lara/draw.h>
 #include <trx/game/objects.h>
+#include <trx/game/output.h>
 #include <trx/game/random.h>
 #include <trx/game/rooms.h>
 #include <trx/game/sound.h>
@@ -87,9 +91,26 @@ static void M_Control(const int16_t effect_num)
     }
 }
 
+// Lights a shell as the original TR4 does in effect: it takes the light of
+// the item drawn before it, which is Lara.
+static bool M_Draw(const EFFECT *const effect)
+{
+    if (g_TRVersion != 4) {
+        return Effect_Draw(effect);
+    }
+    const ITEM *const lara_item = Lara_GetItem();
+    GAME_VECTOR sample_pos;
+    if (lara_item == nullptr || !Lara_GetLightSamplePos(&sample_pos)) {
+        return Effect_Draw(effect);
+    }
+    Output_CalculateObjectLightingAt(lara_item, sample_pos);
+    return Effect_DrawEx(effect, &(EFFECT_DRAW_DESC) { .keep_light = true });
+}
+
 static void M_Setup(OBJECT *const obj)
 {
     obj->effect_control_func = M_Control;
+    obj->effect_draw_func = M_Draw;
     obj->mesh_count = 0;
 }
 

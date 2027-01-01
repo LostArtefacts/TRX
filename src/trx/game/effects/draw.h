@@ -12,6 +12,8 @@ typedef struct {
     // Lowers the shade of the light by this much, which shows the effect
     // brighter.
     int32_t brightness;
+    // Draws with the light that the caller set up, and calculates none.
+    bool keep_light;
 } EFFECT_DRAW_DESC;
 
 // Draws an effect as a sprite or as a mesh, as its object has it. Returns
