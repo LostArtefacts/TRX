@@ -2,6 +2,7 @@
 -- slid along to the one wanted, in a frame that names it.
 
 local accent = require("common.ui.accent")
+local combine_list = require("common.ui.combine_list")
 local ring = require("common.ui.ring")
 
 local M = {}
@@ -155,10 +156,15 @@ local function control(ctx, state, keys)
   elseif many and keys:held(trx.input.Role.MENU_LEFT) then
     turn(state, -1)
   elseif keys:pressed(trx.input.Role.MENU_CONFIRM) then
-    -- The ring rests on what the two made once it settles again.
-    ring.request(
+    local made =
       trx.inventory.combine(ctx.object, state.partners[state.selected:get()])
-    )
+    if made == nil then
+      trx.sound.play(trx.catalog.samples.LARA_NO)
+      ctx:cancel()
+      return
+    end
+    -- The ring rests on what the two made once it settles again.
+    ring.request(made)
     ctx:confirm()
   elseif keys:pressed(trx.input.Role.MENU_BACK) then
     -- The ring sounds the entry going away as it puts it away.
@@ -169,7 +175,10 @@ end
 ---@param ctx trx.ui.EntryContext
 local function open(ctx)
   local state = {
-    partners = trx.inventory.combine_partners(ctx.object),
+    partners = combine_list.list(
+      ctx.object,
+      trx.inventory.combine_partners(ctx.object)
+    ),
     selected = trx.signal.new(1),
     -- The entry the row last came to rest on. The frame names it and spins
     -- it until the next entry reaches the middle, where the selection moves

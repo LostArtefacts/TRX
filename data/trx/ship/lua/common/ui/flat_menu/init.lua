@@ -5,6 +5,7 @@
 local accent = require("common.ui.accent")
 local ammo = require("common.ui.ammo")
 local attachment = require("common.ui.attachment")
+local combine_list = require("common.ui.combine_list")
 local compass_needle = require("common.ui.compass")
 local death = require("common.ui.flat_menu.death")
 local fade = require("common.ui.fade")
@@ -314,20 +315,27 @@ local function contents()
   return result
 end
 
--- The entries that Lara carries that the picked one could combine with.
+-- The entries that Lara carries that the picked one could combine with, in
+-- the order the original lists them.
 local function combine_contents(picked)
-  local partners = {}
-  for _, partner in ipairs(trx.inventory.combine_partners(picked) or {}) do
-    partners[partner] = true
+  local held = contents()
+  local by_object, carried = {}, {}
+  for _, entry in ipairs(held) do
+    by_object[entry.object] = entry
+    carried[#carried + 1] = entry.object
   end
   local result = {}
-  for _, entry in ipairs(contents()) do
-    local actions = trx.inventory.actions(entry.object)
-    if
-      entry.object ~= picked
-      and (partners[entry.object] or (actions ~= nil and actions.combine))
-    then
-      result[#result + 1] = entry
+  for _, object in
+    ipairs(
+      combine_list.list(
+        picked,
+        trx.inventory.combine_partners(picked) or {},
+        carried
+      )
+    )
+  do
+    if by_object[object] ~= nil then
+      result[#result + 1] = by_object[object]
     end
   end
   return result

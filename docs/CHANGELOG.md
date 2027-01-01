@@ -123,6 +123,7 @@
 - Fixed the Lara double bleeding when hit by harpies (OG bug) (TRX2326)
 - Fixed dead harpies sinking into the floor (OG bug) (TRX2317)
 - Fixed the glow around the crystals that lightning strikes in Sacred Lake and The Lost Library being cut off by the wall (OG bug) (TRX2324)
+- Fixed the combine menu of item halves, such as the Mechanical Scarab, not offering the revolver and the crossbow (TRX2337)
 
 **Saves and settings**
 - Fixed loading a save into a level whose items changed, which gave an item the saved state of another object (TRX2230)
