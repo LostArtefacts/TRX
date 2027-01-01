@@ -1,6 +1,7 @@
 local raw = trxc.game
 local raw_inventory = trxc.inventory
 local raw_stats = trxc.stats
+local raw_json = trxc.json
 local hooks = trxc.hooks
 local h = require("trx.internal.helpers")
 local lasting_polled = require("trx.signal").lasting_polled
@@ -128,6 +129,11 @@ M.LevelType = h.enum("game.LevelType", "GF_LEVEL_TYPE", LevelType)
 ---@field path string Path to the level file.
 ---@field script_path string? Path to the Lua script that runs when the level loads, or `nil` if it has none.
 ---@field lara_outfit string The outfit Lara starts the level in.
+---@field game_flow table<string, any> The keys of the level's entry in the game flow file that the engine ignores, such as keys for mods. A misspelled engine key also lands here. Each read returns a new table.
+---
+---  ```lua
+---  local theme = trx.game.current_level.game_flow.my_mod_theme
+---  ```
 ---@field music_track trx.catalog.music The track that plays when the level starts.
 ---@field water_particles boolean Whether water particles are visible in the level's water.
 ---@field is_completed boolean Whether the player has finished the level in the game being played. The statistics screen counts these to say how far into the game a level is.
@@ -172,6 +178,10 @@ local Level = h.handle("game.Level", "GF_LEVEL", {
     unobtainable_secrets = "unobtainable.secrets",
   },
   extensions = {
+    game_flow = function(level)
+      local json = raw.level_json(level)
+      return json ~= nil and raw_json.decode(json) or {}
+    end,
     inventory = function(level)
       return raw_inventory.get(level.num)
     end,

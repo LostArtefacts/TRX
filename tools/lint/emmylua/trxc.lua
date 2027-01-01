@@ -261,6 +261,7 @@ trxc = {}
 ---@field is_playing fun(): boolean
 ---@field is_restartable_level fun(): boolean
 ---@field is_suspended fun(): boolean
+---@field level_json fun(level: trx.game.Level): string?
 ---@field measured_fps fun(): integer
 ---@field photo_mode_target fun(): trx.game.PhotoModeTarget
 ---@field play_cutscene fun(num: trx.game.LevelNum)

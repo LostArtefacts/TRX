@@ -73,6 +73,15 @@ bool JSON_ReadIO_HasKey(JSON_READ_IO *io, const char *key);
 int32_t JSON_ReadIO_GetKeyCount(JSON_READ_IO *io);
 const char *JSON_ReadIO_GetKeyAt(JSON_READ_IO *io, int32_t idx);
 
+// Starts a log of the keys asked of the object that the stack is on, through
+// JSON_ReadIO_HasKey and JSON_ReadIO_PushObject, and the reads built on them.
+// Keys asked of other objects are not logged.
+void JSON_ReadIO_StartKeyLog(JSON_READ_IO *io);
+// Ends the key log and returns a copy of its object that holds only the keys
+// nothing asked for, or nullptr where there are none. The copy is freed with
+// JSON_ValueFree.
+JSON_VALUE *JSON_ReadIO_EndKeyLog(JSON_READ_IO *io);
+
 JSON_OBJECT *JSON_ReadIO_GetCurrentObject(JSON_READ_IO *io);
 JSON_VALUE *JSON_ReadIO_GetCurrentValue(JSON_READ_IO *io);
 

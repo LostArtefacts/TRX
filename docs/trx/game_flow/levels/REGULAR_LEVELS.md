@@ -322,3 +322,6 @@ Following are each of the properties available within a level.
 
 **\*** Required property.  
 **²** Tomb Raider 2 only.
+
+A level and the title can hold other properties too. The engine does not read
+them, and mods read them from the game flow file.

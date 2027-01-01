@@ -5,6 +5,7 @@
 #include <trx/core/json/util/file.h>
 #include <trx/core/json/util/read_io.h>
 #include <trx/core/json/util/value.h>
+#include <trx/core/json/write.h>
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
@@ -975,11 +976,10 @@ static RESULT M_LoadLevelSequence(
     return OK;
 }
 
-static RESULT M_LoadLevel(
-    const M_CONTEXT *const ctx, void *const target_elem, const size_t idx,
+static RESULT M_ReadLevel(
+    const M_CONTEXT *const ctx, GF_LEVEL *const level, const size_t idx,
     void *const user_arg)
 {
-    GF_LEVEL *const level = target_elem;
     JSON_READ_IO *const io = ctx->io;
     level->num = idx;
 
@@ -1090,6 +1090,23 @@ static RESULT M_LoadLevel(
     MUST(M_LoadLevelSequence(ctx, level));
     MUST(M_LoadLevelInjections(ctx, level));
     return OK;
+}
+
+// Reads a level and stores the keys that M_ReadLevel skips in level->json,
+// as minified JSON, for scripts.
+static RESULT M_LoadLevel(
+    const M_CONTEXT *const ctx, void *const target_elem, const size_t idx,
+    void *const user_arg)
+{
+    GF_LEVEL *const level = target_elem;
+    JSON_ReadIO_StartKeyLog(ctx->io);
+    const RESULT result = M_ReadLevel(ctx, level, idx, user_arg);
+    JSON_VALUE *const unread = JSON_ReadIO_EndKeyLog(ctx->io);
+    if (IS_OK(result) && unread != nullptr && level->type != GFL_DUMMY) {
+        level->json = JSON_WriteMinified(unread, nullptr);
+    }
+    JSON_ValueFree(unread);
+    return result;
 }
 
 static RESULT M_LoadLevelTable(

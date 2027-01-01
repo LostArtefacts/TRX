@@ -42,6 +42,7 @@ static void M_FreeLevel(GF_LEVEL *const level)
     Memory_FreePointer(&level->hub_title);
     Memory_FreePointer(&level->script_path);
     Memory_FreePointer(&level->lara_outfit);
+    Memory_FreePointer(&level->json);
     M_FreeInjections(&level->injections);
     M_FreeSequence(&level->sequence);
 
