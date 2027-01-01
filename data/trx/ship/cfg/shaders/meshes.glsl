@@ -105,9 +105,11 @@ layout(location = 10) in float aTintFactor;
 uniform bool uPullVertices;
 uniform int uVertexBase;
 uniform usamplerBuffer uGeomData;
+#ifndef NO_BUFFER_ALIASING
 // The same buffer as uGeomData, read as unsigned normalized bytes, so that
 // the color converts to float as the attribute would.
 uniform samplerBuffer uGeomColors;
+#endif
 uniform usamplerBuffer uTexData;
 uniform usamplerBuffer uShadeData;
 
@@ -172,7 +174,15 @@ void loadVertex(void)
     int geom = vertex * GEOM_WORDS;
     inPosition = fetchVec4(uGeomData, geom);
     inNormal = fetchVec4(uGeomData, geom + 4);
+#ifdef NO_BUFFER_ALIASING
+    uint colorWord = texelFetch(uGeomData, geom + 8).r;
+    inColor = vec4(
+                  float(colorWord & 0xFFu), float((colorWord >> 8u) & 0xFFu),
+                  float((colorWord >> 16u) & 0xFFu), float(colorWord >> 24u))
+        * (1.0 / 255.0);
+#else
     inColor = texelFetch(uGeomColors, geom + 8);
+#endif
     inFlags = texelFetch(uGeomData, geom + 9).r & 0xFFFFu;
     inTintFactor = fetchFloat(uGeomData, geom + 10);
 

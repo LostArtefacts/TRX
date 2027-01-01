@@ -1564,6 +1564,12 @@ MESH_BATCHER *MeshBatcher_Create(void)
     if (is_disabled) {
         LOG_INFO("Mesh batching is disabled by --debug-no-mesh-batching");
     }
+    const bool is_aliasing_disabled = Shell_GetArgs()->debug_no_buffer_aliasing;
+    if (is_aliasing_disabled) {
+        LOG_INFO(
+            "Mesh colors are not read through a second buffer view, as "
+            "--debug-no-buffer-aliasing says");
+    }
     batcher->batch.max_vertices = !is_disabled && M_IsBaseVertexInVertexID()
         ? max_texels / (int32_t)(sizeof(M_MESH_TEXTURE) / sizeof(uint32_t))
         : 0;
@@ -1601,6 +1607,9 @@ MESH_BATCHER *MeshBatcher_Create(void)
     };
     const GLenum formats[4] = { GL_R32UI, GL_R32UI, GL_R32UI, GL_RGBA8 };
     for (int32_t i = 0; i < 4; i++) {
+        if (i == 3 && is_aliasing_disabled) {
+            break;
+        }
         glBindTexture(GL_TEXTURE_BUFFER, textures[i]);
         glTexBuffer(GL_TEXTURE_BUFFER, formats[i], sources[i]);
     }
