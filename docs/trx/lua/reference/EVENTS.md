@@ -77,6 +77,28 @@ return.
   end)
   ```
 
+- <a id="events.on_startup_end" name="events.on_startup_end"></a>[lua]`trx.events.on_startup_end(callback)`  
+  Happens once, after the startup scripts and the game script have run,
+  before the first screen comes up. The handler takes no arguments. A
+  handler attached after the event never runs.
+
+  By then every startup script has run, so what they put in the exports of
+  their mods is there. A handler attached from a startup script runs after
+  that script has ended, so `require` with a relative name does not work in
+  it. An error in a handler shows in the console and does not stop the game.
+
+  Parameters:
+  - <a id="events.on_startup_end.callback" name="events.on_startup_end.callback"></a>**`callback`** (function). The function to run.
+
+  Returns: [trx.events.Listener](#events.Listener). The attached handler.
+
+  Example:
+  ```lua
+  trx.events.on_startup_end(function()
+    trx.log.info("every mod has started")
+  end)
+  ```
+
 - <a id="events.on_title_start" name="events.on_title_start"></a>[lua]`trx.events.on_title_start(callback)`  
   Happens when the title screen comes up, once its level is loaded and its
   items are set up. The handler takes no arguments. [`trx.events.on_game_start`](#events.on_game_start)

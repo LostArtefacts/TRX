@@ -702,3 +702,18 @@ TEST(a_mod_script_receives_its_mod_as_the_argument)
     M_CheckEval("assert(seen[1] == 'one' and seen[2] == 'two')");
     M_Done();
 }
+
+TEST(a_mod_script_of_an_unknown_mod_fails)
+{
+    M_Booted();
+    M_CheckEval(
+        "trx.mods = { get = function(id) return nil end }\n"
+        "ran = false");
+    const char code[] = "ran = true";
+    LUA_RESULT res = LUA_EvalModScript(code, sizeof(code) - 1, "a.lua", "gone");
+    CHECK(res.code != LUA_OK);
+    CHECK_EQ_STR(res.message, "no mod gone");
+    LUA_FreeResult(&res);
+    M_CheckEval("assert(not ran)");
+    M_Done();
+}

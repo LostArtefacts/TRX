@@ -105,6 +105,26 @@ handlers and options. `trx.mods.Mod.script_failed` then gives `true`. The
 scripts of the other mods still run. A failed startup script of the engine or
 of the game stops the game.
 
+A mod shares values with other mods through
+`trx.mods.Mod.exports`. `trx.events.on_startup_end` happens once every startup
+script and the game script have run, so a handler of it finds the exports of
+every mod filled. A mod that is switched off runs no scripts, so nothing fills
+its exports; check for the export itself.
+
+```lua
+local mod = ...
+mod.exports.greet = function(name)
+  trx.log.info("hello, " .. name)
+end
+
+trx.events.on_startup_end(function()
+  local other = trx.mods.get("other_mod")
+  if other ~= nil and other.exports.greet ~= nil then
+    other.exports.greet("Lara")
+  end
+end)
+```
+
 ## Options
 
 A mod declares its own options with `trx.config.declare`, with a key of the
