@@ -278,6 +278,7 @@ X_OBJ_NAME_DEFINE(O_HORSEMAN,             "Horseman")
 X_OBJ_NAME_DEFINE(O_HARPY,                "Harpy")
 X_OBJ_NAME_DEFINE(O_HARPY_MISSILE,        "Harpy Missile")
 X_OBJ_NAME_DEFINE(O_LARA_DOUBLE,          "Lara Double")
+X_OBJ_NAME_DEFINE(O_DEMIGOD_MISSILE,      "Demigod Missile")
 
 // Traps
 X_OBJ_NAME_DEFINE(O_BLADE,                    "Wall-mounted Blade")

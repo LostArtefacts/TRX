@@ -87,6 +87,7 @@
 - Added Harpy control (TRX2195)
 - Added Lara Double control (TRX2197)
 - Added Bird Blade control (TRX2200)
+- Added Demigod 3 control (TRX2196)
 - Changed the statistics screen to show the totals of the whole hub, not only of the level Lara is in: in the inventory ring and the pause menu, and when a level ends with the move to the next hub (TRX2269)
 - Changed Lara's bullets to hit an enemy standing between her and the enemy she targets, as in the original game (TRX1865)
 - Fixed the Sun Goddess disappearing from view during the flyby after Lara places it in Sacred Lake (TRX2212)
