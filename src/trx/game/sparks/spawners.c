@@ -1,6 +1,7 @@
 #include <trx/game/sparks/spawners.h>
 
 #include <trx/config.h>
+#include <trx/core/math.h>
 #include <trx/game/fx/water.h>
 #include <trx/game/gun/common.h>
 #include <trx/game/gun/registry.h>
@@ -1447,6 +1448,46 @@ void Sparks_TriggerDartSmoke(const XYZ_32 pos, const XZ_32 vel, const bool hit)
         spark->gravity = -4 - (Random_GetControl() & 3);
         spark->max_y_vel = -4 - (Random_GetControl() & 3);
     }
+    Sparks_FinishSetup(spark);
+}
+
+void Sparks_TriggerRiseDust(const XYZ_32 pos, const int16_t yaw)
+{
+    SPARK *const spark =
+        Sparks_InitialiseSpriteSpark(SPARK_TYPE_EXPLOSION, SPARK_CONTEXT_SMOKE);
+    if (spark == nullptr) {
+        return;
+    }
+
+    spark->src_color = (RGB_888) { 0, 0, 0 };
+    spark->dst_color = (RGB_888) { 100, 60, 30 };
+    spark->col_fade_speed = (Random_GetControl() & 3) + 4;
+    spark->fade_to_black = 8;
+    spark->life = (Random_GetControl() & 7) + 16;
+    spark->s_life = spark->life;
+    spark->draw_type = DRAW_BLEND_ADD;
+    spark->extras = 0;
+    spark->dynamic = -1;
+    spark->pos = pos;
+    spark->vel.x = Math_Sin(yaw) >> 2;
+    spark->vel.y = 0;
+    spark->vel.z = Math_Cos(yaw) >> 2;
+    spark->friction = 68;
+    spark->flags = SPARK_F_SCALE | SPARK_F_SPRITE | SPARK_F_ROTATE;
+    spark->rot_angle = Random_GetControl() & 0xFFF;
+    if ((Random_GetControl() & 1) != 0) {
+        spark->rot_add = -16 - (Random_GetControl() & 0xF);
+    } else {
+        spark->rot_add = (Random_GetControl() & 0xF) + 16;
+    }
+    spark->gravity = -4 - (Random_GetControl() & 3);
+    spark->max_y_vel = -4 - (Random_GetControl() & 3);
+    spark->scalar = 3;
+    spark->size.width = (Random_GetControl() & 0xF) + 8;
+    spark->size.height = spark->size.width;
+    spark->src_size = spark->size;
+    spark->dst_size.width = (uint8_t)(spark->size.width << 2);
+    spark->dst_size.height = spark->dst_size.width;
     Sparks_FinishSetup(spark);
 }
 

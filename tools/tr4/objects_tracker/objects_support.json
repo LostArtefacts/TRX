@@ -1,4 +1,5 @@
 {
+  "ahmet_mip":                { "status": "partially implemented", "todo": "only its mesh, as rise debris of the skeleton" },
   "ai_ambush":                { "status": "fully implemented" },
   "ai_follow":                { "status": "fully implemented" },
   "ai_guard":                 { "status": "fully implemented" },

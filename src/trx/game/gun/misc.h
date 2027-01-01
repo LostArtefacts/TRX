@@ -29,6 +29,14 @@ void Gun_HitTarget(
 // is blown apart.
 void Gun_HitTargetWithBlast(ITEM *item, const ITEM *source);
 
+// Returns whether the hit being dealt comes from a blast, such as the one of a
+// grenade or an explosive bolt. An object hit function can ask it.
+bool Gun_IsBlastHit(void);
+
+// Breaks off one mesh of the item that a shot along the segment reaches, if
+// the object allows the mesh to break off. Returns whether a mesh broke.
+bool Gun_ShatterHitMesh(ITEM *item, XYZ_32 from, XYZ_32 to, int16_t face_count);
+
 void Gun_DrawFlash(LARA_GUN_TYPE weapon_type, CLIP clip, bool interpolated);
 
 // Draws the flash with the two hand positions exchanged, as a weapon held in

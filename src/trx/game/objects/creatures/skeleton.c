@@ -1,12 +1,15 @@
 #include <trx/core/utils.h>
 #include <trx/game/creature.h>
 #include <trx/game/fx/debris.h>
+#include <trx/game/gun/misc.h>
 #include <trx/game/lara.h>
 #include <trx/game/objects.h>
+#include <trx/game/objects/effects/body_part.h>
 #include <trx/game/pathing.h>
 #include <trx/game/random.h>
 #include <trx/game/rooms.h>
 #include <trx/game/sound.h>
+#include <trx/game/sparks.h>
 #include <trx/game/spawn.h>
 
 // clang-format off
@@ -37,6 +40,14 @@
 #define M_TURN_RUN           (DEG_1 * 7) // = 1274
 #define M_FALL_HEIGHT        (WALL_L)
 #define M_JUMP_FALL_HEIGHT   (WALL_L + STEP_L) // = 1280
+// How fast the parts of a skeleton that falls apart fly off, at most.
+#define M_GIB_SPEED          8
+#define M_RISE_DEBRIS_SPEED  16
+#define M_RISE_DEBRIS_FALL   32
+#define M_RISE_SHADE         0x4210
+#define M_RISE_FRAMES        32
+#define M_RISE_DEBRIS_DROP   48
+#define M_RISE_SPREAD        128
 #define M_OCB_JUMP_RIGHT     1
 #define M_OCB_JUMP_LEFT      2
 #define M_OCB_LYING          3
@@ -134,12 +145,12 @@ static void M_Initialise(const int16_t item_num)
     }
 }
 
-// Zeroes the damage of every weapon except the grenade launcher.
+// Zeroes the damage of everything except a blast.
 static bool M_GunHit(
     ITEM *const item, const GAME_VECTOR *const start,
     const GAME_VECTOR *const hit_pos, int32_t *const damage)
 {
-    if (Lara_GetLaraInfo()->gun_type != LGT_GRENADE) {
+    if (!Gun_IsBlastHit()) {
         *damage = 0;
         if (item->creature_data != nullptr) {
             item->creature_data->hurt_by_lara = true;
@@ -286,6 +297,37 @@ static void M_Fall(
     item->gravity = true;
 }
 
+// Throws up dust and a piece of debris where the skeleton climbs out of the
+// ground.
+static void M_TriggerRiseEffect(const ITEM *const item)
+{
+    const OBJECT *const debris = Object_Get(O_AHMET_MIP);
+    if (!debris->loaded) {
+        return;
+    }
+
+    int16_t room_num = item->room_num;
+    const SECTOR *const sector = Room_GetSector(item->pos, &room_num);
+    const XYZ_32 pos = {
+        .x = item->pos.x + (Random_GetControl() & 0xFF) - M_RISE_SPREAD,
+        .y = Room_GetHeight(sector, item->pos) - M_RISE_DEBRIS_DROP,
+        .z = item->pos.z + (Random_GetControl() & 0xFF) - M_RISE_SPREAD,
+    };
+    const EFFECT *const effect = BodyPart_Create(&(BODY_PART_ARGS) {
+        .pos = pos,
+        .room_num = item->room_num,
+        .mesh_idx = debris->mesh_idx,
+        .shade = M_RISE_SHADE,
+        .gib_flags = GIB_DEBRIS,
+        .speed = M_RISE_DEBRIS_SPEED,
+        .fall_speed = M_RISE_DEBRIS_FALL,
+    });
+    if (effect == nullptr) {
+        return;
+    }
+    Sparks_TriggerRiseDust(pos, effect->rot.y);
+}
+
 static void M_Die(const int16_t item_num)
 {
     Creature_Die(
@@ -293,6 +335,8 @@ static void M_Die(const int16_t item_num)
         (CREATURE_DIE_ARGS) {
             .explode = true,
             .gib_flags = GIB_DEBRIS,
+            .speed = M_GIB_SPEED,
+            .fall_speed = M_GIB_SPEED,
             .sender = Lara_GetItem(),
         });
 }
@@ -585,6 +629,12 @@ static void M_Control(const int16_t item_num)
         }
         break;
 
+    case M_STATE_RISE:
+        if (Item_GetRelativeFrame(item) < M_RISE_FRAMES) {
+            M_TriggerRiseEffect(item);
+        }
+        break;
+
     case M_STATE_JUMP_OUT_LEFT:
     case M_STATE_JUMP_OUT_RIGHT:
         creature->alerted = false;
@@ -609,6 +659,7 @@ static void M_Setup(OBJECT *const obj)
     obj->collision_func = Creature_Collision;
     obj->control_func = M_Control;
     obj->gun_hit_func = M_GunHit;
+    obj->explodable_meshbits = M_SHIELD_MESH | (1 << M_BROKEN_MESH);
     obj->can_be_projectile_target_func = M_CanBeProjectileTarget;
     obj->get_hit_effect_func = M_GetHitEffect;
 

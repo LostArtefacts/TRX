@@ -52,6 +52,7 @@
 90, bat
 91, jackal
 93, hammerhead
+103, ahmet_mip
 104, lara_double
 106, small_scorpion
 108, senet_piece_1
@@ -501,7 +502,6 @@
 # 100: SAS_CAPTAIN_MIP
 # 101: SAS_DRAG_BLOKE
 # 102: AHMET
-# 103: AHMET_MIP
 # 105: LARA_DOUBLE_MIP
 # 107: FISH
 # 113: SCALES

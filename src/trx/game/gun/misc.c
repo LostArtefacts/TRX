@@ -4,8 +4,10 @@
 #include <trx/core/math.h>
 #include <trx/core/utils.h>
 #include <trx/game/camera/binoculars.h>
+#include <trx/game/collision/common.h>
 #include <trx/game/collision/los.h>
 #include <trx/game/creature.h>
+#include <trx/game/fx/debris.h>
 #include <trx/game/gun/common.h>
 #include <trx/game/gun/flare.h>
 #include <trx/game/gun/pistols.h>
@@ -30,6 +32,10 @@
 #define M_NEAR_ANGLE (DEG_1 * 15) // = 2730
 #define M_BLAST_DAMAGE 30
 #define M_BLAST_LARA_DAMAGE 50
+// How far apart the points are that a shot tests against the meshes of an
+// item, and how many it tests.
+#define M_HIT_MESH_STEP 32
+#define M_HIT_MESH_MAX_STEPS 1024
 
 typedef struct {
     const WEAPON_INFO *weapon;
@@ -51,6 +57,7 @@ static ITEM *m_TargetList[LOT_SLOT_COUNT] = {};
 static ITEM *m_LastTargetList[LOT_SLOT_COUNT] = {};
 static ITEM *m_BestTarget = nullptr;
 static int16_t m_TargetCount = 0;
+static bool m_IsBlastHit = false;
 
 static bool M_TargetListContains(const ITEM *const item, const int16_t count)
 {
@@ -485,6 +492,51 @@ void Gun_HitTarget(
     }
 }
 
+bool Gun_IsBlastHit(void)
+{
+    return m_IsBlastHit;
+}
+
+bool Gun_ShatterHitMesh(
+    ITEM *const item, const XYZ_32 from, const XYZ_32 to,
+    const int16_t face_count)
+{
+    const uint32_t bits = Object_Get(item->object_id)->explodable_meshbits;
+    if (bits == 0) {
+        return false;
+    }
+
+    SPHERE spheres[32];
+    const int32_t count = Collide_GetSpheres(item, spheres, true);
+    const XYZ_32 delta = { to.x - from.x, to.y - from.y, to.z - from.z };
+    const int64_t length_sq = (int64_t)delta.x * delta.x
+        + (int64_t)delta.y * delta.y + (int64_t)delta.z * delta.z;
+    const int32_t length = (int32_t)Math_Sqrt64((uint64_t)length_sq);
+    const int32_t steps =
+        MIN(length / M_HIT_MESH_STEP + 1, M_HIT_MESH_MAX_STEPS);
+    for (int32_t i = 0; i <= steps; i++) {
+        const XYZ_32 pos = {
+            .x = from.x + (int32_t)((int64_t)delta.x * i / steps),
+            .y = from.y + (int32_t)((int64_t)delta.y * i / steps),
+            .z = from.z + (int32_t)((int64_t)delta.z * i / steps),
+        };
+        for (int32_t j = 0; j < count && j < 32; j++) {
+            const int64_t dx = spheres[j].pos.x - pos.x;
+            const int64_t dy = spheres[j].pos.y - pos.y;
+            const int64_t dz = spheres[j].pos.z - pos.z;
+            if (dx * dx + dy * dy + dz * dz
+                >= (int64_t)spheres[j].r * spheres[j].r) {
+                continue;
+            }
+            if ((bits & (1u << j)) == 0) {
+                return false;
+            }
+            return FX_Debris_ShatterItemMesh(item, j, face_count, 0, false);
+        }
+    }
+    return false;
+}
+
 void Gun_HitTargetWithBlast(ITEM *const item, const ITEM *const source)
 {
     if (item->clear_body) {
@@ -506,7 +558,9 @@ void Gun_HitTargetWithBlast(ITEM *const item, const ITEM *const source)
 
     item->hit_status = true;
     // TODO: TR4 spares Ahmet, which TRX lacks.
+    m_IsBlastHit = true;
     Gun_HitTarget(item, nullptr, nullptr, M_BLAST_DAMAGE);
+    m_IsBlastHit = false;
     Stats_AddAmmoHits();
     // TODO: TR4 lets the baboons, which TRX lacks, die their own way.
     if (item->hit_points <= 0 && Object_CanBeExploded(item)) {

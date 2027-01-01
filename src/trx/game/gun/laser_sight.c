@@ -17,6 +17,8 @@
 // so that it does not sink into what it is on.
 #define M_DOT_PULL_SHIFT 5
 
+// How many faces of a mesh fly off when a shot breaks it.
+#define M_SHATTER_FACES 128
 #define M_PISTOL_RECOIL_ANIM 3
 #define M_RIFLE_RECOIL_ANIM 2
 
@@ -46,7 +48,12 @@ void Gun_LaserSight_Aim(
             Room_GetSector(target.pos, &target.room_num);
         } else if (creature != nullptr) {
             Stats_AddAmmoHits();
-            Gun_HitTarget(creature, &start, &target, weapon->damage);
+            if (Gun_ShatterHitMesh(
+                    creature, start.pos, target.pos, M_SHATTER_FACES)) {
+                Spawn_Ricochet(target, false);
+            } else {
+                Gun_HitTarget(creature, &start, &target, weapon->damage);
+            }
         } else if (!reaches) {
             Spawn_RicochetRay(start, target, 8, false);
         }

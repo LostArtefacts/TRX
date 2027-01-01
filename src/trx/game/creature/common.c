@@ -1624,6 +1624,8 @@ void Creature_Die(const int16_t item_num, const CREATURE_DIE_ARGS args)
                 .mesh_bits = -1,
                 .gib_flags = gib_flags,
                 .flame_variant = flame_variant,
+                .speed = args.speed,
+                .fall_speed = args.fall_speed,
             });
         Item_Destroy(item_num);
     } else {
