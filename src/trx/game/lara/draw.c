@@ -34,6 +34,8 @@ typedef enum {
 } M_ARMS;
 
 static bool m_CacheMatrices = false;
+static GAME_VECTOR m_LightSamplePos;
+static bool m_HasLightSamplePos = false;
 static bool m_IsLara = true;
 // Lara's opacity, out of 255. TR4 makes her translucent while the look key is
 // held, by how close the camera is to her head, and fades her back in after.
@@ -147,6 +149,7 @@ static void M_CalculateLight(
             if (room_num != NO_ROOM) {
                 sample_pos.room_num = room_num;
             }
+            m_HasLightSamplePos = false;
             Output_CalculateActorLightingAt(item, sample_pos);
             return;
         }
@@ -157,6 +160,8 @@ static void M_CalculateLight(
             sample_pos.pos.y -= idle_height;
         }
         Room_GetSector(sample_pos.pos, &sample_pos.room_num);
+        m_LightSamplePos = sample_pos;
+        m_HasLightSamplePos = true;
         Output_CalculateObjectLightingAt(item, sample_pos);
     } else {
         Output_CalculateObjectLighting(item, &frame1->bounds);
@@ -611,6 +616,20 @@ static bool M_Draw_I(
     if (is_faded) {
         Output_PopTintOverride();
     }
+    return true;
+}
+
+void Lara_ResetLightSamplePos(void)
+{
+    m_HasLightSamplePos = false;
+}
+
+bool Lara_GetLightSamplePos(GAME_VECTOR *const out_pos)
+{
+    if (!m_HasLightSamplePos) {
+        return false;
+    }
+    *out_pos = m_LightSamplePos;
     return true;
 }
 

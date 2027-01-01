@@ -26,13 +26,10 @@ static void M_DrawSprite(
         tint, Output_GetSpriteDrawType(obj), 1.0f);
 }
 
-static void M_DrawMesh(
-    const EFFECT *const effect, const EFFECT_DRAW_DESC *const desc)
+static void M_CalculateLight(
+    const EFFECT *const effect, const OBJECT *const obj,
+    const EFFECT_DRAW_DESC *const desc)
 {
-    const OBJECT *const obj = Object_Get(effect->object_id);
-    Matrix_Push();
-    Matrix_TranslateAbs32(effect->interp.result.pos);
-    Matrix_Rot16(effect->interp.result.rot);
     if (desc->shade_light && !desc->room_light) {
         const float scale = 2.0f / 31.0f;
         Output_CalculateStaticLightRGB_F((RGB_F) {
@@ -45,7 +42,19 @@ static void M_DrawMesh(
     } else {
         Output_CalculateLight(effect->interp.result.pos, effect->room_num);
     }
-    Output_BrightenLight(desc->brightness);
+}
+
+static void M_DrawMesh(
+    const EFFECT *const effect, const EFFECT_DRAW_DESC *const desc)
+{
+    const OBJECT *const obj = Object_Get(effect->object_id);
+    Matrix_Push();
+    Matrix_TranslateAbs32(effect->interp.result.pos);
+    Matrix_Rot16(effect->interp.result.rot);
+    if (!desc->keep_light) {
+        M_CalculateLight(effect, obj, desc);
+        Output_BrightenLight(desc->brightness);
+    }
     Object_DrawMesh(
         obj->mesh_count != 0 ? obj->mesh_idx : effect->frame_num, -1, false);
     Matrix_Pop();
