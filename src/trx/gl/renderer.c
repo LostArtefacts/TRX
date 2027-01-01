@@ -4,6 +4,7 @@
 #include <trx/core/memory.h>
 #include <trx/core/utils.h>
 #include <trx/debug.h>
+#include <trx/gl/api.h>
 #include <trx/gl/buffer.h>
 #include <trx/gl/context.h>
 #include <trx/gl/enum.h>
@@ -15,7 +16,6 @@
 #include <trx/gl/utils.h>
 #include <trx/gl/vertex_array.h>
 
-#include <GL/glew.h>
 #include <SDL2/SDL_video.h>
 #include <stdint.h>
 

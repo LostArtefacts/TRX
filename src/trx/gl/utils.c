@@ -1,6 +1,6 @@
 #include <trx/gl/utils.h>
 
-#include <GL/glew.h>
+#include <trx/gl/api.h>
 
 const char *TRX_GL_GetErrorString(GLenum err)
 {
