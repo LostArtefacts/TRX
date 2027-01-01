@@ -204,6 +204,8 @@ static GF_COMMAND M_ChangeScreen(const PHASE *const phase)
     return (GF_COMMAND) { .action = GF_NOOP };
 }
 
+static void M_WarmUp(PHASE *phase);
+
 static PHASE_CONTROL M_Control(PHASE *const phase)
 {
     m_CurrentFrame++;
@@ -217,6 +219,12 @@ static PHASE_CONTROL M_Control(PHASE *const phase)
             .action = PHASE_ACTION_END_FAST,
             .gf_cmd = gf_cmd,
         };
+    }
+
+    // A movie that played over this phase has no phase start to warm up in.
+    if (m_WarmUpPending) {
+        m_WarmUpPending = false;
+        M_WarmUp(phase);
     }
 
     if (Shell_IsExiting()) {
