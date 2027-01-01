@@ -217,7 +217,7 @@
         "path",
         "sequence"
       ],
-      "additionalProperties": false
+      "additionalProperties": true
     },
     "level": {
       "type": "object",
@@ -380,7 +380,7 @@
           "sequence"
         ]
       },
-      "additionalProperties": false
+      "additionalProperties": true
     },
     "item_drop": {
       "type": "object",

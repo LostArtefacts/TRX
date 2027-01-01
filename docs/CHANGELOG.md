@@ -41,6 +41,7 @@
 - Added `trx.game.Level.hub_levels`, which lists the levels of the hub a level belongs to (TRX2269)
 - Added `trx.game.Level.hub_title`, which names the hub that a level starts (TRX2269)
 - Added a `hub_title` field to the level entries of the game strings, which names the hub that the level starts (TRX2269)
+- Added `trx.game.Level.game_flow`, which reads the keys of the level's game flow entry that only mods read
 - Added the `color` kind to `trx.config.declare`, for a setting that holds a color
 - Added the `old` field to `trx.config.declare`, which names the key that an older release saved the setting under
 - Added `trx.rules.water.color`, which sets the underwater tint

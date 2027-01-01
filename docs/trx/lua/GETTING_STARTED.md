@@ -123,6 +123,20 @@ Names can contain letters, digits, `_`, `-` and `.` between directories. A
 relative name has one leading `.`. Case does not count, so two spellings name
 the same module. A name cannot reach outside its directory: `..` is not valid.
 
+### Per-level data in the game flow
+
+A game flow file can give a level keys of its own. The engine ignores a key
+it does not know, and a script reads it back from the level:
+
+```lua
+local theme = trx.game.current_level.game_flow.my_mod_theme
+```
+
+`trx.game.Level.game_flow` holds every key of the level's entry that the
+engine does not read, so a mod can let a game flow carry its data without a
+table of level names in the script. Each read decodes a new table, so read it
+once and keep it.
+
 ### Interactive commands
 
 The `/lua` console command also runs short Lua commands in-game:

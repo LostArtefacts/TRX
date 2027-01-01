@@ -37,6 +37,12 @@ test("a level carries what the game flow said about it", function()
   assert(caves.unobtainable_secrets == 2)
 end)
 
+test("a level reads back its game flow entry", function()
+  local levels = trx.game.levels
+  assert(levels[1].game_flow.my_mod_theme == "dark")
+  assert(next(levels[2].game_flow) == nil)
+end)
+
 test("a level's key reads through", function()
   assert(trx.game.levels[1].key == "level1")
   assert(trx.game.levels[2].key == "level2")

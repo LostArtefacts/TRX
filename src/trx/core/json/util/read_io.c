@@ -25,6 +25,8 @@ typedef struct JSON_READ_IO {
     JSON_VALUE *current;
     size_t current_pos;
     uint16_t version;
+    const JSON_VALUE *key_log_source;
+    JSON_VALUE *key_log;
 } JSON_READ_IO;
 
 static void M_SetErrorV(
@@ -193,6 +195,13 @@ static void M_PopPath(JSON_READ_IO *const io)
     }
     int pos = io->path_index_stack[--io->path_top];
     io->path[pos] = '\0';
+}
+
+static void M_LogKey(JSON_READ_IO *const io, const char *const key)
+{
+    if (io->key_log != nullptr && io->current == io->key_log_source) {
+        JSON_ObjectEvictKey(JSON_ValueAsObject(io->key_log), key);
+    }
 }
 
 static RESULT M_PushValue(JSON_READ_IO *const io, JSON_VALUE *const value)
@@ -539,6 +548,7 @@ RESULT JSON_ReadIO_PushObject(JSON_READ_IO *const io, const char *const key)
     if (current_obj == nullptr) {
         return M_Fail(io, "not an object");
     }
+    M_LogKey(io, key);
     JSON_VALUE *const child = JSON_ObjectGetValue(current_obj, key);
     if (child == nullptr) {
         return M_Fail(io, "key does not exist: %s", key);
@@ -594,7 +604,29 @@ bool JSON_ReadIO_HasKey(JSON_READ_IO *const io, const char *const key)
     if (obj == nullptr) {
         return false;
     }
+    M_LogKey(io, key);
     return JSON_ObjectContainsKey(obj, key);
+}
+
+void JSON_ReadIO_StartKeyLog(JSON_READ_IO *const io)
+{
+    JSON_ValueFree(io->key_log);
+    io->key_log_source = io->current;
+    io->key_log = JSON_ValueAsObject(io->current) != nullptr
+        ? JSON_ValueCopy(io->current)
+        : nullptr;
+}
+
+JSON_VALUE *JSON_ReadIO_EndKeyLog(JSON_READ_IO *const io)
+{
+    JSON_VALUE *const log = io->key_log;
+    io->key_log = nullptr;
+    io->key_log_source = nullptr;
+    if (log != nullptr && JSON_ValueAsObject(log)->length == 0) {
+        JSON_ValueFree(log);
+        return nullptr;
+    }
+    return log;
 }
 
 int32_t JSON_ReadIO_GetKeyCount(JSON_READ_IO *const io)
@@ -653,6 +685,9 @@ JSON_READ_IO *JSON_ReadIO_Create(
 
 void JSON_ReadIO_Destroy(JSON_READ_IO *const io)
 {
+    if (io != nullptr) {
+        JSON_ValueFree(io->key_log);
+    }
     Memory_Free(io);
 }
 

@@ -485,6 +485,24 @@ unit_tests += {
 }
 
 unit_tests += {
+  'name': 'trx/core/json/util/read_io',
+  'engine': [
+    'core/json/base.c',
+    'core/json/parse.c',
+    'core/json/util/read_io.c',
+    'core/json/write.c',
+    'core/memory.c',
+    'core/result.c',
+    'core/strings/case_funcs.c',
+    'core/strings/common.c',
+    'core/vector.c',
+  ],
+  'src': ['harness/stubs_result.c'],
+  'deps': [dep_pcre2],
+  'args': ['-DPCRE2_CODE_UNIT_WIDTH=8'],
+}
+
+unit_tests += {
   'name': 'trx/core/handle',
   'engine': ['core/handle.c'],
 }
@@ -1290,7 +1308,12 @@ unit_tests += {
   'name': 'lua/trx/game',
   'bundles': [b_lua_surface, b_lua_events],
   'src': ['harness/stubs_console.c', 'fakes/camera.c', 'fakes/game.c'],
-  'engine': ['game/lua/capi/game.c'],
+  'engine': [
+    'core/json/base.c',
+    'core/json/parse.c',
+    'game/lua/capi/game.c',
+    'game/lua/capi/json.c',
+  ],
 }
 
 unit_tests += {

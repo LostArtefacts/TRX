@@ -102,6 +102,7 @@ static void M_Reset(void)
         .key = "level1",
         .script_path = "caves.lua",
         .lara_outfit = "default",
+        .json = "{\"my_mod_theme\":\"dark\"}",
         .water_particles = true,
         .unobtainable = { .pickups = 1, .secrets = 2 },
     };

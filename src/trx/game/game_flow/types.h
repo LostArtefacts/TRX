@@ -163,6 +163,9 @@ typedef struct {
 
     MUSIC_SLOT music_track;
     char *lara_outfit;
+    // Holds the keys of the level's entry that the engine does not read, as
+    // minified JSON for scripts.
+    char *json;
     GF_SEQUENCE sequence;
     INJECTION_DATA injections;
 
