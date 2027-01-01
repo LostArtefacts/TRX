@@ -292,6 +292,119 @@ TEST(a_later_mod_by_name_wins)
     M_End();
 }
 
+TEST(a_mod_that_wins_an_id_keeps_its_place_by_name)
+{
+    M_Begin();
+    VFS *const vfs = M_CreateGameVfs();
+    M_Write("mods/Gun/mod.txt", "");
+    M_Write("mods/Gun/images/title.webp", "Gun");
+    M_Write("mods/a/mod.txt", "");
+    M_Write("mods/a/images/title.webp", "a");
+    M_Write("more/gun/mod.txt", "");
+    M_Write("more/gun/images/title.webp", "gun");
+    char *const mods = M_Path("mods");
+    char *const more = M_Path("more");
+    const char *const dirs[] = { mods, more };
+    CHECK_EQ_INT(GameMods_Mount(vfs, dirs, 2, 1, 2), 2);
+    Memory_Free(mods);
+    Memory_Free(more);
+    CHECK_EQ_INT(GameMods_GetCount(), 2);
+    CHECK_EQ_STR(GameMods_GetId(0), "a");
+    CHECK_EQ_STR(GameMods_GetId(1), "gun");
+    M_CheckContent(vfs, "images/title.webp", "gun");
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_mod_in_an_earlier_folder_does_not_replace_a_later_one)
+{
+    M_Begin();
+    VFS *const vfs = M_CreateGameVfs();
+    M_Write("mods/gun/mod.txt", "");
+    M_Write("mods/gun/images/title.webp", "shipped gun");
+    M_Write("more/Gun/mod.txt", "");
+    M_Write("more/Gun/images/title.webp", "player gun");
+    char *const mods = M_Path("mods");
+    char *const more = M_Path("more");
+    const char *const dirs[] = { mods, more };
+    CHECK_EQ_INT(GameMods_Mount(vfs, dirs, 2, 1, 2), 1);
+    Memory_Free(mods);
+    Memory_Free(more);
+    CHECK_EQ_INT(GameMods_GetCount(), 1);
+    CHECK_EQ_STR(GameMods_GetId(0), "gun");
+    M_CheckContent(vfs, "images/title.webp", "player gun");
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_mod_for_another_game_still_replaces_a_mod_with_its_id)
+{
+    M_Begin();
+    VFS *const vfs = M_CreateGameVfs();
+    M_Write("mods/gun/mod.txt", "");
+    M_Write("mods/gun/images/title.webp", "shipped gun");
+    M_Write("more/gun/mod.txt", "game(tr2)\n");
+    char *const mods = M_Path("mods");
+    char *const more = M_Path("more");
+    const char *const dirs[] = { mods, more };
+    CHECK_EQ_INT(GameMods_Mount(vfs, dirs, 2, 1, 2), 0);
+    Memory_Free(mods);
+    Memory_Free(more);
+    CHECK_EQ_INT(GameMods_GetCount(), 0);
+    M_CheckContent(vfs, "images/title.webp", "shipped");
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_folder_wins_over_a_zip_with_the_same_name_in_one_mods_folder)
+{
+    M_Begin();
+    VFS *const vfs = M_CreateGameVfs();
+    const M_ITEM items[] = {
+        { "mod.txt", "" },
+        { "images/title.webp", "zipped gun" },
+    };
+    M_WriteZip("mods/gun.zip", items, 2);
+    M_Write("mods/gun/mod.txt", "");
+    M_Write("mods/gun/images/title.webp", "folder gun");
+    CHECK_EQ_INT(M_Mount(vfs, 1), 1);
+    CHECK_EQ_INT(GameMods_GetCount(), 1);
+    M_CheckContent(vfs, "images/title.webp", "folder gun");
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_lowercase_name_wins_an_id_in_one_mods_folder)
+{
+    M_Begin();
+    VFS *const vfs = M_CreateGameVfs();
+    M_Write("mods/My Mod/mod.txt", "");
+    M_Write("mods/My Mod/images/title.webp", "spaced");
+    M_Write("mods/my_mod/mod.txt", "");
+    M_Write("mods/my_mod/images/title.webp", "underscored");
+    CHECK_EQ_INT(M_Mount(vfs, 1), 1);
+    CHECK_EQ_INT(GameMods_GetCount(), 1);
+    CHECK_EQ_STR(GameMods_GetId(0), "my_mod");
+    M_CheckContent(vfs, "images/title.webp", "underscored");
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(two_mods_with_the_same_id_give_the_settings_one_switch)
+{
+    M_Begin();
+    M_Write("mods/Big Gun/mod.txt", "");
+    M_Write("mods/big_gun/mod.txt", "");
+    GameMods_SetSettingsFunc(M_SetSettings);
+    m_SettingCalls = 0;
+    m_SettingValue = true;
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 1);
+    CHECK_EQ_INT(m_SettingCalls, 1);
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
 TEST(mod_txt_takes_quoted_names_comments_and_unknown_calls)
 {
     M_Begin();

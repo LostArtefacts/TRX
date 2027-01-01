@@ -2,8 +2,12 @@
 
 A mod is a folder or a zip file in `mods/`, with a `mod.txt` at its root.
 TRX reads `mods/` in the TRX directory and in the data folder of the player,
-beside `games/`. When both hold a mod of the same name, the mod of the player
-wins.
+beside `games/`. When both hold a mod with the same id, TRX uses the mod of
+the player, leaves out the other one, and the log gives a warning. This is so
+even when `game()` limits the mod of the player to another game. In one
+`mods/` folder, TRX uses the mod whose name comes later when uppercase letters
+sort before lowercase ones, so `my_mod` wins over `My Mod`. A folder wins over
+a zip file of the same name, so an unpacked copy of a mod wins over its zip.
 
 A mod puts its files over the files of the games. A file in a mod replaces
 the file at the same path in the game, such as a level, a picture or a
