@@ -5,6 +5,7 @@ local h = require("harness")
 local test = h.test
 
 require("common.ui.menu").setup()
+local ring = require("common.ui.ring")
 local objects = trx.catalog.objects
 
 -- The ring draws only the entries declared to it.
@@ -155,6 +156,39 @@ test("a combine fades the row out and back in on what it made", function()
   assert(fake.take_choice(MENU) == 0, "the menu closed")
   finish()
 end)
+
+-- Returns the objects the scene draws, in the order it draws them.
+local function drawn_objects()
+  local result = {}
+  for _, op in ipairs(fake.scene()) do
+    local object = op:match("^world_model obj=(%d+) ")
+    if object ~= nil then
+      result[#result + 1] = tonumber(object)
+    end
+  end
+  return result
+end
+
+-- The menu opens on its first entry, which is the one the scene draws.
+test(
+  "entries without a row keep their order whatever was added first",
+  function()
+    local first, second = objects.SCION_ITEM_3, objects.SCION_ITEM_4
+    ring.declare_item({ object_id = "scion_item_3", inv_pos = 20 })
+    ring.declare_item({ object_id = "scion_item_4", inv_pos = 21 })
+    for _, order in ipairs({ { first, second }, { second, first } }) do
+      for _, object in ipairs(order) do
+        trx.inventory.give(object)
+      end
+      open(MenuMode.GAME)
+      local drawn = drawn_objects()[1]
+      finish()
+      trx.inventory.set_count(first, 0)
+      trx.inventory.set_count(second, 0)
+      assert(drawn == first, "the order followed the order added")
+    end
+  end
+)
 
 -- Returns the middle of a line of text the scene draws on its own, by the
 -- fake's measure of eight units a character.
