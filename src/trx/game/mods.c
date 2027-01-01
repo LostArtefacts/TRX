@@ -62,6 +62,7 @@ typedef struct {
     M_ENTRY entry;
     M_MANIFEST manifest;
     bool enabled;
+    bool script_failed;
     // The mod alone, or nullptr while it is switched off.
     VFS *vfs;
 } M_MOD;
@@ -625,6 +626,18 @@ const char *GameMods_GetAfter(const int32_t index)
 {
     const M_MOD *const mod = M_GetMod(index);
     return mod->manifest.after;
+}
+
+void GameMods_MarkScriptFailed(const int32_t index)
+{
+    M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
+    mod->script_failed = true;
+}
+
+bool GameMods_HasScriptFailed(const int32_t index)
+{
+    const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
+    return mod->script_failed;
 }
 
 bool GameMods_IsEnabled(const int32_t index)

@@ -22,10 +22,26 @@ static const M_MOD m_Mods[] = {
     { "gun", nullptr, nullptr, false, true, "sound_misc", "audio.some_key" },
 };
 
+static bool m_ScriptFailed[2] = {};
+
 static int M_FakeReset(lua_State *const L)
 {
     FakeCalls_Reset();
+    m_ScriptFailed[0] = false;
+    m_ScriptFailed[1] = false;
     return 0;
+}
+
+static int M_FakeFailScript(lua_State *const L)
+{
+    m_ScriptFailed[luaL_checkinteger(L, 1)] = true;
+    return 0;
+}
+
+static void M_PushFake(lua_State *const L)
+{
+    lua_pushcfunction(L, M_FakeFailScript);
+    lua_setfield(L, -2, "fail_script");
 }
 
 int32_t GameMods_GetCount(void)
@@ -41,6 +57,11 @@ const char *GameMods_GetId(const int32_t index)
 bool GameMods_IsEnabled(const int32_t index)
 {
     return m_Mods[index].enabled;
+}
+
+bool GameMods_HasScriptFailed(const int32_t index)
+{
+    return m_ScriptFailed[index];
 }
 
 bool GameMods_HasSwitch(const int32_t index)
@@ -75,6 +96,7 @@ int main(void)
 {
     const LUA_SURFACE_TEST test = {
         .fake_reset = M_FakeReset,
+        .push_fake = M_PushFake,
         .module = "mods",
         .deps = { "locale", nullptr },
         .tests = "trx/mods",

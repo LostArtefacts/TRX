@@ -85,6 +85,12 @@ LUA_RESULT LUA_EvalFile(const char *const path)
     strcat(m_Log, "tree:");
     strcat(m_Log, path);
     strcat(m_Log, ";");
+    if (strstr(path, "raise") != nullptr) {
+        return (LUA_RESULT) {
+            .code = LUA_ERRRUN,
+            .message = String_Format("raised"),
+        };
+    }
     return (LUA_RESULT) { .code = LUA_OK, .message = nullptr };
 }
 
@@ -96,6 +102,12 @@ LUA_RESULT LUA_EvalModScript(
     strcat(m_Log, ":");
     strncat(m_Log, code, size);
     strcat(m_Log, ";");
+    if (size == 5 && strncmp(code, "raise", size) == 0) {
+        return (LUA_RESULT) {
+            .code = LUA_ERRRUN,
+            .message = String_Format("raised"),
+        };
+    }
     return (LUA_RESULT) { .code = LUA_OK, .message = nullptr };
 }
 
@@ -128,5 +140,38 @@ TEST(a_mod_script_in_a_folder_runs_once_from_its_mod)
     M_Mount();
     CHECK(Result_Absorb(LUA_RunStartupScripts()));
     CHECK_EQ_STR(m_Log, "a:init;");
+    M_End();
+}
+
+TEST(a_failed_mod_script_skips_only_the_rest_of_its_mod)
+{
+    M_Begin();
+    M_Write("game/keep", "");
+    M_Write("mods/a/mod.txt", "");
+    M_Write("mods/a/lua/startup/1.lua", "raise");
+    M_Write("mods/a/lua/startup/2.lua", "after");
+    M_Write("mods/b/mod.txt", "");
+    M_Write("mods/b/lua/startup/1.lua", "from b");
+    M_Mount();
+    CHECK(Result_Absorb(LUA_RunStartupScripts()));
+    CHECK_EQ_STR(m_Log, "a:raise;b:from b;");
+    CHECK(GameMods_HasScriptFailed(0));
+    CHECK(!GameMods_HasScriptFailed(1));
+    CHECK(GameMods_IsEnabled(0));
+    CHECK(GameMods_IsEnabled(1));
+    M_End();
+}
+
+TEST(a_failed_game_script_stops_every_script_after_it)
+{
+    M_Begin();
+    M_Write("game/lua/startup/raise.lua", "");
+    M_Write("mods/a/mod.txt", "");
+    M_Write("mods/a/lua/startup/1.lua", "from a");
+    M_Write("mods/b/mod.txt", "");
+    M_Mount();
+    CHECK(!Result_Absorb(LUA_RunStartupScripts()));
+    CHECK_EQ_STR(m_Log, "tree:lua/startup/raise.lua;");
+    CHECK(!GameMods_HasScriptFailed(0));
     M_End();
 }

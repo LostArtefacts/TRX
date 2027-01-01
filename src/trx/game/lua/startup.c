@@ -124,13 +124,22 @@ RESULT LUA_RunStartupScripts(void)
     RESULT result = OK;
     for (int32_t i = 0; i < paths->count; i++) {
         M_SCRIPT *const script = Vector_Get(paths, i);
-        if (IS_OK(result)) {
+        const bool from_mod = script->mod >= 0;
+        if (IS_OK(result)
+            && !(from_mod && GameMods_HasScriptFailed(script->mod))) {
             LOG_INFO("Running Lua startup script: %s", script->path);
             m_ScriptDir = script->dir;
             LUA_RESULT res = M_RunScript(script);
             m_ScriptDir = nullptr;
             if (res.code != LUA_OK) {
-                result = FAIL("%s", res.message);
+                if (from_mod) {
+                    LOG_ERROR(
+                        "Mod %s failed at startup script %s: %s",
+                        GameMods_GetId(script->mod), script->path, res.message);
+                    GameMods_MarkScriptFailed(script->mod);
+                } else {
+                    result = FAIL("%s", res.message);
+                }
             }
             LUA_FreeResult(&res);
         }

@@ -39,6 +39,7 @@ The mods the game found for the loaded game.
     - <a id="mods.Mod.has_switch" name="mods.Mod.has_switch"></a>**`has_switch`**: boolean. Whether the mod has a switch in the settings. A mod with `setting(switch=no)` in `mod.txt` has none and always applies. *(read-only)*
     - <a id="mods.Mod.id" name="mods.Mod.id"></a>**`id`**: string. The mod's identifier: its folder or archive name in lowercase. *(read-only)*
     - <a id="mods.Mod.name" name="mods.Mod.name"></a>**`name`**: string. The mod's name in the player's language, as the settings show it. A mod with no name gives its identifier. *(read-only)*
+    - <a id="mods.Mod.script_failed" name="mods.Mod.script_failed"></a>**`script_failed`**: boolean. Whether a startup script of the mod failed. The remaining startup scripts of the mod then do not run, but the files of the mod stay in use. *(read-only)*
     - <a id="mods.Mod.tab" name="mods.Mod.tab"></a>**`tab`**: string. The settings tab that holds the switch of the mod: `gameplay_mods` unless `mod.txt` names another in `setting(tab=...)`. *(read-only)*
 
 ### Functions
