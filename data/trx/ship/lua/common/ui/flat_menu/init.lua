@@ -278,6 +278,18 @@ local function is_listed(object)
   return true
 end
 
+-- Returns where an item with no row sits after the rows: by the position the
+-- ring gives it, or by its object where the ring has none.
+---@param object integer
+---@return integer
+local function fallback_order(object)
+  local spec = ring.item(object)
+  if spec ~= nil then
+    return 1000 + spec.inv_pos
+  end
+  return 2000 + object
+end
+
 -- What Lara carries, in the order the original shows it.
 ---@return table[]
 local function contents()
@@ -288,13 +300,16 @@ local function contents()
       result[#result + 1] = {
         object = entry.object,
         count = entry.count,
-        order = items.order(entry.object) or 1000 + i,
+        order = items.order(entry.object) or fallback_order(entry.object),
         meshes = attachment.meshes_of(entry.object),
       }
     end
   end
   table.sort(result, function(a, b)
-    return a.order < b.order
+    if a.order ~= b.order then
+      return a.order < b.order
+    end
+    return a.object < b.object
   end)
   return result
 end

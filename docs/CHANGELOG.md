@@ -78,6 +78,7 @@
 
 **UI**
 - Fixed the flat pause menu offering the statistics and the options while a movie plays (TRX2341, regression from 1.12)
+- Fixed the items of the flat menu changing their order from one run to the next (TRX2346)
 
 **TR4**
 - Added a `remove_duplicates` property to pickups, which removes the other items of the same object from the level once Lara takes one (TRX2203)
