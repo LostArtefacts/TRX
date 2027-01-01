@@ -21,6 +21,9 @@ typedef struct {
     char *name;
     char *path;
     bool is_zip;
+    // The position of the entry among the entries of every mods folder, in
+    // folder order and then in name order. Of two mods with the same id, the
+    // mod with the higher order wins and the other is left out.
     int32_t order;
 } M_ENTRY;
 
@@ -54,7 +57,8 @@ typedef struct {
 typedef struct {
     char *id;
     char *setting_key;
-    // The folder or archive of the mod, to read its strings files from.
+    // The folder or archive of the mod. Its order decides which of two mods
+    // with the same id wins.
     M_ENTRY entry;
     M_MANIFEST manifest;
     bool enabled;
@@ -65,6 +69,20 @@ typedef struct {
 static VECTOR *m_Mods = nullptr;
 static GAME_MODS_SETTINGS_FUNC m_SettingsFunc = nullptr;
 
+// Orders the entries of one mods folder by name, with a zip archive before a
+// folder of the same name. No two entries of one folder compare equal.
+static int M_CompareListed(const void *const a, const void *const b)
+{
+    const M_ENTRY *const entry_a = a;
+    const M_ENTRY *const entry_b = b;
+    const int result = strcmp(entry_a->name, entry_b->name);
+    if (result != 0) {
+        return result;
+    }
+    return entry_a->is_zip == entry_b->is_zip ? 0 : entry_a->is_zip ? -1 : 1;
+}
+
+// Orders the entries of every mods folder by name, then by order.
 static int M_CompareEntries(const void *const a, const void *const b)
 {
     const M_ENTRY *const entry_a = a;
@@ -114,7 +132,7 @@ static void M_ListEntries(const char *const dir, VECTOR *const entries)
     }
     FS_CloseDirectory(handle);
     qsort(
-        Vector_GetData(found), found->count, sizeof(M_ENTRY), M_CompareEntries);
+        Vector_GetData(found), found->count, sizeof(M_ENTRY), M_CompareListed);
     for (int32_t i = 0; i < found->count; i++) {
         Vector_Add(entries, Vector_Get(found, i));
     }
@@ -317,10 +335,25 @@ static void M_FreeMod(M_MOD *const mod)
     Memory_Free(mod);
 }
 
+static M_MOD *M_GetMod(const int32_t index)
+{
+    return *(M_MOD **)Vector_Get(m_Mods, index);
+}
+
+static int32_t M_FindMod(const char *const id)
+{
+    for (int32_t i = 0; i < m_Mods->count; i++) {
+        if (strcmp(M_GetMod(i)->id, id) == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
 static void M_FreeMods(void)
 {
     for (int32_t i = 0; m_Mods != nullptr && i < m_Mods->count; i++) {
-        M_FreeMod(*(M_MOD **)Vector_Get(m_Mods, i));
+        M_FreeMod(M_GetMod(i));
     }
     if (m_Mods != nullptr) {
         Vector_Free(m_Mods);
@@ -454,7 +487,6 @@ int32_t GameMods_Mount(
 
     M_FreeMods();
     m_Mods = Vector_Create(sizeof(M_MOD *));
-    VECTOR *const mod_entries = Vector_Create(sizeof(M_ENTRY *));
     for (int32_t i = 0; i < entries->count; i++) {
         M_ENTRY *const entry = Vector_Get(entries, i);
         char *text = nullptr;
@@ -468,29 +500,50 @@ int32_t GameMods_Mount(
             .name = Memory_DupStr(entry->name),
             .path = Memory_DupStr(entry->path),
             .is_zip = entry->is_zip,
+            .order = entry->order,
         };
         mod->manifest = M_ReadManifest(text);
         Memory_Free(text);
         if (mod->manifest.has_switch) {
             mod->setting_key = String_Format("mods.%s.enabled", mod->id);
         }
+        const int32_t same = M_FindMod(mod->id);
+        if (same != -1) {
+            M_MOD *const same_mod = M_GetMod(same);
+            const bool replaces = mod->entry.order > same_mod->entry.order;
+            const M_MOD *const kept = replaces ? mod : same_mod;
+            M_MOD *const dropped = replaces ? same_mod : mod;
+            LOG_WARNING(
+                "Mod %s (%s) wins over mod %s (%s), which has the same id",
+                kept->entry.name, kept->entry.path, dropped->entry.name,
+                dropped->entry.path);
+            M_FreeMod(dropped);
+            if (!replaces) {
+                continue;
+            }
+            Vector_RemoveAt(m_Mods, same);
+        }
+        Vector_Add(m_Mods, &mod);
+    }
+    for (int32_t i = 0; i < m_Mods->count;) {
+        M_MOD *const mod = M_GetMod(i);
         const int32_t games = mod->manifest.games;
         if (games != 0 && (games & (1 << (engine_version - 1))) == 0) {
             char *const described = M_DescribeGames(games);
-            LOG_INFO("Mod %s is for %s only", entry->name, described);
+            LOG_INFO("Mod %s is for %s only", mod->entry.name, described);
             Memory_Free(described);
             M_FreeMod(mod);
+            Vector_RemoveAt(m_Mods, i);
             continue;
         }
-        Vector_Add(m_Mods, &mod);
-        Vector_Add(mod_entries, &entry);
+        i++;
     }
 
     GAME_MOD_SETTING *const values = Memory_Alloc(
         sizeof(GAME_MOD_SETTING) * (m_Mods->count > 0 ? m_Mods->count : 1));
     int32_t value_count = 0;
     for (int32_t i = 0; i < m_Mods->count; i++) {
-        const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, i);
+        const M_MOD *const mod = M_GetMod(i);
         if (mod->setting_key != nullptr) {
             values[value_count++] = (GAME_MOD_SETTING) {
                 .key = mod->setting_key,
@@ -506,8 +559,8 @@ int32_t GameMods_Mount(
     int32_t mounted = 0;
     int32_t value_index = 0;
     for (int32_t i = 0; i < m_Mods->count; i++) {
-        M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, i);
-        const M_ENTRY *const entry = *(M_ENTRY **)Vector_Get(mod_entries, i);
+        M_MOD *const mod = M_GetMod(i);
+        const M_ENTRY *const entry = &mod->entry;
         const bool switched_on =
             mod->setting_key == nullptr || values[value_index++].value;
         if (!switched_on) {
@@ -530,7 +583,6 @@ int32_t GameMods_Mount(
         }
     }
     Memory_Free(values);
-    Vector_Free(mod_entries);
     M_FreeEntries(entries);
     return mounted;
 }
@@ -547,56 +599,56 @@ int32_t GameMods_GetCount(void)
 
 const char *GameMods_GetId(const int32_t index)
 {
-    const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
+    const M_MOD *const mod = M_GetMod(index);
     return mod->id;
 }
 
 const char *GameMods_GetSettingKey(const int32_t index)
 {
-    const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
+    const M_MOD *const mod = M_GetMod(index);
     return mod->setting_key;
 }
 
 bool GameMods_HasSwitch(const int32_t index)
 {
-    const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
+    const M_MOD *const mod = M_GetMod(index);
     return mod->manifest.has_switch;
 }
 
 const char *GameMods_GetTab(const int32_t index)
 {
-    const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
+    const M_MOD *const mod = M_GetMod(index);
     return mod->manifest.tab != nullptr ? mod->manifest.tab : "gameplay_mods";
 }
 
 const char *GameMods_GetAfter(const int32_t index)
 {
-    const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
+    const M_MOD *const mod = M_GetMod(index);
     return mod->manifest.after;
 }
 
 bool GameMods_IsEnabled(const int32_t index)
 {
-    const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
+    const M_MOD *const mod = M_GetMod(index);
     return mod->enabled;
 }
 
 VFS *GameMods_GetVfs(const int32_t index)
 {
-    const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
+    const M_MOD *const mod = M_GetMod(index);
     return mod->vfs;
 }
 
 char *GameMods_GetName(const int32_t index, const char *const lang)
 {
-    const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
+    const M_MOD *const mod = M_GetMod(index);
     char *const name = M_ReadSwitchText(mod, lang, "title");
     return name != nullptr ? name : Memory_DupStr(mod->id);
 }
 
 char *GameMods_GetDescription(const int32_t index, const char *const lang)
 {
-    const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
+    const M_MOD *const mod = M_GetMod(index);
     return M_ReadSwitchText(mod, lang, "description");
 }
 

@@ -37,10 +37,14 @@ typedef void (*GAME_MODS_SETTINGS_FUNC)(
 
 // Mounts the mods that apply to the game with engine_version at the root of
 // vfs, one priority each, starting at first_priority. mods_dirs lists the mods
-// folders from the ship root to the user data root, and a mod of a later
-// folder wins over one of an earlier folder. Mods mount in name order. Logs
-// each mod with the games it applies to, and warns about each entry that has
-// no mod.txt. Returns the number of mods mounted.
+// folders from the ship root to the user data root. Of two mods with the same
+// id, the mod of the later folder wins and the other is left out, with a
+// warning, even where game(...) limits the winner to another game. In one mods
+// folder, the mod whose name comes later in byte order wins, so a lowercase
+// letter wins over an uppercase one, and a folder wins over a zip archive of
+// the same name. Mods mount in name order.
+// Logs each mod with the games it applies to, and warns about each entry that
+// has no mod.txt. Returns the number of mods mounted.
 int32_t GameMods_Mount(
     VFS *vfs, const char *const *mods_dirs, int32_t count,
     int32_t engine_version, int32_t first_priority);
