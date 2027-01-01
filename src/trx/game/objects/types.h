@@ -159,6 +159,9 @@ typedef struct OBJECT {
     int16_t pivot_length;
     int16_t radius;
     int16_t shadow_size;
+    // The meshes, one bit each, that a shot aimed with the laser sight or a
+    // crossbow bolt can break off the item.
+    uint32_t explodable_meshbits;
     int16_t smartness;
     OBJECT_PROPERTY_SET properties;
     XYZ_BOOL base_rot;

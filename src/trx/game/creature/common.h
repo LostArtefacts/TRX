@@ -90,6 +90,11 @@ typedef struct {
     // Set the flame variant for flying body parts. Zero is ordinary fire.
     int16_t flame_variant;
 
+    // Limit how fast the flying body parts fly off and up. Zero takes the
+    // usual speed.
+    int16_t speed;
+    int16_t fall_speed;
+
     // Credits the death to an item for the kill statistics.
     const ITEM *sender;
 } CREATURE_DIE_ARGS;

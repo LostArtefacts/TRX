@@ -28,6 +28,10 @@
 // picks the faces at random.
 #define M_STATIC_DEBRIS_FACES   (-128)
 #define M_BOLT_DEBRIS_FACES     (-64)
+// How many bolt lengths past where it stops a bolt can still break a mesh,
+// and how many faces of the mesh fly off.
+#define M_AHEAD                 8
+#define M_MESH_DEBRIS_FACES     64
 // Makes debris take the shade of the bolt rather than of its room.
 #define M_DEBRIS_OWN_SHADE      0x400
 // clang-format on
@@ -98,7 +102,16 @@ static void M_HitItems(
             Gun_SmashItem(Item_GetIndex(target));
             continue;
         }
-        // TODO: TR4 bolts also break the skeletons, which TRX lacks.
+        if (Object_Get(target->object_id)->explodable_meshbits != 0) {
+            // The bolt breaks a mesh off and does nothing else to the item.
+            const XYZ_32 ahead = {
+                .x = item->pos.x + (item->pos.x - old_pos.pos.x) * M_AHEAD,
+                .y = item->pos.y + (item->pos.y - old_pos.pos.y) * M_AHEAD,
+                .z = item->pos.z + (item->pos.z - old_pos.pos.z) * M_AHEAD,
+            };
+            Gun_ShatterHitMesh(target, old_pos.pos, ahead, M_MESH_DEBRIS_FACES);
+            continue;
+        }
         if (!Object_Get(target->object_id)->intelligent
             || !Item_CanBeProjectileTarget(target)) {
             continue;

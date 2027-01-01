@@ -43,6 +43,9 @@ void Sparks_TriggerSideFlame(
     XYZ_32 pos, int32_t angle, int32_t speed, bool pilot);
 
 void Sparks_TriggerDartSmoke(XYZ_32 pos, XZ_32 vel, bool hit);
+// Lifts a puff of dust where a skeleton climbs out of the ground, drifting
+// along the yaw.
+void Sparks_TriggerRiseDust(XYZ_32 pos, int16_t yaw);
 
 void Sparks_TriggerPickupAid(XYZ_32 pos, XZ_32 vel);
 
