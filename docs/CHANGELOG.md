@@ -6,6 +6,7 @@
 - Added the `setting(tab=..., after=..., old=...)` call to `mod.txt`, which lets a mod place its switch on another settings tab and name the setting that the switch replaces
 - Added `setting(switch=no)` to `mod.txt`, which gives a mod no switch, so that it always applies while it is installed
 - Added support for a game flow to switch a mod on or off with `enforced_config`
+- Added support for a mod startup script to fail without stopping the game
 - Changed the BFG9000 to be a mod, which the gameplay settings can switch off
 - Changed the layered secret music setting to be a mod, in the same place in the sound settings
 - Changed the water color settings to be a mod, which stays in Graphic Options → Visuals

@@ -28,11 +28,12 @@ local M = h.module("mods")
 ---end
 ---```
 ---@class (exact) trx.mods.Mod
----@trx.readonly id, name, description, enabled, has_switch, tab, after
+---@trx.readonly id, name, description, enabled, script_failed, has_switch, tab, after
 ---@field id string The mod's identifier: its folder or archive name in lowercase.
 ---@field name string The mod's name in the player's language, as the settings show it. A mod with no name gives its identifier.
 ---@field description string? The mod's description in the player's language, or `nil` if it has none.
 ---@field enabled boolean Whether the mod applies in this session. The saved switch is the setting `mods.<id>.enabled`.
+---@field script_failed boolean Whether a startup script of the mod failed. The remaining startup scripts of the mod then do not run, but the files of the mod stay in use.
 ---@field has_switch boolean Whether the mod has a switch in the settings. A mod with `setting(switch=no)` in `mod.txt` has none and always applies. <!--noref: mod.txt-->
 ---@field tab string The settings tab that holds the switch of the mod: `gameplay_mods` unless `mod.txt` names another in `setting(tab=...)`. <!--noref: mod.txt, gameplay_mods-->
 ---@field after string? The setting that the switch sits below, from `setting(after=...)` in `mod.txt`, or `nil` if it has none. <!--noref: mod.txt-->
@@ -56,6 +57,11 @@ local Mod = h.class("mods.Mod", {
     enabled = {
       get = function(self)
         return self._enabled
+      end,
+    },
+    script_failed = {
+      get = function(self)
+        return raw.script_failed(self._index) == true
       end,
     },
     has_switch = {

@@ -28,6 +28,11 @@ bool GameMods_IsEnabled(const int32_t index)
     return false;
 }
 
+bool GameMods_HasScriptFailed(const int32_t index)
+{
+    return false;
+}
+
 bool GameMods_HasSwitch(const int32_t index)
 {
     return false;

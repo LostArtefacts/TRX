@@ -61,6 +61,11 @@ const char *GameMods_GetSettingKey(int32_t index);
 bool GameMods_IsEnabled(int32_t index);
 bool GameMods_HasSwitch(int32_t index);
 
+// Records that a startup script of the mod failed. GameMods_HasScriptFailed
+// then returns true. The files of the mod stay mounted.
+void GameMods_MarkScriptFailed(int32_t index);
+bool GameMods_HasScriptFailed(int32_t index);
+
 // Returns the settings tab of the switch of a mod, gameplay_mods by default,
 // and the setting that the switch sits below, or nullptr for none.
 const char *GameMods_GetTab(int32_t index);

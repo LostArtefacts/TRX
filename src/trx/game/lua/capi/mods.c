@@ -57,6 +57,19 @@ static int M_L_ModGet(lua_State *const L)
     return 1;
 }
 
+// trxc.mods.script_failed(index: integer): boolean?
+// The index counts from 0.
+static int M_L_ModScriptFailed(lua_State *const L)
+{
+    int32_t index;
+    if (!M_CheckIndex(L, &index)) {
+        lua_pushnil(L);
+        return 1;
+    }
+    lua_pushboolean(L, GameMods_HasScriptFailed(index));
+    return 1;
+}
+
 // trxc.mods.name(index: integer): string?
 static int M_L_ModName(lua_State *const L)
 {
@@ -82,8 +95,11 @@ static int M_L_ModDescription(lua_State *const L)
 }
 
 static const luaL_Reg m_Module[] = {
-    { "count", M_L_ModCount }, { "get", M_L_ModGet },
-    { "name", M_L_ModName },   { "description", M_L_ModDescription },
+    { "count", M_L_ModCount },
+    { "get", M_L_ModGet },
+    { "script_failed", M_L_ModScriptFailed },
+    { "name", M_L_ModName },
+    { "description", M_L_ModDescription },
     { nullptr, nullptr },
 };
 

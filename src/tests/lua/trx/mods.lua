@@ -30,6 +30,14 @@ test("a mod says whether it applies", function()
   assert(trx.mods.get("gun").enabled == false)
 end)
 
+test("a mod says whether a startup script of it failed", function()
+  local gun = trx.mods.get("gun")
+  assert(gun.script_failed == false)
+  fake.fail_script(1)
+  assert(gun.script_failed == true)
+  assert(trx.mods.get("bfg").script_failed == false)
+end)
+
 test("a mod says whether it has a switch", function()
   assert(trx.mods.get("bfg").has_switch == false)
   assert(trx.mods.get("gun").has_switch == true)
@@ -51,6 +59,9 @@ test("a mod has no writable members", function()
   end))
   assert(not pcall(function()
     bfg.enabled = false
+  end))
+  assert(not pcall(function()
+    bfg.script_failed = true
   end))
   assert(not pcall(function()
     bfg.tab = "x"

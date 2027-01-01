@@ -94,6 +94,13 @@ TRX runs each script in `lua/startup/` of a mod after the startup scripts of
 the engine and of the game. The script receives its mod as its one argument,
 as a [`trx.mods.Mod`](lua/reference/MODS.md).
 
+When a startup script of a mod fails, the log gives the error, and the
+remaining scripts of that mod do not run. The files of the mod stay in use, and
+what the earlier scripts of the mod set up stays in place, such as event
+handlers and options. `trx.mods.Mod.script_failed` then gives `true`. The
+scripts of the other mods still run. A failed startup script of the engine or
+of the game stops the game.
+
 ## Options
 
 A mod declares its own options with `trx.config.declare`, with a key of the
