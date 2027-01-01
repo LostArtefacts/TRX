@@ -4,9 +4,12 @@
 - Added mods: each folder or zip archive in `mods/` with a `mod.txt` applies over the games, or only over the one game that `game(tr1)` names
 - Added a switch for each mod to the gameplay settings, with the name of the mod in the language of the player
 - Added the `setting(tab=..., after=..., old=...)` call to `mod.txt`, which lets a mod place its switch on another settings tab and name the setting that the switch replaces
-- Added `setting(switch=no)` to `mod.txt`, which gives a mod no switch, so that it always applies while it is installed
+- Added `setting(switch=no)` to `mod.txt`, which gives a mod no switch, so that the player cannot switch it off
 - Added support for a game flow to switch a mod on or off with `enforced_config`
 - Added support for a mod startup script to fail without stopping the game
+- Added `requires(...)` to `mod.txt`, for a mod that needs other mods
+- Added a message to the settings and the console that says when a mod does not apply, and why
+- Added `hidden()` to `mod.txt`, for a mod with no switch that the settings never name
 - Changed the BFG9000 to be a mod, which the gameplay settings can switch off
 - Changed the layered secret music setting to be a mod, in the same place in the sound settings
 - Changed the water color settings to be a mod, which stays in Graphic Options → Visuals
@@ -34,7 +37,7 @@
 
 **Lua**
 - Added `trx.files`, which reads the game files and lists a folder from the mod, the games it builds on and the configuration directory together, and writes files in the folders that the game writes to
-- Added `trx.mods`, which lists the mods and lets a mod share values with other mods through `trx.mods.Mod.exports`
+- Added `trx.mods`, which lists the mods, says why a mod does not apply and which mod it lacks, and lets a mod share values with other mods through `trx.mods.Mod.exports`
 - Added the `trx.rules.music.layer_secret` rule, which makes the secret music play over the level music
 - Added `trx.items.Item.include_in_kill_stats`, for leaving a spawned enemy out of the level kill statistics (TRX2206)
 - Added `trx.events.on_fmv_end`, which happens once a movie has finished or been skipped (TRX2152)

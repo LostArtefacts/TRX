@@ -5,6 +5,7 @@
 #include <trx/game/lua/utils/args.h>
 #include <trx/game/lua/utils/module.h>
 #include <trx/game/mods.h>
+#include <trx/game/mods/description.h>
 
 #include <lauxlib.h>
 
@@ -70,6 +71,47 @@ static int M_L_ModScriptFailed(lua_State *const L)
     return 1;
 }
 
+// trxc.mods.state(index: integer): { reason: integer?, missing: string?, missing_reason: integer? }?
+// The index counts from 0.
+static int M_L_ModState(lua_State *const L)
+{
+    int32_t index;
+    if (!M_CheckIndex(L, &index)) {
+        lua_pushnil(L);
+        return 1;
+    }
+    lua_createtable(L, 0, 3);
+    const GAME_MOD_REASON reason = GameMods_GetReason(index);
+    if (reason != GAME_MOD_REASON_NONE) {
+        lua_pushinteger(L, reason);
+        lua_setfield(L, -2, "reason");
+    }
+    const GAME_MOD_MISSING *const missing = GameMods_GetMissing(index);
+    if (missing != nullptr) {
+        lua_pushstring(L, missing->id);
+        lua_setfield(L, -2, "missing");
+        lua_pushinteger(L, missing->reason);
+        lua_setfield(L, -2, "missing_reason");
+    }
+    return 1;
+}
+
+// trxc.mods.reason_text(index: integer): string?
+// Returns the sentence that says why the mod does not apply or why its startup
+// scripts stopped, in the language of the player, or nil for none.
+static int M_L_ModReasonText(lua_State *const L)
+{
+    int32_t index;
+    if (!M_CheckIndex(L, &index)) {
+        lua_pushnil(L);
+        return 1;
+    }
+    return M_PushOwnedString(
+        L,
+        GameModDescription_GetReasonText(
+            index, Locale_GetCode(LOCALE_ROLE_TEXT)));
+}
+
 // trxc.mods.name(index: integer): string?
 static int M_L_ModName(lua_State *const L)
 {
@@ -98,6 +140,8 @@ static const luaL_Reg m_Module[] = {
     { "count", M_L_ModCount },
     { "get", M_L_ModGet },
     { "script_failed", M_L_ModScriptFailed },
+    { "state", M_L_ModState },
+    { "reason_text", M_L_ModReasonText },
     { "name", M_L_ModName },
     { "description", M_L_ModDescription },
     { nullptr, nullptr },

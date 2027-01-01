@@ -114,7 +114,8 @@ RESULT LUA_RunStartupScripts(void)
 
     VECTOR *const paths = Vector_Create(sizeof(M_SCRIPT));
     M_ListStartupScripts(Vfs_GetGameTree(), -1, paths);
-    for (int32_t i = 0; i < GameMods_GetCount(); i++) {
+    for (int32_t n = 0; n < GameMods_GetCount(); n++) {
+        const int32_t i = GameMods_GetMountIndex(n);
         const VFS *const vfs = GameMods_GetVfs(i);
         if (vfs != nullptr) {
             M_ListStartupScripts(vfs, i, paths);
@@ -126,7 +127,9 @@ RESULT LUA_RunStartupScripts(void)
         M_SCRIPT *const script = Vector_Get(paths, i);
         const bool from_mod = script->mod >= 0;
         if (IS_OK(result)
-            && !(from_mod && GameMods_HasScriptFailed(script->mod))) {
+            && !(
+                from_mod
+                && GameMods_GetReason(script->mod) != GAME_MOD_REASON_NONE)) {
             LOG_INFO("Running Lua startup script: %s", script->path);
             m_ScriptDir = script->dir;
             LUA_RESULT res = M_RunScript(script);

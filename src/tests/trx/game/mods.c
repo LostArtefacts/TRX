@@ -5,8 +5,11 @@
 #include <trx/core/file.h>
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
+#include <trx/core/utils.h>
 #include <trx/core/vfs.h>
+#include <trx/game/game_strings/entries.h>
 #include <trx/game/mods.h>
+#include <trx/game/mods/description.h>
 
 #include <ftw.h>
 #include <stdint.h>
@@ -193,6 +196,30 @@ static void M_CaptureOldKey(
     CHECK_EQ_INT(count, 2);
     m_OldKey = settings[0].old_key;
     CHECK(settings[1].old_key == nullptr);
+}
+
+static void M_BreakBaseZip(
+    GAME_MOD_SETTING *const settings, const int32_t count)
+{
+    CHECK_EQ_INT(count, 1);
+    CHECK_EQ_STR(settings[0].key, "mods.base.enabled");
+    M_Write("mods/base.zip", "not a zip");
+}
+
+static void M_BreakBaseZipNoSwitch(
+    GAME_MOD_SETTING *const settings, const int32_t count)
+{
+    M_Write("mods/base.zip", "not a zip");
+}
+
+static int32_t M_FindById(const char *const id)
+{
+    for (int32_t i = 0; i < GameMods_GetCount(); i++) {
+        if (strcmp(GameMods_GetId(i), id) == 0) {
+            return i;
+        }
+    }
+    return GAME_MOD_NONE;
 }
 
 static VFS *M_CreateGameVfs(void)
@@ -565,4 +592,485 @@ TEST(a_mod_with_no_switch_is_always_mounted)
     CHECK(GameMods_IsEnabled(1));
     Vfs_Destroy(vfs);
     M_End();
+}
+
+TEST(a_hidden_mod_has_no_switch_and_is_always_mounted)
+{
+    M_Begin();
+    M_Write("mods/pack/mod.txt", "hidden()\n");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 1);
+    CHECK(GameMods_IsHidden(0));
+    CHECK(!GameMods_HasSwitch(0));
+    CHECK(GameMods_IsEnabled(0));
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_hidden_mod_leaves_out_its_setting_call)
+{
+    M_Begin();
+    M_Write(
+        "mods/pack/mod.txt",
+        "hidden()\nsetting(switch=yes, tab=sound_misc, after=audio.key)\n");
+    M_Write("mods/pack/images/title.webp", "modded");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 1);
+    M_CheckContent(vfs, "images/title.webp", "modded");
+    CHECK(GameMods_IsHidden(0));
+    CHECK(!GameMods_HasSwitch(0));
+    CHECK(GameMods_GetSettingKey(0) == nullptr);
+    CHECK_EQ_STR(GameMods_GetTab(0), "gameplay_mods");
+    CHECK(GameMods_GetAfter(0) == nullptr);
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_mod_applies_with_the_mods_it_requires)
+{
+    M_Begin();
+    M_Write("mods/outfits/mod.txt", "setting(switch=no)\n");
+    M_Write("mods/pack/mod.txt", "requires(outfits)\nhidden()\n");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 2);
+    CHECK_EQ_STR(GameMods_GetId(1), "pack");
+    CHECK(GameMods_IsEnabled(1));
+    CHECK(GameMods_GetMissing(1) == nullptr);
+    CHECK(GameMods_GetReason(1) == GAME_MOD_REASON_NONE);
+    CHECK_EQ_INT(M_FindById("pack"), 1);
+    CHECK_EQ_INT(GameMods_GetMountIndex(2), GAME_MOD_NONE);
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_required_mod_for_another_game_is_skipped)
+{
+    M_Begin();
+    M_Write("mods/outfits/mod.txt", "setting(switch=no)\n");
+    M_Write("mods/pack1/mod.txt", "game(tr1)\nrequires(outfits)\nhidden()\n");
+    M_Write("mods/pack2/mod.txt", "game(tr2)\nrequires(outfits)\nhidden()\n");
+    M_Write("mods/set/mod.txt", "requires(outfits, pack1, pack2)\n");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 3);
+    const int32_t set = M_FindById("set");
+    CHECK(GameMods_IsEnabled(set));
+    CHECK(GameMods_GetMissing(set) == nullptr);
+    Vfs_Destroy(vfs);
+
+    VFS *const vfs2 = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs2, 2), 3);
+    CHECK(GameMods_IsEnabled(M_FindById("set")));
+    Vfs_Destroy(vfs2);
+    M_End();
+}
+
+TEST(a_mod_comes_after_the_mods_it_requires)
+{
+    M_Begin();
+    M_Write("mods/a_pack/mod.txt", "requires(outfits)\nhidden()\n");
+    M_Write("mods/b_other/mod.txt", "setting(switch=no)\n");
+    M_Write("mods/outfits/mod.txt", "setting(switch=no)\n");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 3);
+    CHECK_EQ_STR(GameMods_GetId(GameMods_GetMountIndex(0)), "b_other");
+    CHECK_EQ_STR(GameMods_GetId(GameMods_GetMountIndex(1)), "outfits");
+    CHECK_EQ_STR(GameMods_GetId(GameMods_GetMountIndex(2)), "a_pack");
+    CHECK_EQ_STR(GameMods_GetId(0), "a_pack");
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_mod_moves_only_behind_the_mods_it_requires)
+{
+    M_Begin();
+    M_Write("mods/a_pack/mod.txt", "requires(outfits)\nhidden()\n");
+    M_Write("mods/b_other/mod.txt", "setting(switch=no)\n");
+    M_Write("mods/outfits/mod.txt", "setting(switch=no)\n");
+    M_Write("mods/z_late/mod.txt", "setting(switch=no)\n");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 4);
+    CHECK_EQ_STR(GameMods_GetId(GameMods_GetMountIndex(0)), "b_other");
+    CHECK_EQ_STR(GameMods_GetId(GameMods_GetMountIndex(1)), "outfits");
+    CHECK_EQ_STR(GameMods_GetId(GameMods_GetMountIndex(2)), "a_pack");
+    CHECK_EQ_STR(GameMods_GetId(GameMods_GetMountIndex(3)), "z_late");
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_mod_of_a_cycle_comes_before_the_mods_that_require_it)
+{
+    M_Begin();
+    M_Write("mods/a/mod.txt", "requires(b)\n");
+    M_Write("mods/b/mod.txt", "requires(a)\n");
+    M_Write("mods/c/mod.txt", "requires(a)\n");
+    VFS *const vfs = M_CreateGameVfs();
+    M_Mount(vfs, 1);
+    CHECK_EQ_STR(GameMods_GetId(GameMods_GetMountIndex(0)), "a");
+    CHECK_EQ_STR(GameMods_GetId(GameMods_GetMountIndex(1)), "b");
+    CHECK_EQ_STR(GameMods_GetId(GameMods_GetMountIndex(2)), "c");
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_mod_that_requires_itself_is_not_mounted)
+{
+    M_Begin();
+    M_Write("mods/a/mod.txt", "requires(a)\n");
+    M_Write("mods/b/mod.txt", "setting(switch=no)\n");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 1);
+    CHECK(!GameMods_IsEnabled(M_FindById("a")));
+    CHECK(GameMods_IsEnabled(M_FindById("b")));
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(no_mod_of_a_cycle_of_requirements_is_mounted)
+{
+    M_Begin();
+    M_Write("mods/a/mod.txt", "requires(b)\n");
+    M_Write("mods/b/mod.txt", "requires(c)\n");
+    M_Write("mods/c/mod.txt", "requires(a)\n");
+    M_Write("mods/d/mod.txt", "requires(a)\n");
+    M_Write("mods/e/mod.txt", "setting(switch=no)\n");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 1);
+    CHECK(!GameMods_IsEnabled(M_FindById("a")));
+    CHECK(!GameMods_IsEnabled(M_FindById("b")));
+    CHECK(!GameMods_IsEnabled(M_FindById("c")));
+    CHECK(!GameMods_IsEnabled(M_FindById("d")));
+    CHECK_EQ_INT(GameMods_GetReason(0), GAME_MOD_REASON_CYCLE);
+    CHECK_EQ_INT(GameMods_GetReason(1), GAME_MOD_REASON_CYCLE);
+    CHECK_EQ_INT(GameMods_GetReason(2), GAME_MOD_REASON_CYCLE);
+    CHECK(GameMods_GetMissing(0) == nullptr);
+    CHECK(GameMods_GetMissing(1) == nullptr);
+    CHECK(GameMods_GetMissing(2) == nullptr);
+    CHECK_EQ_STR(GameMods_GetMissing(3)->id, "a");
+    CHECK_EQ_INT(GameMods_GetReason(3), GAME_MOD_REASON_LACKS_REQUIREMENT);
+    CHECK_EQ_INT(GameMods_GetMissing(3)->reason, GAME_MOD_REASON_CYCLE);
+    CHECK(GameMods_IsEnabled(M_FindById("e")));
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_mod_requires_more_mods_than_one_call_takes)
+{
+    M_Begin();
+    const char *const ids[] = { "a", "b", "c", "d", "e", "f", "g", "h", "i" };
+    for (int32_t i = 0; i < (int32_t)ARRAY_SIZE(ids); i++) {
+        M_Write(
+            String_FormatStatic("mods/%s/mod.txt", ids[i]),
+            "setting(switch=no)\n");
+    }
+    M_Write(
+        "mods/pack/mod.txt",
+        "requires(a, b, c, d, e, f, g, h)\nrequires(i, z)\nhidden()\n");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 9);
+    CHECK_EQ_STR(GameMods_GetId(9), "pack");
+    CHECK_EQ_STR(GameMods_GetMissing(9)->id, "z");
+    CHECK_EQ_INT(GameMods_GetMissing(9)->reason, GAME_MOD_REASON_NOT_INSTALLED);
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_mod_missing_what_it_requires_is_not_mounted)
+{
+    M_Begin();
+    M_Write("mods/base/mod.txt", "requires(outfits)\nhidden()\n");
+    M_Write("mods/pack/mod.txt", "requires(base)\nhidden()\n");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 0);
+    CHECK_EQ_STR(GameMods_GetMissing(0)->id, "outfits");
+    CHECK(!GameMods_IsEnabled(0));
+    CHECK_EQ_STR(GameMods_GetMissing(1)->id, "outfits");
+    CHECK_EQ_INT(GameMods_GetMissing(1)->reason, GAME_MOD_REASON_NOT_INSTALLED);
+    CHECK_EQ_INT(GameMods_GetReason(1), GAME_MOD_REASON_LACKS_REQUIREMENT);
+    CHECK(!GameMods_IsEnabled(1));
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_required_id_turns_into_an_id_like_a_mod_name)
+{
+    M_Begin();
+    M_Write("mods/my_base/mod.txt", "");
+    M_Write("mods/pack/mod.txt", "requires(\"My Base\")\n");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 2);
+    CHECK(GameMods_GetMissing(1) == nullptr);
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_hidden_mod_that_fails_is_the_missing_mod_of_a_visible_one)
+{
+    M_Begin();
+    const M_ITEM items[] = { { "mod.txt", "hidden()\n" } };
+    M_WriteZip("mods/base.zip", items, 1);
+    M_Write("mods/pack/mod.txt", "requires(base)\n");
+    GameMods_SetSettingsFunc(M_BreakBaseZipNoSwitch);
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 0);
+    CHECK_EQ_STR(GameMods_GetMissing(1)->id, "base");
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_mod_that_needs_a_mod_that_fails_to_mount_is_not_mounted)
+{
+    M_Begin();
+    const M_ITEM items[] = { { "mod.txt", "" } };
+    M_WriteZip("mods/base.zip", items, 1);
+    M_Write("mods/pack/mod.txt", "requires(base)\nhidden()\n");
+    GameMods_SetSettingsFunc(M_BreakBaseZip);
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 0);
+    CHECK(!GameMods_IsEnabled(0));
+    CHECK_EQ_INT(GameMods_GetReason(0), GAME_MOD_REASON_MOUNT_FAILED);
+    CHECK_EQ_STR(GameMods_GetId(1), "pack");
+    CHECK_EQ_STR(GameMods_GetMissing(1)->id, "base");
+    CHECK_EQ_INT(GameMods_GetMissing(1)->reason, GAME_MOD_REASON_MOUNT_FAILED);
+    CHECK(!GameMods_IsEnabled(1));
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_switched_off_mod_names_the_mod_it_needs)
+{
+    M_Begin();
+    M_Write("mods/Big Gun/mod.txt", "requires(absent)\n");
+    GameMods_SetSettingsFunc(M_SetSettings);
+    m_SettingValue = false;
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 0);
+    CHECK_EQ_INT(GameMods_GetReason(0), GAME_MOD_REASON_SWITCHED_OFF);
+    CHECK_EQ_STR(GameMods_GetMissing(0)->id, "absent");
+    CHECK_EQ_INT(GameMods_GetMissing(0)->reason, GAME_MOD_REASON_NOT_INSTALLED);
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_failed_script_stops_the_mods_that_require_the_mod)
+{
+    M_Begin();
+    M_Write("mods/a/mod.txt", "setting(switch=no)\n");
+    M_Write("mods/b/mod.txt", "requires(a)\nhidden()\n");
+    M_Write("mods/c/mod.txt", "requires(b)\n");
+    M_Write("mods/d/mod.txt", "setting(switch=no)\n");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 4);
+    GameMods_MarkScriptFailed(0);
+    CHECK(GameMods_HasScriptFailed(0));
+    CHECK_EQ_INT(GameMods_GetReason(0), GAME_MOD_REASON_SCRIPT_FAILED);
+    CHECK(!GameMods_HasScriptFailed(1));
+    CHECK_EQ_STR(GameMods_GetMissing(1)->id, "a");
+    CHECK_EQ_INT(GameMods_GetMissing(1)->reason, GAME_MOD_REASON_SCRIPT_FAILED);
+    CHECK_EQ_STR(GameMods_GetMissing(2)->id, "a");
+    CHECK_EQ_INT(GameMods_GetReason(2), GAME_MOD_REASON_LACKS_REQUIREMENT);
+    CHECK_EQ_INT(GameMods_GetReason(3), GAME_MOD_REASON_NONE);
+    for (int32_t i = 0; i < 4; i++) {
+        CHECK(GameMods_IsEnabled(i));
+    }
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_failed_script_of_a_hidden_mod_stops_the_mods_that_require_it)
+{
+    M_Begin();
+    M_Write("mods/a/mod.txt", "hidden()\n");
+    M_Write("mods/b/mod.txt", "requires(a)\nhidden()\n");
+    M_Write("mods/c/mod.txt", "requires(b)\n");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 3);
+    GameMods_MarkScriptFailed(0);
+    CHECK_EQ_STR(GameMods_GetMissing(2)->id, "a");
+    CHECK_EQ_INT(GameMods_GetMissing(2)->index, 0);
+    CHECK_EQ_INT(GameMods_GetMissing(2)->reason, GAME_MOD_REASON_SCRIPT_FAILED);
+    CHECK_EQ_INT(GameMods_GetReason(2), GAME_MOD_REASON_LACKS_REQUIREMENT);
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_failed_script_is_the_missing_mod_of_a_switched_off_mod)
+{
+    M_Begin();
+    M_Write("mods/base/mod.txt", "setting(switch=no)\n");
+    M_Write("mods/gun/mod.txt", "requires(base)\n");
+    GameMods_SetSettingsFunc(M_SetGunSettings);
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 1);
+    CHECK(GameMods_GetMissing(1) == nullptr);
+    GameMods_MarkScriptFailed(0);
+    CHECK_EQ_INT(GameMods_GetReason(1), GAME_MOD_REASON_SWITCHED_OFF);
+    CHECK_EQ_STR(GameMods_GetMissing(1)->id, "base");
+    CHECK_EQ_INT(GameMods_GetMissing(1)->reason, GAME_MOD_REASON_SCRIPT_FAILED);
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(every_mod_that_requires_itself_through_others_is_in_a_cycle)
+{
+    M_Begin();
+    M_Write("mods/a/mod.txt", "requires(b, c)\n");
+    M_Write("mods/b/mod.txt", "requires(a)\n");
+    M_Write("mods/c/mod.txt", "requires(a)\n");
+    M_Write("mods/d/mod.txt", "requires(c)\n");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 0);
+    CHECK_EQ_INT(GameMods_GetReason(0), GAME_MOD_REASON_CYCLE);
+    CHECK_EQ_INT(GameMods_GetReason(1), GAME_MOD_REASON_CYCLE);
+    CHECK_EQ_INT(GameMods_GetReason(2), GAME_MOD_REASON_CYCLE);
+    CHECK_EQ_INT(GameMods_GetReason(3), GAME_MOD_REASON_LACKS_REQUIREMENT);
+    CHECK_EQ_STR(GameMods_GetMissing(3)->id, "c");
+    CHECK_EQ_INT(GameMods_GetMissing(3)->reason, GAME_MOD_REASON_CYCLE);
+    CHECK_EQ_STR(GameMods_GetId(GameMods_GetMountIndex(3)), "d");
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_mod_reached_only_through_a_finished_part_of_a_cycle_is_in_it)
+{
+    M_Begin();
+    M_Write("mods/a/mod.txt", "requires(b, c)\n");
+    M_Write("mods/b/mod.txt", "requires(a)\n");
+    M_Write("mods/c/mod.txt", "requires(b)\n");
+    M_Write("mods/d/mod.txt", "setting(switch=no)\n");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 1);
+    CHECK_EQ_INT(GameMods_GetReason(0), GAME_MOD_REASON_CYCLE);
+    CHECK_EQ_INT(GameMods_GetReason(1), GAME_MOD_REASON_CYCLE);
+    CHECK_EQ_INT(GameMods_GetReason(2), GAME_MOD_REASON_CYCLE);
+    CHECK_EQ_INT(GameMods_GetReason(3), GAME_MOD_REASON_NONE);
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(a_failed_script_leaves_a_mod_that_lacked_a_mod_at_mount_as_it_was)
+{
+    M_Begin();
+    M_Write("mods/a/mod.txt", "setting(switch=no)\n");
+    M_Write("mods/b/mod.txt", "requires(a, absent)\n");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 1);
+    GameMods_MarkScriptFailed(0);
+    CHECK_EQ_INT(GameMods_GetReason(1), GAME_MOD_REASON_LACKS_REQUIREMENT);
+    CHECK_EQ_STR(GameMods_GetMissing(1)->id, "absent");
+    CHECK_EQ_INT(GameMods_GetMissing(1)->reason, GAME_MOD_REASON_NOT_INSTALLED);
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+static void M_SetGunOff(GAME_MOD_SETTING *const settings, const int32_t count)
+{
+    for (int32_t i = 0; i < count; i++) {
+        settings[i].value = strcmp(settings[i].key, "mods.gun.enabled") != 0;
+    }
+}
+
+static void M_CheckDescription(const int32_t index, const char *const expected)
+{
+    char *const text = GameModDescription_Build(index, "en");
+    CHECK_EQ_STR(text, expected);
+    Memory_Free(text);
+}
+
+TEST(a_switch_names_a_required_mod_by_its_name)
+{
+    GameString_Reset();
+    M_Begin();
+    M_Write("mods/gun/mod.txt", "");
+    M_Write(
+        "mods/gun/cfg/strings.txt", "settings/mods.gun.enabled/title = Gun\n");
+    M_Write("mods/pack/mod.txt", "requires(gun)\n");
+    M_Write(
+        "mods/pack/cfg/strings.txt",
+        "settings/mods.pack.enabled/description = Adds outfits.\n");
+    GameMods_SetSettingsFunc(M_SetGunOff);
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 0);
+    M_CheckDescription(
+        1,
+        "Adds outfits.\n\n"
+        "It needs the mod Gun, which is switched off.\n\n"
+        "The change applies when a game starts again.");
+    Vfs_Destroy(vfs);
+    M_End();
+    GameString_Clear();
+}
+
+TEST(a_switch_names_a_mod_that_is_not_installed_by_its_id)
+{
+    GameString_Reset();
+    M_Begin();
+    M_Write("mods/pack/mod.txt", "requires(absent)\n");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 0);
+    M_CheckDescription(
+        0,
+        "It needs the mod absent, which is not installed.\n\n"
+        "The change applies when a game starts again.");
+    Vfs_Destroy(vfs);
+    M_End();
+    GameString_Clear();
+}
+
+TEST(a_switch_does_not_name_a_hidden_mod)
+{
+    GameString_Reset();
+    M_Begin();
+    const M_ITEM items[] = { { "mod.txt", "hidden()\n" } };
+    M_WriteZip("mods/base.zip", items, 1);
+    M_Write("mods/pack/mod.txt", "requires(base)\n");
+    GameMods_SetSettingsFunc(M_BreakBaseZipNoSwitch);
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 0);
+    M_CheckDescription(
+        1,
+        "It needs a mod that does not apply.\n\n"
+        "The change applies when a game starts again.");
+    Vfs_Destroy(vfs);
+    M_End();
+    GameString_Clear();
+}
+
+TEST(a_switch_says_that_a_hidden_mod_failed_at_a_startup_script)
+{
+    GameString_Reset();
+    M_Begin();
+    M_Write("mods/a/mod.txt", "hidden()\n");
+    M_Write("mods/b/mod.txt", "requires(a)\n");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 2);
+    GameMods_MarkScriptFailed(0);
+    M_CheckDescription(
+        1,
+        "It needs a mod that failed at a startup script.\n\n"
+        "The change applies when a game starts again.");
+    Vfs_Destroy(vfs);
+    M_End();
+    GameString_Clear();
+}
+
+TEST(a_switch_says_why_its_own_mod_does_not_apply)
+{
+    GameString_Reset();
+    M_Begin();
+    M_Write("mods/a/mod.txt", "requires(a)\n");
+    M_Write("mods/b/mod.txt", "");
+    VFS *const vfs = M_CreateGameVfs();
+    CHECK_EQ_INT(M_Mount(vfs, 1), 1);
+    M_CheckDescription(
+        0,
+        "It is in a cycle of requirements.\n\n"
+        "The change applies when a game starts again.");
+    GameMods_MarkScriptFailed(1);
+    M_CheckDescription(
+        1,
+        "It failed at a startup script.\n\n"
+        "The change applies when a game starts again.");
+    Vfs_Destroy(vfs);
+    M_End();
+    GameString_Clear();
 }

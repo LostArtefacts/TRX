@@ -6,7 +6,9 @@
 #include <trx/core/memory.h>
 #include <trx/core/result.h>
 #include <trx/core/strings.h>
+#include <trx/core/utils.h>
 #include <trx/core/vector.h>
+#include <trx/debug.h>
 #include <trx/game/game_strings/text.h>
 #include <trx/game/paths.h>
 
@@ -41,6 +43,16 @@ typedef struct {
     M_ARG args[M_MAX_ARGS];
 } M_CALL;
 
+// One id that requires(...) names.
+typedef struct {
+    char *id;
+    // The position of the mod in m_Mods while it is installed, else
+    // GAME_MOD_NONE.
+    int32_t index;
+    // Whether no mod of the game has the id, but a mod for another game has.
+    bool is_for_other_game;
+} M_REQUIREMENT;
+
 // What mod.txt says about its mod.
 typedef struct {
     // A bit mask of the engine versions the mod is for, 0 for all.
@@ -52,6 +64,11 @@ typedef struct {
     // The key that an older release saved the switch under, or nullptr.
     char *old_key;
     bool has_switch;
+    // Whether a setting() call asks for a switch or places it.
+    bool places_switch;
+    bool is_hidden;
+    // The mods that this mod needs, as M_REQUIREMENT entries.
+    VECTOR *requires;
 } M_MANIFEST;
 
 typedef struct {
@@ -63,12 +80,53 @@ typedef struct {
     M_MANIFEST manifest;
     bool enabled;
     bool script_failed;
+    GAME_MOD_REASON reason;
+    // The first required mod that does not apply, with a nullptr id where
+    // every required mod applies.
+    GAME_MOD_MISSING missing;
+    // The id of the hidden mod that requires the missing mod directly, where
+    // the mod reaches the missing mod through hidden mods, or nullptr.
+    const char *missing_via;
     // The mod alone, or nullptr while it is switched off.
     VFS *vfs;
 } M_MOD;
 
+typedef struct {
+    // The visit number of each mod, counted from 1, or 0 before its visit.
+    int32_t *visit;
+    // The lowest visit number that the mod reaches through mods on the stack.
+    int32_t *low;
+    bool *on_stack;
+    int32_t *stack;
+    int32_t top;
+    int32_t visits;
+} M_CYCLE_SEARCH;
+
 static VECTOR *m_Mods = nullptr;
+static VECTOR *m_MountOrder = nullptr;
 static GAME_MODS_SETTINGS_FUNC m_SettingsFunc = nullptr;
+
+// Returns the reason in English, as the log gives it.
+static const char *M_DescribeReason(const GAME_MOD_REASON reason)
+{
+    switch (reason) {
+    case GAME_MOD_REASON_NONE:
+        ASSERT_FAIL();
+    case GAME_MOD_REASON_NOT_INSTALLED:
+        return "is not installed";
+    case GAME_MOD_REASON_SWITCHED_OFF:
+        return "is switched off";
+    case GAME_MOD_REASON_LACKS_REQUIREMENT:
+        return "lacks a mod it requires";
+    case GAME_MOD_REASON_CYCLE:
+        return "is in a cycle of requirements";
+    case GAME_MOD_REASON_MOUNT_FAILED:
+        return "failed to mount";
+    case GAME_MOD_REASON_SCRIPT_FAILED:
+        return "failed at a startup script";
+    }
+    ASSERT_FAIL();
+}
 
 // Orders the entries of one mods folder by name, with a zip archive before a
 // folder of the same name. No two entries of one folder compare equal.
@@ -265,6 +323,18 @@ static const char *M_GetArg(const M_CALL *const call, const int32_t index)
     return nullptr;
 }
 
+// Returns the mod's name as the settings key takes it: lowercase letters,
+// digits and underscores.
+static char *M_MakeId(const char *const name)
+{
+    char *const id = Memory_DupStr(name);
+    for (char *c = id; *c != '\0'; c++) {
+        *c =
+            isalnum((unsigned char)*c) ? (char)tolower((unsigned char)*c) : '_';
+    }
+    return id;
+}
+
 static void M_ApplyCall(const M_CALL *const call, M_MANIFEST *const manifest)
 {
     if (strcmp(call->verb, "game") == 0) {
@@ -285,6 +355,7 @@ static void M_ApplyCall(const M_CALL *const call, M_MANIFEST *const manifest)
                     manifest->has_switch = false;
                 } else if (strcmp(arg->value, "yes") == 0) {
                     manifest->has_switch = true;
+                    manifest->places_switch = true;
                 }
             } else if (strcmp(arg->key, "tab") == 0) {
                 target = &manifest->tab;
@@ -294,10 +365,30 @@ static void M_ApplyCall(const M_CALL *const call, M_MANIFEST *const manifest)
                 target = &manifest->old_key;
             }
             if (target != nullptr) {
+                manifest->places_switch = true;
                 Memory_FreePointer(target);
                 *target = Memory_DupStr(arg->value);
             }
         }
+    } else if (strcmp(call->verb, "requires") == 0) {
+        for (int32_t i = 0; i < call->arg_count; i++) {
+            const M_ARG *const arg = &call->args[i];
+            if (arg->key != nullptr) {
+                LOG_WARNING(
+                    "requires() takes mod names only, so %s=%s is left out",
+                    arg->key, arg->value);
+                continue;
+            }
+            if (arg->value[0] == '\0') {
+                LOG_WARNING(
+                    "requires() takes no empty name, so it is left out");
+                continue;
+            }
+            const M_REQUIREMENT requirement = { .id = M_MakeId(arg->value) };
+            Vector_Add(manifest->requires, &requirement);
+        }
+    } else if (strcmp(call->verb, "hidden") == 0) {
+        manifest->is_hidden = true;
     }
 }
 
@@ -305,7 +396,10 @@ static void M_ApplyCall(const M_CALL *const call, M_MANIFEST *const manifest)
 // left out, so that a mod written for a later build still loads.
 static M_MANIFEST M_ReadManifest(const char *const text)
 {
-    M_MANIFEST manifest = { .has_switch = true };
+    M_MANIFEST manifest = {
+        .has_switch = true,
+        .requires = Vector_Create(sizeof(M_REQUIREMENT)),
+    };
     const char *line = text;
     while (*line != '\0') {
         const char *const eol = strchr(line, '\n');
@@ -318,7 +412,19 @@ static M_MANIFEST M_ReadManifest(const char *const text)
         }
         line += length + (eol != nullptr ? 1 : 0);
     }
+    if (manifest.is_hidden) {
+        manifest.has_switch = false;
+        Memory_FreePointer(&manifest.tab);
+        Memory_FreePointer(&manifest.after);
+        Memory_FreePointer(&manifest.old_key);
+    }
     return manifest;
+}
+
+static M_REQUIREMENT *M_GetRequirement(
+    const M_MOD *const mod, const int32_t index)
+{
+    return Vector_Get(mod->manifest.requires, index);
 }
 
 static void M_FreeMod(M_MOD *const mod)
@@ -328,6 +434,10 @@ static void M_FreeMod(M_MOD *const mod)
     Memory_Free(mod->manifest.tab);
     Memory_Free(mod->manifest.after);
     Memory_Free(mod->manifest.old_key);
+    for (int32_t i = 0; i < mod->manifest.requires->count; i++) {
+        Memory_Free(M_GetRequirement(mod, i)->id);
+    }
+    Vector_Free(mod->manifest.requires);
     Memory_Free(mod->entry.name);
     Memory_Free(mod->entry.path);
     if (mod->vfs != nullptr) {
@@ -348,7 +458,7 @@ static int32_t M_FindMod(const char *const id)
             return i;
         }
     }
-    return -1;
+    return GAME_MOD_NONE;
 }
 
 static void M_FreeMods(void)
@@ -360,18 +470,10 @@ static void M_FreeMods(void)
         Vector_Free(m_Mods);
         m_Mods = nullptr;
     }
-}
-
-// Returns the mod's name as the settings key takes it: lowercase letters,
-// digits and underscores.
-static char *M_MakeId(const char *const name)
-{
-    char *const id = Memory_DupStr(name);
-    for (char *c = id; *c != '\0'; c++) {
-        *c =
-            isalnum((unsigned char)*c) ? (char)tolower((unsigned char)*c) : '_';
+    if (m_MountOrder != nullptr) {
+        Vector_Free(m_MountOrder);
+        m_MountOrder = nullptr;
     }
-    return id;
 }
 
 static char *M_DescribeGames(const int32_t mask)
@@ -467,6 +569,192 @@ static char *M_ReadSwitchText(
     return result;
 }
 
+static bool M_IsListed(const VECTOR *const ids, const char *const id)
+{
+    for (int32_t i = 0; i < ids->count; i++) {
+        if (strcmp(*(char **)Vector_Get(ids, i), id) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Looks up the position of each required mod once, after every mod is known.
+static void M_IndexRequirements(const VECTOR *const other_game_ids)
+{
+    for (int32_t i = 0; i < m_Mods->count; i++) {
+        const M_MOD *const mod = M_GetMod(i);
+        for (int32_t j = 0; j < mod->manifest.requires->count; j++) {
+            M_REQUIREMENT *const requirement = M_GetRequirement(mod, j);
+            requirement->index = M_FindMod(requirement->id);
+            requirement->is_for_other_game = requirement->index == GAME_MOD_NONE
+                && M_IsListed(other_game_ids, requirement->id);
+            if (requirement->is_for_other_game) {
+                LOG_INFO(
+                    "Mod %s requires the mod %s, which is for another game, "
+                    "so the requirement does not count",
+                    mod->entry.name, requirement->id);
+            }
+        }
+    }
+}
+
+// Marks the first mod that the mod requires and that does not apply. A
+// required mod that is only for another game is skipped, so that one mod can
+// require mods of every game. A hidden mod passes on the mod that it lacks
+// itself, so that the mark names a mod the player can see. The required mods
+// come earlier in the mount order, so their own marks are final.
+static void M_MarkMissing(M_MOD *const mod)
+{
+    mod->missing = (GAME_MOD_MISSING) { .index = GAME_MOD_NONE };
+    mod->missing_via = nullptr;
+    for (int32_t i = 0; i < mod->manifest.requires->count; i++) {
+        const M_REQUIREMENT *const requirement = M_GetRequirement(mod, i);
+        if (requirement->is_for_other_game) {
+            continue;
+        }
+        if (requirement->index == GAME_MOD_NONE) {
+            mod->missing = (GAME_MOD_MISSING) {
+                .id = requirement->id,
+                .index = GAME_MOD_NONE,
+                .reason = GAME_MOD_REASON_NOT_INSTALLED,
+            };
+            return;
+        }
+        const M_MOD *const needed = M_GetMod(requirement->index);
+        if (needed->reason == GAME_MOD_REASON_NONE) {
+            continue;
+        }
+        if (needed->manifest.is_hidden && needed->missing.id != nullptr) {
+            mod->missing = needed->missing;
+            mod->missing_via = needed->missing_via != nullptr
+                ? needed->missing_via
+                : requirement->id;
+        } else {
+            mod->missing = (GAME_MOD_MISSING) {
+                .id = requirement->id,
+                .index = requirement->index,
+                .reason = needed->reason,
+            };
+        }
+        return;
+    }
+}
+
+// Logs which required mod the mod lacks and why, ending with the
+// consequence.
+static void M_LogMissing(const M_MOD *const mod, const char *const consequence)
+{
+    if (mod->missing_via != nullptr) {
+        LOG_WARNING(
+            "Mod %s needs the mod %s, which needs the mod %s, which %s, so %s",
+            mod->entry.name, mod->missing_via, mod->missing.id,
+            M_DescribeReason(mod->missing.reason), consequence);
+    } else {
+        LOG_WARNING(
+            "Mod %s needs the mod %s, which %s, so %s", mod->entry.name,
+            mod->missing.id, M_DescribeReason(mod->missing.reason),
+            consequence);
+    }
+}
+
+// Gives GAME_MOD_REASON_CYCLE to each mod that requires itself, directly or
+// through other mods, with Tarjan's search for strongly connected components.
+static void M_MarkCyclesFrom(M_CYCLE_SEARCH *const search, const int32_t index)
+{
+    M_MOD *const mod = M_GetMod(index);
+    const int32_t start = search->top;
+    search->visit[index] = ++search->visits;
+    search->low[index] = search->visit[index];
+    search->stack[search->top++] = index;
+    search->on_stack[index] = true;
+    for (int32_t i = 0; i < mod->manifest.requires->count; i++) {
+        const int32_t next = M_GetRequirement(mod, i)->index;
+        if (next == GAME_MOD_NONE) {
+            continue;
+        }
+        if (next == index) {
+            mod->reason = GAME_MOD_REASON_CYCLE;
+        } else if (search->visit[next] == 0) {
+            M_MarkCyclesFrom(search, next);
+            search->low[index] = MIN(search->low[index], search->low[next]);
+        } else if (search->on_stack[next]) {
+            search->low[index] = MIN(search->low[index], search->visit[next]);
+        }
+    }
+    if (search->low[index] != search->visit[index]) {
+        return;
+    }
+    const bool is_cycle = search->top - start > 1;
+    for (int32_t i = start; i < search->top; i++) {
+        search->on_stack[search->stack[i]] = false;
+        if (is_cycle) {
+            M_GetMod(search->stack[i])->reason = GAME_MOD_REASON_CYCLE;
+        }
+    }
+    search->top = start;
+}
+
+// Returns whether the mod waits for an installed mod that is not placed yet.
+// A mod in a cycle waits for none.
+static bool M_IsWaiting(const int32_t index, const bool *const placed)
+{
+    const M_MOD *const mod = M_GetMod(index);
+    if (mod->reason == GAME_MOD_REASON_CYCLE) {
+        return false;
+    }
+    for (int32_t i = 0; i < mod->manifest.requires->count; i++) {
+        const M_REQUIREMENT *const requirement = M_GetRequirement(mod, i);
+        if (requirement->index != GAME_MOD_NONE
+            && !placed[requirement->index]) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static void M_MarkCycles(void)
+{
+    const int32_t count = m_Mods->count;
+    const size_t size = MAX(count, 1);
+    M_CYCLE_SEARCH search = {
+        .visit = Memory_Alloc(sizeof(int32_t) * size),
+        .low = Memory_Alloc(sizeof(int32_t) * size),
+        .on_stack = Memory_Alloc(sizeof(bool) * size),
+        .stack = Memory_Alloc(sizeof(int32_t) * size),
+    };
+    for (int32_t i = 0; i < count; i++) {
+        if (search.visit[i] == 0) {
+            M_MarkCyclesFrom(&search, i);
+        }
+    }
+    Memory_Free(search.stack);
+    Memory_Free(search.on_stack);
+    Memory_Free(search.low);
+    Memory_Free(search.visit);
+}
+
+// Orders the mods so that each mounts after the mods it requires, keeping the
+// order of the others: each step places the first mod that waits for none.
+// The mods of a cycle fail and wait for none, so that the mods that require
+// them follow them and report them as missing. M_MarkCycles must run first.
+static void M_OrderByRequirements(void)
+{
+    const int32_t count = m_Mods->count;
+    bool *const placed = Memory_Alloc(sizeof(bool) * MAX(count, 1));
+    m_MountOrder = Vector_Create(sizeof(int32_t));
+    while (m_MountOrder->count < count) {
+        int32_t index = 0;
+        while (index < count && (placed[index] || M_IsWaiting(index, placed))) {
+            index++;
+        }
+        ASSERT(index < count);
+        placed[index] = true;
+        Vector_Add(m_MountOrder, &index);
+    }
+    Memory_Free(placed);
+}
+
 int32_t GameMods_Mount(
     VFS *const vfs, const char *const *const mods_dirs, const int32_t count,
     const int32_t engine_version, const int32_t first_priority)
@@ -488,6 +776,7 @@ int32_t GameMods_Mount(
 
     M_FreeMods();
     m_Mods = Vector_Create(sizeof(M_MOD *));
+    VECTOR *const other_game_ids = Vector_Create(sizeof(char *));
     for (int32_t i = 0; i < entries->count; i++) {
         M_ENTRY *const entry = Vector_Get(entries, i);
         char *text = nullptr;
@@ -503,13 +792,14 @@ int32_t GameMods_Mount(
             .is_zip = entry->is_zip,
             .order = entry->order,
         };
+        mod->missing.index = GAME_MOD_NONE;
         mod->manifest = M_ReadManifest(text);
         Memory_Free(text);
         if (mod->manifest.has_switch) {
             mod->setting_key = String_Format("mods.%s.enabled", mod->id);
         }
         const int32_t same = M_FindMod(mod->id);
-        if (same != -1) {
+        if (same != GAME_MOD_NONE) {
             M_MOD *const same_mod = M_GetMod(same);
             const bool replaces = mod->entry.order > same_mod->entry.order;
             const M_MOD *const kept = replaces ? mod : same_mod;
@@ -533,15 +823,30 @@ int32_t GameMods_Mount(
             char *const described = M_DescribeGames(games);
             LOG_INFO("Mod %s is for %s only", mod->entry.name, described);
             Memory_Free(described);
+            char *const id = Memory_DupStr(mod->id);
+            Vector_Add(other_game_ids, &id);
             M_FreeMod(mod);
             Vector_RemoveAt(m_Mods, i);
             continue;
         }
+        if (mod->manifest.is_hidden && mod->manifest.places_switch) {
+            LOG_WARNING(
+                "Mod %s is hidden, so the setting() call of its mod.txt is "
+                "left out",
+                mod->entry.name);
+        }
         i++;
     }
+    M_IndexRequirements(other_game_ids);
+    for (int32_t i = 0; i < other_game_ids->count; i++) {
+        Memory_Free(*(char **)Vector_Get(other_game_ids, i));
+    }
+    Vector_Free(other_game_ids);
+    M_MarkCycles();
+    M_OrderByRequirements();
 
-    GAME_MOD_SETTING *const values = Memory_Alloc(
-        sizeof(GAME_MOD_SETTING) * (m_Mods->count > 0 ? m_Mods->count : 1));
+    GAME_MOD_SETTING *const values =
+        Memory_Alloc(sizeof(GAME_MOD_SETTING) * MAX(m_Mods->count, 1));
     int32_t value_count = 0;
     for (int32_t i = 0; i < m_Mods->count; i++) {
         const M_MOD *const mod = M_GetMod(i);
@@ -557,15 +862,34 @@ int32_t GameMods_Mount(
         m_SettingsFunc(values, value_count);
     }
 
-    int32_t mounted = 0;
+    bool *const switched_on =
+        Memory_Alloc(sizeof(bool) * MAX(m_Mods->count, 1));
     int32_t value_index = 0;
     for (int32_t i = 0; i < m_Mods->count; i++) {
+        switched_on[i] =
+            M_GetMod(i)->setting_key == nullptr || values[value_index++].value;
+    }
+
+    int32_t mounted = 0;
+    for (int32_t n = 0; n < m_MountOrder->count; n++) {
+        const int32_t i = *(int32_t *)Vector_Get(m_MountOrder, n);
         M_MOD *const mod = M_GetMod(i);
         const M_ENTRY *const entry = &mod->entry;
-        const bool switched_on =
-            mod->setting_key == nullptr || values[value_index++].value;
-        if (!switched_on) {
+        if (mod->reason != GAME_MOD_REASON_NONE) {
+            LOG_WARNING(
+                "Mod %s %s, so it does not apply", entry->name,
+                M_DescribeReason(mod->reason));
+            continue;
+        }
+        M_MarkMissing(mod);
+        if (!switched_on[i]) {
             LOG_INFO("Mod %s is switched off in the settings", entry->name);
+            mod->reason = GAME_MOD_REASON_SWITCHED_OFF;
+            continue;
+        }
+        if (mod->missing.id != nullptr) {
+            M_LogMissing(mod, "it does not apply");
+            mod->reason = GAME_MOD_REASON_LACKS_REQUIREMENT;
             continue;
         }
         if (Result_Absorb(M_MountEntry(vfs, entry, first_priority + mounted))) {
@@ -581,8 +905,13 @@ int32_t GameMods_Mount(
                 mod->vfs = nullptr;
             }
             mounted++;
+        } else {
+            LOG_WARNING(
+                "Mod %s (%s) failed to mount", entry->name, entry->path);
+            mod->reason = GAME_MOD_REASON_MOUNT_FAILED;
         }
     }
+    Memory_Free(switched_on);
     Memory_Free(values);
     M_FreeEntries(entries);
     return mounted;
@@ -596,6 +925,14 @@ void GameMods_SetSettingsFunc(const GAME_MODS_SETTINGS_FUNC func)
 int32_t GameMods_GetCount(void)
 {
     return m_Mods != nullptr ? m_Mods->count : 0;
+}
+
+int32_t GameMods_GetMountIndex(const int32_t order)
+{
+    if (m_MountOrder == nullptr || order < 0 || order >= m_MountOrder->count) {
+        return GAME_MOD_NONE;
+    }
+    return *(int32_t *)Vector_Get(m_MountOrder, order);
 }
 
 const char *GameMods_GetId(const int32_t index)
@@ -628,16 +965,44 @@ const char *GameMods_GetAfter(const int32_t index)
     return mod->manifest.after;
 }
 
+bool GameMods_IsHidden(const int32_t index)
+{
+    return M_GetMod(index)->manifest.is_hidden;
+}
+
+GAME_MOD_REASON GameMods_GetReason(const int32_t index)
+{
+    return M_GetMod(index)->reason;
+}
+
+const GAME_MOD_MISSING *GameMods_GetMissing(const int32_t index)
+{
+    const M_MOD *const mod = M_GetMod(index);
+    return mod->missing.id != nullptr ? &mod->missing : nullptr;
+}
+
 void GameMods_MarkScriptFailed(const int32_t index)
 {
-    M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
-    mod->script_failed = true;
+    M_MOD *const failed = M_GetMod(index);
+    failed->script_failed = true;
+    failed->reason = GAME_MOD_REASON_SCRIPT_FAILED;
+    for (int32_t n = 0; n < m_MountOrder->count; n++) {
+        M_MOD *const mod = M_GetMod(*(int32_t *)Vector_Get(m_MountOrder, n));
+        if (mod->reason != GAME_MOD_REASON_NONE
+            && mod->reason != GAME_MOD_REASON_SWITCHED_OFF) {
+            continue;
+        }
+        M_MarkMissing(mod);
+        if (mod->reason == GAME_MOD_REASON_NONE && mod->missing.id != nullptr) {
+            M_LogMissing(mod, "its startup scripts do not run");
+            mod->reason = GAME_MOD_REASON_LACKS_REQUIREMENT;
+        }
+    }
 }
 
 bool GameMods_HasScriptFailed(const int32_t index)
 {
-    const M_MOD *const mod = *(M_MOD **)Vector_Get(m_Mods, index);
-    return mod->script_failed;
+    return M_GetMod(index)->script_failed;
 }
 
 bool GameMods_IsEnabled(const int32_t index)

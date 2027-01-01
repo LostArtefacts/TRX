@@ -63,7 +63,7 @@ static void M_End(void)
     strcpy(m_RunDir, "startup_run_XXXXXX");
 }
 
-static void M_Mount(void)
+static void M_Mount(const int32_t count)
 {
     VFS *const tree = Vfs_GetGameTree();
     char *const game = M_Path("game");
@@ -71,8 +71,18 @@ static void M_Mount(void)
     Memory_Free(game);
     char *const mods = M_Path("mods");
     const char *const dirs[] = { mods };
-    CHECK_EQ_INT(GameMods_Mount(tree, dirs, 1, 1, 2), 2);
+    CHECK_EQ_INT(GameMods_Mount(tree, dirs, 1, 1, 2), count);
     Memory_Free(mods);
+}
+
+static int32_t M_FindById(const char *const id)
+{
+    for (int32_t i = 0; i < GameMods_GetCount(); i++) {
+        if (strcmp(GameMods_GetId(i), id) == 0) {
+            return i;
+        }
+    }
+    return GAME_MOD_NONE;
 }
 
 bool LUA_FireEvent(const LUA_EVENT_TYPE ev)
@@ -124,7 +134,7 @@ TEST(two_mods_with_a_script_of_the_same_name_both_run_with_their_own_mod)
     M_Write("mods/a/lua/startup/shared.lua", "from a");
     M_Write("mods/b/mod.txt", "");
     M_Write("mods/b/lua/startup/shared.lua", "from b");
-    M_Mount();
+    M_Mount(2);
     CHECK(Result_Absorb(LUA_RunStartupScripts()));
     CHECK_EQ_STR(m_Log, "tree:lua/startup/own.lua;a:from a;b:from b;");
     M_End();
@@ -137,7 +147,7 @@ TEST(a_mod_script_in_a_folder_runs_once_from_its_mod)
     M_Write("mods/a/mod.txt", "");
     M_Write("mods/a/lua/startup/dir/init.lua", "init");
     M_Write("mods/b/mod.txt", "");
-    M_Mount();
+    M_Mount(2);
     CHECK(Result_Absorb(LUA_RunStartupScripts()));
     CHECK_EQ_STR(m_Log, "a:init;");
     M_End();
@@ -152,7 +162,7 @@ TEST(a_failed_mod_script_skips_only_the_rest_of_its_mod)
     M_Write("mods/a/lua/startup/2.lua", "after");
     M_Write("mods/b/mod.txt", "");
     M_Write("mods/b/lua/startup/1.lua", "from b");
-    M_Mount();
+    M_Mount(2);
     CHECK(Result_Absorb(LUA_RunStartupScripts()));
     CHECK_EQ_STR(m_Log, "a:raise;b:from b;");
     CHECK(GameMods_HasScriptFailed(0));
@@ -169,9 +179,28 @@ TEST(a_failed_game_script_stops_every_script_after_it)
     M_Write("mods/a/mod.txt", "");
     M_Write("mods/a/lua/startup/1.lua", "from a");
     M_Write("mods/b/mod.txt", "");
-    M_Mount();
+    M_Mount(2);
     CHECK(!Result_Absorb(LUA_RunStartupScripts()));
     CHECK_EQ_STR(m_Log, "tree:lua/startup/raise.lua;");
     CHECK(!GameMods_HasScriptFailed(0));
+    M_End();
+}
+
+TEST(a_failed_mod_script_skips_the_mods_that_require_the_mod)
+{
+    M_Begin();
+    M_Write("game/keep", "");
+    M_Write("mods/a/mod.txt", "");
+    M_Write("mods/a/lua/startup/1.lua", "raise");
+    M_Write("mods/b/mod.txt", "requires(a)\n");
+    M_Write("mods/b/lua/startup/1.lua", "from b");
+    M_Write("mods/c/mod.txt", "requires(b)\n");
+    M_Write("mods/c/lua/startup/1.lua", "from c");
+    M_Write("mods/d/mod.txt", "");
+    M_Write("mods/d/lua/startup/1.lua", "from d");
+    M_Mount(4);
+    CHECK(Result_Absorb(LUA_RunStartupScripts()));
+    CHECK_EQ_STR(m_Log, "a:raise;d:from d;");
+    CHECK_EQ_STR(GameMods_GetMissing(M_FindById("c"))->id, "b");
     M_End();
 }

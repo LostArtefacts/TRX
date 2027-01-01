@@ -631,6 +631,7 @@ common_sources = [
   'trx/game/lua/utils/value.c',
   'trx/game/matrix.c',
   'trx/game/mods.c',
+  'trx/game/mods/description.c',
   'trx/game/mods/settings.c',
   'trx/game/mods/switch.c',
   'trx/game/music/backend_cdaudio.c',

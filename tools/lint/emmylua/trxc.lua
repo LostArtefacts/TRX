@@ -417,7 +417,9 @@ trxc = {}
 ---@field description fun(index: integer): string?
 ---@field get fun(index: integer): { id: string, enabled: boolean, has_switch: boolean, tab: string, after: string? }?
 ---@field name fun(index: integer): string?
+---@field reason_text fun(index: integer): string?
 ---@field script_failed fun(index: integer): boolean?
+---@field state fun(index: integer): { reason: integer?, missing: string?, missing_reason: integer? }?
 
 ---@class (exact) trxc.music
 ---@field get_looped_track fun(): trx.music.TrackNum?

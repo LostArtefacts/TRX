@@ -9,6 +9,7 @@
 #include <trx/debug.h>
 #include <trx/game/catalog/manager.h>
 #include <trx/game/clock.h>
+#include <trx/game/events.h>
 #include <trx/game/game_flow.h>
 #include <trx/game/game_strings/manager.h>
 #include <trx/game/lua.h>
@@ -398,6 +399,7 @@ int32_t Shell_Main(const SHELL_ARGS *const args)
     SG_Manager_ScanSavedGames();
 
     EXIT_ON_FAIL(LUA_RunGameScript(), "The game's Lua script failed");
+    GameEvent_Fire((EVENT) { .name = GAME_EVENT_STARTUP_END });
     LUA_FireEvent(LUA_EVENT_STARTUP_END);
 
     // The settings a recording carries are the ones that exist by now,
