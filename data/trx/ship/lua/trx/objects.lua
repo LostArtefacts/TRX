@@ -216,7 +216,8 @@ end
 
 -- Every object the engine knows, each once. The catalog answers to a name in
 -- any case, so pairs() reaches an id under several keys; a seen set keeps a
--- candidate from being weighed more than once.
+-- candidate from being weighed more than once. The result is sorted by id, so
+-- a query answers in the same order on every run.
 local function enumerate()
   local out, seen = {}, {}
   for _, id in pairs(trx.catalog.objects) do
@@ -228,6 +229,9 @@ local function enumerate()
       end
     end
   end
+  table.sort(out, function(x, y)
+    return x[1] < y[1]
+  end)
   return out
 end
 

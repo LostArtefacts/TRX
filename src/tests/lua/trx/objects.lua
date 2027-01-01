@@ -535,4 +535,12 @@ test("a declared control must be a function", function()
   end, "'control' must be a function")
 end)
 
+test("a query answers in the order of the object ids", function()
+  local ids = trx.objects.query:spawnable():ids()
+  assert(#ids > 1, "too few objects to compare")
+  for i = 2, #ids do
+    assert(ids[i - 1] < ids[i], "the ids are not in order")
+  end
+end)
+
 return h.report()
