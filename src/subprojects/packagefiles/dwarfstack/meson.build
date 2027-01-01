@@ -15,7 +15,6 @@ build_opts = [
   # only bites once the crash dialog is already showing.
   '-Wno-int-conversion',
   '-DDWST_STATIC',
-  '-DNO_DBGHELP',
   '-DLIBDWARF_STATIC',
 ]
 add_project_arguments(build_opts, language: 'c')
