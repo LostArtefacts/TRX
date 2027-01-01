@@ -45,7 +45,9 @@ void Gun_LaserSight_Aim(
             == PROJECTILE_HIT_STOP) {
             Room_GetSector(target.pos, &target.room_num);
         } else if (creature != nullptr) {
-            Stats_AddAmmoHits();
+            if (Object_Get(creature->object_id)->intelligent) {
+                Stats_AddAmmoHits();
+            }
             Gun_HitTarget(creature, &start, &target, weapon->damage);
         } else if (!reaches) {
             Spawn_RicochetRay(start, target, 8, false);

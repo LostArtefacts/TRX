@@ -28,6 +28,8 @@
 #include <trx/game/stats.h>
 
 #define M_NEAR_ANGLE (DEG_1 * 15) // = 2730
+#define M_MAX_SPHERES 34
+#define M_MAX_MESH_BITS 32
 #define M_BLAST_DAMAGE 30
 #define M_BLAST_LARA_DAMAGE 50
 
@@ -170,6 +172,41 @@ static void M_DrawGunGlow(
         pos.x, pos.y, pos.z, glow_obj->mesh_idx, shade,
         Color_RGBToRGBA(weapon->glow.color), DRAW_BLEND_ADD,
         weapon->glow.scale);
+}
+
+// Returns whether the segment passes through a sphere of a mesh that the item
+// shows, as TR4 tests every shot against the meshes of an item.
+static bool M_SegmentHitsMesh(
+    const ITEM *const item, const XYZ_32 from, const XYZ_32 to)
+{
+    SPHERE spheres[M_MAX_SPHERES];
+    const int32_t count =
+        MIN(Collide_GetSpheres(item, spheres, true), M_MAX_MESH_BITS);
+    const int64_t dx = to.x - from.x;
+    const int64_t dy = to.y - from.y;
+    const int64_t dz = to.z - from.z;
+    const int64_t length_sq = dx * dx + dy * dy + dz * dz;
+    for (int32_t i = 0; i < count; i++) {
+        if ((item->mesh_bits & (1u << i)) == 0) {
+            continue;
+        }
+        const int64_t px = spheres[i].pos.x - from.x;
+        const int64_t py = spheres[i].pos.y - from.y;
+        const int64_t pz = spheres[i].pos.z - from.z;
+        int64_t t_num = px * dx + py * dy + pz * dz;
+        if (length_sq == 0 || t_num < 0 || t_num > length_sq) {
+            continue;
+        }
+        const int64_t t_den = length_sq;
+        const int64_t cx = px - dx * t_num / t_den;
+        const int64_t cy = py - dy * t_num / t_den;
+        const int64_t cz = pz - dz * t_num / t_den;
+        if (cx * cx + cy * cy + cz * cz
+            < (int64_t)spheres[i].r * spheres[i].r) {
+            return true;
+        }
+    }
+    return false;
 }
 
 void Gun_FindTargetPoint(const ITEM *const item, GAME_VECTOR *const target)
@@ -415,7 +452,17 @@ void Gun_HitTarget(
         }
     }
 
-    const ITEM_HIT_EFFECT hit_effect = Item_GetHitEffect(item);
+    if (g_TRVersion == 4) {
+        item->hit_status = true;
+    }
+
+    // TR4 shows no hit effect on an object that is neither a creature nor
+    // Lara, such as a block or a statue, unless the object names one.
+    const bool is_plain_object = g_TRVersion == 4 && item != Lara_GetItem()
+        && !obj->intelligent && obj->get_hit_effect_func == nullptr
+        && !ObjectFamily_Has(item->object_id, OBJ_FAMILY_CREATURE);
+    const ITEM_HIT_EFFECT hit_effect =
+        is_plain_object ? ITEM_HIT_NONE : Item_GetHitEffect(item);
     if (item->object_id == O_SHIVA && hit_effect == ITEM_HIT_RICOCHET) {
         damage = 0;
     }
@@ -687,8 +734,11 @@ ITEM *Gun_FindCreatureOnLine(const GAME_VECTOR start, GAME_VECTOR *const end)
         ITEM *const item = Item_Get(item_num);
         const bool is_creature = item->hit_points > 0
             && ObjectFamily_Has(item->object_id, OBJ_FAMILY_CREATURE);
-        const bool is_shot_blocker =
-            ObjectFamily_Has(item->object_id, OBJ_FAMILY_SHOT_BLOCKER);
+        // TR4 stops a shot at any item in its way except Lara; the other
+        // games stop it at creatures and at the objects of the family.
+        const bool is_shot_blocker = g_TRVersion == 4
+            ? item->object_id != O_LARA && item->mesh_bits != 0
+            : ObjectFamily_Has(item->object_id, OBJ_FAMILY_SHOT_BLOCKER);
         if (item->is_finished || !item->is_visible
             || (is_creature && !Item_IsInPlay(item))
             || (!is_creature && !is_shot_blocker)) {
@@ -696,6 +746,9 @@ ITEM *Gun_FindCreatureOnLine(const GAME_VECTOR start, GAME_VECTOR *const end)
         }
         GAME_VECTOR hit = *end;
         if (!LOS_CheckItemIntersectSegment(&start, &hit, item)) {
+            continue;
+        }
+        if (g_TRVersion == 4 && !M_SegmentHitsMesh(item, start.pos, end->pos)) {
             continue;
         }
         const int32_t dist = XYZ_32_GetDistance(start.pos, hit.pos);

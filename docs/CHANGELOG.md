@@ -103,6 +103,7 @@
 - Added the clockwork beetle (TRX2201)
 - Changed the statistics screen to show the totals of the whole hub, not only of the level Lara is in: in the inventory ring and the pause menu, and when a level ends with the move to the next hub (TRX2269)
 - Changed Lara's bullets to hit an enemy standing between her and the enemy she targets, as in the original game (TRX1865)
+- Changed Lara's bullets to stop at any object in their way, such as a pushable block or a statue, as in the original game (TRX2313)
 - Changed bubble streams, such as those of the emitters in Pharos, Temple of Isis, to rise further before they vanish (TRX2315)
 - Fixed the Sun Goddess disappearing from view during the flyby after Lara places it in Sacred Lake (TRX2212)
 - Fixed some animating objects being visible before they are triggered (TRX2226)
