@@ -5,6 +5,7 @@
 // Game-level event names
 #define GAME_EVENT_SCREENSHOT "screenshot"
 #define GAME_EVENT_COMMAND "console_command"
+#define GAME_EVENT_STARTUP_END "startup_end"
 
 typedef void (*GAME_EVENT_LISTENER)(const EVENT *event, void *user_data);
 

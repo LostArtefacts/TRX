@@ -2,6 +2,7 @@
 // surface with an empty list.
 
 #include <trx/game/mods.h>
+#include <trx/game/mods/description.h>
 
 int32_t GameMods_GetCount(void)
 {
@@ -38,12 +39,28 @@ bool GameMods_HasSwitch(const int32_t index)
     return false;
 }
 
+GAME_MOD_REASON GameMods_GetReason(const int32_t index)
+{
+    return GAME_MOD_REASON_NONE;
+}
+
+const GAME_MOD_MISSING *GameMods_GetMissing(const int32_t index)
+{
+    return nullptr;
+}
+
 char *GameMods_GetName(const int32_t index, const char *const lang)
 {
     return nullptr;
 }
 
 char *GameMods_GetDescription(const int32_t index, const char *const lang)
+{
+    return nullptr;
+}
+
+char *GameModDescription_GetReasonText(
+    const int32_t index, const char *const lang)
 {
     return nullptr;
 }

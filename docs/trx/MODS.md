@@ -33,7 +33,8 @@ mods/
     └── ...
 ```
 
-The name of the folder or zip file, in lowercase, is the id of the mod.
+The name of the folder or zip file is the id of the mod, in lowercase and with
+an underscore for each character that is not a letter or a digit.
 `mods/My Mod.zip` has the id `my_mod`. Settings keys and strings keys use
 this id.
 
@@ -46,7 +47,9 @@ then applies to every game.
 |-------------|----------------------------------------------------------------|
 | `game(tr1)` | Limits the mod to the game named. Give one call for each game. |
 | `setting(tab=sound_misc, after=audio.enable_music_in_menu, old=old_key)` | Places the mod switch on a settings tab, below a setting, and names the key that an older release saved the setting under. All keys are optional. |
-| `setting(switch=no)` | Gives the mod no switch. The mod then always applies while it is installed. |
+| `setting(switch=no)` | Gives the mod no switch. The mod then applies while it is installed and has the mods it requires. |
+| `requires(outfits)` | Applies the mod only while each mod named applies. TRX turns each name into an id in the same way as the name of a mod folder. |
+| `hidden()` | Gives the mod no switch, as `setting(switch=no)` does, and keeps its name out of the settings. See below. |
 
 Lines that start with `#` are comments. TRX ignores a call that it does not
 know, so that a mod for a later version of TRX still loads.
@@ -69,8 +72,38 @@ because the switch shows while the mod is off and a script of the mod does
 not run then.
 
 A mod with `setting(switch=no)` in `mod.txt` has no switch. The mod then
-always applies while it is installed, and the settings show nothing for it.
+applies while it is installed and has the mods it requires, and the settings
+show nothing for it.
 Such a mod can still declare its own options.
+
+A mod with `requires(...)` in `mod.txt` applies only while each mod it names
+applies. `trx.mods.Reason` lists why a mod does not apply. A named mod that
+`game()` limits to another game does not count, so a mod can require mods of
+every game. When a required mod does not apply, the mod does not apply, and
+the log and the description of its switch name the mod it needs, unless that
+mod is hidden.
+`trx.mods.Mod.missing` gives the same id to a script, and
+`trx.mods.Mod.missing_reason` says why that mod does not apply. A mod that is
+switched off names the mod it needs too, so that its switch warns before the
+next start.
+
+The player sees no switch for a hidden mod. Where the missing mod is hidden
+and lacks a mod itself, the description and `trx.mods.Mod.missing` name that
+mod instead. The description of a switch and `trx.mods.Mod.reason_text` never
+name a hidden mod. A hidden mod leaves out a `setting()` call that places its
+switch, and the log gives a warning.
+
+The switch of a mod that fails to mount, fails at a startup script or is in a
+cycle says so in its description. `trx.mods.Mod.reason_text` gives the same
+sentence to a script. The console lists each mod without a switch that does
+not apply or whose startup scripts stopped, and why, hidden mods included.
+
+A mod mounts after the mods it requires, so its files override theirs and
+its scripts run after theirs. The other mods keep their name order. The
+settings and `trx.mods.list` keep the mods in name order. A mod that
+requires itself does not apply, and neither does any mod of a cycle of mods
+that require each other. The log says so, and a mod that requires one of
+them does not apply either.
 
 A game flow can set the switch with `"mods.<id>.enabled"` in its
 `enforced_config`. The value then wins over the settings file, and the player
@@ -124,6 +157,10 @@ trx.events.on_startup_end(function()
   end
 end)
 ```
+
+The scripts of a mod run after the scripts of the mods it requires. When a
+startup script of a mod fails, the remaining scripts of every mod that requires
+it do not run either. The files of those mods stay in use.
 
 ## Options
 

@@ -6,6 +6,7 @@
 #include <harness/lua_surface.h>
 #include <trx/core/memory.h>
 #include <trx/game/mods.h>
+#include <trx/game/mods/description.h>
 
 typedef struct {
     const char *id;
@@ -67,6 +68,30 @@ bool GameMods_HasScriptFailed(const int32_t index)
 bool GameMods_HasSwitch(const int32_t index)
 {
     return m_Mods[index].has_switch;
+}
+
+GAME_MOD_REASON GameMods_GetReason(const int32_t index)
+{
+    return m_Mods[index].enabled ? GAME_MOD_REASON_NONE
+                                 : GAME_MOD_REASON_SWITCHED_OFF;
+}
+
+const GAME_MOD_MISSING *GameMods_GetMissing(const int32_t index)
+{
+    static const GAME_MOD_MISSING missing = {
+        .id = "base",
+        .index = GAME_MOD_NONE,
+        .reason = GAME_MOD_REASON_NOT_INSTALLED,
+    };
+    return m_Mods[index].enabled ? nullptr : &missing;
+}
+
+char *GameModDescription_GetReasonText(
+    const int32_t index, const char *const lang)
+{
+    return m_Mods[index].enabled
+        ? nullptr
+        : Memory_DupStr("It needs the mod base, which is not installed.");
 }
 
 const char *GameMods_GetTab(const int32_t index)

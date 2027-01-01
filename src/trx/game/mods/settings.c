@@ -11,10 +11,12 @@
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
 #include <trx/core/vfs.h>
+#include <trx/game/events.h>
 #include <trx/game/game_strings/entries.h>
 #include <trx/game/game_strings/manager.h>
 #include <trx/game/locale/common.h>
 #include <trx/game/mods.h>
+#include <trx/game/mods/description.h>
 #include <trx/game/mods/switch.h>
 #include <trx/game/paths.h>
 #include <trx/game/shell/common.h>
@@ -22,6 +24,7 @@
 #include <trx/version.h>
 
 static int32_t m_StringsListener = -1;
+static int32_t m_StartupEndListener = -1;
 
 // Reads the saved values from the settings file, because the mods mount
 // before the settings are read. What the game flow enforces wins over the
@@ -77,11 +80,11 @@ static void M_DeclareSettings(
     JSON_ValueFree(root);
 }
 
-// Gives each switch its title and description again, because a reload of the
-// strings takes back every override. The strings files of a mod that is
-// switched off are not loaded, so the text comes from the files of the mod
-// itself.
-static void M_HandleStringsChange(const EVENT *const event, void *const data)
+// Gives each switch its title and description again. A reload of the strings
+// takes back every override, and a failed startup script changes the reason
+// of a mod. The strings files of a mod that is switched off are not loaded, so
+// the text comes from the files of the mod itself.
+static void M_Refresh(const EVENT *const event, void *const data)
 {
     const char *const lang = Locale_GetCode(LOCALE_ROLE_TEXT);
     for (int32_t i = 0; i < GameMods_GetCount(); i++) {
@@ -98,14 +101,9 @@ static void M_HandleStringsChange(const EVENT *const event, void *const data)
 
         char *const description_key =
             String_Format("settings/%s/description", setting_key);
-        const char *const note = GS("settings/mods/next_start");
-        char *const description = GameMods_GetDescription(i, lang);
-        char *const text = description != nullptr
-            ? String_Format("%s\n\n%s", description, note)
-            : Memory_DupStr(note);
+        char *const text = GameModDescription_Build(i, lang);
         GameString_Override(description_key, text);
         Memory_Free(text);
-        Memory_Free(description);
         Memory_Free(description_key);
     }
 }
@@ -115,6 +113,10 @@ void GameModSettings_Init(void)
     GameMods_SetSettingsFunc(M_DeclareSettings);
     if (m_StringsListener == -1) {
         m_StringsListener =
-            GameStringManager_SubscribeChanges(M_HandleStringsChange, nullptr);
+            GameStringManager_SubscribeChanges(M_Refresh, nullptr);
+    }
+    if (m_StartupEndListener == -1) {
+        m_StartupEndListener = GameEvent_Subscribe(
+            GAME_EVENT_STARTUP_END, nullptr, M_Refresh, nullptr);
     }
 }
