@@ -992,6 +992,7 @@ void OutputSource_PolyFX_StageTriExtUVDepth(
     prim.use_own_light = false;
     prim.corner_count = 3;
     prim.z_depth_adjust = z_depth_adjust;
+    prim.soft_depth = 0.0f;
     prim.shade = (float)SHADE_NEUTRAL;
     prim.tint = Output_GetTint();
     memset(prim.world_pos, 0, sizeof(prim.world_pos));
