@@ -6,8 +6,11 @@
 #include <trx/game/rooms.h>
 #include <trx/version.h>
 
-#define M_HEIGHT_SURF 700
+// clang-format off
+#define M_HEIGHT_SURF   700
 #define M_DEFLECT_PITCH (g_TRVersion >= 3 ? 45 * DEG_1 : 35 * DEG_1)
+#define M_DEFLECT_YAW   (5 * DEG_1) // = 910
+// clang-format on
 
 static bool M_TestWaterStepOut(ITEM *const item, const COLL_INFO *const coll)
 {
@@ -280,11 +283,11 @@ static void M_Swim(ITEM *const item, COLL_INFO *const coll)
         break;
 
     case COLL_LEFT:
-        item->rot.y += 5 * DEG_1;
+        item->rot.y += M_DEFLECT_YAW;
         break;
 
     case COLL_RIGHT:
-        item->rot.y -= 5 * DEG_1;
+        item->rot.y -= M_DEFLECT_YAW;
         break;
 
     case COLL_CLAMP:
