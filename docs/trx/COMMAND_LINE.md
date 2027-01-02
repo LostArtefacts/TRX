@@ -58,6 +58,19 @@ Currently the following command line interface options are available:
   Draws every model and room mesh on its own instead of in batches. Use it to
   tell whether a graphics driver fails on the batched drawing.
 
+- `--debug-no-buffer-aliasing`:  
+  Batched drawing reads the mesh colors through the same texture buffer as the
+  other mesh data, rather than through a second view of it with another
+  format. Use it to tell whether a graphics driver fails on the second view.
+
+- `--debug-vertex-attribute`:  
+  Gives batched drawing one vertex attribute, which it otherwise draws without.
+  Use it to tell whether a graphics driver fails on a draw that has none.
+
+- `--debug-single-instance-batches`:  
+  Gives each batched draw a single model or room. Use it to tell whether a
+  graphics driver fails when one draw holds several.
+
 - `-q`, `--quiet`  
   Suppresses most of output to the standard output, keeping only errors.
   The log file is written to normally.

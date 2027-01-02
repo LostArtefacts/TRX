@@ -9,6 +9,7 @@
 #include <trx/game/output/state.h>
 #include <trx/game/output/textures.h>
 #include <trx/game/output/utils.h>
+#include <trx/game/shell.h>
 #include <trx/gl/utils.h>
 #include <trx/version.h>
 
@@ -106,9 +107,15 @@ static char *M_GetVariantDefines(
     const int32_t max_lights)
 {
     return String_Format(
-        "%s%s#define MAX_INSTANCES %d\n#define MAX_INSTANCE_LIGHTS %d\n",
+        "%s%s%s%s#define MAX_INSTANCES %d\n#define MAX_INSTANCE_LIGHTS %d\n",
         M_VariantSubdivides(variant_idx) ? "#define SUBDIVIDE\n" : "",
         M_VariantOmitsDiscard(variant_idx) ? "#define NO_ALPHA_DISCARD\n" : "",
+        Shell_GetArgs()->debug_no_buffer_aliasing
+            ? "#define NO_BUFFER_ALIASING\n"
+            : "",
+        Shell_GetArgs()->debug_vertex_attribute
+            ? "#define BATCH_VERTEX_ATTRIBUTE\n"
+            : "",
         max_slots, MAX(max_lights, 1));
 }
 
@@ -322,10 +329,10 @@ RESULT Output_MeshShader_Create(OUTPUT_MESH_SHADER **const out_shader)
             glUniform1i,
             Output_Shader_LookupUniform(shader->base[i], "uShadeData"),
             M_SHADE_DATA_UNIT);
-        TRX_GL_TRACK_UNIFORM(
-            glUniform1i,
-            Output_Shader_LookupUniform(shader->base[i], "uGeomColors"),
-            M_GEOM_COLORS_UNIT);
+        if (Output_Shader_TryLookupUniform(
+                shader->base[i], "uGeomColors", &loc)) {
+            TRX_GL_TRACK_UNIFORM(glUniform1i, loc, M_GEOM_COLORS_UNIT);
+        }
         if (Output_Shader_TryLookupUniform(
                 shader->base[i], "uSoftDepth", &loc)) {
             TRX_GL_TRACK_UNIFORM(glUniform1i, loc, M_SOFT_DEPTH_UNIT);
@@ -432,8 +439,10 @@ void Output_MeshShader_BindBatch(
     glBindTexture(GL_TEXTURE_BUFFER, batch->tex_data);
     glActiveTexture(GL_TEXTURE0 + M_SHADE_DATA_UNIT);
     glBindTexture(GL_TEXTURE_BUFFER, batch->shade_data);
-    glActiveTexture(GL_TEXTURE0 + M_GEOM_COLORS_UNIT);
-    glBindTexture(GL_TEXTURE_BUFFER, batch->geom_colors);
+    if (!Shell_GetArgs()->debug_no_buffer_aliasing) {
+        glActiveTexture(GL_TEXTURE0 + M_GEOM_COLORS_UNIT);
+        glBindTexture(GL_TEXTURE_BUFFER, batch->geom_colors);
+    }
     glActiveTexture(GL_TEXTURE0);
 
     shader->is_pulling_vertices_wanted = true;

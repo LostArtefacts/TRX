@@ -96,6 +96,12 @@ layout(location = 7) in float aShade;
 layout(location = 8) in float aReflectivity;
 layout(location = 9) in vec2 aUVScroll; // x = V per game frame, y = wrap
 layout(location = 10) in float aTintFactor;
+#ifdef BATCH_VERTEX_ATTRIBUTE
+// Read by batched draws only, which have no other attribute. The uniform stays
+// at zero, so the compiler cannot drop the read and the value is not used.
+layout(location = 11) in float aBatchProbe;
+uniform float uBatchProbeScale;
+#endif
 
 // Where the draw takes its vertices from. A batch draws the faces of many
 // instances at once. Its gl_VertexID holds a vertex of the mesh buffers,
@@ -105,9 +111,11 @@ layout(location = 10) in float aTintFactor;
 uniform bool uPullVertices;
 uniform int uVertexBase;
 uniform usamplerBuffer uGeomData;
+#ifndef NO_BUFFER_ALIASING
 // The same buffer as uGeomData, read as unsigned normalized bytes, so that
 // the color converts to float as the attribute would.
 uniform samplerBuffer uGeomColors;
+#endif
 uniform usamplerBuffer uTexData;
 uniform usamplerBuffer uShadeData;
 
@@ -172,9 +180,20 @@ void loadVertex(void)
     int geom = vertex * GEOM_WORDS;
     inPosition = fetchVec4(uGeomData, geom);
     inNormal = fetchVec4(uGeomData, geom + 4);
+#ifdef NO_BUFFER_ALIASING
+    uint colorWord = texelFetch(uGeomData, geom + 8).r;
+    inColor = vec4(
+                  float(colorWord & 0xFFu), float((colorWord >> 8u) & 0xFFu),
+                  float((colorWord >> 16u) & 0xFFu), float(colorWord >> 24u))
+        * (1.0 / 255.0);
+#else
     inColor = texelFetch(uGeomColors, geom + 8);
+#endif
     inFlags = texelFetch(uGeomData, geom + 9).r & 0xFFFFu;
     inTintFactor = fetchFloat(uGeomData, geom + 10);
+#ifdef BATCH_VERTEX_ATTRIBUTE
+    inTintFactor += uBatchProbeScale * aBatchProbe;
+#endif
 
     int tex = vertex * TEX_WORDS;
     inUVW = vec3(
