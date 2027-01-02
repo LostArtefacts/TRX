@@ -1656,6 +1656,7 @@ If you install everything correctly, your game directory should look more or les
 │   ├── startup
 │   │   ├── ammo_cycle.lua
 │   │   ├── inv_ring.lua
+│   │   ├── mods_report.lua
 │   │   ├── ui.lua
 │   │   └── weapons.lua
 │   └── trx
@@ -3414,6 +3415,7 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   ├── startup
     │   │   │   ├── ammo_cycle.lua
     │   │   │   ├── inv_ring.lua
+    │   │   │   ├── mods_report.lua
     │   │   │   ├── ui.lua
     │   │   │   └── weapons.lua
     │   │   └── trx
