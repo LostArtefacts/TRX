@@ -10,6 +10,7 @@
 #define M_HEIGHT_SURF   700
 #define M_DEFLECT_PITCH (g_TRVersion >= 3 ? 45 * DEG_1 : 35 * DEG_1)
 #define M_DEFLECT_YAW   (5 * DEG_1) // = 910
+#define M_TR4_BAD_NEG   (-STEP_L / 4) // = -64
 // clang-format on
 
 static bool M_TestWaterStepOut(ITEM *const item, const COLL_INFO *const coll)
@@ -251,7 +252,7 @@ static void M_Swim(ITEM *const item, COLL_INFO *const coll)
             height = -height;
         }
         CLAMPL(height, 200);
-        coll->bad_neg = -height;
+        coll->bad_neg = g_TRVersion == 4 ? M_TR4_BAD_NEG : -height;
     } else {
         height = LARA_HEIGHT_UW;
     }

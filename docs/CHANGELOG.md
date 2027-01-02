@@ -122,6 +122,7 @@
 - Fixed the Lara double bleeding when hit by harpies (OG bug) (TRX2326)
 - Fixed dead harpies sinking into the floor (OG bug) (TRX2317)
 - Fixed the glow around the crystals that lightning strikes in Sacred Lake and The Lost Library being cut off by the wall (OG bug) (TRX2324)
+- Fixed Lara's swimming collision not conforming to the original game (#7454 / TRX2350)
 
 **Saves and settings**
 - Fixed loading a save into a level whose items changed, which gave an item the saved state of another object (TRX2230)
