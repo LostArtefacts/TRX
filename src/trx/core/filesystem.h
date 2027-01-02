@@ -39,7 +39,9 @@ const char *FS_GetBaseName(const char *path);
 // without its extension (owning string), or nullptr when path is nullptr.
 char *FS_GetStem(const char *path);
 
-// Read the size and modification time of a path without opening it.
+// Read the size and modification time of a path without opening it. The time
+// is in nanoseconds, and has a resolution of one second on platforms that
+// keep no finer time.
 bool FS_GetMeta(const char *path, uint64_t *out_size, uint64_t *out_mtime);
 
 // Reads a whole file into memory, reporting one that cannot be opened or that

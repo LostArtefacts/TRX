@@ -47,20 +47,37 @@ typedef struct {
     char *disk_path;
 } VFS_LAYER;
 
-// The size of a file and its modification time on disk. mtime is zero for a
-// file that its source keeps off disk.
+// The size of a file, its modification time on disk in nanoseconds, and the
+// CRC32 that a zip archive keeps for its entry. mtime is zero for a file that
+// its source keeps off disk. has_crc is set only for a zip entry.
 typedef struct {
     uint64_t size;
     uint64_t mtime;
+    uint32_t crc;
+    bool has_crc;
 } VFS_META;
+
+// Marks a stamp that holds a CRC32. The bit is above every modification
+// time, so a CRC32 stamp never equals a modification time.
+#define VFS_STAMP_CRC_FLAG ((uint64_t)1 << 63)
+
+// The size of a file and a stamp that changes when its content changes. Each
+// source reports either a modification time or a CRC32: a file on disk gives
+// its modification time, and a zip entry gives its CRC32 with
+// VFS_STAMP_CRC_FLAG set. A memory source keeps neither, so its stamp is zero;
+// it serves the same bytes for as long as it exists.
+typedef struct {
+    uint64_t size;
+    uint64_t stamp;
+} VFS_STAMP;
 
 // The functions a mounted source implements. Each receives a path that the
 // VFS has normalized and made relative to the mount point, so a source only
 // compares normalized paths. locate is nullptr in a source whose files have no
-// path on disk. get_meta reports failure when the source does not have the
-// file. list returns the entries of the directory at path as a vector
-// of VFS_ENTRY, which Vfs_FreeListing frees, or nullptr when the source has no
-// directory there. refresh drops what the source has cached about its
+// path on disk. get_meta is mandatory; it reports failure when the source does
+// not have the file. list returns the entries of the directory at path as a
+// vector of VFS_ENTRY, which Vfs_FreeListing frees, or nullptr when the source
+// has no directory there. refresh drops what the source has cached about its
 // contents, and is nullptr in a source that caches nothing. close releases
 // the source and everything it holds.
 //
@@ -173,8 +190,13 @@ RESULT Vfs_OpenInMemoryFrom(VFS *vfs, const char *path, TRX_FILE **out_file);
 char *Vfs_LocateFrom(const VFS *vfs, const char *path);
 
 // Fills the size and the modification time of the file that Vfs_OpenFrom
-// would open. Reports failure when no source has it.
+// would open. Reports failure when no source has it, or when the source that
+// has it cannot report them.
 RESULT Vfs_GetMetaFrom(const VFS *vfs, const char *path, VFS_META *out_meta);
+
+// Returns the stamp of the file that Vfs_OpenFrom would open, or a zero stamp
+// when no source has it.
+VFS_STAMP Vfs_GetStampFrom(const VFS *vfs, const char *path);
 
 // Returns the disk path of the file at path in every source that has it and
 // keeps it on disk, highest priority first. Each string and the vector must
@@ -251,6 +273,7 @@ char *Vfs_FindPrefixed(
 bool Vfs_IsWritable(const char *path);
 char *Vfs_Locate(const char *path);
 RESULT Vfs_GetMeta(const char *path, VFS_META *out_meta);
+VFS_STAMP Vfs_GetStamp(const char *path);
 VECTOR *Vfs_List(const char *path);
 RESULT Vfs_OpenWritable(
     const char *path, FILE_OPEN_MODE mode, TRX_FILE **out_file);

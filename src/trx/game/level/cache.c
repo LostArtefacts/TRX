@@ -53,21 +53,15 @@ static __attribute__((destructor)) void M_Shutdown(void)
 }
 
 // Fills the size of the file at path and a stamp that changes when its
-// content changes, both zero for a missing file. The stamp is the
-// modification time of a file on disk, and a hash of the content for a file
-// that its source keeps off disk.
+// content changes, both zero for a missing file. The stamp is the one that the
+// VFS gives, or a hash of the content for a file that has no VFS stamp.
 static void M_GetMeta(
     const char *const path, uint64_t *const out_size, uint64_t *const out_stamp)
 {
-    *out_size = 0;
-    *out_stamp = 0;
-    VFS_META meta;
-    if (!IGNORE(Vfs_GetMeta(path, &meta))) {
-        return;
-    }
-    *out_size = meta.size;
-    *out_stamp = meta.mtime;
-    if (meta.mtime != 0) {
+    const VFS_STAMP stamp = Vfs_GetStamp(path);
+    *out_size = stamp.size;
+    *out_stamp = stamp.stamp;
+    if (stamp.stamp != 0 || stamp.size == 0) {
         return;
     }
 

@@ -266,6 +266,21 @@ static bool M_Contains(const VFS_SOURCE *const source, const char *const path)
     return M_Find((const M_ZIP_SOURCE *)source, path) != nullptr;
 }
 
+static RESULT M_GetMeta(
+    const VFS_SOURCE *const source, const char *const path,
+    VFS_META *const out_meta)
+{
+    const M_ZIP_SOURCE *const zip = (const M_ZIP_SOURCE *)source;
+    const M_ENTRY *const entry = M_Find(zip, path);
+    FAIL_IF(entry == nullptr, "%s: not found in %s", path, zip->archive);
+    *out_meta = (VFS_META) {
+        .size = entry->size,
+        .crc = entry->crc,
+        .has_crc = true,
+    };
+    return OK;
+}
+
 static RESULT M_Unpack(
     const M_ZIP_SOURCE *const zip, const M_ENTRY *const entry,
     const char *const name, TRX_FILE *const packed, TRX_FILE **const out_file)
@@ -383,6 +398,7 @@ static const VFS_SOURCE_FUNCS m_Funcs = {
     .contains = M_Contains,
     .open = M_Open,
     .locate = nullptr,
+    .get_meta = M_GetMeta,
     .list = M_List,
     .refresh = nullptr,
     .close = M_Close,

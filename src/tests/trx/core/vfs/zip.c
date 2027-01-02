@@ -254,6 +254,62 @@ TEST(a_name_that_appears_twice_resolves_to_the_later_entry)
     M_End();
 }
 
+TEST(the_meta_of_an_entry_is_its_size)
+{
+    M_Begin();
+    const M_ITEM items[] = {
+        { "a.txt", "stored", false },
+        { "b.txt", "deflated", true },
+    };
+    VFS *const vfs = M_MountZip(items, 2, (M_QUIRKS) {});
+    for (int32_t i = 0; i < 2; i++) {
+        VFS_META meta;
+        CHECK(IGNORE(Vfs_GetMetaFrom(vfs, items[i].name, &meta)));
+        CHECK_EQ_INT(meta.size, strlen(items[i].data));
+        CHECK_EQ_INT(meta.mtime, 0);
+    }
+    VFS_META missing;
+    CHECK(!IGNORE(Vfs_GetMetaFrom(vfs, "missing.txt", &missing)));
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(the_stamp_of_an_entry_is_its_size_and_crc)
+{
+    M_Begin();
+    const M_ITEM items[] = {
+        { "a.txt", "stored", false },
+        { "b.txt", "deflated", true },
+    };
+    VFS *const vfs = M_MountZip(items, 2, (M_QUIRKS) {});
+    for (int32_t i = 0; i < 2; i++) {
+        const VFS_STAMP stamp = Vfs_GetStampFrom(vfs, items[i].name);
+        const size_t size = strlen(items[i].data);
+        CHECK_EQ_INT(stamp.size, size);
+        CHECK_EQ_INT(
+            stamp.stamp,
+            VFS_STAMP_CRC_FLAG
+                | crc32(0, (const Bytef *)items[i].data, (uInt)size));
+    }
+    const VFS_STAMP missing = Vfs_GetStampFrom(vfs, "missing.txt");
+    CHECK_EQ_INT(missing.size, 0);
+    CHECK_EQ_INT(missing.stamp, 0);
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
+TEST(an_empty_entry_has_a_crc_stamp)
+{
+    M_Begin();
+    const M_ITEM items[] = { { "empty.txt", "", false } };
+    VFS *const vfs = M_MountZip(items, 1, (M_QUIRKS) {});
+    const VFS_STAMP stamp = Vfs_GetStampFrom(vfs, "empty.txt");
+    CHECK_EQ_INT(stamp.size, 0);
+    CHECK(stamp.stamp == VFS_STAMP_CRC_FLAG);
+    Vfs_Destroy(vfs);
+    M_End();
+}
+
 TEST(the_folder_that_holds_mod_txt_is_the_root_and_the_rest_is_ignored)
 {
     M_Begin();
