@@ -567,7 +567,8 @@ void Collide_GetCollisionInfo(
     }
 
     if (coll->side_left.floor > coll->bad_pos
-        || coll->side_left.floor < coll->bad_neg) {
+        || coll->side_left.floor < coll->bad_neg
+        || (g_TRVersion == 4 && coll->side_left.ceiling > coll->bad_ceiling)) {
         if (coll->side_left.type == HT_SPLIT_TRI) {
             coll->shift.x = coll->old_pos.x - pos.x;
             coll->shift.z = coll->old_pos.z - pos.z;
@@ -595,7 +596,8 @@ void Collide_GetCollisionInfo(
     }
 
     if (coll->side_right.floor > coll->bad_pos
-        || coll->side_right.floor < coll->bad_neg) {
+        || coll->side_right.floor < coll->bad_neg
+        || (g_TRVersion == 4 && coll->side_right.ceiling > coll->bad_ceiling)) {
         if (coll->side_right.type == HT_SPLIT_TRI) {
             coll->shift.x = coll->old_pos.x - pos.x;
             coll->shift.z = coll->old_pos.z - pos.z;
