@@ -344,7 +344,8 @@ static void M_MountMods(void)
 }
 
 // Mounts the level file that the command line names at the tree path that
-// the direct-level game of its engine reads.
+// the direct-level game of its engine reads, and the Lua script of the same
+// name beside it as the script of that level.
 static void M_MountDirectLevel(void)
 {
     const char *const level = m_Context.args != nullptr
@@ -369,6 +370,19 @@ static void M_MountDirectLevel(void)
         return;
     }
     SHOULD(Vfs_MountFile(m_Vfs, tree_path, level, M_FIXED_PRIORITY));
+
+    const char *const base_name = FS_GetBaseName(level);
+    const char *const extension = strrchr(base_name, '.');
+    if (extension == nullptr) {
+        return;
+    }
+    char *const script =
+        String_Format("%.*s.lua", (int)(extension - level), level);
+    if (FS_Exists(script)) {
+        SHOULD(Vfs_MountFile(
+            m_Vfs, "scripts/direct.lua", script, M_FIXED_PRIORITY));
+    }
+    Memory_Free(script);
 }
 
 // Mounts the layers of the tree from the lowest to the highest: the cfg

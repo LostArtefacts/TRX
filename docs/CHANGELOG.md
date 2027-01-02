@@ -1,6 +1,7 @@
 ## [Unreleased](https://github.com/LostArtefacts/TRX/compare/trx-1.13...develop) - ××××-××-××
 **Level and game data**
 - Added the `TRX_LOG_DIR` environment variable, which sets the folder of the log file
+- Added support for a Lua script beside a level started from the command line, which runs as the script of that level (TRX2236)
 - Added mods: each folder or zip archive in `mods/` with a `mod.txt` applies over the games, or only over the one game that `game(tr1)` names
 - Added a switch for each mod to the gameplay settings, with the name of the mod in the language of the player
 - Added the `setting(tab=..., after=..., old=...)` call to `mod.txt`, which lets a mod place its switch on another settings tab and name the setting that the switch replaces
