@@ -311,6 +311,9 @@ RESULT Shell_ParseArgs(VECTOR *const args, SHELL_ARGS **const out_args)
         if (!strcmp(arg, "--debug-vertex-attribute")) {
             result->debug_vertex_attribute = true;
         }
+        if (!strcmp(arg, "--debug-single-instance-batches")) {
+            result->debug_single_instance_batches = true;
+        }
         if (!strcmp(arg, "-q") || !strcmp(arg, "--quiet")) {
             result->quiet = true;
         }

@@ -67,6 +67,10 @@ Currently the following command line interface options are available:
   Gives batched drawing one vertex attribute, which it otherwise draws without.
   Use it to tell whether a graphics driver fails on a draw that has none.
 
+- `--debug-single-instance-batches`:  
+  Gives each batched draw a single model or room. Use it to tell whether a
+  graphics driver fails when one draw holds several.
+
 - `-q`, `--quiet`  
   Suppresses most of output to the standard output, keeping only errors.
   The log file is written to normally.

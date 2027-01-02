@@ -208,6 +208,9 @@ typedef struct MESH_BATCHER {
         // Holds the one value that --debug-vertex-attribute reads.
         GLuint probe;
         int32_t max_slots;
+        // How many of the slots a batch fills before it closes, which
+        // --debug-single-instance-batches lowers to one.
+        int32_t slot_limit;
         int32_t max_lights;
         int32_t slot_align;
         int32_t max_texels;
@@ -708,7 +711,7 @@ static int32_t M_GetBatchSlot(
             return i;
         }
     }
-    if (open->slot_count == batcher->batch.max_slots
+    if (open->slot_count == batcher->batch.slot_limit
         || open->light_count + M_GetSlotLightCount(inst, bind)
             > batcher->batch.max_lights) {
         return -1;
@@ -1557,6 +1560,13 @@ MESH_BATCHER *MeshBatcher_Create(void)
     glGenBuffers(3, &batcher->ebo.opaque);
 
     batcher->batch.max_slots = Output_MeshShader_GetMaxSlots(batcher->shader);
+    batcher->batch.slot_limit = batcher->batch.max_slots;
+    if (Shell_GetArgs()->debug_single_instance_batches) {
+        batcher->batch.slot_limit = MIN(batcher->batch.max_slots, 1);
+        LOG_INFO(
+            "Mesh batches hold one instance each, as "
+            "--debug-single-instance-batches says");
+    }
     batcher->batch.max_lights = Output_MeshShader_GetMaxLights(batcher->shader);
     GLint slot_align = 1;
     glGetIntegerv(GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT, &slot_align);
