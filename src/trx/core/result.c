@@ -7,11 +7,19 @@
 
 #include <stdarg.h>
 
+static char *M_FormatV(const char *const fmt, va_list va)
+{
+    char *buf = nullptr;
+    size_t capacity = 0;
+    String_FormatIntoV(&buf, &capacity, fmt, va);
+    return buf != nullptr ? buf : Memory_DupStr("");
+}
+
 RESULT Result_Fail(const RESULT_SITE *const site, const char *const fmt, ...)
 {
     va_list va;
     va_start(va, fmt);
-    char *const message = Memory_DupStr(String_FormatStaticV(fmt, va));
+    char *const message = M_FormatV(fmt, va);
     va_end(va);
     // The message travels with the failure, and the consumer decides whether
     // to log it. A failure the caller only probed for and then absorbed is
@@ -26,7 +34,7 @@ RESULT Result_Prefix(RESULT result, const char *const fmt, ...)
     }
     va_list va;
     va_start(va, fmt);
-    char *context = Memory_DupStr(String_FormatStaticV(fmt, va));
+    char *context = M_FormatV(fmt, va);
     va_end(va);
     if (result.msg == nullptr) {
         result.msg = context;
@@ -65,7 +73,7 @@ void Result_ExitOnFail(RESULT result, const char *const fmt, ...)
     }
     va_list va;
     va_start(va, fmt);
-    char *message = Memory_DupStr(String_FormatStaticV(fmt, va));
+    char *message = M_FormatV(fmt, va);
     va_end(va);
     if (result.msg != nullptr) {
         char *const joined = String_Format("%s\n%s", message, result.msg);

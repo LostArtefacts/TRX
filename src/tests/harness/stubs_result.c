@@ -29,12 +29,19 @@ __attribute__((weak)) char *String_Format(const char *const fmt, ...)
     return result;
 }
 
-__attribute__((weak)) const char *String_FormatStaticV(
-    const char *const fmt, va_list args)
+__attribute__((weak)) void String_FormatIntoV(
+    char **const target_buf, size_t *const target_cap, const char *const fmt,
+    va_list args)
 {
-    static char result[1024];
-    vsnprintf(result, sizeof(result), fmt, args);
-    return result;
+    va_list args_copy;
+    va_copy(args_copy, args);
+    const int size = vsnprintf(nullptr, 0, fmt, args_copy) + 1;
+    va_end(args_copy);
+    if (*target_cap < (size_t)size) {
+        *target_buf = realloc(*target_buf, size);
+        *target_cap = size;
+    }
+    vsnprintf(*target_buf, *target_cap, fmt, args);
 }
 
 __attribute__((weak)) void Shell_ExitSystem(const char *const message)
